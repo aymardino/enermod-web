@@ -29,11 +29,16 @@ def by_year(studies: list[dict]) -> list[dict]:
     return rows
 
 
+# Common non-ISO spellings found in author_origin; the stored values are fixed at start-up too.
+ORIGIN_ALIASES = {"UK": "GB"}
+
+
 def origin_map(studies: list[dict], corpus: Corpus) -> list[dict]:
     """One row per author country: studies counted once per study, grouped Africa / outside."""
     oc: Counter = Counter()
     for d in studies:
         codes = {x.strip()[:2].upper() for x in s(d.get("author_origin")).replace(",", ";").split(";") if x.strip()}
+        codes = {ORIGIN_ALIASES.get(c, c) for c in codes}
         for code in codes:
             oc[code] += 1
     rows = []

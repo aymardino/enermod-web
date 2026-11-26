@@ -247,6 +247,22 @@ def seed_if_empty() -> None:
         db.close()
 
 
+def fix_origin_codes(db: Session) -> int:
+    """`UK` is not an ISO code: author_origin uses `GB`. Idempotent; run at start-up so a
+    database seeded before the fix, or a contribution typed with `UK`, is corrected."""
+    n = 0
+    for st in db.scalars(select(models.Study).where(models.Study.author_origin.like("%UK%"))):
+        fixed = re.sub(r"UK", "GB", st.author_origin or "")
+        if fixed != st.author_origin:
+            st.author_origin = fixed
+            n += 1
+    if n:
+        db.commit()
+        invalidate()
+        log.info("author_origin: UK replaced by GB in %d studies", n)
+    return n
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--workbook", help="load from the master workbook instead of the SQLite database")

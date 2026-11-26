@@ -252,7 +252,7 @@ def fix_origin_codes(db: Session) -> int:
     database seeded before the fix, or a contribution typed with `UK`, is corrected."""
     n = 0
     for st in db.scalars(select(models.Study).where(models.Study.author_origin.like("%UK%"))):
-        fixed = re.sub(r"UK", "GB", st.author_origin or "")
+        fixed = re.sub(r"\bUK\b", "GB", st.author_origin or "")
         if fixed != st.author_origin:
             st.author_origin = fixed
             n += 1

@@ -54,6 +54,36 @@ def create_all() -> None:
     from enermod_api import models  # noqa: F401  (registers the tables)
     Base.metadata.create_all(get_engine())
     ensure_columns()
+    ensure_rls()
+
+
+def ensure_rls() -> int:
+    """PostgreSQL: turns Row Level Security on for every table of the application, with no
+    policy. The API connects as the tables' owner and is not affected; the roles a hosted
+    PostgreSQL exposes over HTTP (Supabase's `anon` and `authenticated` through its Data API)
+    then see nothing. Without this, anyone holding the project URL and its public key could
+    read and change every table, accounts and sign-in tokens included. Idempotent; returns the
+    number of tables switched on."""
+    engine = get_engine()
+    if engine.dialect.name != "postgresql":
+        return 0
+    names = [t.name for t in Base.metadata.sorted_tables]
+    done = 0
+    try:
+        with engine.begin() as con:
+            off = {r[0] for r in con.execute(text(
+                "SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace "
+                "WHERE n.nspname = current_schema() AND c.relkind = 'r' AND NOT c.relrowsecurity"))}
+            for name in names:
+                if name in off:
+                    con.execute(text(f'ALTER TABLE "{name}" ENABLE ROW LEVEL SECURITY'))
+                    done += 1
+    except Exception:                               # noqa: BLE001  (not the owner: say so, keep serving)
+        logging.getLogger("enermod.db").exception("could not enable Row Level Security")
+        return 0
+    if done:
+        logging.getLogger("enermod.db").info("Row Level Security enabled on %d tables", done)
+    return done
 
 
 def _literal(value) -> str:

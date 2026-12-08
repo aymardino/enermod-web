@@ -347,7 +347,8 @@ CREATE TABLE study_tools (
 	FOREIGN KEY(study_id) REFERENCES studies (study_id) ON DELETE CASCADE
 );
 
--- Row Level Security (optional). The API connects with the database role and bypasses RLS;
+-- Row Level Security (required on Supabase; the API also enables it at start-up). The API
+-- connects with the database role and bypasses RLS;
 -- enabling RLS with no policy keeps the tables invisible to the anon/authenticated roles of
 -- Supabase's auto-generated REST API (PostgREST), which this project does not use.
 

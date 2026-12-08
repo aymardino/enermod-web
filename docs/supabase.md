@@ -81,8 +81,13 @@ the automatic seed off (set it on a separate worker, which never needs to seed).
   session pooler URL.
 - **Connections**: each API or worker process keeps at most 5 pooled connections plus 10 on
   demand (SQLAlchemy defaults), well within the session pooler's allowance.
-- **Row Level Security**: the API connects with the `postgres` role and bypasses RLS. If you
-  enable PostgREST access for the open data, add the `SELECT` policies suggested at the end of
+- **Row Level Security**: Supabase serves every table of the `public` schema over HTTP (its
+  Data API) to whoever holds the project URL and the public key, unless RLS is on. The API
+  therefore enables RLS, with no policy, on all its tables at each start (`db.ensure_rls`); it
+  connects as the tables' owner and is not affected. Check **Advisors → Security** in the
+  dashboard: no `rls_disabled_in_public` entry should remain. This project does not use the
+  Data API, so it can also be switched off (**Settings → API → Data API**). To open the data
+  through PostgREST instead, add the `SELECT` policies suggested at the end of
   `supabase/schema.sql`.
 
 ## 6. Testing against PostgreSQL

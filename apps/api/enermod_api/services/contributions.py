@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from enermod_api import models
 from enermod_api.services.biblio import clean_doi, norm_title, similarity
 from enermod_api.services.data import ISO2_TO_ISO3, Corpus, get_corpus, invalidate, s, tokens
+from enermod_api.services.tidy import tidy_study
 
 STUDY_FIELDS = [c for c in models.STUDY_TEXT_FIELDS]
 LIST_FIELDS = ("tools", "countries")
@@ -196,6 +197,8 @@ def approve_study(db: Session, c: models.Contribution, reviewer: models.User, no
     study.year = payload.get("year")
     study.doi = clean_doi(payload.get("link_doi"))
     study.nb_countries_covered = str(len(payload["countries"]))
+    for key, value in tidy_study({k: getattr(study, k) for k in STUDY_FIELDS}, [t["tool_name"] for t in corpus.tools]).items():
+        setattr(study, key, value)
     db.add(study)
     db.flush()
     categories = tokens(payload.get("tool_categories"))

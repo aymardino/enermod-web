@@ -13,6 +13,7 @@ from enermod_api.routers.contributions import contribution_out
 from enermod_api.services import analytics, contributions, discovery, imports, jobs, metrics, screening
 from enermod_api.services.biblio import clean_doi
 from enermod_api.services.data import get_corpus, invalidate, s
+from enermod_api.services.tidy import tidy_study
 
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(RequireRole("curator"))])
 curator = RequireRole("curator")
@@ -334,6 +335,8 @@ def edit_study(study_id: int, body: schemas.StudyEdit, db: DBSession = Depends(g
             st.year = int(v) if v not in (None, "") else None
         elif k in STUDY_EDITABLE:
             setattr(st, k, s(v))
+    for key, value in tidy_study({k: getattr(st, k) for k in models.STUDY_TEXT_FIELDS}, [t["tool_name"] for t in corpus.tools]).items():
+        setattr(st, key, value)
     if "link_doi" in body.fields:
         st.doi = clean_doi(st.link_doi)
     if body.tools is not None:

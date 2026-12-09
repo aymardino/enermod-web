@@ -12,7 +12,7 @@ from enermod_api import __version__
 from enermod_api.config import get_settings
 from enermod_api.db import create_all
 from enermod_api.routers import admin, auth, chat, contributions, events, public, recommend
-from enermod_api.seed import fix_origin_codes, seed_if_empty
+from enermod_api.seed import fix_origin_codes, seed_if_empty, tidy_studies
 from enermod_api.services import screening
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
@@ -26,9 +26,10 @@ async def lifespan(app: FastAPI):
         from enermod_api.db import session_factory
         with session_factory()() as db:
             fix_origin_codes(db)
+            tidy_studies(db)         # one spelling per value (case, link prefixes, stray line breaks)
             screening.backfill(db)   # scores the candidates found before the screening aid existed
     except Exception:                # noqa: BLE001
-        logging.getLogger("enermod").exception("screening backfill failed")
+        logging.getLogger("enermod").exception("start-up maintenance failed")
     if get_settings().embedded_worker:   # one service instead of API + worker (render.yaml)
         from enermod_api.services.jobs import run_embedded_worker
         threading.Thread(target=run_embedded_worker, name="enermod-worker", daemon=True).start()

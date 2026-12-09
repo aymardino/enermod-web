@@ -25,6 +25,7 @@ from enermod_api.config import get_settings
 from enermod_api.db import create_all, session_factory
 from enermod_api.services.biblio import clean_doi
 from enermod_api.services.data import ISO2_TO_ISO3, invalidate
+from enermod_api.services.tidy import tidy_study
 
 log = logging.getLogger("enermod.seed")
 
@@ -261,6 +262,31 @@ def fix_origin_codes(db: Session) -> int:
         invalidate()
         log.info("author_origin: UK replaced by GB in %d studies", n)
     return n
+
+
+def tidy_one(study: models.Study, tool_names) -> int:
+    """Applies the writing conventions (services/tidy.py) to one study; returns the fields changed."""
+    record = {c.name: getattr(study, c.name) for c in models.Study.__table__.columns}
+    changes = tidy_study(record, tool_names)
+    for key, value in changes.items():
+        setattr(study, key, value)
+    return len(changes)
+
+
+def tidy_studies(db: Session) -> int:
+    """Writing conventions over every study. Idempotent; run at start-up so that a database
+    seeded before a rule existed, or a record typed by hand, ends up written like the others."""
+    tool_names = list(db.scalars(select(models.Tool.tool_name)))
+    fields = studies = 0
+    for st in db.scalars(select(models.Study)):
+        n = tidy_one(st, tool_names)
+        fields += n
+        studies += bool(n)
+    if fields:
+        db.commit()
+        invalidate()
+        log.info("writing conventions: %d fields corrected in %d studies", fields, studies)
+    return fields
 
 
 def main() -> None:

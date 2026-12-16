@@ -35,11 +35,11 @@ def test_country_detail(client):
 
 def test_facets_and_exports(client):
     f = client.get("/studies/facets").json()
-    assert f["scale"][0] == {"value": "subnational", "n": 649}
+    assert f["scale"][0] == {"value": "subnational", "n": 648}
     assert f["year_min"] == 2001
     csv = client.get("/export/studies.csv")
     assert csv.status_code == 200 and csv.text.splitlines()[0].startswith("study_id,full_title")
-    assert csv.text.count("\n") >= 1053
+    assert csv.text.count("\n") >= 1050
     z = client.get("/export/all.zip")
     assert z.status_code == 200 and z.headers["content-type"] == "application/zip"
     assert client.get("/export/tools.csv").status_code == 200
@@ -48,7 +48,7 @@ def test_facets_and_exports(client):
 
 def test_meta(client):
     m = client.get("/meta").json()
-    assert m["n_studies"] == 1053 and m["assistant"] is False
+    assert m["n_studies"] == 1050 and m["assistant"] is False
 
 
 def test_origin_map_includes_institutions_outside_africa(client):

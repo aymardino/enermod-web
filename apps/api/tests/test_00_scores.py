@@ -1,17 +1,21 @@
-"""The ported scores reproduce the figures published in the thesis and on the Methodology page."""
+"""The ported scores reproduce the figures published in the thesis and on the Methodology page.
+
+Counts follow the December 2026 corrections (services/corrections.py): 1,053 → 1,050 studies
+(three withdrawn), 274/779 → 273/777 full/light, 615 → 618 African-led, HOMER 512 → 511. The
+scores themselves (readiness, African-led share of full studies) did not move."""
 from enermod_api.db import session_factory
 from enermod_api.services.data import get_corpus
 
 
 def test_overview_matches_thesis(client):
     ov = client.get("/stats/overview").json()
-    assert ov["n_studies"] == 1053
-    assert ov["n_full"] == 274 and ov["n_light"] == 779
+    assert ov["n_studies"] == 1050
+    assert ov["n_full"] == 273 and ov["n_light"] == 777
     assert (ov["year_min"], ov["year_max"]) == (2001, 2026)
     assert ov["n_tools"] == 101
     assert ov["open_pct"] == 25
     assert ov["african_led_full_pct"] == 35
-    assert ov["origin"]["african_led"] == 615
+    assert ov["origin"]["african_led"] == 618
 
 
 def test_readiness_matches_thesis(client):
@@ -51,7 +55,7 @@ def test_feature_coverage_uses_assessed_only(client):
 
 def test_tool_detail_cooccurrence(client):
     t = client.get("/tools/HOMER").json()
-    assert t["n_studies"] == 512
+    assert t["n_studies"] == 511
     assert t["countries"][0]["iso2"] == "NG" and t["countries"][0]["studies"] == 132
     assert t["co_used"][0] == {"tool": "RETScreen", "studies": 12}
     assert "sparkline" in client.get("/tools").json()["items"][0]

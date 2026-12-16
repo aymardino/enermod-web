@@ -1,0 +1,1054 @@
+old_study_id,new_study_id,status,full_title,link_doi
+1,1,unchanged,Heart of light: an assessment of enhanced electricity access in Africa,https://doi.org/10.1016/j.rser.2020.110399
+2,2,unchanged,Roadmap to the New Deal on Energy for Africa : An analysis of optimal expansion and investment requirements,https://www.balmorel.com/
+3,3,unchanged,Calliope Africa: Modeling the role of storage and transmission for renewable energy integration,https://doi.org/10.1016/j.esd.2025.101760
+4,4,unchanged,PyPSA meets Africa: Developing an open source electricity network model of the African continent,https://doi.org/10.1109/AFRICON51333.2021.9570911
+5,5,unchanged,An indicative analysis of investment opportunities in the African electricity supply sector — Using TEMBA (The Electricity Model Base for Africa),https://doi.org/10.1016/j.esd.2015.12.001
+6,6,unchanged,The effects of climate change mitigation strategies on the energy system of Africa and its associated water footprint,https://iopscience.iop.org/article/10.1088/1748-9326/ac5ede
+7,7,unchanged,Advancements in continental power system planning for Africa: Methodological framework of the African Continental Power Systems Masterplan's SPLAT-CMP model 2023,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2024/Jul/IRENA_Advancements_CMP_Africa_2024.pdf
+8,8,unchanged,Africa Power Sector: Planning and Prospects for Renewable Energy - Synthesis Report,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2013/WAPP.pdf
+9,9,unchanged,Planning and prospects for renewable power: Eastern and Southern Africa,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2021/Apr/IRENA_Planning_Prospects_Africa_2021.pdf
+10,10,unchanged,Africa energy future: Alternative scenarios and their implications for sustainable development strategies,https://doi.org/10.1016/j.enpol.2017.03.021
+11,11,unchanged,Water-energy nexus in African power pools – The Dispa-SET Africa model,https://doi.org/10.1016/j.energy.2021.120623
+12,12,unchanged,Align Algeria's Energy Diversification Strategies with Energy and Climate Sustainable Development Goals,https://doi.org/10.1007/978-3-031-58897-6_13
+13,13,unchanged,"Geographical, technical, economic, and environmental potential for wind to hydrogen production in Algeria: GIS-based approach",https://doi.org/10.1016/j.ijhydene.2023.07.263
+14,14,unchanged,Long-term energy demand modeling and optimal evaluation of solutions to renewable energy deployment barriers in Benin: A LEAP-MCDM approach,https://doi.org/10.1016/j.egyr.2024.07.055
+15,15,unchanged,A geospatial approach towards defining cost-optimal electrification pathways in West Africa,https://doi.org/10.1016/j.energy.2020.117471
+16,16,unchanged,Long-Term Energy System Modelling for a Clean Energy Transition and Improved Energy Security in Botswana’s Energy Sector Using the Open-Source Energy Modelling System,https://doi.org/10.3390/cli12060088
+17,17,unchanged,Electricity generation technology options under the greenhouse gases mitigation scenario: Case study of Cameroon,https://doi.org/10.1016/j.esr.2016.10.003
+18,18,unchanged,A GIS approach to electrification planning in Cameroon,https://doi.org/10.1016/j.esr.2022.101020
+19,19,unchanged,Côte d'Ivoire's electricity challenge in 2050: Reconciling economic development and climate commitments,https://doi.org/10.1016/j.enpol.2021.112681
+20,20,unchanged,Between path dependencies and renewable energy potentials: A case study of the Egyptian power system,https://doi.org/10.1016/j.esr.2022.100848
+21,21,unchanged,Modelling for power generation sector in Developing Countries: Case of Egypt,https://doi.org/10.1016/j.energy.2018.09.089
+22,22,unchanged,Long-term optimization of Egypt's power sector: Policy implications,https://doi.org/10.1016/j.energy.2018.10.158
+23,23,unchanged,Long-term electricity supply modelling in the context of developing countries: The OSEMOSYS-LEAP soft-linking approach for Ethiopia,https://doi.org/10.1016/j.esr.2022.101045
+24,24,unchanged,Ethiopian power sector development: Renewable based universal electricity access and export strategies,https://doi.org/10.1016/j.rser.2016.10.041
+25,25,unchanged,The Gambia's future electricity supply system: Optimizing power supply for sustainable development,https://doi.org/10.1016/j.esr.2018.03.001
+26,26,unchanged,Solar energy policy implementation in Ghana: A LEAP model analysis,https://doi.org/10.1016/j.sciaf.2022.e01162
+27,27,unchanged,Long-term electricity generation analysis and policy implications - the case of Ghana,https://doi.org/10.1080/23311916.2023.2209996
+28,28,unchanged,Assessment of optimal pathways for power generation system in Ghana,https://doi.org/10.1080/23311916.2017.1314065
+29,29,unchanged,Environmental and techno-economic assessment of power system expansion for projected demand levels in Kenya using TIMES modeling framework,https://doi.org/10.1016/j.esd.2021.05.006
+30,30,unchanged,Scenario analysis of electricity pathways in Kenya using Low Emissions Analysis Platform and the Next Energy Modeling system for optimization,https://doi.org/10.1016/j.rser.2022.112871
+31,31,unchanged,Kenya Power Sector Developnet Scenarios – Analysis Using Long Range Energy Alternative Planning System,http://ir.jkuat.ac.ke/handle/123456789/3089
+32,32,unchanged,Sustainable Low-Carbon Expansion for the Power Sector of an Emerging Economy: The Case of Kenya,https://doi.org/10.1021/acs.est.7b00345
+33,33,unchanged,Mid- to long-term capacity planning for a reliable power system in Kenya,https://doi.org/10.1016/j.esr.2024.101312
+34,34,unchanged,Electrification pathways for Kenya–linking spatial electrification analysis and medium to long term energy planning,https://doi.org/10.1088/1748-9326/aa7e18
+35,35,unchanged,The renewable energy targets of the Maghreb countries: Impact on electricity supply and conventional power markets,https://doi.org/10.1016/j.enpol.2010.10.010
+36,36,unchanged,Rural Electriﬁcation Pathways: An Implementation of LEAP and GIS Tools in Mali,https://doi.org/10.3390/en14113338
+37,37,unchanged,Adding value with CLEWS – Modelling the energy system and its interdependencies for Mauritius,https://doi.org/10.1016/j.apenergy.2013.08.083
+38,38,unchanged,Towards a sustainable energy future: Modeling Morocco’s transition to renewable power with enhanced OSeMOSYS model,https://doi.org/10.1016/j.enconman.2024.118857
+39,39,unchanged,An integrated geospatial techno-economic multi-scenario mapping assessment of PV-based green hydrogen development opportunities: A vision to support its deployment in Morocco,https://doi.org/10.1016/j.enconman.2024.119296
+40,40,unchanged,PLANNING MOZAMBIQUE’S OPTIMAL POWER SYSTEM EXPANSION Assessing the role of renewables in reducing total system cost,https://www.wartsila.com/docs/default-source/energy-docs/afeu/wartsila_mozambique_final.pdf
+41,41,unchanged,Modeling the Next Decade of Energy Sustainability: A Case of a Developing Country,https://doi.org/10.3390/en15145083
+42,42,unchanged,Energy policy for low carbon development in Nigeria: A LEAP model application,https://doi.org/10.1016/j.rser.2016.09.118
+43,43,unchanged,Modeling Long-Term Electricity Generation Planning to Reduce Carbon Dioxide Emissions in Nigeria,https://doi.org/10.3390/en14196258
+44,44,unchanged,Pathways for low carbon Nigeria in 2050 by using NECAL2050,https://doi.org/10.1016/j.ref.2019.02.004*
+45,45,unchanged,Low emissions analysis platform model for renewable energy: Community-scale case studies in Nigeria,https://doi.org/10.1016/j.scs.2021.102750
+46,46,unchanged,Achieving universal electricity access in line with SDG7 using GIS-based Model: An application of OnSSET for rural electrification planning in Nigeria,https://doi.org/10.1016/j.esr.2022.101021
+47,47,unchanged,Key technology development needs and applicability analysis of renewable energy hybrid technologies in off-grid areas for the Rwanda power sector,https://doi.org/10.1016/j.heliyon.2020.e03300
+48,48,unchanged,"Developing and maintaining a policy-focussed, comprehensive, energy systems model in a developing country context: The case of SATIM in South Africa",https://doi.org/10.1016/j.esr.2024.101594
+49,49,unchanged,Energy sustainability and carbon dioxide emissions mitigation options for South Africa’s road transport sector,https://doi.org/10.1186/s42269-024-01192-4
+50,50,unchanged,Building conﬂict uncertainty into electricity planning: A South Sudan case study,https://doi.org/10.1016/j.esd.2019.01.003
+51,51,unchanged,"Lighting the World: the first application of an open source, spatial electrification tool (OnSSET) on Sub-Saharan Africa",https://doi.org/10.1088/1748-9326/aa7b29
+52,52,unchanged,Enhancing energy models with geo-spatial data for the analysis of future electrification pathways: The case of Tanzania,https://doi.org/10.1016/j.esr.2020.100614
+53,53,unchanged,Modelling the Optimal Electricity Mix for Togo by 2050 Using OSeMOSYS,https://doi.org/10.14710/ijred.2023.50104
+54,54,unchanged,"Optimal design and techno-economic analysis of hybrid renewable energy systems: A case study of Thala city, Tunisia",https://doi.org/10.1080/15567249.2024.2308843
+55,55,unchanged,Long-term optimisation model of the Tunisian power system,https://doi.org/10.1016/j.energy.2017.09.093
+56,56,unchanged,A scenario analysis of potential long-term impacts of COVID-19 on the Tunisian electricity sector,https://doi.org/10.1016/j.esr.2021.100759
+57,57,unchanged,Quantifying the integration of renewable energy sources in West Africa’s interconnected electricity network,https://doi.org/10.1016/j.rser.2019.109647
+58,58,unchanged,Decarbonisation Strategy for Renewable Energy Integration for Electriﬁcation of West African Nations: A Bottom-Up EnergyPLAN Modelling of West African Power Pool Targets,https://doi.org/10.3390/su142315933
+59,59,unchanged,Power system expansion and renewable integration for drought-resilient electrification in Zambia,https://doi.org/10.1016/j.enpol.2025.114786
+60,60,unchanged,The Zambian Energy Transition (ZET): A Case Study for OsemOSYS and FlexTool,https://doi.org/10.21203/rs.3.rs-2368899/v1
+61,61,unchanged,Techno-Economic and Environmental Analysis of a Renewable Hybrid System in Southern Morocco,https://doi.org/10.12912/27197050/188282
+62,62,unchanged,A cost-optimal and geospatial analysis for the power system of Sierra Leone,https://www.diva-portal.org/smash/get/diva2:1373039/FULLTEXT01.pdf
+63,63,unchanged,A GIS-based demand assessment methodology to estimate electricity requirements for health care facilities: a case study for Uganda,https://doi.org/10.46830/writn.21.00093
+64,64,unchanged,An Integrated Modelling Framework for Renewable Energy Integration in the Southern African Power Pool (SAPP),https://doi.org/10.1109/SAUPEC65723.2025.10944332
+65,65,unchanged,An Energy Model for a Low Income Rural African Village,https://www.researchgate.net/profile/Mark-Howells-2/publication/237677229_An_Energy_Model_for_a_Low_Income_Rural_African_Village/links/5627412f08aed3d3f1394932/An-Energy-Model-for-a-Low-Income-Rural-African-Village.pdf
+66,66,unchanged,An Energy and Ecological Assessment of The Prior and Post-Hybrid Renovation State of Multi-Dwelling Building in the Algerian City of Skikda,https://doi.org/10.11594/ijssr.05.01.12
+67,67,unchanged,An Analysis of Climate Change and its Effects on the Electricity Generation: Supporting a CLEWs assessment in Ghana,https://kth.diva-portal.org/smash/record.jsf?pid=diva2%3A1119242&dswid=7301
+68,68,unchanged,"A Techno-Economic Environmental Approach to Improving the Performance of Photovoltaic, Battery, Grid-Connected, Diesel Hybrid Energy Systems: A Case Study in Kenya",https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A1252234&dswid=-9012
+69,69,unchanged,"A Technical, Economic and Environmental Assessment of Decentralized Systems Connected to the Algerian Grid. Case Study: Adrar Site",https://doi.org/10.5923/j.ep.20120204.03
+70,70,unchanged,A System Dynamics Model of the Nigerian Electricity System,https://doi.org/10.1109/ICASET.2018.8376780
+71,71,unchanged,A Study on Optimal Design Feasibility of Microgrid Power System for Rural Electrification: Amhara Region in Ethiopia,https://doi.org/10.51983/ajes-2019.8.3.2064
+72,,withdrawn,A Spatially Explicit Planning of Pumped Hydro Energy Storage in Kenya’s Long-Term Decarbonisation Pathways,https://doi.org/10.5194/egusphere-egu26-12682
+73,72,renumbered,A Prefeasibility Analysis of a PV Mini Grid with Ice Plant on Buvu Island in Lake Victoria,https://www.diva-portal.org/smash/record.jsf?faces-redirect=true&aq2=%5B%5B%5D%5D&af=%5B%5D&searchType=SIMPLE&sortOrder2=title_sort_asc&query=&language=no&pid=diva2%3A1372692%22&aq=%5B%5B%5D%5D&sf=all&aqe=%5B%5D&sortOrder=author_sort_asc&onlyFullText=false&noOfRows=50&dswid=1325
+74,73,renumbered,A nexus assessment of Energy and Water in Rwanda,https://kth.diva-portal.org/smash/record.jsf?pid=diva2%3A1119648&dswid=8009
+75,74,renumbered,A Case Study on Off-grid Microgrid for Universal Electricity Access in the Eastern Cape of South Africa,https://doi.org/10.5923/j.ijee.20170702.03
+76,75,renumbered,A Comparative Study on Influence of Climate on Optimal Dimensioning of a Hydrogen-Based Microgrid,"International Journal on “Technical and Physical Problems of Engineering” (IJTPE), Iss. 59, Vol. 16, No. 2, Jun. 2024"
+77,76,renumbered,"A fuzzy decision-making model for optimal design of solar, wind, diesel-based RO desalination integrating flow-battery and pumped-hydro storage: A case study in Baltim, Egypt",https://doi.org/10.1016/j.enconman.2021.113962
+78,77,renumbered,"A geographical information system-based multi-criteria method for the evaluation of solar farms locations: A case study in Souss-Massa area, southern Morocco",https://doi.org/10.1016/j.energy.2019.06.063
+79,78,renumbered,A feasibility analysis of PV-based off-grid rural electrification for a pastoral settlement in Ethiopia,https://doi.org/10.1016/j.energy.2023.128899
+80,79,renumbered,A comprehensive method to assess the feasibility of renewable energy on Algerian dairy farms,https://doi.org/10.1016/j.jclepro.2015.06.101
+81,80,renumbered,A low-carbon electricity transition for small island developing states: A case study of Mauritius,https://doi.org/10.1016/j.esd.2024.101638
+82,81,renumbered,"A GIS-based multi-criteria decision-making approach for site suitability of solar-powered hydrogen production: A case study of Souss-Massa, Morocco",https://doi.org/10.1016/j.ref.2023.08.004
+83,82,renumbered,A machine learning-supported framework for predicting Nigeria's optimal energy storage and emission reduction,https://doi.org/10.1016/j.ref.2024.100677
+84,83,renumbered,A GIS based MCDM modelling approach for evaluating large-scale solar PV installation in Tunisia,https://doi.org/10.1016/j.egyr.2023.12.018
+85,84,renumbered,A feasibility assessment of utilizing concentrated solar power (CSP) in Zimbabwean regions of Hwange and Lupane,https://doi.org/10.1016/j.heliyon.2023.e18210
+86,85,renumbered,100% renewable energy system for the island of Mauritius by 2050: a techno-economic study,https://doi.org/10.1016/j.segy.2025.100199
+87,86,renumbered,"A geospatial analysis of solar energy potentials in Kaduna state, Nigeria",https://doi.org/10.17576/geo-2024-2003-03
+88,87,renumbered,A cross-sectoral integrated assessment of alternatives for climate mitigation in Madagascar,https://doi.org/10.1080/14693062.2020.1791030
+89,88,renumbered,A hybrid combination of EV charging stations with renewable energy sources for powering a residential community,https://doi.org/10.1002/est2.483
+90,89,renumbered,"A Comparative Study of Two Common Software's used for Photovoltaic Systems, RETScreen and PVsyst",https://doi.org/10.9734/cjast/2024/v43i54373
+91,90,renumbered,A comparison study of hybrid renewable energy systems for electrification of a rural city in Algeria,https://doi.org/10.1177/0309524X221133810
+92,91,renumbered,"A GIS-AHP Approach for Evaluating Site Suitability for Solar Power Plant: A Case Study of Ewekoro Local Government Area, Nigeria",https://doi.org/10.4314/njt.v41i4.6
+93,92,renumbered,A Critical Analysis of Morocco's Green Hydrogen Roadmap: A Modelling Approach to Assess Country Readiness from the Energy Trilemma Perspective,https://doi.org/10.3390/cli12050061
+94,93,renumbered,A high-resolution GIS-AHP-based method for solar PV power plant site selection: a case study of Algeria,https://doi.org/10.1007/s10098-020-01971-3
+95,94,renumbered,"A compendious approach for renewable energy assessment based on satellite and ground truth data: a case of Bilate catchment, Rift Valley Basin, Ethiopia",https://doi.org/10.1007/s40095-022-00484-7
+96,95,renumbered,A case study of optimal design and techno-economic analysis of an islanded AC microgrid,https://doi.org/10.1038/s41598-025-94506-z
+97,96,renumbered,A High-Resolution Wind Farms Suitability Mapping Using GIS and Fuzzy AHP Approach: A National-Level Case Study in Sudan,https://doi.org/10.3390/su14010358
+98,97,renumbered,"A Hybrid Photovoltaic/Diesel System for Off-Grid Applications in Lubumbashi, DR Congo: A HOMER Pro Modeling and Optimization Study",https://doi.org/10.3390/su15108162
+99,98,renumbered,A GIS-Based Approach to Estimate Electricity Requirements for Small-Scale Groundwater Irrigation,https://doi.org/10.3390/ijgi10110780
+100,99,renumbered,A case study of a neighborhood in Douala examining the technical feasibility of a hybrid renewable energy system connected to the grid for energy and oxygen production in the fight against respiratory diseases,https://doi.org/10.1016/j.solcom.2023.100062
+101,100,renumbered,Attention to detail: exploring effects of model resolution and complexity in geospatial electrification modelling,https://doi.org/10.1007/s43937-025-00117-0
+102,101,renumbered,"Assessment viability for hybrid energy system (PV/wind/diesel) with storage in the northernmost city in Africa, Bizerte, Tunisia",https://doi.org/10.1016/j.rser.2016.01.076
+103,102,renumbered,Assessment of Wind and Solar Hybrid Energy for Agricultural Applications in Sudan,https://doi.org/10.3390/en15010005
+104,103,renumbered,Assessment of the technical-economic performance and optimization of a parabolic trough solar power plant under Algerian climatic conditions,https://doi.org/10.14710/ijred.2023.54056
+105,104,renumbered,Assessment of the potential to improve the energy efficiency of household appliances in South Africa,https://doi.org/10.1016/j.esr.2024.101595
+106,105,renumbered,Assessment of the locational potential of floating offshore wind energy in South Africa,https://doi.org/10.1186/s40807-024-00104-4
+107,106,renumbered,Assessment of the Electricity Generation Mix in Ghana: the Potential of Renewable Energy,https://kth.diva-portal.org/smash/record.jsf?pid=diva2%3A1119247&dswid=-6147
+108,107,renumbered,"Assessment of Techno-Economic Hydro and Solar Power Energy Potential in Rural Region of Kulfo Catchment, Rift Valley Ethiopia",https://doi.org/10.57647/ijeee.2024.1501.08
+109,108,renumbered,Assessment of technical and economic feasibility for a hybrid PV-wind-diesel-battery energy system in a remote community of north central Nigeria,https://doi.org/10.1016/j.aej.2019.09.013
+110,109,renumbered,"Assessment of Reservoir Based Hydropower System, a Case Study: Dwangwa River, Malawi",https://doi.org/10.9734/jenrr/2020/v5i430151
+111,110,renumbered,Assessment of renewable energy transition in Moroccan electricity sector using a system dynamics approach,https://doi.org/10.1002/ep.13571
+112,111,renumbered,Assessment of Optimum Renewable Energy System for the Somalia–Turkish Training and Research Hospital in Mogadishu,https://doi.org/10.30501/jree.2021.245232.1140
+113,112,renumbered,Assessment of low-carbon energy transitions policies for the energy demand sector of Cameroon,https://doi.org/10.1016/j.esd.2022.12.014
+114,113,renumbered,Assessment of Impacts of Climate Change on Hydropower-Dominated Power System—The Case of Ethiopia,https://doi.org/10.3390/app12041954
+115,114,renumbered,"Assessment of Hybrid Renewable Energy System in Beledweyne city Somalia, Technical and Economical Analysis",https://doi.org/10.36909/jer.16481
+116,115,renumbered,Assessment of Electricity Demand for Utilisation of Renewable Energy Hybrid Systems: A Case Study of Kitai Prisons Complex in Tanzania,https://doi.org/10.62277/mjrd2025v6i40013
+117,116,renumbered,Assessment of decentralized hybrid PV solar-diesel power system for applications in Northern part of Nigeria,https://doi.org/10.1016/j.esd.2013.12.007
+118,117,renumbered,Assessment of Decentralized Electricity Production from Hybrid Renewable Energy Sources for Sustainable Energy Development in Nigeria,https://doi.org/10.1515/eng-2019-0009
+119,118,renumbered,Assessment of a solar parabolic trough power plant for electricity generation under Mediterranean and arid climate conditions in Algeria,https://doi.org/10.1016/j.egypro.2013.11.009
+120,119,renumbered,Assessment of a Hybrid Energy System for Reliable and Sustainable Power Supply to Boru Meda Hospital in Ethiopia,https://doi.org/10.48550/arXiv.2512.22859
+121,120,renumbered,Assessment of a decentralized grid-connected photovoltaic (PV) / wind / biogas hybrid power system in northern Nigeria,https://doi.org/10.1186/s13705-020-00260-7
+122,121,renumbered,Assessment and optimization of photovoltaic systems at the University Ibn Tofail according to the new law on renewable energy in Morocco using HOMER Pro,https://doi.org/10.1515/ehs-2022-0035
+123,122,renumbered,Assessing Tunisia’s Electrical System and its Green Hydrogen Strategy using OSeMOSYS and Multi-Criteria Decision-Making Method,https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A2005453&dswid=6243
+124,123,renumbered,"Assessing transition pathways to low-carbon electricity generation in Kenya: A hybrid approach using backcasting, socio-technical scenarios and energy system modelling",https://doi.org/10.1016/j.rset.2021.100004
+125,124,renumbered,To evaluate the viability of a solar-biogas hybrid system for rural energy access in Kenya's Kesses region.,https://doi.org/10.1016/j.seta.2025.104244
+126,125,renumbered,"Assessing the viability of a grid-connected PV power plant in Mubi, Adamawa State, Nigeria",https://doi.org/10.3389/fenrg.2023.1205646
+127,126,renumbered,Assessing the use of hybrid renewable energy system with battery storage for power generation in a University in Nigeria,https://doi.org/10.1007/s11356-021-15151-3
+128,127,renumbered,Assessing the potential of integrating cassava residues-based bioenergy into national energy mix using long-range Energy Alternatives Planning systems approach,https://doi.org/10.1016/j.rser.2021.111071
+129,128,renumbered,Assessing the potential of hybrid PV–Wind systems to cover public facilities loads under different Moroccan climate conditions,https://doi.org/10.1016/j.seta.2017.07.005
+130,129,renumbered,"Assessing the Potential of a Hybrid Renewable Energy System: MSW Gasification and a PV Park in Lobito, Angola",https://doi.org/10.3390/en18123125
+131,130,renumbered,"Assessing the performance of hydro-solar hybrid (HSH) grid integration: A case study of Bui Generating Station, Ghana",https://doi.org/10.1016/j.solcom.2024.100071
+132,131,renumbered,Assessing the Market for Solar Photovoltaic (PV) Microgrids in Malawi,https://doi.org/10.20900/jsr20200008
+133,132,renumbered,"Assessing the impacts of climate change in Kenya using climate, land, energy, and water systems (CLEWs) modelling to provide policy insights",https://doi.org/10.1016/j.sftr.2026.101714
+134,133,renumbered,"Assessing the Greenhouse Gas Impact of a Renewable Energy Feed-In Tariff Policy in Mozambique: Towards NDC Ambition and Recommendations to Effectively Measure, Report, and Verify Its Implementation",https://doi.org/10.3390/su13105376
+135,134,renumbered,Assessing the Future of Energy Security in Egypt,https://izlik.org/JA36FG69AS
+136,135,renumbered,Assessing the energy transition pathways: Achieving net zero goals in Sierra Leone by 2050,https://doi.org/10.1016/j.esr.2025.101965
+137,136,renumbered,Assessing the competitiveness and trade-offs of national hydrogen strategies in the Maghreb: TIMES scenario-based analysis,https://doi.org/10.1016/j.ijhydene.2025.150193
+138,137,renumbered,Assessing the capacity of renewable power production for green energy system: a way forward towards zero carbon electrification,https://doi.org/10.1007/s11356-021-15517-7
+139,138,renumbered,Assessing power sector expansion and related emissions using the low emissions analysis platform: The case of Burundi in East Africa,https://doi.org/10.1016/j.esr.2026.102155
+140,139,renumbered,Assessing Industrial Expansion Pathways under Renewable Electricity Growth in Ethiopia Using OSeMOSYS,https://doi.org/10.5281/zenodo.18490915
+141,140,renumbered,Assessing Grid Reliability for Optimal Integration of System-Integrated Modular Advanced Reactor Technology (SMART) for Kenya: A Case of the Nairobi Distribution Network,https://doi.org/10.3390/en17236160
+142,141,renumbered,Assessing emissions levels and costs associated with climate and air pollution policies in South Africa,https://doi.org/10.1016/j.enpol.2015.11.026
+143,142,renumbered,Appraising Kenyan energy demand policies for energy efficiency improvement and GHG emissions mitigation,https://doi.org/10.1016/j.esr.2023.101291
+144,143,renumbered,Applying soft-link and geospatial methods for optimal hybrid microgrids and electric network designs: A case study on rural Mozambique settings,https://doi.org/10.1016/j.esd.2025.101790
+145,144,renumbered,Applying grid-connected photovoltaic system as alternative source of electricity to supplement hydro power instead of using diesel in Uganda,https://doi.org/10.1016/j.energy.2011.11.051
+146,145,renumbered,Application of System-Based Solar Photovoltaic Microgrid for Residential Real Estate,https://doi.org/10.4028/p-zj5ao9
+147,146,renumbered,Application of smart DC-Grid for efficient use of solar photovoltaic system in driving separately excited DC motor: Dynamic performance and techno-economic assessments,https://doi.org/10.1016/j.clet.2021.100136
+148,147,renumbered,Application of Hybrid Power Network to Ajoki Community,https://doi.org/10.5281/zenodo.7861717
+149,148,renumbered,"Application of GIS in sub-national energy planning in Kenya: Integrating primary data into a least-cost electrification model using OnSSET (case study of Narok County, Kenya)",https://doi.org/10.46830/wripn.23.00040
+150,149,renumbered,Application Assessment of Pumped Storage and Lithium-Ion Batteries on Electricity Supply Grid,https://doi.org/10.3390/en12152855
+151,150,renumbered,Analyzing of a Photovoltaic/Wind/Biogas/Pumped-Hydro Off-Grid Hybrid System for Rural Electrification in Sub-Saharan Africa—Case Study of Djoundé in Northern Cameroon,https://doi.org/10.3390/en11102644
+152,151,renumbered,Analyzing grid extension suitability: A case study of Ethiopia using OnSSET,https://doi.org/10.1016/j.esr.2023.101292
+153,152,renumbered,Analytical Design and Hybrid Techno-Economic Assessment of Grid-Connected PV System for Sustainable Development,https://doi.org/10.3390/pr13113412
+154,153,renumbered,"Analysis of wind regimes for energy estimation in Bamenda, of the North West Region of Cameroon, based on the Weibull distribution",https://doi.org/10.54966/jreen.v17i1.430
+155,154,renumbered,Analysis of the economic and technological viability of producing green hydrogen with renewable energy sources in a variety of climates to reduce CO2 emissions: A case study in Egypt,https://doi.org/10.1016/j.apenergy.2023.120958
+156,155,renumbered,"Analysis of the cost of reliable electricity: A new method for analyzing grid connected solar, diesel and hybrid distributed electricity systems considering an unreliable electric grid, with examples in Uganda",https://doi.org/10.1016/j.energy.2014.01.020
+157,156,renumbered,"Analysis of status, potential and economic significance of solar water heating system in Ethiopia",https://doi.org/10.1016/j.renene.2018.08.094
+158,157,renumbered,Analysis of power consumption and strategy for integrating a solar photovoltaic system into the electrical grid to improve its efficiency as applied to the Republic of Niger,https://doi.org/10.21285/1814-3520-2026-1-72-84
+159,158,renumbered,ANALYSIS OF POLICY OPTIONS FOR PROJECTS IN THE ELECTRICITY SECTOR IN SUB- SAHARAN AFRICA: A SYSTEM DYNAMICS APPROACH,https://doi.org/10.7166/28-1-1607
+160,159,renumbered,Analysis of Planning Strategies for Sustainable Electricity Generation in Kenya from 2015 to 2035,https://doi.org/10.1002/gch2.202100108
+161,160,renumbered,Analysis of photovoltaic mini‐grid systems for remote locations: A techno‐economic approach,https://doi.org/10.1002/er.3886
+162,161,renumbered,Analysis of Niger's Renewable Energy Potential,https://doi.org/10.36937/ben.2023.4822
+163,162,renumbered,Analysis of hybrid energy systems for application in southern Ghana,https://doi.org/10.1016/j.enconman.2014.08.029
+164,163,renumbered,Analysis of evolution scenarios of Santiago Island energy sector in Cabo Verde,https://doi.org/10.1016/j.egyr.2019.09.028
+165,164,renumbered,Analysis of distributed energy resources for domestic electricity users,https://doi.org/10.17159/2413-3051/2012/v23i2a3163
+166,165,renumbered,Analysis of an optimal hybrid power system for an off-grid community in Nigeria,https://doi.org/10.1108/IJESM-01-2019-0009
+167,166,renumbered,Analysis of a wind turbine project in the city of Bouar (Central African Republic),https://doi.org/10.1016/j.sciaf.2020.e00354
+168,167,renumbered,"Analysis of a Solar Hybrid Electricity Generation System for a Rural Community in River State, Nigeria",https://doi.org/10.3390/en16083431
+169,168,renumbered,Analysis of a Hybrid Nuclear Renewable Energy Resource in a Distributed Energy System for a Rural Area in Nigeria,https://doi.org/10.3390/en15207496
+170,169,renumbered,Analysis and feasibility of 50 kWp self-consumption solar photovoltaic system for four Senegalese typical climatic zones using PVsyst software,https://doi.org/10.5897/IJPS2020.4916
+171,170,renumbered,Analysing the techno-economic impact of e-fuels and e-chemicals production for exports and carbon dioxide removal on the energy system of sunbelt countries – Case of Egypt,https://doi.org/10.1016/j.apenergy.2023.121216
+172,171,renumbered,Analysing the prospects of grid-connected green hydrogen production in predominantly fossil-based countries – A case study of South Africa,https://doi.org/10.1016/j.ijhydene.2024.08.170
+173,172,renumbered,Analysing Nigeria’s Energy system in light of the UN’s Sustainable Development Goals - A CLEWs assessment,https://www.diva-portal.org/smash/get/diva2:1131269/FULLTEXT01.pdf
+174,173,renumbered,Analyses of Optimum Production Scenarios for Sustainable Power Production in Morocco,https://doi.org/10.55365/1923.x2021.19.18
+175,174,renumbered,Analyses of optimum generation scenarios for sustainable power generation in Ghana,https://doi.org/10.3934/energy.2017.2.193
+176,175,renumbered,An optimal energy and greenhouse gas mitigation path for South Africa in the short to medium term,https://doi.org/10.1016/B978-008044276-1/50141-0
+177,176,renumbered,An integrated waste-to-energy approach: A resilient energy system design for sustainable communities,https://doi.org/10.1016/j.enconman.2022.115551
+178,177,renumbered,An integrated assessment of pathways for low-carbon development in Africa,https://doi.org/10.1016/j.enpol.2018.03.017
+179,178,renumbered,An Environmental Impact Tool to Assess National Energy Scenarios,https://researchspace.csir.co.za/server/api/core/bitstreams/4b1afb57-5e5b-4ffe-8da1-d6529b9ee039/content
+180,179,renumbered,An Economically Viable PV Hybrid Micro-Grid Model for Remote Villages in Developing Countries,https://www.researchgate.net/profile/Richard-Blanchard/publication/327160401_An_Economically_Viable_PV_Hybrid_Micro-Grid_Model_for_Remote_Villages_in_Developing_Countries/links/5b7d713da6fdcc5f8b5c3a43/An-Economically-Viable-PV-Hybrid-Micro-Grid-Model-for-Remote-Villages-in-Developing-Countries.pdf
+181,180,renumbered,An assessment of the energy generation potential of photovoltaic systems in Cameroon using satellite-derived solar radiation datasets,https://doi.org/10.1016/j.seta.2013.10.002
+182,181,renumbered,An Assessment of Hydropower Potential for Electrical Energy Harvesting in Water Distribution Network in Buea-Cameroon,https://doi.org/10.35940/ijitee.G9023.0510721
+183,182,renumbered,"An Assessment and Design of a Distributed Hybrid Energy System for Rural Electrification: The Case for Jamataka Village, Botswana",https://doi.org/10.1155/2022/4841241
+184,183,renumbered,An approach for sustainable energy planning towards 100 % electrification of Nigeria by 2030,https://doi.org/10.1016/j.energy.2020.117172
+185,184,renumbered,An AHP-GIS based site suitability analysis for integrating large-scale hybrid CSP+PV plants in Morocco: An approach to address the intermittency of solar energy,https://doi.org/10.1016/j.jclepro.2022.133250
+186,185,renumbered,AHP Optimization Method for Windy Site in Costal Annaba Region,https://doi.org/10.54966/jreen.v1i1.1262
+187,186,renumbered,Agricultural Grid Connected Photovoltaic System Design and Simulation in Egypt by using PVSYST Software,https://doi.org/10.37394/23201.2022.21.33
+188,187,renumbered,Advancing the representation of reservoir hydropower in energy systems modelling: The case of Zambesi River Basin,https://doi.org/10.1371/journal.pone.0259876
+189,188,renumbered,Advancing green hydrogen production in Algeria with opportunities and challenges for future directions,https://doi.org/10.1038/s41598-025-90336-1
+190,189,renumbered,Advancing Energy Access Modelling with Geographic Information System Data,https://doi.org/10.1007/s10666-018-9627-1
+191,190,renumbered,Achieving universal energy access in remote locations using HOMER energy model: a techno-economic and environmental analysis of hybrid microgrid systems for rural electrification in northeast Nigeria,https://doi.org/10.3389/fenrg.2024.1454281
+192,191,renumbered,Achieving Techno-Economic Feasibility for Hybrid Renewable Energy Systems through the Production of Energy and Alternative Fuels,https://doi.org/10.3390/en17030735
+193,192,renumbered,Achieving Sustainable Development Goals in Nigeria's power sector: assessment of transition pathways,https://doi.org/10.1080/14693062.2019.1661818
+194,193,renumbered,Achieving development and mitigation objectives through a decarbonization development pathway in South Africa,https://doi.org/10.1080/14693062.2016.1150250
+195,194,renumbered,A two-stage multi-attribute analysis method for city-integrated hybrid mini-grid design,https://doi.org/10.1016/j.scs.2020.102603
+196,195,renumbered,A Techno-Economic-Environmental Feasibility Study of Residential Solar Photovoltaic/Biomass Power Generation for Rural Electrification: A Real Case Study,https://doi.org/10.3390/su16052036
+197,196,renumbered,"A techno‑economic perspective on efficient hybrid renewable energy solutions in Douala, Cameroon’s grid‑connected systems",https://doi.org/10.1038/s41598-024-64427-4
+198,197,renumbered,A Techno-Economic Optimization and Performance Assessment of a 10 kWP Photovoltaic Grid-Connected System,https://doi.org/10.3390/su12187648
+199,198,renumbered,A techno-economic assessment of the viability of a photovoltaic-wind-battery storage-hydrogen energy system for electrifying primary healthcare centre in Sub-Saharan Africa,https://doi.org/10.1016/j.ecmx.2024.100643
+200,199,renumbered,A techno-economic and environmental assessment of a low-carbon power generation system in Cameroon,https://doi.org/10.1016/j.enpol.2023.113644
+201,200,renumbered,A Technical and Economic Feasibility Study for on-Grid Solar PV in Libya,https://doi.org/10.18280/mmep.110109
+202,201,renumbered,A systematic techno-enviro-socio-economic design optimization and power quality of hybrid renewable microgrids,https://doi.org/10.1016/j.renene.2023.119297
+203,202,renumbered,A systematic decision-making approach for planning and assessment of hybrid renewable energy-based microgrid with techno-economic optimization: A case study on an urban community in Egypt,https://doi.org/10.1016/j.scs.2019.102013
+204,203,renumbered,"A System Dynamics Modelling of a Long-term Residential Electricity Consumption in Lomé, Togo",https://doi.org/10.11648/j.ijepe.20211006.17
+205,204,renumbered,"A system dynamics modelling assessment of water-energy-food resource demand futures at the city scale: Goma, Democratic Republic of Congo",https://doi.org/10.1016/j.wds.2024.100159
+206,205,renumbered,A system dynamics framework to formulate energy policies for sustainable development in Ethiopia,https://doi.org/10.1016/j.jup.2025.101953
+207,206,renumbered,A system dynamics approach to technology sustainability assessment: The case of biodiesel developments in South Africa,https://doi.org/10.1016/j.technovation.2012.06.003
+208,207,renumbered,A suitability mapping for the PV solar farms in Egypt based on GIS-AHP to optimize multi-criteria feasibility,https://doi.org/10.1016/j.asej.2021.10.013
+209,208,renumbered,A Study on Integrating SMRs into Uganda’s Future Energy System,https://doi.org/10.3390/su141610033
+210,209,renumbered,A Solar Photovoltaic Performance and Financial Modeling Solution for Grid-Connected Homes in Zambia,https://doi.org/10.1155/2021/8870109
+211,210,renumbered,A simulation model of short-term electricity trading in the Eastern Africa electricity market,https://doi.org/10.1080/17477778.2026.2658623
+212,211,renumbered,A sequential approach to integrated energy modeling in South Africa,https://doi.org/10.1016/j.apenergy.2015.06.053
+213,212,renumbered,A scenario-based multi-attribute decision making approach for optimal design of a hybrid off-grid system,https://doi.org/10.1016/j.energy.2022.125663
+214,213,renumbered,A Novel Off-Grid Optimal Hybrid Energy System for Rural Electrification of Tanzania Using a Closed Loop Cooled Solar System,https://doi.org/10.3390/en11040905
+215,214,renumbered,"A novel approach for sizing and optimization of hybrid solar-PV, biogas-generator, and batteries system for rural electrification: case study",https://doi.org/10.11591/ijpeds.v14.i2.pp1070-1084
+216,215,renumbered,"A novel approach for optimal hybrid energy decarbonization using multi-criteria decision analysis: Abu Rudeis, Egypt as a case study",https://doi.org/10.1016/j.enconman.2023.117199
+217,216,renumbered,Analysis of Household Energy Eﬃciency in developing countries using the Long Energy Alternative Planning System (Case Study: Ghana),https://doi.org/10.26796/jenrm.v3i2.88
+218,217,renumbered,An EnergyPlan analysis of electricity decarbonization in the CEMAC region,https://doi.org/10.1016/j.esr.2024.101548
+219,218,renumbered,An analysis of energy consumption for a selection of countries in the Southern African Development Community*,https://scielo.org.za/scielo.php?script=sci_arttext&pid=S1021-447X2010000100002
+220,219,renumbered,Business Case for Hybrid Waste to Energy System for Ghana,https://doi.org/10.1007/978-3-031-68330-5_5
+221,220,renumbered,Built for net-zero: analysis of long-term greenhouse gas emission pathways for the Nigerian cement sector,https://doi.org/10.1016/j.jclepro.2022.135446
+222,221,renumbered,Bridging complexity and accessibility: A novel model for PV and BESS capacity estimation in rural microgrids near the equatorial region,https://doi.org/10.1016/j.prime.2025.101107
+223,222,renumbered,Biogas as alternative fuel for the road transportation sector in Algeria by 2050: a case study Ouargla,https://doi.org/10.54021/seesv5n2-261
+224,223,renumbered,Building Integrated Hybrid PV-Battery-Diesel Generator Energy System for Oil Producing Communities in Niger-Delta Region of Nigeria,
+225,224,renumbered,Boosting the Harvesting of Nigeria’s Abundant Renewable Energy Potentials and Legal Implications,https://doi.org/10.20319/mijst.2022.8.119134
+226,225,renumbered,CORE-D: county resolution energy demand projections for multi-scale modelling and multi-level governance dialogues in Kenya,https://doi.org/10.1016/j.rset.2025.100131
+227,226,renumbered,Coordinated power management and optimized techno-enviro-economic design of an autonomous hybrid renewable microgrid: A case study in Egypt,https://doi.org/10.1016/j.enconman.2020.113185
+228,227,renumbered,Cost minimization for fully renewable electricity systems: A Mauritius case study,https://doi.org/10.1016/j.enpol.2019.110895
+229,228,renumbered,Computational sizing of solar powered peanut oil extraction in Senegal using a synthetic load profile,https://doi.org/10.1016/j.esd.2024.101391
+230,229,renumbered,Comprehensive approach for electricity and clean cooking access through solar photovoltaic mini grids: The Kobe refugee camp case study,https://doi.org/10.1016/j.esd.2025.101691
+231,230,renumbered,Comparative study and sensitivity analysis of a standalone hybrid energy system for electriﬁcation of rural healthcare facility in Nigeria,https://doi.org/10.1016/j.aej.2021.04.042
+232,231,renumbered,Comparative assessment of concentrated solar power and photovoltaic for power generation and green hydrogen potential in West Africa: A case study on Nigeria,https://doi.org/10.1016/j.rser.2025.115548
+233,232,renumbered,Conceptual model framework for demand response ancillary services deployed by inter-connected microgrids in West Africa – A Nigerian case study,https://doi.org/10.1016/j.ref.2020.06.002
+234,233,renumbered,Cost and performance evaluation of hydrokinetic-diesel hybrid systems,https://doi.org/10.1016/j.egypro.2014.12.019
+235,,withdrawn,Comparative techno-economic analyses and optimization of standalone and grid-tied renewable energy systems for South Asia and Sub-Saharan Africa,https://doi.org/10.1016/j.rineng.2024.101964
+236,234,renumbered,"Considerations for a sustainable hybrid mini-grid system: A case for Wanale village, Uganda",https://scielo.org.za/scielo.php?pid=S1021-447X2014000100005&script=sci_abstract
+237,235,renumbered,Comparative effectiveness of environmental regulation instruments: Case of the Moroccan electricity mix,https://doi.org/10.3934/energy.2021050
+238,236,renumbered,Cost Optimization Model for a Grid-Connected Offshore Wind and Tidal Power Generation System Using Homer: A Case Study in Buffels Bay South Africa,https://doi.org/10.54554/ijeeas.2025.8.01.003
+239,237,renumbered,"Comparative study of off-grid and grid-connected hybrid power system: issues, future prospects and policy framework",https://doi.org/10.11591/ijeecs.v22.i2.pp752-759
+240,238,renumbered,Comparative Study Between Direct Steam Generation and Molten Salt Solar Tower Plants in the Climatic Conditions of the Eastern Moroccan Region,https://doi.org/10.14710/ijred.9.2.287-294
+241,239,renumbered,Comparison of the Grid and Off-Grid Hybrid Power Systems for Application in University Buildings in Nigeria,https://doi.org/10.14710/ijred.2023.49814
+242,240,renumbered,Cost Analysis of Hybrid Wind Energy Generating System Considering CO2 Emissions,https://doi.org/10.5281/zenodo.1124289
+243,241,renumbered,Comparative evaluation of renewable energy scenario in Ghana,https://doi.org/10.1088/1757-899X/643/1/012157
+244,242,renumbered,Comparative Performance Analysis of Different Silicon-based Photovoltaic Technologies in Nigeria,https://doi.org/10.1109/PEEIC.2018.8665460
+245,243,renumbered,Critical Contingency Analysis: Enhancing Stability in Nigeria's 330kv Grid,https://doi.org/10.35629/5252-0701123130
+246,244,renumbered,CÔTE D’IVOIRE ELECTRIFICATION PLANNING USING GEOSPATIAL MODELLING (OnSSET),https://doi.org/10.5281/zenodo.18502902
+247,245,renumbered,Comparison of Least-Cost Pathways towards Universal Electricity Access in Somalia over Different Timelines.,https://doi.org/10.3390/en16186489
+248,246,renumbered,Cost-optimal coordinated generation and transmission expansion planning in the context of overcapacity in power systems,https://doi.org/10.1049/enc2.70022
+249,247,renumbered,Contribution of the Energy Sector towards Global Warming in Malawi,https://doi.org/10.4236/epe.2013.53028
+250,248,renumbered,Considering Dust Accumulation on PV for Sizing PV/Wind/Battery Energy System Based on Weather Data,https://doi.org/10.21608/jaet.2022.138428.1167
+251,249,renumbered,"Contextualizing the scope, scale, and speed of energy pathways toward sustainable development in Africa",https://doi.org/10.1016/j.isci.2022.104965
+252,250,renumbered,Cost Optimization of Micro grids Using Homer: A Case Study in Botswana,https://www.econjournals.com/index.php/ijeep/article/view/5258
+253,251,renumbered,Composite Multi-Criteria Decision Analysis for Optimization of Hybrid Renewable Energy Systems for Geopolitical Zones in Nigeria,https://doi.org/10.3390/su12145732
+254,252,renumbered,Comparative assessment of a stand-alone and a grid-connected hybrid system for a community water supply system: A case study of Nankese community in the eastern region of Ghana,https://doi.org/10.1016/j.sciaf.2022.e01331
+255,253,renumbered,Comparative Analysis of the Implementation of Solar PV Systems using the ECOS Model and HOMER Software: A Kenyan Scenario,https://doi.org/10.1109/ENERGYCon48941.2020.9236543
+256,254,renumbered,"Combining green energy technologies to electrify rural community of Wollega, Western Ethiopia",https://doi.org/10.1016/j.sciaf.2022.e01467
+257,255,renumbered,Comparative Analysis of Hybrid Renewable Energy Systems for Off-Grid Applications in Chad,https://doi.org/10.14710/ijred.2022.39012
+258,256,renumbered,Combining Wind and Solar Energy to Meet Demands in Somali Region of Ethiopia (A Case of Dembel District),https://doi.org/10.11648/j.ajme.20170304.13
+259,257,renumbered,"Comparative Analysis of Off-grid Small Hydro-Solar PV-Diesel Hybrid System in South-west, Nigeria",https://doi.org/10.24018/ejers.2021.6.6.2590
+260,258,renumbered,Co-Optimized Design of Islanded Hybrid Microgrids Using Synergistic AI Techniques: A Case Study for Remote Electrification,https://doi.org/10.3390/en18133456
+261,259,renumbered,"Comparative Analysis of Reliable, Feasible, and Low-Cost Photovoltaic Microgrid for a Residential Load in Rwanda",https://doi.org/10.1155/2020/8855477
+262,260,renumbered,Comparative Analysis of PV and Hybrid PV–Wind Supply for a Smart Building with Water-Purification Station in Morocco,https://doi.org/10.3390/su17198604
+263,261,renumbered,Catalyzing Uninterrupted Energy Availability in Nigeria through Decentralized Off-Grid Hybrid Energy Exploitation,https://doi.org/10.5120/ijca2022922114
+264,262,renumbered,Climate change in Africa: costs of mitigating heat stress,https://doi.org/10.1007/s10584-019-02405-w
+265,263,renumbered,"Design And Performance Analysis Of Hybrid Micro-Grid Power Supply System Using Homer Pro Software For Rural Village Near To Kombolcha Town, Ethiopia",https://www.ijitee.org/wp-content/uploads/papers/v8i8/H6774068819.pdf
+266,264,renumbered,Determination of the optimal solar photovoltaic (PV) system for Sudan,https://doi.org/10.1016/j.solener.2020.08.041
+267,265,renumbered,"Design of trigeneration plant for electricity freshwater production, and district heating: A case study Periwinkle Lifestyle Estate, Lagos Nigeria",https://doi.org/10.1016/j.csite.2022.102041
+268,266,renumbered,Design-optimized microgrid electrification for hot desert climates considering vernacular architecture,https://doi.org/10.1016/j.csite.2025.107307
+269,267,renumbered,Do Kenya's climate change mitigation ambitions necessitate large-scale renewable energy deployment and dedicated low-carbon energy policy?,https://doi.org/10.1016/j.renene.2017.06.026
+270,268,renumbered,Dynamic analysis and sizing optimization of a pumped hydroelectric storage-integrated hybrid PV/Wind system: A case study,https://doi.org/10.1016/j.enconman.2020.113744
+271,269,renumbered,Design of reliable standalone utility-scale pumped hydroelectric storage powered by PV/Wind hybrid renewable system,https://doi.org/10.1016/j.enconman.2024.119173
+272,270,renumbered,Development of photovoltaic power plant for remote residential applications: The socio-technical and economic perspectives,https://doi.org/10.1016/j.apenergy.2015.05.091
+273,271,renumbered,Design optimization of off-grid Hybrid Renewable Energy Systems considering the effects of building energy performance and climate change: Case study of Algeria,https://doi.org/10.1016/j.energy.2020.119605
+274,272,renumbered,"Design of Optimal Hybrid Renewable Energy System for Sustainable Power Supply to Isolated-grid Communities in North Central, Nigeria",https://doi.org/10.1016/j.promfg.2019.05.040
+275,273,renumbered,"Do the Dam Project—Evaluating floating solar photovoltaic and energy storage at Inanda Dam within eThekwini Municipality, South Africa",https://doi.org/10.1016/j.egyr.2023.05.190
+276,274,renumbered,Developing a sustainable last-mile transport system for Ghana and Burkina Faso: A modeling approach,https://doi.org/10.1016/j.multra.2026.100311
+277,275,renumbered,"Design, modeling, and simulation of a PV/diesel/battery hybrid energy system for an off-grid hospital in Ethiopia",https://doi.org/10.1016/j.prime.2024.100607
+278,276,renumbered,Development of Alternative Scenario for Ethiopia's Electricity Sector by LEAP Software,https://globaljournals.org/GJRE_Volume13/3-Development-of-Alternative-Scenario-for.pdf
+279,277,renumbered,Designing a sustainable and cost-efficient energy system – A feasibility study at Rusape General Hospital in Zimbabwe,https://stud.epsilon.slu.se/15229/11/andersson_f_ulfsparre_e_191204.pdf
+280,278,renumbered,Developing an Integrated Energy Demand-Supply Modeling Framework for Scenario Analysis of the Low Carbon Emission Energy System in Zambia,https://doi.org/10.3390/app13063508
+281,279,renumbered,"Design, Installation, and Performance Monitoring of a 105 kWp Rooftop Solar PV System",https://doi.org/10.37934/arfmts.111.2.1642
+282,280,renumbered,Design of an autonomous photovoltaic power supply system for Nyabikenke Hospital (Burundi) using the ETAP tool,https://doi.org/10.54966/jreen.v26i1.1118
+283,281,renumbered,Economic Analyses of Integrating Solar Inverter into the Existing Energy Systems in Nigerian Healthcare Centers,https://doi.org/10.9734/cjast/2024/v43i74414
+284,282,renumbered,Design of Stand-alone Solar-Wind-Hydro Based Hybrid Power System: Case of Rural Village in Malawi,https://doi.org/10.9734/jenrr/2019/v3i330098
+285,283,renumbered,Design of an eco-friendly hybrid energy supply system for none-electrified Lake Ziway island in Ethiopia,https://doi.org/10.1080/23311916.2025.2468073
+286,284,renumbered,Design of Microgrid with Flywheel Energy Storage System Using HOMER Software for Case Study,https://doi.org/10.1109/ITCE.2019.8646441
+287,285,renumbered,Design of Standalone Photovoltaics (PV) / Biogas Hybrid Power System with Hydrogen Storage: Case of Northern Nigeria,https://doi.org/10.17577/IJERTV8IS100199
+288,286,renumbered,Designing of an Emergency Energy Module for Relief and Refugee Camp Situations: Case Study for a Refugee Camp in Chad-Sudan Border,https://doi.org/10.1109/WCST19361.2011.6114227
+289,287,renumbered,Developing and applying a GIS-Fuzzy AHP assisted approach to locating a hybrid renewable energy system with high potential: Case of Dakhla region –Morocco-,https://doi.org/10.1109/Morgeo49228.2020.9121891
+290,288,renumbered,Domestic energy demand assessment of coastline rural communities with solar electrification,https://doi.org/10.1080/23815639.2017.1280431
+291,289,renumbered,Driving the clean energy transition in Cameroon: A sustainable pathway to meet the Paris climate accord and the power supply/demand gap,https://doi.org/10.3389/frsc.2023.1062482
+292,290,renumbered,"Design, Optimization and Economic Analysis of Photovoltaic Water Pumping Technologies, Case Rwanda",https://www.diva-portal.org/smash/get/diva2:844022/FULLTEXT01.pdf
+293,291,renumbered,Developing a Climate-Aligned Long-Term Energy Systems Model for Madagascar: Integrating OSeMOSYS and OnSSET for Low-Carbon Electrification Planning,https://www.diva-portal.org/smash/get/diva2:2004077/FULLTEXT01.pdf
+294,292,renumbered,"Design of Wind/Diesel Generator Micro-Grid Power System in Kano, Nigeria, Using Homer",https://doi.org/10.14419/ijet.v7i3.36.29072
+295,293,renumbered,Determination of Optimum Tilt Angle for Rooftop Solar Photovoltaic System Installation for KikuKinderhaus in Kumasi,https://doi.org/10.11648/j.ijees.20200501.12
+296,294,renumbered,Design Solar Photovoltaic Diesel Hybrid System with Battery Storage for Rural Remote Area: A Case Study of Mwala Village Mbeya District,https://doi.org/10.62277/mjrd2024v5i20048
+297,295,renumbered,Design of optimal hybrid power system to provide reliable supply to rural areas of Ethiopia using MATLAB and Homer,https://doi.org/10.1186/s40807-021-00067-w
+298,296,renumbered,Development of Stand-Alone Green Hybrid System for Rural Areas,https://doi.org/10.3390/su12093808
+299,297,renumbered,"Designing a 10 MW peak solar power plant using a system advisor model (SAM software). Case study: Somalia, Mogadishu Region",https://doi.org/10.30574/wjarr.2024.22.2.1577
+300,298,renumbered,Design of a Photovoltaic-Wind Hybrid Power Generation System for Ethiopian Remote Area,https://doi.org/10.1016/j.egypro.2011.12.1164
+301,299,renumbered,Design of a solar island with a water-battery storage system for Lake Ziway islanders in Ethiopia,https://doi.org/10.1080/23311916.2024.2363001
+302,300,renumbered,Design of a Hybrid PV/Wind/Diesel Generator Energy System for 120 Residential Apartments in Gusau,https://www.ijert.org/research/design-of-a-hybrid-pvwinddiesel-generator-energy-system-for-120-residential-apartments-in-gusau-IJERTV6IS050596.pdf
+303,301,renumbered,Design of a Photovoltaic Mini-Grid System for Rural Electrification in Sub-Saharan Africa,https://doi.org/10.4236/epe.2021.133007
+304,302,renumbered,Design of a PV system with variations of hybrid system at Addis Ababa Institute of Technology,https://kth.diva-portal.org/smash/get/diva2:840722/FULLTEXT01.pdf
+305,303,renumbered,Design of a Hybrid System for Rural Area Electricity Supply in Comoros,https://doi.org/10.4236/jpee.2019.72005
+306,304,renumbered,"Depreciating currency impacts on local-scale energy system planning: The case study of Accra, Ghana",https://doi.org/10.1016/j.esr.2024.101362
+307,305,renumbered,Delineating suitable zones for solar-based groundwater exploitation using multi-criteria analysis: A techno-economic assessment for meeting sustainable development goals (SDGs),https://doi.org/10.1016/j.gsd.2024.101087
+308,306,renumbered,Decentralized rural electrification in Kenya: Speeding up universal energy access,https://doi.org/10.1016/j.esd.2019.07.009
+309,307,renumbered,Data-driven optimal planning for hybrid renewable energy system management in smart campus: A case study,https://doi.org/10.1016/j.seta.2022.102189
+310,308,renumbered,Design considerations for a sustainable power energy system in Khartoum,https://doi.org/10.5897/SRE11.528
+311,309,renumbered,Design and Performance Analysis of a Hybrid Solar-Wind Power System for Nigerian Universities,https://doi.org/10.52005/ijeat.v8i2.145
+312,310,renumbered,Design and simulation of a solar energy system for off-grid applications,https://doi.org/10.5455/JERR.2025.v2.i2.7
+313,311,renumbered,Decarbonisation of the Nigerian Cement Industry with Green-Energy and Sustainable Technologies Pathways: Using the Low Emission Analysis Platform (LEAP),https://doi.org/10.37933/nipes/7.4.2025.SI482
+314,312,renumbered,Democratization of Energy Planning: On a New Planning Tool Tailored to the Needs of Developing Countries,https://doi.org/10.1007/978-3-030-68410-5_7
+315,313,renumbered,Design and Simulation of Photo-voltaic Water Pumping System for Irrigation,https://doi.org/10.11648/j.aas.20190402.14
+316,314,renumbered,"Design and Performance Evaluation of Wind-Solar PV Energy System for Kola Village at Birnin Kebbi, Nigeria",https://doi.org/10.7324/IJASRE.2018.32589
+317,315,renumbered,Design and Simulation of Grid-tied power supply system using HOMER: A Case Study of Lebowakgomo in South Africa,https://doi.org/10.1109/SAUPEC55179.2022.9730770
+318,316,renumbered,Design of a cost Effective Hybrid Renewable Energy System for Coastal and Inland Rural Community in Africa,https://doi.org/10.1109/PowerAfrica.2017.7991266
+319,317,renumbered,Design and Simulation of Off-Grid Solar/Mini-Hydro Renewable Energy System using Homer Pro Software: Case of Muyuka Rural Community,https://doi.org/10.5281/zenodo.18680383
+320,318,renumbered,"Design and Viability Assessment of Grid-Integrated Solar PV System for Electric Power Supply Enhancement: A Case Study of Idofian, Nigeria",https://doi.org/10.24018/ejece.2023.7.3.507
+321,319,renumbered,Design and Simulation of Renewable Energy Resources for Micro Grid Based Rural Electrification in Ethiopia,https://doi.org/10.11648/j.epes.20211004.11
+322,320,renumbered,Design and Optimization of PV-Biogas hybrid system for Rural Electrification in Rwanda,https://hh.diva-portal.org/smash/get/diva2:1210563/FULLTEXT02.pdf
+323,321,renumbered,Design And Simulation of a Community-Based Hybrid Renewable Energy System for Rural Community Electrification,https://doi.org/10.9790/1676-2003014046
+324,322,renumbered,"Design and Simulation of Grid-Tied Photovoltaic, Thermal and Biogas Energy Generating Systems to Power Universities in Ethiopia: A Case of Addis Ababa University, College of Natural and Computational Science",https://etd.aau.edu.et/server/api/core/bitstreams/9ae8ffb6-7d52-4602-bda0-28a6f4f52453/content
+325,323,renumbered,"Demand Analysis and Optimization of Renewable Energy: Sustainable Rural Electrification of Mbanayili, Ghana",https://deepblue.lib.umich.edu/500
+326,324,renumbered,Demand Side Management Strategies for Solar-PV Penetration in Powering Rural Healthcare Centre in Africa,https://hdl.handle.net/2134/37301
+327,325,renumbered,Design and optimization of off-grid hybrid renewable power plant with storage system for rural area in Rwanda,https://doi.org/10.1049/rpg2.12267
+328,326,renumbered,Design and Implementation of a Power Supervision Strategy for a Smart House in Libya: A Realistic Hybrid System Utilizing Solar Cells and Lithium Batteries,https://www.researchgate.net/profile/Dr-Mayouf/publication/391804571_Design_and_Implementation_of_a_Power_Supervision_Strategy_for_a_Smart_House_in_Libya_A_Realistic_Hybrid_System_Utilizing_Solar_Cells_and_Lithium_Batteries/links/68276a52df0e3f544f54e495/Design-and-Implementation-of-a-Power-Supervision-Strategy-for-a-Smart-House-in-Libya-A-Realistic-Hybrid-System-Utilizing-Solar-Cells-and-Lithium-Batteries.pdf?origin=publicationDetail&_sg%5B0%5D=vAsifUnXzmZhhsy8UsR8b-UbIa0yuz_XVlM2Os6zlgOGCdpmHIjtS-LEtKd3ez4b_Dx1TOUUDWF8NO4ieYSmCA.mM6GBVQpDrmtTNl-DuQciYz2GeUbJspaR1mXUi_HE4UlAF76C8e3NOVof4aRiGu9SQT50A7xWZnCD9eZnczazw&_sg%5B1%5D=uTBc3yDzL-R_2jEQLlnaSZU7F_rz3zJQDrha13AVepJfigycmFHTzKzfXNI2xeFoAeiyhqy2GU1nAKf_afv7mEYTy84DyVw0Ig1wCYaPt958.mM6GBVQpDrmtTNl-DuQciYz2GeUbJspaR1mXUi_HE4UlAF76C8e3NOVof4aRiGu9SQT50A7xWZnCD9eZnczazw&_iepl=&_rtd=eyJjb250ZW50SW50ZW50IjoibWFpbkl0ZW0ifQ%3D%3D&_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6InB1YmxpY2F0aW9uIiwicGFnZSI6InB1YmxpY2F0aW9uIiwicG9zaXRpb24iOiJwYWdlSGVhZGVyIn19
+329,327,renumbered,"Decentralized Renewable Energy Solutions for Internally Displaced Persons (IDPs) in North-east Nigeria: Barriers, Feasibility, and Policy Gaps",https://doi.org/10.11648/j.ajset.20261101.13
+330,328,renumbered,Design and Techno-Economic Evaluation of a Hybrid Mini-grid System for an Academic Institution,https://doi.org/10.21926/jept.2402010
+331,329,renumbered,Design and Analysis of an Islanded Green Energy Station for Highways Emergency Hospitals at Different Locations in Egypt,https://doi.org/10.21608/jessit.2023.224345.1001
+332,330,renumbered,Decision-making solutions based artificial intelligence and hybrid software for optimal sizing and energy management in a smart grid system,https://doi.org/10.1177/1063293X241266338
+333,331,renumbered,"Design and Techno-economic Simulation of a Standalone PV Solar Power Plant for a Typical Housing Estate in Owerri, Nigeria",https://doi.org/10.9734/JENRR/2023/v15i3317
+334,332,renumbered,Decarbonizing Egypt's energy sector: pathways for an accelerated energy transition,https://doi.org/10.1108/REPS-03-2024-0001
+335,333,renumbered,"Design and performance analysis of a solar photovoltaic system for a rural community in rivers state, Nigeria",https://doi.org/10.1038/s41598-025-00664-5
+336,334,renumbered,"Decentralized Grid-Connected Hybrid Renewable Energy System Design in Nigeria, Case Study of Zaria Municipal",https://doi.org/10.2139/ssrn.3224175
+337,335,renumbered,Decentralized Renewable Hybrid Mini-Grids for Rural Communities: Culmination of the IREP Framework and Scale up to Urban Communities,https://doi.org/10.3390/su12187411
+338,336,renumbered,"Design and Modelling of PV Power Plant for Rural Electrification in Kayonza, Rwanda",https://doi.org/10.9734/JENRR/2021/v7i430197
+339,337,renumbered,Design of Hybrid Power System of Renewable Energy for Domestic Used in Khartoum,https://doi.org/10.3923/jas.2011.2270.2275
+340,338,renumbered,Hydrokinetic power generation for rural electricity supply: Case of South Africa,https://doi.org/10.1016/j.renene.2012.12.051
+341,339,renumbered,Hydrogen-based Hybrid Renewable Energy System Sizing Optimization using HOMER,https://doi.org/10.1109/IREC56325.2022.10002028
+342,340,renumbered,"Hydrogen and electricity production from Mount Cameroon's energy potential: Seismic imaging, techno-environmental-socio-economic assessment, and sensitivity considerations of a zero-carbon Fuel cell/Geothermal/Electrolyzer hybrid system",https://doi.org/10.1016/j.ecmx.2026.101637
+343,341,renumbered,Hybrid Waste to Energy Electricity Generation and Battery Storage System: The Economics and Environmental Emission in a Low-Income Community,https://doi.org/10.1007/978-981-99-6749-0_51
+344,342,renumbered,Hydro Backed-up Hybrid Renewable System for Off-grid Power in Nigeria,https://doi.org/10.11648/j.epes.20221102.12
+345,343,renumbered,Hybridized off-grid fuel cell/wind/solar PV/battery for energy generation in a small household: A multi-criteria perspective,https://doi.org/10.1016/j.ijhydene.2021.12.018
+346,344,renumbered,Hybrid Systems Optimization: Application to Hybrid Systems Photovoltaic Connected to Grid. A Mali Case Study,https://doi.org/10.3390/su11082356
+347,345,renumbered,Hybrid System for Electrification and Upliftment of Northern Rural Region of Togo,https://hal.science/hal-03937281v1
+348,346,renumbered,Hybrid standalone microgrid for agricultural last-mile: A techno-economic analysis,https://doi.org/10.1016/j.egyr.2022.10.274
+349,347,renumbered,Hybrid Solar – Wind – Diesel Systems for Rural Application in North Ethiopia: Case Study for Three Rural Villages using HOMER Simulation,https://doi.org/10.4314/mejs.v5i2.94227
+350,348,renumbered,Hybrid Solar PV–Agro-Waste-Driven Combined Heat and Power Energy System as Feasible Energy Source for Schools in Sub-Saharan Africa,https://doi.org/10.3390/biomass4040067
+351,349,renumbered,Hybrid Renewable-based Reliable and Cost-effective Rural Electrification in Southern Africa,https://doi.org/10.1109/IREC.2019.8754568
+352,350,renumbered,Hybrid renewable system based on solar wind and fuel cell energies coupled with diesel engines for Tunisian climate: TRNSYS simulation and economic assessment,https://doi.org/10.1080/15435075.2020.1865366
+353,351,renumbered,Hybrid Renewable Power Supply for Typical Public Facilities in Six Various Climate Zones in Morocco,https://www.researchgate.net/publication/359772790_Hybrid_Renewable_Power_Supply_for_Typical_Public_Facilities_in_Six_Various_Climate_Zones_in_Morocco
+354,352,renumbered,Hybrid renewable power supply for rural health clinics (RHC) in six geo-political zones of Nigeria,https://doi.org/10.1016/j.seta.2015.11.001
+355,353,renumbered,Hybrid renewable energy systems for seawater-based green hydrogen in Egyptian coastal zones: A case study,https://doi.org/10.1016/j.uncres.2025.100239
+356,354,renumbered,Hybrid Renewable Energy System potentials in rural areas: A case of Zambia,https://ssrn.com/abstract=3900351
+357,355,renumbered,Hybrid power system options for off-grid rural electrification in northwestern region of Nigeria,https://doi.org/10.20935/AcadEnergy7345
+358,356,renumbered,Hybrid Power Optimization at the Libyan Investment Authority: A synergy of Homer Software and Machine Learning application,https://doi.org/10.1109/ICSC58660.2023.10449754
+359,357,renumbered,Hybrid photovoltaic and wind mini-grids in Kenya: Techno-economic assessment and barriers to diffusion,https://doi.org/10.1016/j.esd.2019.11.002
+360,358,renumbered,Hybrid off-grid renewable power system for sustainable rural electrification in Benin,https://doi.org/10.1016/j.renene.2019.06.032
+361,359,renumbered,Hybrid Micro Grid Power System Technical and Economic Analysis Using Homer Legacy Software,https://www.bibliomed.org/?mno=117029
+362,360,renumbered,Hybrid Energy Systems: Optimal Resource Determination and Cost Evaluation Using Homer Grid Software,https://doi.org/10.4314/equijost.v8i1.5
+363,361,renumbered,"Hybrid energy system as driver of sustainable rural development: An optimization and impact analysis of Tulefa Energy Village, Ethiopia",https://doi.org/10.1016/j.nexus.2025.100434
+364,362,renumbered,Hybrid Electric Vehicles and CO2 Emission Mitigation in Tunisia: A LEAP Model Analysis,https://doi.org/10.32479/ijeep.21456
+365,363,renumbered,How can emerging economies meet development and climate goals in the transport-energy system? Modelling co-developed scenarios in Kenya using a socio-technical approach,https://doi.org/10.1016/j.esr.2024.101396
+366,364,renumbered,HOMER sizing of a Diesel-PV-Battery hybrid system to supply an isolated site in southern Algeria,https://doi.org/10.54966/jreen.v28i1.1422
+367,365,renumbered,HOMER analysis of the water and renewable energy nexus for water-stressed urban areas in Sub-Saharan Africa,https://doi.org/10.1016/j.jclepro.2016.07.114
+368,366,renumbered,HOMER Analysis for Integrating Wind Energy into the Grid in Southern of Algeria,https://doi.org/10.1109/IRSEC.2014.7059826
+369,367,renumbered,Holistic MILP-based approach for rural electrification planning,https://doi.org/10.1016/j.esr.2023.101171
+370,368,renumbered,High Wind Power Penetration Large-Scale Hybrid Renewable Energy System Design for Remote Off-Grid Application,https://doi.org/10.4236/jpee.2019.73002
+371,369,renumbered,High resolution spatio-temporal modelling of solar photovoltaic potential for tropical islands: Case of Mauritius,https://doi.org/10.1016/j.energy.2018.12.072
+372,370,renumbered,Harnessing Solar Energy for Sustainable Development in Rural Communities,https://doi.org/10.3390/agriculture15192021
+373,371,renumbered,Harnessing Solar and Wind Power for Hybrid Stand-alone Energy System: The Case of Coastline Communities in Delta State of Southern Nigeria,https://doi.org/10.20508/ijsmartgrid.v7i1.268.g257
+374,372,renumbered,Grid-Sim: Simulating Electric Fleet Charging with Renewable Generation and Battery Storage,https://doi.org/10.3390/wevj14100274
+375,373,renumbered,Grid-connected hydro–solar hybrid systems for low-carbon energy transition: a techno-economic assessment,https://doi.org/10.1007/s10668-026-07348-8
+376,374,renumbered,Grid connected hybrid renewable energy systems for urban households in Djibouti: An economic evaluation,https://doi.org/10.1016/j.sajce.2022.11.001
+377,375,renumbered,Greening Nigeria's Cities: A Case Study on Renewable Energy in Sustainable Urban Development,https://doi.org/10.26593/josc.v4i2.8867
+378,376,renumbered,Greenhouse gas (GHG) emissions reduction in the electricity sector: Implications of increasing renewable energy penetration in Ghana's electricity generation mix,https://doi.org/10.1016/j.sciaf.2023.e01843
+379,377,renumbered,Green hydrogen production and use in low- and middle-income countries: A least-cost geospatial modelling approach applied to Kenya,https://doi.org/10.1016/j.apenergy.2023.121219
+380,378,renumbered,Green economy transitioning of the South African power sector: A system dynamics analysis approach,https://doi.org/10.1080/0376835X.2014.930792
+381,379,renumbered,"GIS-facilitated procedure for optimal rural electrification planning: A case study in Naeder, Ethiopia",https://doi.org/10.1016/j.esd.2024.101520
+382,380,renumbered,Gis-Based Spatial Classification of Onshore Wind Energy Potential in Nigeria,https://doi.org/10.51584/IJRIAS.2026.110200049
+383,381,renumbered,GIS-Based Method for Future Prospect of Energy Supply in Algerian Road Transport Sector Using Solar Roads Technology,https://doi.org/10.1016/j.egypro.2019.04.024
+384,382,renumbered,"GIS-Based Fuzzy AHP Approach for Solar Farm Site Suitability Analysis in Egor, Benin City, Nigeria",https://doi.org/10.33003/fjs-2025-0906-3725
+385,383,renumbered,GIS-Based Assessment of Solar Energy Harvesting Sites and Electricity Generation Potential in Zambia,https://doi.org/10.1007/978-3-030-45106-6_60
+386,384,renumbered,GIS-based assessment of economically feasible off-grid mini-grids in Ethiopia,https://doi.org/10.1007/s43937-025-00073-9
+387,385,renumbered,GIS bio-waste assessment and suitability analysis for biogas power plant: A case study of Anambra state of Nigeria,https://doi.org/10.1016/j.renene.2020.09.046
+388,386,renumbered,GIS based multi-criteria decision making for solar hydrogen production sites selection in Algeria,https://doi.org/10.1016/j.ijhydene.2019.10.099
+389,387,renumbered,"GHGs (greenhouse gases) emission and economic analysis of a GCRES (grid-connected renewable energy system) in the arid region, Algeria",https://doi.org/10.1016/j.energy.2016.02.103
+390,388,renumbered,Geospatial-assisted multi-criterion analysis of solar and wind power geographical-technical-economic potential assessment,https://doi.org/10.1016/j.apenergy.2022.119532
+391,389,renumbered,Geospatial Tools for Energy Access,
+392,390,renumbered,Geospatial parametric approach for identifying optimal sites for wind-solar hybrid energy systems,https://doi.org/10.1016/j.rineng.2025.106448
+393,391,renumbered,Geospatial multi-criteria assessment of hydroelectric site suitability in the West African power pool,https://doi.org/10.1177/27533735261435253
+394,392,renumbered,Geospatial multi-criteria analysis for identifying optimum wind and solar sites in Africa: Towards effective power sector decarbonization,https://doi.org/10.1016/j.rser.2022.112107
+395,393,renumbered,Geospatial Modeling for Electrification Planning in the Democratic Republic of the Congo Using OnSSET,https://doi.org/10.5281/zenodo.18502895
+396,394,renumbered,Geospatial estimation and projection of electricity demand in Burkina Faso for efficient and sustainable rural electrification,https://doi.org/10.1088/2515-7620/ae256f
+397,395,renumbered,Geospatial Electrification Scenario Modelling for Zambia Using OnSSET,https://doi.org/10.5281/zenodo.18501765
+398,396,renumbered,Geographical information system based assessment of various renewable energy potentials in Nigeria,https://doi.org/10.1016/j.egyr.2023.12.065
+399,397,renumbered,Geographic Information System-based Multi-Criteria Decision-Making analysis for assessing prospective locations of Pumped Hydro Energy Storage plants in Morocco: Towards efficient management of variable renewables,https://doi.org/10.1016/j.est.2022.105751
+400,398,renumbered,"Geo-spatial Assessment of Small Hydro Potential in Abia State, South-Eastern Nigeria",https://doi.org/10.20508/ijsmartgrid.v7i4.316.g310
+401,399,renumbered,Generation capacity expansion planning with spatially-resolved electricity demand and increasing variable renewable energy supply: Perspectives from power pooling in West Africa,https://doi.org/10.1016/j.apenergy.2024.123115
+402,400,renumbered,Future role of wave power in Seychelles: A structured sensitivity analysis empowered by a novel EnergyPLAN-based optimisation tool,https://doi.org/10.1016/j.energy.2024.131905
+403,401,renumbered,Feasibility Study of Solar-Wind Hybrid Power System for Rural Electrification at the Estatuene Locality in Mozambique,https://www.diva-portal.org/smash/get/diva2:877768/FULLTEXT01.pdf
+404,402,renumbered,"Flexible Design and Assessment of a Stand-Alone Hybrid Renewable Energy System: A Case Study Marrakech, Morocco",https://www.researchgate.net/publication/359773019_Flexible_Design_and_Assessment_of_a_Stand-Alone_Hybrid_Renewable_Energy_System_A_Case_Study_Marrakech_Morocco
+405,403,renumbered,Financial Modelling of Feed-In Tariff for Increasing Solar Photovoltaic Energy Portfolio in Malawi,https://doi.org/10.11648/j.jenr.20200901.13
+406,404,renumbered,Feasibility Study of Zero Energy Houses: Case Study of Magrun City - Libya,https://doi.org/10.51646/jsesd.v7i2.41
+407,405,renumbered,Feasibility study of using a biogas engine as backup in a decentralized hybrid (PV/wind/battery) power generation system - Case study Kenya,https://doi.org/10.1016/j.energy.2015.07.008
+408,406,renumbered,Feasibility study of small Hydro/PV/Wind hybrid system for off-grid rural electrification in Ethiopia,https://doi.org/10.1016/j.apenergy.2011.11.059
+409,407,renumbered,Feasibility Study of PV-Wind-Fuel Cell Hybrid Power System for Electrification of a Rural Village in Ethiopia,https://doi.org/10.1155/2018/4015354
+410,408,renumbered,Feasibility study of integrating the renewable energy system for increased electricity access: A case study of Choba community in Nigeria,https://doi.org/10.1016/j.sciaf.2023.e01781
+411,409,renumbered,Feasibility Study of a Wind-Diesel Hybrid System in a Remote Site on Southern of Algeria,https://doi.org/10.54966/jreen.v1i1.1260
+412,410,renumbered,Feasibility study of Gisuma micro-hydropower plant (Rwanda),https://hig.diva-portal.org/smash/record.jsf?pid=diva2%3A792182&dswid=-8555
+413,411,renumbered,Feasibility Study of Hydrokinetic Power for Energy Access in Rural South Africa,https://doi.org/10.2316/P.2012.768-071
+414,412,renumbered,Feasibility Study of Grid Connected PV-Biomass Integrated Energy System in Egypt,https://doi.org/10.1515/ijeeps-2016-0056
+415,413,renumbered,Feasibility study of Grid connected Photovoltaic system for electricity generation with peak demand deficit,https://doi.org/10.1109/ICDS47004.2019.8942358
+416,414,renumbered,Feasibility study of a wind–photovoltaic hybrid power generation system for a remote area in the extreme south of Algeria,https://doi.org/10.1016/j.applthermaleng.2015.12.014
+417,415,renumbered,Feasibility study of a standalone hybrid energy system to supply electricity to a rural community in South Sudan,https://doi.org/10.1016/j.sciaf.2022.e01157
+418,416,renumbered,Feasibility Study of a Small-Scale Grid-Connected PV Power Plants in Egypt; Case Study: New Valley Governorate,https://doi.org/10.14569/IJACSA.2021.0120673
+419,417,renumbered,"Feasibility Study for Self-Sustained Wastewater Treatment Plants—Using Biogas CHP Fuel Cell, Micro-Turbine, PV and Wind Turbine Systems",https://doi.org/10.4236/sgre.2013.42028
+420,418,renumbered,"Feasibility study for power generation using off-grid energy system from micro hydro-PV-diesel generator-battery for rural area of Ethiopia: The case of Melkey Hera village, Western Ethiopia",https://doi.org/10.3934/energy.2017.4.667
+421,419,renumbered,Feasibility study for a standalone solar–wind-based hybrid energy system for application in Ethiopia,https://doi.org/10.1016/j.apenergy.2009.06.006
+422,420,renumbered,"Feasibility Study and Techno-Economic Analysis of Solar PV-Biomass Hybrid Power System: A Case Study of Kajola Village, Nigeria",https://doi.org/10.24018/ejenergy.2022.2.4.71
+423,421,renumbered,Feasibility Study and Simulation of Optimal Power System for Off-Grid Voter Registration Centres,https://izlik.org/JA45BC87JR
+424,422,renumbered,Feasibility study and performance analysis of microgrid with 100% hybrid renewables for a real agricultural irrigation application,https://doi.org/10.1016/j.seta.2022.102746
+425,423,renumbered,Feasibility Study and Optimization of an Hybrid System (Eolian- Photovoltaic - Diesel) with Provision of Electric Energy Completely Independent,https://doi.org/10.4314/jfas.v2i1.8
+426,424,renumbered,Feasibility study and optimization of a standalone hybrid system for remote area: A case study of High Atlas mountains in Morocco,https://doi.org/10.1109/CIST.2018.8596413
+427,425,renumbered,Feasibility study and energy conversion analysis of stand-alone hybrid renewable energy system,https://doi.org/10.1016/j.enconman.2015.07.051
+428,426,renumbered,Feasibility Study and Comparative Analysis of Hybrid Renewable Power System for off-Grid Rural Electrification in a Typical Remote Village Located in Nigeria,https://doi.org/10.1109/ACCESS.2020.3024676
+429,427,renumbered,Feasibility Optimization and Simulations of Hybrid Renewable Energy for Household Electrification in Nigeria,https://doi.org/10.62154/ajesre.2025.019.01021
+430,428,renumbered,Feasibility of Rice Husk for Electricity Generation: A Case Study at Avnash Rice Mill,https://doi.org/10.47740/609.UDSIJD6i
+431,429,renumbered,Feasibility of PV-Based Islanded Microgrids for Affordable Electricity in Sub-Saharan Africa,https://doi.org/10.5152/tepes.2021.21020
+432,430,renumbered,Feasibility of pumped hydro energy storage in arid climate using GIS and AHP: Libya as a case study,https://doi.org/10.1016/j.esd.2026.101989
+433,431,renumbered,Feasibility of pico-hydro and photovoltaic hybrid power systems for remote villages in Cameroon,https://doi.org/10.1016/j.renene.2008.10.019
+434,432,renumbered,"Feasibility of integrated photovoltaic and mechanical storage systems for irrigation purposes in remote areas: Optimization, energy management, and multicriteria decision-making",https://doi.org/10.1016/j.csite.2022.102363
+435,433,renumbered,Feasibility of Hybrid Renewable Energy Water Pumping System for a Small Farm in Egypt,https://www.researchgate.net/publication/309049396_Feasibility_of_hybrid_renewable_energy_water_pumping_system_for_a_small_farm_in_Egypt
+436,434,renumbered,Feasibility evaluation of a hybrid renewable power generation system for sustainable electricity supply in a Moroccan remote site,https://doi.org/10.1016/j.jclepro.2020.123534
+437,435,renumbered,"Feasibility design, comparative evaluation, and energy consumption prediction of standalone hybrid energy system for rural electrification in Ghana using machine learning models",https://doi.org/10.1016/j.rineng.2025.104269
+438,436,renumbered,Feasibility and Sensitivity Analysis of an Off-Grid PV/Wind Hybrid Energy System Integrated with Green Hydrogen Production: A Case Study of Algeria,https://doi.org/10.3390/hydrogen6040103
+439,437,renumbered,"Feasibility and Performance Analysis of Solar Energy Integration into National Grid for Improved Power Supply, Using Umuezerokam Community, Nigeria as a Case Study",https://doi.org/10.11648/j.sjee.20251302.12
+440,438,renumbered,"Feasibility and optimal sizing analysis of hybrid PV/Wind powered seawater desalination system: A case study of four ports, Egypt",https://doi.org/10.1016/j.heliyon.2024.e40313
+441,439,renumbered,Feasibility and optimal operation of micro energy hybrid system (hydro/wind) in the rural valley region,https://doi.org/10.1093/ijlct/ctab081
+442,440,renumbered,Feasibility and Cost Optimization Study of Landfill Gas to Energy Projects Based on a Western Cape Landfill Site in South Africa,https://doi.org/10.1109/upec.2012.6398679
+443,441,renumbered,"Feasibility and Economic Assessment of a Hybrid Energy System for Bakori Area, Katsina in Nigeria",https://doi.org/10.32479/ijeep.14155
+444,442,renumbered,Feasibility Analysis of the Wind Energy Potential in Libya using the RETScreen Expert,https://doi.org/10.48084/etasr.6007
+445,443,renumbered,Feasibility analysis of solar PV/biogas hybrid energy system for rural electrification in Ghana,https://doi.org/10.1080/23311916.2022.2034376
+446,444,renumbered,Feasibility analysis of off-grid hybrid energy system for rural electrification in Northern Ghana,https://doi.org/10.1080/23311916.2021.1981523
+447,445,renumbered,Feasibility Analysis of Biogas Production by Using GIS and Multicriteria Decision Aid Methods in the Central African Republic,https://doi.org/10.3390/su142013418
+448,446,renumbered,Feasibility analysis of an off-grid photovoltaic-battery energy system for a farm facility,https://doi.org/10.11591/ijece.v10i3.pp2874-2883
+449,447,renumbered,Feasibility Analysis and Techno-Economic Study for Green Energy System Connected to Unhealthy Grid,https://doi.org/10.1109/MEPCON63025.2024.10850253
+450,448,renumbered,Exploring the water-energy nexus in the Omo river basin: A first step toward the development of an integrated hydrological-OSeMOSYS energy model,https://www.diva-portal.org/smash/get/diva2:1120666/FULLTEXT01.pdf
+451,449,renumbered,"Feasibility analysis and techno-economic design of grid-isolated hybrid renewable energy system for electrification of agriculture and irrigation area: A case study in Dongola, Sudan",https://doi.org/10.1016/j.enconman.2019.06.085
+452,450,renumbered,Feasibility Analysis and Simulation of Integrated Renewable Energy System for Power Generation: A Hypothetical Study of Rural Health Clinic,https://doi.org/10.1155/2015/802036
+453,451,renumbered,Feasibility Analysis and Development of Stand-Alone Hybrid Power Generation System for Remote Areas: A Case Study of Ethiopian Rural Area,https://doi.org/10.3390/wind2010005
+454,452,renumbered,Exploring the Feasibility of Solar Mini-Grids for Island Communities in Uganda: A Case of Koome and Damba Islands,https://doi.org/10.4236/sgre.2026.174004
+455,453,renumbered,Exploring the energy system impacts of Nigeria's Nationally Determined Contributions and low-carbon transition to mid-century,https://doi.org/10.1016/j.enpol.2020.111703
+456,454,renumbered,Exploring Technically Feasible and Economically Viable Hybrid Renewable Energy Solution for Off-Grid Electricity Supply,https://doi.org/10.21307/ijanmc-2021-012
+457,455,renumbered,Exploring sustainable energy transitions in sub-Saharan Africa residential sector: The case of Nigeria,https://doi.org/10.1016/j.rser.2019.109510
+458,456,renumbered,Exploring Solar and Wind Energy as a Power Generation Source for Solving the Electricity Crisis in Libya,https://doi.org/10.3390/en13143708
+459,457,renumbered,Exploring Rural Electrification Possibilities in Southern Nigeria,https://doi.org/10.38124/ijisrt/26feb769
+460,458,renumbered,Exploring long-term electrification pathway dynamics: a case study of Ethiopia,https://doi.org/10.1007/s43937-023-00014-4
+461,459,renumbered,Exploring Long-Term Clean Energy Transition Pathways in Ghana Using an Open-Source Optimization Approach,https://doi.org/10.3390/en18133516
+462,460,renumbered,Exploiting existing dams for solar PV system installations,https://doi.org/10.1002/pip.2640
+463,461,renumbered,Expanding versus greening? Long-term energy and emission transitions in Mozambique,https://doi.org/10.1016/j.enpol.2018.10.056
+464,462,renumbered,Expanding electricity access to all in Nigeria: a spatial planning and cost analysis,https://doi.org/10.1186/s13705-015-0037-9
+465,463,renumbered,"Ex-post design, operations and financial cost-benefit analysis of mini-grids in Ghana: What can we learn?",https://doi.org/10.1016/j.esd.2022.04.009
+466,464,renumbered,Evolution of GIS-based rural electrification planning models and an application of OnSSET in Nigeria,https://doi.org/10.1016/j.rset.2022.100019
+467,465,renumbered,Evidence-Based Policymaking: Insights and Recommendations for the Implementation of Clean Energy Transition Pathways for Kenya's Power Sector,https://doi.org/10.3390/en16237904
+468,466,renumbered,Evaluation of Wind Resources Potential and Economic Analysis of Wind Power Generation in South Africa,https://doi.org/10.4028/www.scientific.net/JERA.44.150
+469,467,renumbered,"Evaluation of wind energy potential in Lunga District, Luapula Province, Zambia",https://doi.org/10.1177/27533735241310244
+470,468,renumbered,Evaluation of the Wind Potential and Optimal Design of a Wind Farm in the Arzew Industrial Zone in Western Algeria,https://doi.org/10.14710/ijred.9.2.177-187
+471,469,renumbered,Evaluation of the Solar Photovoltaic Potential for Electrification of Rural Areas off the National Grid in Mali,https://doi.org/10.4236/cweee.2025.142005
+472,470,renumbered,Evaluation of the energy transition roadmaps in islands: Cape Verde Case Study,https://doi.org/10.24084/reepqj25-360
+473,471,renumbered,Evaluation of Electricity Excess in Hybrid Energy System,https://doi.org/10.21275/SR22617055826
+474,472,renumbered,"Evaluation of Critical Solar PV Meteorological and Performance Parameters of a Roof-Mounted Crystalline Solar PV System in Berea, Durban, South Africa",https://doi.org/10.24840/2183-6493_008.002_0003
+475,473,renumbered,Evaluation of Algeria's energy potential: hybrid energy system analysis and sizing with HOMER pro.,https://doi.org/10.1109/ICEEAC61226.2024.10576241
+476,474,renumbered,Evaluation of a bioenergy resource of agricultural residues and municipal solid wastes in Benin,https://doi.org/10.3934/energy.2024008
+477,475,renumbered,Evaluating the potential of renewable energy technologies for buildings in Nigeria,https://www.arcom.ac.uk/-docs/proceedings/ar2008-1175-1182_Ahmed_and_Gidado.pdf
+478,476,renumbered,Evaluating the impact of industrial loads on the performance of solar PV/diesel hybrid renewable energy systems for rural electrification in Ghana,https://doi.org/10.1016/j.ecmx.2024.100525
+479,477,renumbered,"Evaluating the feasibility of a photovoltaic-wind-diesel-battery hybrid microgrid for sustainable off-grid electrification in Dakhla, Morocco",https://doi.org/10.11591/ijece.v15i3.pp2655-2668
+480,478,renumbered,Ethiopian energy status and demand scenarios: Prospects to improve energy efficiency and mitigate GHG emissions,https://doi.org/10.1016/j.energy.2018.02.067
+481,479,renumbered,Estimating Investment Needs for the Power Sector in the African Region,https://www.diva-portal.org/smash/get/diva2:770120/FULLTEXT01.pdf
+482,480,renumbered,Estimation of CO2 Emissions of Fossil-Fueled Power Plants in Ghana: Message Analytical Model,https://doi.org/10.1155/2022/5312895
+483,481,renumbered,Estimating Investment Needs for the Power Sector in Africa 2023-2030,https://www.afdb.org/en/documents/estimating-investment-needs-power-sector-africa-2023-2030-africa-report
+484,482,renumbered,Environmental Sustainability of Bioenergy Strategies in Western Kenya to Address Household Air Pollution,https://doi.org/10.3390/en13030719
+485,483,renumbered,Environmental and economic analysis of harnessing solar energy in building: the case photovoltaic car park in Jijel,https://doi.org/10.1007/s43621-025-01442-z
+486,484,renumbered,Enhancing Rural Electrification in Tigray: A Geospatial Approach to Hybrid Wind-Solar Site Selection,https://doi.org/10.3390/en18215580
+487,485,renumbered,Enhancing Rural Electrification in Mauritania through Hybrid Energy Solutions: A Techno-Economic Analysis Using HOMER Software,https://doi.org/10.4236/jpee.2025.133001
+488,486,renumbered,Enhancing energy security and cost efficiency in Nigerian higher institutions via hybrid renewable energy systems,https://doi.org/10.1007/s44274-025-00350-3
+489,487,renumbered,Enhancement of photovoltaic power farms using a new power prediction approach,https://doi.org/10.1002/er.7422
+490,488,renumbered,"Energy, Economic, Environment (3E) analysis of WT-PV-Battery autonomous hybrid power plants in climatically varying regions",https://doi.org/10.1016/j.seta.2020.100961
+491,489,renumbered,Energy Use: Electricity System in West Africa and Climate Change Impact,https://doi.org/10.5278/ijsepm.2017.14.3
+492,490,renumbered,Energy system modelling for pathways to achieving sustainable electricity access,https://doi.org/10.25560/126586
+493,491,renumbered,"Energy system modelling and GIS to build an Integrated Climate Protection Concept for Gauteng Province, South Africa",https://doi.org/10.1016/j.enpol.2015.10.041
+494,492,renumbered,Electrification Pathways for Ethiopia: Work Package 3: On-grid and Off-grid power sector planning- Modelling results from the soft-link of OnSSET and OSeMOSYS models,https://doi.org/10.5281/zenodo.5046169
+495,493,renumbered,Energy Supply for Three Cities in Southern Africa,https://doi.org/10.18419/opus-1565
+496,494,renumbered,Energy storage integration with solar PV for increased electricity access: A case study of Burkina Faso,https://doi.org/10.1016/j.energy.2021.120656
+497,495,renumbered,Energy resource development in the DRC: A scenario planning for hydroelectric potential development by 2050 based on OSeMOSYS,https://doi.org/10.61435/ijred.2025.61121
+498,496,renumbered,Energy projections for African countries,https://doi.org/10.2760/678700
+499,497,renumbered,"Energy Production Analysis and Optimization of Mini-Grid in Remote Areas: The Case Study of Habaswein, Kenya",https://doi.org/10.3390/en10122041
+500,498,renumbered,Energy policies for sustainable development in South Africa,https://doi.org/10.1016/s0973-0826(08)60561-x
+501,499,renumbered,Energy Planning for West African Power Pool with Geographical Explicit Representation of Variable Renewable Potential Sites,https://doi.org/10.18280/ijsdp.200938
+502,500,renumbered,Energy Optimization of a Purely Renewable Autonomous Micro-Grid to Supply a Tourist Region,https://doi.org/10.18280/ejee.240105
+503,501,renumbered,Energy Optimization Map for Off-Grid Health Clinics in Nigeria,https://izlik.org/JA68WW38BM
+504,502,renumbered,Energy modelling to support subnational sustainable planning in developing countries: The case of Kakamega County in Kenya,https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A852441&dswid=926
+505,503,renumbered,"Energy Modelling in Residential Houses: A Case Study of Single Family Houses in Bahir Dar City, Ethiopia",https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A900564&dswid=-9640
+506,504,renumbered,Energy modelling as a tool for curbing energy crisis and enhancing transition to sustainable energy system in Nigeria,https://doi.org/10.5278/ijsepm.2019.21.2
+507,505,renumbered,Energy Modelling and Analysis for Sustainable Energy System of Somalia,https://doi.org/10.1002/ese3.70371
+508,506,renumbered,Energy System Model for Mauritius,https://doi.org/10.5281/zenodo.18741127
+509,507,renumbered,Energy Framework and Policy Direction Guidelines: Ghana 2017–2050 Perspectives,https://doi.org/10.1109/ACCESS.2020.3018314
+510,508,renumbered,Energy for the future: Planning and mapping renewable energy. The case of Algeria,https://doi.org/10.1016/j.seta.2021.101445
+511,509,renumbered,"Energy Efficiency, Cost-Saving Opportunities and Nearly Zero Emissions Analysis in the Residential Sector",https://doi.org/10.4028/p-lkc7on
+512,510,renumbered,"Energy efficiency impact on urban residential's electricity consumption and carbon dioxide reduction: a case study of Lomé, Togo",https://doi.org/10.1007/s12053-022-10044-x
+513,511,renumbered,Energy demand projections and relevance of income dynamics in Gauteng's residential sector,https://doi.org/10.17159/2413-3051/2011/v22i4a3227
+514,512,renumbered,Energy Demand Projections for Urban Household Cooking in Ethiopia from 2022-2050: a MAED-Based Approach,https://doi.org/10.5281/zenodo.18482818
+515,513,renumbered,Energy Access and Electricity Planning,https://www.researchgate.net/publication/364380568_Energy_access_and_electricity_planning
+516,514,renumbered,"Energy Access and Climate Mitigation: Impacts on Technology Choice, Emissions, and Costs in East Africa",https://kilthub.cmu.edu/articles/thesis/Energy_Access_and_Climate_Mitigation_Impacts_on_Technology_Choice_Emissions_and_Costs_in_East_Africa/23563512/1
+517,515,renumbered,Energetic and Cost Analysis of Two Conversion Systems Connected To The Grid By Using Homer Pro,https://dergipark.org.tr/en/download/article-file/148049
+518,516,renumbered,Enabling combined access to electricity and clean cooking with PV-microgrids: new evidences from a high-resolution model of cooking loads,https://doi.org/10.1016/j.esd.2019.01.005
+519,517,renumbered,Electrification planning in Zimbabwe: A GIS-based approach,https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A944691&dswid=8626
+520,518,renumbered,Electrified Africa - Associated investments and costs,https://doi.org/10.13140/rg.2.2.35222.91200
+521,519,renumbered,Electrification planning using Network Planner tool: The case of Ghana,https://doi.org/10.1016/j.esd.2013.12.009
+522,520,renumbered,Electrification Planning for Off-Grid Communities in Sub-Saharan Africa: Advancing Energy Access,https://doi.org/10.3390/en17235994
+523,521,renumbered,Electrification pathways for Tanzania: Implications for the economy and the environment,https://doi.org/10.1016/j.jclepro.2020.121278
+524,522,renumbered,Electrification of Sub-Saharan Africa through PV/hybrid mini-grids: Reducing the gap between current business models and on-site experience,https://doi.org/10.1016/j.rser.2018.04.018
+525,523,renumbered,Electrification of Egyptian army camps in remote areas using renewable energies: An Application of HOMER in New Valley,https://doi.org/10.21608/EJMTC.2023.154846.1226
+526,524,renumbered,Electrification and renewable energy nexus in developing countries; an overarching analysis of hydrogen production and electric vehicles integrality in renewable energy penetration,https://doi.org/10.1016/j.enconman.2021.114023
+527,525,renumbered,Electricity trade impacts on regional power pools in Sub-Saharan Africa,https://doi.org/10.1016/j.ref.2022.01.001
+528,526,renumbered,Electricity Supply Solutions for an Educational Center in Tanzania,https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A643346&dswid=6996
+529,527,renumbered,Electricity supply and demand scenarios for the Southern African power pool,https://doi.org/10.1016/j.enpol.2016.10.033
+530,528,renumbered,Electricity Demand and Supply Scenario Analysis for Nigeria Using Long Range Energy Alternatives Planning (LEAP),https://doi.org/10.9734/JSRR/2018/39719
+531,529,renumbered,Electricity demand analysis and forecasting: The case of GADA special economic zone,https://doi.org/10.1016/j.heliyon.2024.e25364
+532,530,renumbered,Electricity capacity expansion plan for Lesotho – implications on energy policy,https://doi.org/10.1016/j.enpol.2018.06.003
+533,531,renumbered,Electrical Energy Deficiency Solution Using Grid Connected Solar Photovoltaic System in Ghana - A Case Study at Accra East Region,
+534,532,renumbered,Electric vehicles development in Sub-Saharan Africa: Performance assessment of standalone renewable energy systems for hydrogen refuelling and electricity charging stations (HRECS),https://doi.org/10.1016/j.jclepro.2022.134238
+535,533,renumbered,"Electric energy planning in Namibe, Angola: Inserting renewable energies in search of a sustainable energy mix",https://doi.org/10.17159/2413-3051/2021/v32i4a9430
+536,534,renumbered,Effects of photovoltaic power plants connected to the grid from 2016 to 2022 in Senegal on carbon dioxide emissions,https://doi.org/10.20448/arees.v12i1.6368
+537,535,renumbered,Effects of Global Horizontal Irradiance on Power Output of Hybrid Solar PV/Mini-hydro Renewable Energy System,https://doi.org/10.5281/zenodo.4781315
+538,536,renumbered,Effect of Inadequate Electrification on Nigeria’s Economic Development and Environmental Sustainability,https://doi.org/10.3390/su13042229
+539,537,renumbered,Economic viability of captive off-grid solar photovoltaic and diesel hybrid energy systems for the Nigerian private sector,https://doi.org/10.1016/j.rser.2019.109348
+540,538,renumbered,Economic viability and environmental sustainability of a grid-connected solar PV plant in Yaounde - Cameroon using RETScreen expert,https://doi.org/10.1080/23311916.2023.2185946
+541,539,renumbered,Economic and Environmental Sustainability Assessment of Solar Photovoltaic Technology in Nigeria: Rural Electrification Perspective,https://doi.org/10.20508/ijsmartgrid.v7i2.282.g280
+542,540,renumbered,Economic evaluation of hybrid electrical systems for rural electrification: A case study of a rural community in Nigeria,https://doi.org/10.1080/15435075.2021.1979982
+543,541,renumbered,Economic Assessment of a PV/Diesel/Battery Hybrid Energy System for a Non-Electrified Remote Village in Nigeria,https://doi.org/10.24018/ejers.2017.2.1.252
+544,542,renumbered,Economic and Technical Evaluation of Hydrogen Storage in Hybrid Renewable Systems With Demand-Side Management: Upper Egypt Case Study,https://doi.org/10.1109/ACCESS.2024.3428640
+545,543,renumbered,Economic and environmental assessment of renewable energy micro-systems in a developing country,https://doi.org/10.1016/j.seta.2014.04.002
+546,544,renumbered,Economic and environmental analysis for grid-connected hybrid photovoltaic-wind power system in the arid region,https://doi.org/10.1016/j.egypro.2011.05.042
+547,545,renumbered,Economic Analysis of Stand-Alone Hybrid Wind/PV/Diesel Water Pumping System: A Case Study in Egypt,https://doi.org/10.5772/intechopen.89161
+548,546,renumbered,Economic Analysis of Islanded Microgrid: A Case Study of Kisiju Village - Coastal Region,https://doi.org/10.52339/tjet.v40i2.734
+549,547,renumbered,Economic Analysis and Modelling of a Hybrid Solar-Wind Diesel Power Generation System for Rural Electrification,https://doi.org/10.4314/gjss.v24i2.10
+550,548,renumbered,Integrated Geospatial and Long-Term Electricity Planning for Universal Access and Decarbonization in Burkina Faso,https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A2012309&dswid=7375
+551,549,renumbered,Kenya meeting the electricity demand of 2030 An assessment of how Kenya Vision 2030 and climate change impact the optimal electricity generation mix,https://kth.diva-portal.org/smash/record.jsf?pid=diva2%3A1201920&dswid=2940
+552,550,renumbered,Kenya’s Low Carbon Futures: An Assessment Using the KCERT Model,https://doi.org/10.3390/en16217459
+553,551,renumbered,Kenya Electrification Pathways to 2030,https://doi.org/10.5281/zenodo.18510531
+554,552,renumbered,Juxtaposing Sub-Sahara Africa’s energy poverty and renewable energy potential,https://doi.org/10.1038/s41598-023-38642-4
+555,553,renumbered,"Islanded green energy system optimal analysis using PV, wind, biomass, and battery resources with various economic criteria",https://doi.org/10.1016/j.rineng.2023.101321
+556,554,renumbered,Is this the right time for Sudan to replace diesel-powered generator systems with wind turbines?,https://doi.org/10.1016/j.renene.2021.08.018
+557,555,renumbered,"INVESTIGATION OF SMALL HYDROPOWER POTENTIAL OF RIVER OSHIN IN KWARA STATE, NORTH CENTRAL, NIGERIA",https://www.ajol.info/index.php/azojete/article/view/243819
+558,,withdrawn,Investigation of a community-based clean energy system holistically with renewable and hydrogen energy options for better sustainable development,https://doi.org/10.1016/j.jclepro.2024.140895
+559,556,renumbered,Investigating the Performance of Solar System Using Simulation in Nigeria,https://doi.org/10.5281/zenodo.14317417
+560,557,renumbered,Investigating the influence of erratic grid on stationary battery energy storage technologies in hybrid power systems: Techno-environ-economic perspectives,https://doi.org/10.1016/j.energy.2024.132140
+561,558,renumbered,Investigating the Impacts of Energy Access Scenarios in the Nigerian Household Sector by 2030,https://doi.org/10.3390/resources8030127
+562,559,renumbered,Investigating grid-connected green power systems’ energy storage solutions in the event of frequent blackouts,https://doi.org/10.1016/j.egyr.2022.03.201
+563,560,renumbered,Investigating a green economy transition of the electricity sector in the Western Cape Province of South Africa: A system dynamics approach,https://doi.org/10.7166/27-4-1522
+564,561,renumbered,Introducing MOZLEAP: An integrated long-run scenario model of the emerging energy sector of Mozambique,https://doi.org/10.1016/j.eneco.2016.08.010
+565,562,renumbered,"Integration of solar PV, fuel cell, and hydrogen storage systems for sustainable desalination: techno-economic and multi-criteria decision-making analysis",https://doi.org/10.1016/j.ecmx.2025.101498
+566,563,renumbered,Integration of Renewable Energy Technologies for Sustainable Development in South Africa: A Focus on Grid-Connected PV Systems,https://doi.org/10.3390/en17122823
+567,564,renumbered,Integration of renewable energy resources into the water-energy-food nexus–Modeling a demand side management approach and application to a microgrid farm in Morocco,https://doi.org/10.3389/frevc.2023.1200703
+568,565,renumbered,Integration of photovoltaic systems in Algeria's building electrical network: technical and financial analysis,https://doi.org/10.54021/seesv5n1-087
+569,566,renumbered,Integration of Microgrids and Electric Vehicle Technologies in the National Grid as the Key Enabler to the Sustainable Development for Rwanda,https://doi.org/10.1155/2021/9928551
+570,567,renumbered,INTEGRATION COSTS OF RENEWABLE ENERGY TECHNOLOGIES IN FUTURE ENERGY GENERATION SCENARIOS,https://doi.org/10.7166/29-2-1801
+571,568,renumbered,Integration and Optimization of Renewables and Storages for Rural Electrification,https://doi.org/10.3390/su8100982
+572,569,renumbered,"Integrating sustainable wind power into Nigeria’s energy system: an analysis of excess electricity, CO2 emissions reduction, and fuel demand implications",https://doi.org/10.55670/fpll.fusus.3.2.2
+573,570,renumbered,Integrating Solar Photovoltaic Power Source and Biogas Energy-Based System for Increasing Access to Electricity in Rural Areas of Tanzania,https://doi.org/10.1155/2023/7950699
+574,571,renumbered,"Integrating Solar and Biomass Energy for Sustainable Off-Grid Power Solutions in Adadu Community, Nasarawa State, Nigeria",https://doi.org/10.7759/s44388-024-00001-y
+575,572,renumbered,Integrating Renewable Energy into Nigeria’s Energy Supply Mix,https://doi.org/10.21622/RESD.2022.08.1.011
+576,573,renumbered,Integrating Hydrological Constraints for Hydropower in Energy Models: The case study of the Zambezi River Basin in the Southern African Power Pool,https://doi.org/10.5194/egusphere-egu2020-11722
+577,574,renumbered,"Integrating energy access, efficiency and renewable energy policies in sub-Saharan Africa: a model-based analysis",https://doi.org/10.1088/1748-9326/abcbb9
+578,575,renumbered,Integrated Sustainable Energy for Sub-Saharan Africa: A Case Study of Machinga Boma in Malawi,https://doi.org/10.3390/en14196330
+579,576,renumbered,Integrated geospatial modelling for the achievement of universal energy access in Kenya,https://doi.org/10.1038/s44406-025-00017-1
+580,577,renumbered,Integrated design of photovoltaic power generation plant with pumped hydro storage system and irrigation facility at the Uhuelem-Amoncha African community,https://doi.org/10.1016/j.renene.2022.08.059
+581,578,renumbered,INTEGRATED ASSESSMENT OF NUCLEAR-RENEWABLE HYBRID ENERGY SYSTEMS: A PATHWAY TO SUSTAINABLE AND RESILIENT INDUSTRIAL ELECTRIFICATION IN GHANA,https://doi.org/10.26437/ajar.v11i2.969
+582,579,renumbered,Innovative design of grid connected solar/diesel hybrid system using RETScreen software,https://doi.org/10.1088/1755-1315/1042/1/012018
+583,580,renumbered,Influence of initial capital on optimal sizing of grid-connected photovoltaic system: A case study in Tunisia,https://doi.org/10.1016/j.energy.2025.137445
+584,581,renumbered,Influence of Electrification Pathways in the Electricity Sector of Ethiopia—Policy Implications Linking Spatial Electrification Analysis and Medium to Long-Term Energy Planning,https://doi.org/10.3390/en14041209
+585,582,renumbered,"Increasing the penetration of renewable energy resources in S. Vicente, Cape Verde",https://doi.org/10.1016/j.apenergy.2010.07.005
+586,583,renumbered,Increasing spatial and temporal resolution in energy system optimisation model – The case of Kenya,https://doi.org/10.1016/j.esr.2023.101263
+587,584,renumbered,Incorporating operational constraints into long-term energy planning: The case of the Egyptian power system under high share of renewables,https://doi.org/10.1016/j.energy.2024.131619
+588,585,renumbered,Improving vaccination access through off-grid electrification: An assessment in Ghana,https://doi.org/10.1016/j.esd.2025.101794
+589,586,renumbered,Improving the performance of PV/diesel microgrids via integration of a battery energy storage system: the case of Bilgo village in Burkina Faso,https://doi.org/10.1186/s13705-024-00480-1
+590,587,renumbered,Improving Sustainable Access to Electricity in Rural Tanzania: A System Dynamics Approach to the Matembwe Village,https://doi.org/10.3390/en15051902
+591,588,renumbered,Improving reliability of the power distribution system in Goma (DRC) using solar distributed generation,https://doi.org/10.17159/2413-3051/2021/v32i4a11207
+592,589,renumbered,Improvement of Stand-Alone Solar PV Systems in the Maputo Region by Adapting Necessary Parameters,https://doi.org/10.3390/en14144357
+593,590,renumbered,Implications of the power sector emissions on the deep decarbonisation of Nigeria: evaluating long-term model based scenarios,https://doi.org/10.1007/s10584-025-04074-4
+594,591,renumbered,Implementing of a grid-connected PV energy system in building with medium consumption: A techno- economic case study,https://doi.org/10.1016/j.enbuild.2024.114929
+595,592,renumbered,Implementation of a carbon-neutral PV+BESS system - A case study of KNAUF gypsum Tanzania,https://doi.org/10.65085/2507-7961.1104
+596,593,renumbered,Impacts of energy efficiency policies on the integration of renewable energy,https://doi.org/10.1016/j.enpol.2019.110922
+597,594,renumbered,Impact of Using Renewable Energy on the Cost of Electricity and Environment in Northern Cameroon,https://doi.org/10.30501/jree.2016.70098
+598,595,renumbered,Impact of Capacity Shortage on The Feasibility of PV-Wind Hybrid Systems in Africa,https://doi.org/10.24018/ejenergy.2022.2.3.63
+599,596,renumbered,Impact of a grid-connected PV system application in a bioclimatic house toward the zero energy status in the north of Algeria,https://doi.org/10.1016/j.enbuild.2016.07.005
+600,597,renumbered,Low-carbon development strategy for the West African electricity system: preliminary assessment using System dynamics approach,https://doi.org/10.1186/s13705-017-0113-4
+601,598,renumbered,Low-Carbon Development Strategies for Power Generation Expansion in Sub-Saharan Africa: Insights from an Optimisation-Based Analysis for Kenya,https://doi.org/10.3390/en18051049
+602,599,renumbered,Low Carbon Transition of Residential Electricity Consumption in Nigeria: A System Dynamics Modeling Approach,https://doi.org/10.11648/j.ijepe.20200901.12
+603,600,renumbered,LONGTERM OPTIMIZATION MODEL FOR THE GAMBIA’S ENERGY TRANSITION,https://doi.org/10.24084/repqj21.412
+604,601,renumbered,Long-term spatially explicit electricity demand scenarios for rural electrification: The case of Ethiopia,https://doi.org/10.1016/j.esr.2025.101931
+605,602,renumbered,Long-term optimization of regional power sector development: Potential for cooperation in the Eastern Nile region?,https://doi.org/10.1016/j.energy.2020.117703
+606,603,renumbered,Long-term optimization of hydro & solar power electricity generation in the Taoussa area of Mali using the MESSAGE model,https://doi.org/10.1016/j.egyr.2022.11.183
+607,604,renumbered,Long-term optimal capacity expansion planning for an operating off-grid PV mini-grid in rural Africa under different demand evolution scenarios,https://doi.org/10.1016/j.esd.2023.101305
+608,605,renumbered,Long-term least-cost geospatial electrification planning to bridge the electricity access gap: the case of Ethiopia,https://doi.org/10.1088/2634-4505/ae5556
+609,606,renumbered,Long-Term Forecasting: A MAED Application for Sierra Leone’s Electricity Demand (2023–2050),https://doi.org/10.3390/en17122878
+610,607,renumbered,Long-Term Forecast of Sierra Leone’s Energy Supply and Demand (2019–2040): A LEAP Model Application for Sustainable Power Generation System,https://doi.org/10.3390/su151511838
+611,608,renumbered,Long-term evolution of energy and electricity demand forecasting: The case of Ethiopia,https://doi.org/10.1016/j.esr.2021.100671
+612,609,renumbered,Long-Term Energy System Modelling for a Clean Energy Transition in Egypt’s Energy Sector,https://doi.org/10.3390/en17102397
+613,610,renumbered,Long-term Energy Demand and Carbon-Neutrality Pathways for Egypt,https://doi.org/10.5194/egusphere-egu26-6927
+614,611,renumbered,"Life Cycle Cost Evaluation of Hybrid Power System at Peak Load Scenario, Using War Strategy Optimization",https://doi.org/10.35629/5252-0612108119
+615,612,renumbered,Leaving no aspect of sustainability behind: A framework for designing sustainable energy interventions applied to refugee camps,https://doi.org/10.1016/j.erss.2022.102636
+616,613,renumbered,Least-cost electrification pathways for Senegal by 2030: A nationwide analysis using open-source spatial electrification tool (OnSSET),https://doi.org/10.1016/j.nexus.2025.100621
+617,614,renumbered,Laying foundation for energy policy making in Uganda by indicating the energy flow,http://www.diva-portal.org/smash/get/diva2:822301/FULLTEXT01.pdf
+618,615,renumbered,Land Suitability Analysis for Green Ammonia Unit Implementation in Morocco Using the Geographical Information System–Analytic Hierarchy Process Approach,https://doi.org/10.3390/pr12091991
+619,616,renumbered,Geographical Information System Based Assessment of Small Hydropower Potential in South-Eastern Nigeria: A Case Study of Abia State,https://doi.org/10.4028/p-A0RoUM
+620,617,renumbered,Financial de-risking to unlock Africa's renewable energy potential,https://doi.org/10.1016/j.rser.2018.11.039
+621,618,renumbered,"Feasibility Study of Off-Grid Hybrid Systems: Mini-Hydro, PV and Wind for Rural Electrification in Ethiopia",https://etd.aau.edu.et/items/3164cada-3920-488d-8982-f9e6fcd18224
+622,619,renumbered,Electrifying boda-boda transportation with battery-swapping: a techno-economic and grid-aware rollout for Kampala Metropolis,https://doi.org/10.1016/j.ecmx.2026.101648
+623,620,renumbered,Implications of renewable resource dynamics for energy system planning: The case of geothermal and hydropower in Kenya,https://doi.org/10.1016/j.enpol.2020.111985
+624,621,renumbered,Multi-year techno-economic assessment of proposed zero-emission hybrid community microgrid in Nigeria using HOMER,https://doi.org/10.1016/j.heliyon.2023.e19189
+625,622,renumbered,Numerical Modeling and Technico-Economic Analysis of a Hybrid Energy Production System for Self-Consumption: Case of Rural Area in the Comoros,https://doi.org/10.4236/jpee.2024.125002
+626,623,renumbered,Nigeria’s sustainable energy future: NECAL 2050 simulations of low carbon pathways,https://doi.org/10.1007/s10668-025-06687-2
+627,624,renumbered,Nigeria electricity crisis: Power generation capacity expansion and environmental ramiﬁcations,https://doi.org/10.1016/j.energy.2013.09.011
+628,625,renumbered,New insights into the technical challenges of the Mauritius long term energy strategy,https://doi.org/10.1016/j.energy.2020.116975
+629,626,renumbered,Navigating Renewable Energy Transition Challenges for a Sustainable Energy Future in Ghana,https://doi.org/10.51646/jsesd.v14i1.479
+630,627,renumbered,Navigating the Energy Transition: The Impact of Delayed Hydroelectric Projects on the Democratic Republic of the Congo’s Energy System based on MESSAGE-SPLAT tools,https://doi.org/10.1088/1742-6596/3195/1/012009
+631,628,renumbered,Multipurpose renewable energy resources based hybrid energy system for remote community in northern Ghana,https://doi.org/10.1016/j.seta.2017.02.011
+632,629,renumbered,Multicriteria GIS-based assessment of biomass energy potentials in Nigeria,https://doi.org/10.3389/fbioe.2024.1329878
+633,630,renumbered,Multi-scenario optimization of future energy mix for strategic energy planning in Morocco,https://doi.org/10.1016/j.ref.2026.100828
+634,631,renumbered,Multi-objective optimization and feasibility analysis of integrated biogas–solar energy systems for rural electrification,https://doi.org/10.1016/j.rineng.2025.107086
+635,632,renumbered,Multi-objective cuckoo search algorithm for optimized pathways for 75 % renewable electricity mix by 2050 in Algeria,https://doi.org/10.1016/j.renene.2021.10.088
+636,633,renumbered,Multi-Nodal Energy Systems Modelling Scenarios of South Africa’s Power Sector,https://doi.org/10.1109/SAUPEC57889.2023.10057721
+637,634,renumbered,Multi-criteria assessment of hybrid renewable energy systems for Nigeria’s coastline communities,https://doi.org/10.1186/s13705-016-0092-x
+638,635,renumbered,Multi-Attribute Decision-Making Approach for a Cost-Effective and Sustainable Energy System Considering Weight Assignment Analysis,https://doi.org/10.3390/su13105615
+639,636,renumbered,Modelling the water energy nexus: should variability in water supply impact on decision making for future energy supply options?,https://doi.org/10.5194/piahs-376-3-2018
+640,637,renumbered,Modelling the potential alternative pathways for the transition to clean cooking for the Residential sector in Ethiopia,https://doi.org/10.5281/zenodo.18487526
+641,638,renumbered,Modelling the Impact of Solar Power Expansion on Generation Costs in Kenya,https://doi.org/10.3390/en19020296
+642,639,renumbered,Modelling the Impact of Nigeria Household Energy Policies on Energy Consumption and CO2 Emissions,https://doi.org/10.4186/ej.2018.22.6.1
+643,640,renumbered,Modelling resources to supply Ethiopia with renewable electricity by 2030,https://www.diva-portal.org/smash/record.jsf?dswid=4042&pid=diva2%3A1139315&c=1&searchType=SIMPLE&language=en&query=Modelling+resources+to+supply+Ethiopia+with+renewable+electricity+by+2030&af=%5B%5D&aq=%5B%5B%5D%5D&aq2=%5B%5B%5D%5D&aqe=%5B%5D&noOfRows=50&sortOrder=author_sort_asc&sortOrder2=title_sort_asc&onlyFullText=false&sf=all
+644,641,renumbered,"Modelling Sustainable Energy Transition for Cities: Case Studies of LEAP, ENPEP-BALANCE, and MoCES",https://doi.org/10.1007/978-3-030-68410-5_9
+645,642,renumbered,Modelling Policy Pathways to Maximise Renewable Energy Growth and Investment in the Democratic Republic of the Congo Using OSeMOSYS (Open Source Energy Modelling System),https://doi.org/10.3390/en17020342
+646,643,renumbered,Modelling Pathways to Energy Transition in Nigeria Using OSeMOSYS (Open-Source Energy Modelling System),https://doi.org/10.37745/ijepr.13/vol12n13848
+647,644,renumbered,Modelling of Hybrid Renewable Energy System For Oron Local Government Area Electrification,https://doi.org/10.18535/ijecs/v15i03.5442
+648,645,renumbered,Modelling long-term electricity load demand for rural electrification planning,https://doi.org/10.1109/ptc.2019.8810727
+649,646,renumbered,Modelling energy supply options for electricity generations in Tanzania,https://doi.org/10.17159/2413-3051/2015/v26i3a2128
+650,647,renumbered,Modelling and simulation of the energy system in Morocco in 2035,https://doi.org/10.1109/IREC64614.2025.10926762
+651,648,renumbered,Modelling and Optimization of Hydroelectric Power Plants in Cameroon for the Development of the Green Energy Market in Neighboring Countries Using Homer Software,https://doi.org/10.4236/sgre.2024.1510014
+652,649,renumbered,Modelling and Optimisation of Integrated Renewable Energy Conversion Technologies with Dual Energy Storage for an Island,https://doi.org/10.21926/jept.2601005
+653,650,renumbered,Modelling and Optimal Design of Hybrid Power System Photovoltaic/Solid Oxide Fuel Cell for a Mediterranean City,https://doi.org/10.32604/EE.2021.017270
+654,651,renumbered,Modelling and management of smart microgrid for rural electriﬁcation in sub-saharan Africa: The case of Nigeria,https://doi.org/10.1016/j.tej.2019.106672
+655,652,renumbered,Modelling and analysis of an 80-MW parabolic trough concentrated solar power plant in Sudan,https://doi.org/10.1093/ce/zkac032
+656,653,renumbered,Modelling and analysis of a PV/wind/diesel hybrid standalone microgrid for rural electrification in Nigeria,https://doi.org/10.11591/eei.v8i4.1608
+657,654,renumbered,"Modeling, simulation and techno-economic evaluation of a micro-grid system based on steam gasification of organic municipal solid waste",https://doi.org/10.1016/j.enconman.2023.117813
+658,655,renumbered,"Modeling, Optimization, and Techno-Economic Assessment of a Hybrid System Composed of Photovoltaic-Wind-Fuel Cell and Battery Bank",https://doi.org/10.18280/jesa.560104
+659,656,renumbered,"Modeling, Analysis and Optimization of Grid-Integrated and Islanded Solar PV Systems for the Ethiopian Residential Sector: Considering an Emerging Utility Tariff Plan for 2021 and Beyond",https://doi.org/10.3390/en14113360
+660,657,renumbered,Modeling solar and hydrogen-based electricity generation in the Algerian Sahara with HOMER Pro,https://doi.org/10.18844/wjer.v15i2.9917
+661,658,renumbered,Modeling renewable energy integration for Nigeria’s 2030 electricity target using EnergyPLAN,https://doi.org/10.30521/jes.1598604
+662,659,renumbered,"Modeling predictive suitability to identify the potential of wind and solar energy as a driver of sustainable development in the Red Sea state, Sudan",https://doi.org/10.1007/s11356-022-19062-9
+663,660,renumbered,MODELING OF A HYBRID ENERGY SYSTEM INTEGRATED WITH AN INTERMITTENT POWER GRID IN DEVELOPING COUNTRIES,https://doi.org/10.1115/IMECE2014-37084
+664,661,renumbered,Modeling and Analysis of Long-Term Shifts in Bioenergy Use-With Special Reference to Ethiopia: Improving Sustainable Development,https://www.diva-portal.org/smash/record.jsf?dswid=-9103&pid=diva2%3A652857&c=1&searchType=SIMPLE&language=en&query=Modeling+and+Analysis+of+Long-Term+Shifts+in+Bioenergy+Use-With+Special+Reference+to+Ethiopia%3A+Improving+Sustainable+Development&af=%5B%5D&aq=%5B%5B%5D%5D&aq2=%5B%5B%5D%5D&aqe=%5B%5D&noOfRows=50&sortOrder=author_sort_asc&sortOrder2=title_sort_asc&onlyFullText=false&sf=all
+665,662,renumbered,MODELING AND SIMULATION OF WIND-SOLAR HYBRID ENERGY SYSTEM FOR POWER SUPPLY TO FACULTY OF ENGINEERING TEACHING WORKSHOP IN UNIVERSITY OF MAIDUGURI,https://doi.org/10.15623/ijret.2016.0505042
+666,663,renumbered,"Modeling and simulation of a hybrid power system for Hospital in Sabratha, Libya via HOMER software",https://doi.org/10.1109/MI-STA54861.2022.9837516
+667,664,renumbered,Modeling and Performance Assessment of 6mw Net-Metered Grid Tied Photovoltaic System for Owerri Metropolis,https://doi.org/10.1088/1755-1315/730/1/012014
+668,665,renumbered,"Modeling and performance analysis of a 5MW grid-connected photovoltaic power plant in the hot region of in Salah, Algeria",https://doi.org/10.54021/seesv5n1-170
+669,666,renumbered,"Modeling and optimization of hybrid microgrid energy system: a case study of University of Abuja, Nigeria",https://doi.org/10.11591/ijpeds.v14.i2.pp1201-1209
+670,667,renumbered,Modeling and Optimization of a Community Microgrid Components,https://doi.org/10.1016/j.egypro.2018.11.103
+671,668,renumbered,Modeling and Cost Optimization of an Islanded Virtual Power Plant: Case Study of Tunisia,https://doi.org/10.5152/tepes.2022.22024
+672,669,renumbered,Modeling and assessment of the techno-economic analysis of biogas and its potential for the generation of electricity from water hyacinth biomass,https://doi.org/10.1186/s44147-024-00431-9
+673,670,renumbered,Modeling alternative scenarios for Egypt 2050 energy mix based on LEAP analysis,https://doi.org/10.1016/j.energy.2023.126615
+674,671,renumbered,Modeling a fully electrified passenger Transport System In Ethiopia by 2050,https://doi.org/10.5281/zenodo.18483476
+675,672,renumbered,Mini-Grids for the Sustainable Electriﬁcation of Rural Areas in Sub-Saharan Africa: Assessing the Potential of KeyMaker Models,https://doi.org/10.3390/en13236350
+676,673,renumbered,Microgrid Utilities for Rural Electrification in East Africa: Challenges and Opportunities,https://doi.org/10.1184/r1/6720584
+677,674,renumbered,Marginal abatement cost curves for policy recommendation – A method for energy system analysis,https://doi.org/10.1016/j.enpol.2015.05.021
+678,675,renumbered,Mapping the suitability of North Africa for green hydrogen production: an application of a multi-criteria spatial decision support system combining GIS and AHP for Tunisia,https://doi.org/10.1186/s13705-025-00512-4
+679,676,renumbered,Maghreb’s renewable power future for climate mitigation: insights from the TIMES-MAGe model,https://doi.org/10.1016/j.esr.2025.101918
+680,677,renumbered,MAED-Based Analysis of Rural Household Cooking Energy Demand in Ethiopia,https://doi.org/10.5281/zenodo.18482785
+681,678,renumbered,Macro Economics of Virtual Power Plant for Rural Areas of Botswana,https://doi.org/10.32479/ijeep.9602
+682,679,renumbered,M-LED: Multi-sectoral Latent Electricity Demand Assessment for Energy Access Planning,https://doi.org/10.2139/ssrn.3700858
+683,680,renumbered,Optimizing green hydrogen integration in grid-connected hybrid renewable systems: Techno-economic and sensitivity analysis in hot desert environments,https://doi.org/10.1016/j.rineng.2026.110109
+684,681,renumbered,Optimum utilization of grid-connected renewable energy sources using multi-year module in Tunisia,https://doi.org/10.1016/j.aej.2020.12.029
+685,682,renumbered,Optimum sizing of hybrid renewable energy system with biomass backup of Egypt’s Western Desert,https://doi.org/10.1016/j.asej.2025.103402
+686,683,renumbered,Optimizing the performance of hybrid renewable energy systems to accelerate a sustainable energy transition in Nigeria: A case study of a rural healthcare centre in Kano,https://doi.org/10.1016/j.esr.2022.100906
+687,684,renumbered,Optimizing Sustainability Offshore Hybrid Tidal-Wind Energy Storage Systems for an Off-Grid Coastal City in South Africa,https://doi.org/10.3390/su16219139
+688,685,renumbered,Optimizing stand-alone microgrids with lagrange multiplier technique: A cost-effective and sustainable solution for rural electrification,https://doi.org/10.1016/j.fraope.2024.100199
+689,686,renumbered,Optimizing Spatial Input Data for Techno-Economic Modeling of Least-Cost Electrification Pathways in Zambia,https://doi.org/10.13044/j.sdewes.d13.0549
+690,687,renumbered,Optimizing Renewable Energy to Meet Malawi’s Electricity Demand,https://doi.org/10.5281/zenodo.18499321
+691,688,renumbered,"Optimizing Off-Grid Solar Photovoltaic Systems for Rural Communities: A Case Study of Ketane Village, Lesotho",https://doi.org/10.12732/ijam.v39i1s.1668
+692,689,renumbered,"Optimizing oﬀ-grid energy solutions: a hybrid approach leveraging solar, wind, and biomass for sustainable development",https://doi.org/10.1016/j.gloei.2025.05.008
+693,690,renumbered,"Optimizing Hybrid Renewable Energy Systems for Rural Electrification: A Case Study of Selected Villages in Kwara State, Nigeria",https://doi.org/10.4314/njtd.v21i3.2359
+694,691,renumbered,"Optimizing Energy Savings and Operation of Active Distribution Networks Utilizing Hybrid Energy Resources and Soft Open Points: Case Study in Sohag, Egypt",https://doi.org/10.1109/ACCESS.2020.2966909
+695,692,renumbered,Optimizing electric vehicle charging infrastructure powered by photovoltaics: A geospatial and multi-criteria analysis for sustainable urban mobility,https://doi.org/10.1016/j.rineng.2025.106456
+696,693,renumbered,Optimized Solution for Increasing Electricity Access with Mini-Grid Technology in Nigeria,https://doi.org/10.5539/jsd.v12n1p156
+697,694,renumbered,Optimized Design of a Stand-Alone Hybrid PV/Wind/Diesel Energy System for Sustainable Development in Sudan: Minimizing Costs and Carbon Emissions,https://doi.org/10.1109/ICPEE64457.2024.10949874
+698,695,renumbered,Optimization Study of the Electrical Microgrid for a Hybrid PV–Wind–Diesel–Storage System in an Island Environment,https://doi.org/10.3390/solar5030039
+699,696,renumbered,"Optimization of the sizing of hybrid wind, solar photovoltaic, biodiesel and storage systems using the integer linear programming method.",https://doi.org/10.21474/IJAR01/9290
+700,697,renumbered,Optimization of Micro Hydro Electric Power with Solar PV and Diesel Generator Supply System: A case study,https://doi.org/10.31695/IJASRE.2018.32999
+701,698,renumbered,Optimization of Integrated Energy Systems in a Developing Economy using Technology,https://doi.org/10.3844/ajebasp.2022.1.11
+702,699,renumbered,"Optimization of Hybrid Wind and Solar Power Generator at Izazi, Tanzania",https://doi.org/10.9734/JENRR/2021/v9i330232
+703,700,renumbered,"Optimization of Hybrid Renewable Energy Systems for Sustainable Rural Electrification in Kwara State, Nigeria: A Techno-Economic and Environmental Assessment",https://doi.org/10.9734/jerr/2025/v27i111684
+704,701,renumbered,"Optimization of Hybrid Renewable Energy System Incorporating Solar Tower With Thermal Energy Storage, PV and Battery Storage for Enhanced Energy Flexibility and Reliability",https://doi.org/10.52825/solarpaces.v3i.2290
+705,702,renumbered,Optimization of Hybrid Energy Systems for Rural Electrification,https://doi.org/10.7753/ijsea1005.1003
+706,703,renumbered,Optimization of Hybrid Biogas-Solar Energy Systems for Sustainable Power Generation in Mauritania,https://doi.org/10.1109/PIICON63519.2024.10995045
+707,704,renumbered,Optimization of Electricity Generation Technologies to Reduce Carbon Dioxide Emissions in Egypt,https://doi.org/10.3390/app11188788
+708,705,renumbered,"Optimization of electrical production of a hybrid system (solar, diesel and storage) pilot using HOMER in Biret, Southern Coast of Mauritania",https://doi.org/10.5897/IJPS2017.4632
+709,706,renumbered,Optimization Of Distributed Hybrid Renewable Energy Resources In Power Network: Study Of Madangho---Escravos,http://www.ijeas.org
+710,707,renumbered,Optimization of an Autonomous Hybrid Power System for an Academic Institution,https://doi.org/10.24018/ejers.2020.5.10.2157
+711,708,renumbered,"Optimization of a Hybrid Wind-Pv-Diesel Standalone System: Case Chlef, Algeria",https://doi.org/10.5281/zenodo.1070149
+712,709,renumbered,Optimization of a Hybrid Off-Grid Solar PV—Hydro Power Systems for Rural Electrification in Cameroon,https://doi.org/10.1155/2024/4199455
+713,710,renumbered,RWANDA LEAST COST POWER DEVELOPMENT PLAN (LCPDP) 2019 – 2040,https://www.mininfra.gov.rw/index.php?eID=dumpFile&t=f&f=15687&token=661a807cfbc25e0c855046ab90118f4958fbff53
+714,711,renumbered,Optimization and techno-economic analysis of hybrid renewable systems in Nigeria,https://doi.org/10.12928/TELKOMNIKA.v24i1.27499
+715,712,renumbered,Optimization and Sensitivity Analysis of Standalone PV-Wind-Biomass-Battery Hybrid Systems for Sustainable Agricultural Electrification in Remote Areas,https://doi.org/10.21608/jssae.2025.379482.1283
+716,713,renumbered,Optimization and design to catalyze sustainable energy in Morocco’s Eastern Sahara: A hybrid energy system of PV/Wind/PHS for rural electrification,https://doi.org/10.1016/j.cles.2024.100141
+717,714,renumbered,Optimization and design of hybrid power system using HOMER pro and integrated CRITIC-PROMETHEE II approaches,https://doi.org/10.1016/j.grets.2022.100005
+718,715,renumbered,Optimization and cost-benefit assessment of hybrid power systems for off-grid rural electrification in Ethiopia,https://doi.org/10.1016/j.energy.2019.04.095
+719,716,renumbered,Optimization and Cost Evaluation of an Autonomous Hybrid Renewable Energy System for Electrifying Rural Areas in Nigeria,https://doi.org/10.1002/ese3.70532
+720,717,renumbered,"Optimisation of a Hybrid PV-Diesel System for Rural Application: The Case of Oluundje Village, Namibia",https://www.researchgate.net/publication/313477718_Optimisation_of_a_Hybrid_PV-Diesel_System_for_Rural_Application_The_Case_of_Oluundje_Village_Namibia
+721,718,renumbered,Optimization of energy forecasts in Boma: study of PSO and Leap-Nemo algorithms (2023-2053),https://doi.org/10.59228/rcst.025.v4.i4.205
+722,719,renumbered,Optimal techno-economic potential and site evaluation for solar PV and CSP systems in Ghana. A geospatial AHP multi-criteria approach,https://doi.org/10.1016/j.ref.2022.03.007
+723,720,renumbered,Optimal sizing of grid connected microgrid in Morocco using Homer Pro,https://doi.org/10.1109/wits.2019.8723790
+724,721,renumbered,Optimal Sizing of a Pv-Wind Hybrid System Using Measured and Generated Database,https://doi.org/10.46657/ajresd.2021.3.1.4
+725,722,renumbered,Optimal Sizing and Techno-Economic Feasibility of Hybrid Microgrid,https://doi.org/10.3390/pr13041209
+726,723,renumbered,"Optimal Sizing and Techno-Economic Analysis of Minigrid Hybrid Renewable Energy System for Tourist Destination Islands of Lake Tana, Ethiopia",https://doi.org/10.3390/app11157085
+727,724,renumbered,Optimal sizing and techno-economic analysis of a hybrid solar PV/wind/diesel generator system,https://doi.org/10.1088/1755-1315/1042/1/012014
+728,725,renumbered,Optimal Sizing and Economical Analysis of PV-Wind Hybrid Power System for Water Irrigation using Genetic Algorithm,https://doi.org/10.11591/ijece.v7i4.pp1797-1814
+729,726,renumbered,Optimal site selection for utility-scale solar PV projects using a RETscreen-AHP-TOPSIS framework: application to the southern Cameroon,https://doi.org/10.1186/s40807-025-00166-y
+730,727,renumbered,Optimal Selection of Hybrid Renewable Energy System Using Multi-Criteria Decision-Making Algorithms,https://doi.org/10.32604/cmc.2021.015895
+731,728,renumbered,Optimal selection and design of grid-connected hybrid renewable energy system in three selected communities of Rivers State,https://doi.org/10.1016/j.sciaf.2024.e02305
+732,729,renumbered,Optimal planning and sizing of microgrid cluster for performance enhancement,https://doi.org/10.1038/s41598-024-75906-z
+733,730,renumbered,Optimal Planning and Deployment of Hybrid Renewable Energy to Rural Healthcare Facilities in Nigeria,https://doi.org/10.3390/en16217259
+734,731,renumbered,Optimal Mini-grid for Rural Electrification: A Case Study of Sekoukou-Niger,https://doi.org/10.25077/jnte.v11n3.1053.2022
+735,732,renumbered,Optimal Microgrid Power Supply System for Nigerian Detached Communities: Environmental Impact and Energy Cost Criteria,https://doi.org/10.4314/njt.v40i3.15
+736,733,renumbered,Optimal mapping of hybrid renewable energy systems for locations using multi-criteria decision-making algorithm,https://doi.org/10.1016/j.renene.2018.11.055
+737,734,renumbered,Optimal Hybrid Renewable Energy System: A Comparative Study of Wind/Hydrogen/Fuel-Cell and Wind/Battery Storage,https://doi.org/10.1155/2020/1756503
+738,735,renumbered,"Optimal Hybrid PV-Battery-Diese Generator Energy System for the Oil Producing Communities in Niger-Delta, Nigeria: A Case Study",https://doi.org/10.1080/21563306.2016.11744003
+739,736,renumbered,Optimal energy management system for a community microgrid: A case study from the Gambia,https://doi.org/10.1016/j.jup.2025.102132
+740,737,renumbered,"Optimal Electrification Using Renewable Energies: Microgrid Installation Model with Combined Mixture k-Means Clustering Algorithm, Mixed Integer Linear Programming, and Onsset Method",https://doi.org/10.3390/en17123022
+741,738,renumbered,"Optimal Design of Independent Mini Hydro-photovoltaic-battery-diesel Hybrid Power System for Erin-ijesha Water Fall, Nigeria",https://doi.org/10.9734/JERR/2018/v1i19760
+742,739,renumbered,OPTIMAL DESIGN OF HYBRID ENERGY SYSTEM DRIVES SMALL-SCALE REVERSE OSMOSIS DESALINATION PLANT,https://doi.org/10.18488/journal.13.2019.81.48.61
+743,740,renumbered,Optimal design of a photovoltaic–diesel–battery hybrid renewable energy system for sustainable off-grid electrification of a village in Ethiopia,https://doi.org/10.1186/s42162-026-00625-w
+744,741,renumbered,Optimal Design of a Hybrid PV Solar/Micro-Hydro/Diesel/Battery Energy System for a Remote Rural Village under Tropical Climate Conditions,https://doi.org/10.3390/electronics9091491
+745,742,renumbered,"Optimal design of a hybrid photovoltaic–wind power system with the national grid using HOMER: A case study in Kerkennah, Tunisia",https://doi.org/10.1109/DASA54658.2022.9765310
+746,743,renumbered,Optimal design of a hybrid energy system considering techno‑economic factors for off‑grid electrification in remote areas,https://doi.org/10.1007/s10098-024-02939-3
+747,744,renumbered,Optimal design and sizing of a multi-microgrids system: Case study of Goma in The Democratic Republic of the Congo,https://doi.org/10.1016/j.sciaf.2023.e01913
+748,745,renumbered,"Optimal design and sensitivity analysis of distributed biomass-based hybrid renewable energy systems for rural electriﬁcation: Case study of different photovoltaic/wind/ battery-integrated options in Babadam, northern Cameroon",https://doi.org/10.1049/rpg2.12266
+749,746,renumbered,"Optimal design and analysis of a grid‐connected hybrid renewable energy system using HOMER Pro: A case study of Tumbatu Island, Zanzibar",https://doi.org/10.1002/ese3.1735
+750,747,renumbered,Optimal Decision-Making on Hybrid Off-Grid Energy Systems for Rural and Remote Areas Electrification in the Northern Cameroon,https://doi.org/10.1155/2022/5316520
+751,748,renumbered,Optimal configuration assessments of hybrid renewable power supply for rural healthcare facilities,https://doi.org/10.1016/j.egyr.2016.06.001
+752,749,renumbered,Offshore wind energy – South Africa’s untapped resource,https://doi.org/10.17159/2413-3051/2020/v31i4a7940
+753,750,renumbered,Optimal configuration and techno-economic analysis of hybrid photovoltaic/PEM fuel cell power system,https://doi.org/10.14447/jnmes.v25i2.a05
+754,751,renumbered,"Operation of conventional and unconventional energy sources to drive a reverse osmosis desalination plant in Sinai Peninsula, Egypt",https://doi.org/10.1016/j.renene.2019.05.138
+755,752,renumbered,On the role of interconnected mini-grids in net-zero emissions electricity system: insights from Nigeria,https://doi.org/10.1088/1748-9326/ad259f
+756,753,renumbered,Off grid PV/Diesel/Wind/Batteries energy system options for the electrification of isolated regions of Chad,https://doi.org/10.1016/j.heliyon.2023.e13906
+757,754,renumbered,Pre-feasibility methodology to compare productive uses of energy supplied by stand-alone solar photovoltaic systems: A Tanzanian case study,https://doi.org/10.1016/j.esd.2022.08.018
+758,755,renumbered,PyPSA-Earth. A new global open energy system optimization model demonstrated in Africa,https://doi.org/10.1016/j.apenergy.2023.121096
+759,756,renumbered,"PV-ON: An online/bilingual PV sizing tool for grid-connected system, case studies in Egypt",https://doi.org/10.1002/2050-7038.12910
+760,757,renumbered,Providing electricity access for unelectrified people in remote areas: demonstrated to a case study in Libya,https://doi.org/10.54279/mijeec.v4i2.247735
+761,758,renumbered,"Prospects of Renewable Energy for the New City of El Alamein, Egypt: An Energy System Model using OSeMOSYS to obtain the most cost-efficient electricity production mix",http://kth.diva-portal.org/smash/record.jsf?pid=diva2:1331971
+762,759,renumbered,Providing a foundation for road transport energy demand analysis: A vehicle parc model for South Africa,https://doi.org/10.17159/2413-3051/2018/v29i2a2774
+763,760,renumbered,Prospects of Wind Farm Development in Algeria,https://doi.org/10.3844/ajessp.2008.589.594
+764,761,renumbered,Prospects for bioenergy use in Ghana using Long-range Energy Alternatives Planning model,https://doi.org/10.1016/j.energy.2015.08.104
+765,762,renumbered,"Promoting better economics, renewables and CO2 reduction through trade: A case study for the Eastern Africa Power Pool",https://doi.org/10.1016/j.esd.2020.05.006
+766,763,renumbered,Prioritizing projects in rural electrification planning: Integrating MAUT with OnSSET,https://doi.org/10.1016/j.esr.2025.101807
+767,764,renumbered,PREVOS-DZ: A Short-Mid Term Algerian Electric Load Forecasting Software,https://doi.org/10.1109/cagre.2019.8713319
+768,765,renumbered,Powering West Africa: modelling sustainable long-term electricity planning,https://doi.org/10.1504/ijcis.2019.100430
+769,766,renumbered,Powering future urban transport: a renewable-based electrification model for public transit–A Mediterranean case study,https://doi.org/10.1016/j.energy.2025.139375
+770,767,renumbered,"Power-to-X Economy: Green e-hydrogen, e-fuels, e-chemicals, and e-materials opportunities in Africa",https://doi.org/10.1016/j.egyr.2024.08.011
+771,768,renumbered,Power Grid Corridor Modelling for Efficient Electricity Distribution in Communities of Damaturu Nigeria Using GIS,https://doi.org/10.31695/IJASRE.2019.33154
+772,769,renumbered,Power generation scenarios for Cameroon: Valorisation of biomass for the reduction of electricity transmission and the mitigation of greenhouse gas emissions by 2050,https://doi.org/10.1016/j.psep.2023.10.022
+773,770,renumbered,Power generation expansion pathways: A policy analysis of the Cameroon power system,https://doi.org/10.1016/j.esr.2022.101004
+774,771,renumbered,"Potential, optimization and sensitivity analysis of photovoltaic-diesel-battery hybrid energy system for rural electriﬁcation in Algeria",https://doi.org/10.1016/j.energy.2018.12.049
+775,772,renumbered,Potential of Renewable Energy Resources in Aljofra - Libya,https://doi.org/10.5281/zenodo.18630540
+776,773,renumbered,Potential of meeting electricity needs of off-grid community with mini-grid solar systems,https://doi.org/10.1016/j.sciaf.2020.e00675
+777,774,renumbered,Potential of Hybrid System Powering School in Libya,https://doi.org/10.1016/j.egypro.2014.10.132
+778,775,renumbered,Potential of Accelerated Integration of Solar Electrification in Kenya’s Energy System,https://doi.org/10.22044/rera.2023.13298.1229
+779,776,renumbered,Potential of a Nonperennial Tributary Integrated with Solar Energy for Rural Electrification: A Case Study of Ikukwa Village in Tanzania,https://doi.org/10.1155/2022/1172050
+780,777,renumbered,Potential for small hydropower development in the Tano River Basin of Ghana using SWAT and RETScreen,https://doi.org/10.1016/j.esd.2025.101720
+781,778,renumbered,Potential for peat-to-power usage in Rwanda and associated implications,https://doi.org/10.1016/j.esr.2016.04.001
+782,779,renumbered,Potential Climate Change Risks to Meeting Zimbabwe’s NDC Goals and How to Become Resilient,https://doi.org/10.3390/en14185827
+783,780,renumbered,"Potential and economic viability of standalone hybrid systems for a rural community of Sokoto, North-west Nigeria",https://doi.org/10.1007/s11708-014-0304-z
+784,781,renumbered,Planning with justice: Using spatial modelling to incorporate justice in electricity pricing – The case of Tanzania,https://doi.org/10.1016/j.apenergy.2020.114749
+785,782,renumbered,Planning for large-scale wind and solar power in South Africa: Identifying cost-effective deployment strategies through spatiotemporal modelling,https://doi.org/10.35188/UNU-WIDER/2014/842-1
+786,783,renumbered,"Photovoltaic Solar Technologies: Solution to Affordable, Sustainable, and Reliable Energy Access for All in Rwanda",https://doi.org/10.1155/2019/5984206
+787,784,renumbered,Phasing-out of coal from the energy system in Mauritius,https://doi.org/10.1016/j.esr.2023.101068
+788,785,renumbered,Performance Optimisation of Hybrid Renewable Systems for Remote Off-Grid Electrification,https://doi.org/10.36079/lamintang.ijortas-0801.988
+789,786,renumbered,Performance Investigation of Wind/Photovoltaic/Fuel cell Hybrid Energy System for Stand-alone Power Supply,https://doi.org/10.36347/sjet.2024.v12i01.002
+790,787,renumbered,PERFORMANCE INVESTIGATION OF A 5 MW PHOTOVOLTAIC SYSTEM: ALFASHIR SUDAN,https://doi.org/10.31796/ogummf.1388751
+791,788,renumbered,Performance Evaluation of the Andasol-1 Solar Power Plant in Algerian Climatic Conditions,https://doi.org/10.55549/epstem.1259
+792,789,renumbered,"PERFORMANCE EVALUATION OF A500 KWP SOLAR PHOTOVOLTAIC POWER PLANT CONNECTED TO GRID USING PVSYST SOFTWARE, IN LAMBAYE AREA, SENEGAL",https://doi.org/10.21474/IJAR01/21689
+793,790,renumbered,PERFORMANCE EVALUATION OF A 67.2 KWP SI-POLY PHOTOVOLTAIC SYSTEM CONNECTED TO THE GRID USING PVSYST TOOL,https://doi.org/10.21474/IJAR01/19134
+794,791,renumbered,Performance assessment of a 20 MW photovoltaic power plant in a hot climate using real data and simulation tools,https://doi.org/10.1016/j.egyr.2021.10.082
+795,792,renumbered,PERFORMANCE ASSESSMENT AND OPTIMIZATION OF A MICRO-HYDROPOWER PLANT: CASE OF KIGWENA IN BURUNDI,https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3734915
+796,793,renumbered,Performance analysis of hybrid off-grid renewable energy systems for sustainable rural electrification,https://doi.org/10.1016/j.ecmx.2024.100780
+797,794,renumbered,Performance analysis of a stand-alone hybrid energy system for desalination unit in Egypt,https://doi.org/10.1016/j.enconman.2020.112941
+798,795,renumbered,"Performance Analysis of a Hybrid of Solar Photovoltaic, Genset, and Hydro of a Rural-Based Power Mini-Grid: Case Study of Kisiizi Hydro Power Mini-Grid, Uganda.",https://doi.org/10.3390/pr11010175
+799,796,renumbered,Paving the way: Analysing energy transition pathways and green hydrogen exports in developing countries – The case of Algeria,https://doi.org/10.1016/j.ijhydene.2024.04.153
+800,797,renumbered,Pathways to decarbonise the power sector in Mauritius,https://doi.org/10.1016/j.esr.2025.101930
+801,798,renumbered,Pathways to a fully sustainable electricity supply for Nigeria in the mid-term future,https://doi.org/10.1016/j.enconman.2018.10.036
+802,799,renumbered,Pathways to 100% Electriﬁcation in East Africa by 2030,https://doi.org/10.5547/01956574.41.3.gfal
+803,800,renumbered,Pathway for a fully renewable power sector of Africa by 2050: Emphasising on flexible generation from biomass,https://doi.org/10.1016/j.renene.2024.121198
+804,801,renumbered,Rural electrification planning using Geographic Information System (GIS),https://doi.org/10.1080/23311916.2020.1836730
+805,802,renumbered,Rural electrification in Kenya: a useful case for remote areas in sub-Saharan Africa,https://doi.org/10.1007/s12053-018-9756-z
+806,803,renumbered,Road transport vehicles in South Africa towards 2050: Factors influencing technology choice and implications for fuel supply,https://doi.org/10.17159/2413-3051/2018/v29i3a5596
+807,804,renumbered,"RETScreen-based Techno-economic Study of Wave Energy Potential in Bonny Island, Nigeria",https://doi.org/10.9734/jenrr/2025/v17i7431
+808,805,renumbered,RET Screen Assessment of Utility Scale Wind Power Generation Based on Historical Wind Speed Data-the Case of Mankoadze in the Central Region of Ghana,https://doi.org/10.19026/rjaset.7.838
+809,806,renumbered,Resource assessment and optimization study of efficient type hybrid power system for electrification of Rural District in Ethiopia,https://doi.org/10.11648/j.ijepe.20140306.16
+810,807,renumbered,Resilient Hybrid Energy Architecture with Low CO2 Emission: Study of Agadir and Al Hoceima Cities in Morocco,https://doi.org/10.20508/ijrer.v15i2.14845.g9053
+811,808,renumbered,Replicability and scalability of mini-grid solution to rural electrification programs in sub-Saharan Africa,https://doi.org/10.1016/j.renene.2017.01.017
+812,809,renumbered,Renewable Energy-Based Solutions for Decentralized Electrification: Demand Assessment and Multi-Tier Framework Approach,https://doi.org/10.32604/ee.2025.063398
+813,810,renumbered,Renewable Energy Sources Microgrid Design for Rural Area in South Africa,https://doi.org/10.1109/ISGT.2014.6816378
+814,811,renumbered,Renewable Energy Resources Hybridization as an Efficient and Cost-Effective Alternative for Electrification,https://doi.org/10.4314/njtd.v18i3.2
+815,812,renumbered,"Renewable Energy Resources and Technologies in Nigeria: Present Situation, Future Prospects and Policy Framework",https://doi.org/10.1023/A:1011387516838
+816,813,renumbered,"Renewable Energy Potential Assessment for Improving Electric Power Availability in Urban Area: A Case of Msigani Ward in Ubungo Municipal, Tanzania",https://doi.org/10.52339/tjet.v42i3.956
+817,814,renumbered,Renewable Energy in Nigeria: The Challenges and Opportunities in Mountainous and Riverine Regions,https://dergipark.org.tr/en/download/article-file/148108
+818,815,renumbered,Renewable Energy Future for Sierra Leone: Systems Modeling for Energy Security and Sustainability,https://www.carijournals.org
+819,816,renumbered,Renewable energy and electricity incapacitation in sub-Sahara Africa: Analysis of a 100% renewable electrification in Chad,https://doi.org/10.1016/j.egyr.2023.05.049
+820,817,renumbered,Reliability assessments of an islanded hybrid PV-diesel-battery system for a typical rural community in Nigeria,https://doi.org/10.1016/j.heliyon.2019.e01632
+821,818,renumbered,Reliability Analysis of Electricity Grid Integrated With PV System and BESS at Distribution Level: A Case Study of Ntongwe and Gatumba Feeders at Rwanda's Electricity Network,https://doi.org/10.1002/eng2.70307
+822,819,renumbered,Sustainable Energy Planning Based on the Electrical Grid and Green Energy Transition in Kenya between 2019-2030,https://doi.org/10.1109/ICSCGE53744.2021.9654364
+823,820,renumbered,System-dynamics modelling of the electricity-development nexus in rural electriﬁcation based on a Tanzanian case study,https://doi.org/10.1016/j.esd.2020.04.001
+824,821,renumbered,System Studies to Assess Preparedness of the Zambian Electrical Grid for the Energy Transition Through Integration of Large-Scale Variable Renewable Energy Sources,https://doi.org/10.33140/jeee.02.02.11
+825,822,renumbered,SYSTEM DYNAMICS MODELLING OF THE WATER-ENERGY NEXUS IN SOUTH AFRICA: A CASE OF THE INKOMATI-USUTHU WATER MANAGEMENT AREA,https://doi.org/10.7166/34-3-2946
+826,823,renumbered,System dynamics model for sustainable energy transition in the Republic of Benin,https://doi.org/10.1016/j.esd.2026.102016
+827,824,renumbered,Synergizing hybrid renewable energy systems and sustainable agriculture for rural development in Nigeria,https://doi.org/10.1016/j.prime.2024.100492
+828,825,renumbered,Sustainable water pumping using hybrid renewable energy sources,https://doi.org/10.1051/e3sconf/202668401010
+829,826,renumbered,Sustainable urban transportation planning: Integrating an electriﬁed metro system into Kampala metropolis,https://doi.org/10.1016/j.multra.2025.100220
+830,827,renumbered,Sustainable siting and design optimization of hybrid renewable energy system: A geospatial multi-criteria analysis,https://doi.org/10.1016/j.apenergy.2021.117071
+831,828,renumbered,Sustainable modernization of rural agricultural power systems in North Africa via optimal renewable microgrid design,https://doi.org/10.1016/j.rineng.2026.109238
+832,829,renumbered,"Sustainable Energy Use in Dar es Salaam: Current Trends, Future Scenarios, and Policy Options",http://central.bac-lac.gc.ca/.redirect?app=damspub&id=22a606ac-4799-4934-bcc8-298c9c82cb65
+833,830,renumbered,Sustainable Energy Planning and Modelling for Global South: A Case Study of the Federal Republic of Nigeria.,https://doi.org/10.22624/AIMS/ACCRACROSSBORDER2023V2P8
+834,831,renumbered,Sustainable Energy for Financial Inclusion: Optimising Hybrid Energy Systems in Underserved Regions,https://doi.org/10.1007/s40998-025-00922-2
+835,832,renumbered,Sustainable and Socially Resilient Minigrid Franchise Model for an Urban Informal Settlement in Kenya,https://doi.org/10.5547/2160-5890.11.1.spat
+836,833,renumbered,Sustainable and inclusive energy solutions in refugee camps: Developing a modelling approach for energy demand and alternative renewable power supply,https://doi.org/10.1016/j.jclepro.2021.126745
+837,834,renumbered,Sustainability Evaluation of Hybrid Renewable Electrification Alternatives in Malawi’s Villages Using a Multi-Criteria Approach,https://doi.org/10.5923/j.ep.20201001.02
+838,835,renumbered,Super Grids in Africa - Could they release the economic potential of concentrating solar power?,https://kth.diva-portal.org/smash/get/diva2:651389/FULLTEXT01.pdf
+839,836,renumbered,Supply optimization based on society’s cost of electricity and a calibrated demand model for future renewable energy transition in Niger,https://doi.org/10.1186/s13705-019-0217-0
+840,837,renumbered,"Suitability and Socio-Economic Analysis of Hybrid Renewable Energy Systems Deployment in Rural Areas of Abuja, Nigeria",https://doi.org/10.38124/ijisrt/25may2218
+841,838,renumbered,Study of the Sensitivity of a Hybrid PV/Wind/Diesel/Battery System in the Sahelian Town of Mongo (Chad),https://doi.org/10.18280/jesa.581011
+842,839,renumbered,Study of Hybrid PV-Wind Energy System to Isolated Micro-grid,https://doi.org/10.11591/telkomnika.v16i2.8916
+843,840,renumbered,Study of Applying a Hybrid Standalone Wind-Photovoltaic Generation System,https://doi.org/10.2298/SJEE1503333A
+844,841,renumbered,Study of a Solar PV-Wind-Battery Hybrid Power System for a Remotely Located Region in the Southern Algerian Sahara: Case of Refrigeration,https://doi.org/10.6000/1929-6002.2012.01.01.4
+845,842,renumbered,STUDY INTO THE POTENTIAL AND FEASIBILITY OF A STANDALONE SOLAR-WIND HYBRID ELECTRIC ENERGY SUPPLY SYSTEM For Application in Ethiopia,https://kth.diva-portal.org/smash/get/diva2:282919/FULLTEXT01.pdf
+846,843,renumbered,"Study and Optimization of a Hybrid Power Generation System to Power Kalakala, a Remote Locality in Northern Côte d'Ivoire",https://doi.org/10.14710/ijred.2022.38492
+847,844,renumbered,Strategizing towards sustainable energy planning: Modeling the mix of future generation technologies for 2050 in Benin,https://doi.org/10.1016/j.rset.2024.100079
+848,845,renumbered,Strategic energy systems analysis: Possible pathways for the transition of electricity sector in Tanzania,https://www.diva-portal.org/smash/get/diva2:683492/FULLTEXT01.pdf
+849,846,renumbered,Strategic Planning for Universal Electricity Access,https://escholarship.org/uc/item/2qh8d0ng
+850,847,renumbered,Strategic low-cost energy investment opportunities and challenges towards achieving universal electricity access (SDG7) in forty-eight African nations,https://doi.org/10.1088/2634-4505/ac7900
+851,848,renumbered,SOLAR PV BASED RURAL ELECTRIFICATION IN REMA RURAL VILLAGE,https://www.diva-portal.org/smash/get/diva2:420710/FULLTEXT01.pdf
+852,849,renumbered,Stochastic behaviour of Ghana power grid with massive electro-mobility penetration,https://doi.org/10.1016/j.sciaf.2024.e02497
+853,850,renumbered,Statistical evaluation of using the new generation of wind turbines in South Africa,https://doi.org/10.1016/j.egyr.2020.09.035
+854,851,renumbered,Standalone hybrid power system using homer software optimal case sizing of ferraguig (North West of Algeria),https://doi.org/10.11591/ijape.v8.i3.pp287-298
+855,852,renumbered,Standalone and Minigrid-Connected Solar Energy Systems for Rural Application in Rwanda: An In Situ Study,https://doi.org/10.1155/2021/1211953
+856,853,renumbered,Specification of the Eastern Africa Case Studies,https://doi.org/10.5281/zenodo.18888176
+857,854,renumbered,Specification of the Western Africa Case Studies,https://doi.org/10.5281/zenodo.18888032
+858,855,renumbered,"Spatially-optimized photovoltaic site selection in Algeria: Assessing solar potential using high-resolution data, GIS, and multicriteria analysis",https://doi.org/10.1016/j.enconman.2024.119176
+859,856,renumbered,"Spatially explicit electrification modelling insights: Applications, benefits, limitations and an open tool for geospatial electrification modelling",https://www.diva-portal.org/smash/get/diva2:1098505/FULLTEXT01.pdf
+860,857,renumbered,Spatial Modelling of Solar Energy Potential in Kenya,https://doi.org/10.5278/ijsepm.2015.6.3
+861,858,renumbered,Spatial modelling and policy evaluation of the offshore wind potential for a small oceanic island: the case of Mauritius,https://doi.org/10.1007/s40095-022-00554-w
+862,859,renumbered,"Spatial Modeling of Optimum Zones for Wind Farms Using Remote Sensing and Geographic Information System, Application in the Red Sea, Egypt",https://doi.org/10.4236/jgis.2014.64032
+863,860,renumbered,Spatial modeling for the optimum site selection of solar photovoltaics power plant in the northwest coast of Egypt,https://doi.org/10.1016/j.rsase.2020.100313
+864,861,renumbered,"Spatial Analysis of Site Suitability for Solar Photovoltaic Plants in Kaduna Metropolis, Kaduna State, Nigeria",https://doi.org/10.57233/ijsgs.v10i4.742
+865,862,renumbered,South Africa’s Appliance Energy Efficiency Standards and Labeling Program Impact Assessment,https://coilink.org/20.500.12592/99lz03p
+866,863,renumbered,South Africa After Paris—Fracking Its Way to the NDCs?,https://doi.org/10.3389/fenrg.2019.00020
+867,864,renumbered,Solar Potential Assessment using PVsyst Software in the Northern Zone of Morocco,https://doi.org/10.1016/j.promfg.2020.03.104
+868,865,renumbered,Solar Energy Potential and Feasibility Study of a 10MW Grid-connected Solar Plant in Libya,https://doi.org/10.48084/etasr.3607
+869,866,renumbered,SOLAR ENERGY POTENTIAL AND ASSESSMENT OF CSP PLANT ACCOUNTING FOR SUSTAINABILITY IN SUDAN,https://doi.org/10.33564/IJEAST.2020.v05i07.003
+870,867,renumbered,Solar energy harvesting on building’s rooftops: A case of a Nigeria cosmopolitan city,https://doi.org/10.1016/j.ref.2021.06.001
+871,868,renumbered,Soft-linking bottom-up energy models with top-down input-output models to assess the environmental impact of future energy scenarios,https://doi.org/10.18280/mmc_c.790307
+872,869,renumbered,Socio-Technical Innovation for a Low Carbon Energy Future,https://core.ac.uk/outputs/484279313/?source=1&algorithmId=15&similarToDoc=oai%3Aorca.cardiff.ac.uk%3A92433&similarToDocKey=OAI&recSetID=47adcf80-7ed7-4321-bef2-a818076ca2f8&position=4&recommendation_type=same_repo&otherRecs=227093014%2C641686022%2C650080563%2C484279313%2C148918216
+873,870,renumbered,Smart Micro Grid Energy System Management Based on Optimum Running Cost for Rural Communities in Rwanda,https://doi.org/10.32604/ee.2024.051398
+874,871,renumbered,Sizing of Optimal Case of Standalone Hybrid Power System Using Homer Software,https://doi.org/10.15866/ireaco.v10i1.10450
+875,872,renumbered,Sizing Design a Hybrid PV-Wind System with Battery Storage using IHOGA Simulator,https://doi.org/10.54966/jreen.v1i1.1511
+876,873,renumbered,Sizing and simulation of a photovoltaic installation at the Al-Hoceima desalination plant,https://doi.org/10.1016/j.dwt.2025.101171
+877,874,renumbered,Sizing and Optimization for Hybrid Central in South Algeria Based on Three Different Generators,https://doi.org/10.14710/ijred.6.3.263-272
+878,875,renumbered,Sizing and dynamic modelling and simulation of a standalone PV based DC microgrid with battery storage system for a remote community in Nigeria,https://doi.org/10.30521/jes.544710
+879,876,renumbered,"Site Suitability Analysis of Solar PV Power Generation in South Gondar, Amhara Region",https://doi.org/10.1155/2020/3519257
+880,877,renumbered,"Site location and allocation decision for onshore wind farms, using spatial multi-criteria analysis and density-based clustering. A techno-economic-environmental assessment, Ghana",https://doi.org/10.1016/j.seta.2021.101503
+881,878,renumbered,"Simulation, Optimization, and Techno-Economic Assessment of 100% Off-Grid Hybrid Renewable Energy Systems for Rural Electrification in Eastern Morocco",https://doi.org/10.3390/pr13092801
+882,879,renumbered,SIMULATION OF PV/WIND/ DIESEL HYBRID POWER SYSTEMS FOR RURAL ELECTRIFICATION IN ALGERIA,https://doi.org/10.4229/28THEUPVSEC2013-5CV.3.21
+883,880,renumbered,Simulation of off-grid generation options for remote villages in Cameroon,https://doi.org/10.1016/j.renene.2007.05.045
+884,881,renumbered,"Simulation of a Hybrid Power Generation System (A Case Study of Oke Eda, Akure, Ondo State, Nigeria)",https://doi.org/10.11648/j.ajme.20190502.14
+885,882,renumbered,"Simulation and Optimization of Renewable Energy Hybrid Power System for Semonkong, Lesotho",https://doi.org/10.1007/978-3-319-93438-9_9
+886,883,renumbered,Simulation and Optimization of Microgrid Distributed Generation: a Case Study of University Abdelmalek Essaâdi in Morocco,https://doi.org/10.1016/j.promfg.2020.03.105
+887,884,renumbered,Selection Wind Farm Sites Based on GIS Using a Boolean Method: Evaluation of the Case of Cameroon,https://doi.org/10.4236/jpee.2021.91001
+888,885,renumbered,"Selecting optimal site for solar photovoltaic plant in Ikwerre L.G.A., Rivers State, Nigeria",https://doi.org/10.30574/gjeta.2020.5.2.0102
+889,886,renumbered,Scenarios for universal electricity access with spatial changes in urbanisation: The case of Kenya,https://doi.org/10.1016/j.esr.2025.102015
+890,887,renumbered,Scenario-Based Modeling of Electricity Demand for Cooking in Ethiopia’s Residential Sector Using the OSeMOSYS Model,https://doi.org/10.5281/zenodo.18483308
+891,888,renumbered,Scenario modelling of sustainable electricity pathways in Côte d’Ivoire: an open-source system framework,https://doi.org/10.54337/ijsepm.11265
+892,889,renumbered,Scenario Evaluation of Malawi Energy Policy: LEAP System Modelling Projections from 2008 to 2063,http://www.diva-portal.org/smash/record.jsf?pid=diva2:1272777
+893,890,renumbered,Scaling up the electricity access and addressing best strategies for a sustainable operation of an existing solar PV mini-grid: A case study of Mavumira village in Mozambique,https://doi.org/10.1016/j.esd.2022.11.012
+894,891,renumbered,Scenario analysis of cooking fuel choices and CO2 emission reduction for bioenergy assessment in rural South-East Nigeria,https://doi.org/10.1007/s43937-025-00119-y
+895,892,renumbered,Would climate change pose a challenge to meeting wind targets? A GIS-based approach to unravel impacts and identify suitable sites in Egypt,https://doi.org/10.24057/2071-9388-2025-3669
+896,893,renumbered,Wind Power Mapping and NPV of Embedded Generation Systems in Nigeria,https://doi.org/10.5281/zenodo.1124036
+897,894,renumbered,Wind flow simulation and characteristics prediction using WAsP software for energy planning over the region of Hassi R’mel,https://doi.org/10.1080/15435075.2021.1875470
+898,895,renumbered,When complexity turns into local prosperity: A system dynamics approach to meeting the challenges of the rural electricity-development nexus,https://doi.org/10.1016/j.esd.2020.10.009
+899,896,renumbered,Viability study of grid-connected solar PV system in Ethiopia,https://doi.org/10.1016/j.seta.2015.02.003
+900,897,renumbered,Viability Study of Grid Connected PV/Wind/Biomass Hybrid Energy System for a Small Village in Egypt,https://doi.org/10.1109/MEPCON.2016.7836909
+901,898,renumbered,"Viability of grid-connected solar PV energy system in Jos, Nigeria",https://doi.org/10.1016/j.ijepes.2014.03.015
+902,899,renumbered,Viability of a Photovoltaic-Diesel-Battery Hybrid Power System in Nigeria,https://doi.org/10.5829/idosi.ijee.2015.06.01.03
+903,900,renumbered,Valuation of Pumped Storage in Capacity Expansion Planning—A South African Case Study,https://doi.org/10.3390/en14216999
+904,901,renumbered,Validating the techno-economic and environmental sustainability of solar PV technology in Nigeria using RETScreen Experts to assess its viability,https://doi.org/10.1016/j.seta.2019.100542
+905,902,renumbered,"Using HOMER software to investigate, size and apply renewable energy sources in a convention center in Sabratha, Libya.",https://doi.org/10.1109/ICECCE52056.2021.9514156
+906,903,renumbered,"Using a System Dynamics Modelling Process to Determine the Impact of eCar, eBus and eTruck Market Penetration on Carbon Emissions in South Africa",https://doi.org/10.3390/en13030575
+907,904,renumbered,Use of System Dynamics for Studying a Restructured West African Power Pool,https://doi.org/10.1109/pes.2009.5275368
+908,905,renumbered,UN Sustainable development goals from a Climate Land Energy and Water perspective for Kenya,http://kth.diva-portal.org/smash/record.jsf?pid=diva2:946269
+909,906,renumbered,"Unlocking renewable energy potential: A case study of solar and wind site selection in the Kasserine region, central‐western Tunisia",https://doi.org/10.1002/ese3.1650
+910,907,renumbered,Two energy system analysis models: A comparison of methodologies and results,https://doi.org/10.1016/j.energy.2006.10.014
+911,908,renumbered,Transition towards decarbonised power systems and its socio-economic impacts in West Africa,https://doi.org/10.1016/j.renene.2020.03.085
+912,909,renumbered,Towards sustainable energy system options for improving energy access in Southern Africa,https://doi.org/10.17159/2413-3051/2020/v31i1a6504
+913,910,renumbered,Transcending energy transition complexities in building a carbon-neutral economy: The case of Nigeria,https://doi.org/10.1016/j.cles.2023.100069
+914,911,renumbered,Trade-oﬀs and synergies between universal electricity access and climate change mitigation in Sub-Saharan Africa,https://doi.org/10.1016/j.enpol.2017.12.023
+915,912,renumbered,Towards resilient energy decisions: Integrating scenario-based weighting and Monte Carlo sensitivity in hybrid renewable system selection in Algeria,https://doi.org/10.1016/j.rineng.2025.107020
+916,913,renumbered,"Towards Decarbonized Rural Electrification: Viability of a Renewable Hybrid Microgrid in Ibiaku Ikot Oku, Nigeria",https://doi.org/10.9734/jerr/2026/v28i31816
+917,914,renumbered,"Towards an extensive exploitation of solar PV technology in Libya: Legislative, economic and environmental considerations",https://doi.org/10.37376/ljst.v7i2.2289
+918,915,renumbered,Towards a Systemic Assessment of Gendered Energy Transition in Urban Households,https://doi.org/10.3390/en14217251
+919,916,renumbered,TOWARDS A FOSSIL FREE ENERGY PRODUCTION USING GIS MULTI-CRITERIA DECISION-MAKING SUPPORT TOOL,https://www.researchgate.net/publication/323771774_TOWARDS_A_FOSSIL_FREE_ENERGY_PRODUCTION_USING_GIS_MULTI-CRITERIA_DECISION-MAKING_SUPPORT_TOOL
+920,917,renumbered,Towards 100% Renewable Energy: Incrementing Solar Electrification in Kenya,https://doi.org/10.7176/JETP/14-3-03
+921,918,renumbered,Geospatial evaluation of solar potential for hydrogen production site suitability: GIS-MCDA approach for off-grid and utility or large-scale systems over Niger,https://doi.org/10.1016/j.egyr.2025.01.032
+922,919,renumbered,The Techno-Economic Feasibility Analysis of Integrating Wind Power Pumped Hydro-Storage System to the Existing Hydroelectric Power Plants in Ethiopia (Case of the Koka Hydropower Plant),https://doi.org/10.20372/nadre/5039
+923,920,renumbered,"The role of transport sector integration in achieving high shares of renewable energy in African islands: The case of Santiago, Cabo Verde",https://doi.org/10.1016/j.energy.2025.137868
+924,921,renumbered,"The Role of Pumped Storage in the Integration of Renewable Energies: Planning the Expansion of Electricity Generation on Santiago Island, Cabo Verde",https://doi.org/10.24084/reepqj25-385
+925,922,renumbered,The Role of Open Access Data in Geospatial Electriﬁcation Planning and the Achievement of SDG7. An OnSSET-Based Case Study for Malawi,https://doi.org/10.3390/en12071395
+926,923,renumbered,"The role of hybrid renewable energy systems in covering power shortages in public electricity grid: An economic, environmental and technical optimization analysis",https://doi.org/10.1016/j.est.2024.115224
+927,924,renumbered,The role of agriculture for achieving renewable energy-centered sustainable development objectives in rural Africa,https://doi.org/10.1016/j.envdev.2024.101098
+928,925,renumbered,The potential of solar photovoltaic systems for residential homes in Lagos city of Nigeria,https://doi.org/10.1016/j.jenvman.2019.04.039
+929,926,renumbered,The potential of electric agriculture and mobility for the least-cost rural electrification strategy in Sub-Saharan Africa,https://doi.org/10.1016/j.esd.2024.101581
+930,927,renumbered,The potential and economic viability of wind farms in Zimbabwe,https://doi.org/10.1080/15435075.2019.1671424
+931,928,renumbered,The potential and economic viability of wind farms in Ghana,https://doi.org/10.1080/15567036.2015.1122680
+932,929,renumbered,"The overarching role of electric vehicles, power‑to‑hydrogen, and pumped hydro storage technologies in maximizing renewable energy integration and power generation in Sub-Saharan Africa",https://doi.org/10.1016/j.est.2023.107602
+933,930,renumbered,The millennium development goals and household energy requirements in Nigeria,https://doi.org/10.1186/2193-1801-2-529
+934,931,renumbered,The map behind the roadmap—Introducing a geospatial energy model for utility-scale solar and wind power buildout in Kenya,https://doi.org/10.1016/j.crsus.2024.100222
+935,932,renumbered,The M-LED platform: advancing electricity demand assessment for communities living in energy poverty,https://doi.org/10.1088/1748-9326/ac0cab
+936,933,renumbered,The Integration of Stand Alone Photovoltaic Systems in the Development of the Residential Buildings in Al Burullus Graduates Villages,https://doi.org/10.58491/2735-4202.3104
+937,934,renumbered,The integration of renewable energies into the electricity systems of North Africa,https://dspace.library.uu.nl/handle/1874/308493
+938,935,renumbered,The hybrid renewable energy community approach (HyRECA): Synergising electricity access with bush encroachment mitigation in rural Southern Africa,https://doi.org/10.1016/j.rset.2025.100136
+939,936,renumbered,The Environmental and Economic Benefits of a Hybrid Renewable Energy System Considering Demand Side Management,https://doi.org/10.20508/ijrer.v12i2.12998.g8459
+940,937,renumbered,The economics of hybrid power systems for sustainable desert agriculture in Egypt,https://doi.org/10.1016/j.energy.2004.02.004
+941,938,renumbered,"The Economic Sizing of Hybrid Energy System and Reducing GHG Emissions for Drive a Small RO Plant in NRC Noubarya Farm, Egypt",https://doi.org/10.21608/jisse.2025.347669.1101
+942,939,renumbered,The economic and environmental impact of feeding a school with renewable energy,https://doi.org/10.62341/rrgm2728
+943,940,renumbered,The design and analysis of an advanced hybrid renewable energy microgrid for Cyangugu Remote rural community in Rwanda using Homer Pro,https://doi.org/10.1201/9781003496724-22
+944,941,renumbered,The cost of electrifying all households in 40 Sub-Saharan African countries by 2030,https://doi.org/10.1038/s41467-023-40612-3
+945,942,renumbered,The Contribution of Nuclear and Other Low Carbon Electricity Generation Technologies towards Nigeria’s Carbon Neutrality Journey,https://doi.org/10.4314/dujopas.v8i2a.13
+946,943,renumbered,The Burden of the Broken Grid: Modelling power-sector reliability to support low carbon development in Nigeria,https://doi.org/10.1016/j.esr.2025.101784
+947,944,renumbered,The Application of Systems Thinking System Dynamics (ST/SD) Tool to Analyse Oil and Gas Operations Environmental Sustainability Issues in the Niger Delta Region of Nigeria,https://doi.org/10.22624/AIMS/ACCRACROSSBORDER2023V2P1
+948,945,renumbered,The Application of Homer Optimization Software to Investigate the Prospects of Hybrid Renewable Energy System in Rural Communities of Sokoto in Nigeria,https://doi.org/10.11591/ijece.v7i2.pp596-603
+949,946,renumbered,Techo-Economic Optimization of Hybrid Renewable Energy Resources for Electrical Power Generation: A Case Study Jibia General Hospital,https://doi.org/10.5455/nje.2023.30.01.08
+950,947,renumbered,Technology options and optimal pathways to a net-zero electricity system in Nigeria across different timelines,https://doi.org/10.1088/2516-1083/ae2bd7
+951,948,renumbered,Technology learning for renewable energy: Implications for South Africa’s long-term mitigation scenarios,https://doi.org/10.1016/j.enpol.2009.06.062
+952,949,renumbered,Technoeconomic Feasibility of Renewable Energy Systems for Sporting Stadiums,https://doi.org/10.1155/er/9701161
+953,950,renumbered,Technoeconomic Assessment and Robust Validation of Hydropower Expansion Pathways under Deep Uncertainty: A Case Study of the Expansion of Bumbuna Hydroelectric Power in Sierra Leone,https://doi.org/10.33774/coe-2026-lcrh3
+954,951,renumbered,"Techno-environmental optimal sizing and dynamic behavior of a hybrid system feeding a large-scale SWRO desalination system: The case of Djerba Island, Tunisia",https://doi.org/10.1177/01445987241285463
+955,952,renumbered,Techno-Economics Analysis of an Off-Grid Hybrid Power System for Rural Areas in Nigeria,https://doi.org/10.61448/jerisd32251
+956,953,renumbered,Techno-economical study of hybrid power system for a remote village in Algeria,https://doi.org/10.1016/j.energy.2008.01.016
+957,954,renumbered,"Techno-economic-environmental optimization of grid-connected hybrid microgrid integrating renewable and geothermal resources in Naama, Algeria",https://doi.org/10.1016/j.ecmx.2025.101512
+958,955,renumbered,Techno-Economic Viability Assessment of Standalone Solar PV System for Rural Electric Power Supply,https://doi.org/10.4314/jasem.v26i2.17
+959,956,renumbered,Techno-economic viability and environmental sustainability of a grid-connected solar PV system for small and medium scale businesses in Cape Coast–Ghana using RETScreen expert,https://doi.org/10.1080/23311916.2025.2532010
+960,957,renumbered,Techno-economic study of the impact of blackouts on the viability of connecting an oﬀ-grid PV-diesel hybrid system in Tanzania to the national power grid,https://doi.org/10.1016/j.enconman.2018.05.107
+961,958,renumbered,Techno-Economic Optimization of Mini-Grid Systems in Nigeria: A Case Study of a PV–Battery–Diesel Hybrid System,https://doi.org/10.3390/en16124645
+962,959,renumbered,"Techno-economic optimization of hydrogen-based hybrid renewable energy systems for rural electrification in sub-Saharan Africa: Case study of a photovoltaic/wind/hydrogen system in Dargalla, Cameroon",https://doi.org/10.1016/j.esr.2025.101974
+963,960,renumbered,Techno-Economic Optimization of Hybrid Renewable Energy Systems (HRESs) and Feasibility Study on Replacing Diesel and Photovoltaic Systems with Hydrogen for Electrical and Small Deferrable Loads: Case Study of Cameroon,https://doi.org/10.3390/hydrogen6040090
+964,961,renumbered,Techno-economic optimization of hybrid renewable electriﬁcation systems for Malawi’s rural villages,https://doi.org/10.1080/23311916.2021.1910112
+965,962,renumbered,Techno-Economic Optimization of a Grid-Tied PV/Battery System in Johannesburg’s Subtropical Highland Climate,https://doi.org/10.3390/su17146383
+966,963,renumbered,Techno-economic Modeling of Stand-Alone Solar Photovoltaic Systems: A case Scenario from South Sudan,https://doi.org/10.23919/saiee.2024.10520213
+967,964,renumbered,Techno-Economic Modeling of Hybrid PV/Wind/Biomass Microgrid Renewable Energy Systems Using Load Following Dispatch Method,https://doi.org/10.4028/p-NwE7xK
+968,965,renumbered,Techno-economic modeling and optimal sizing of autonomous hybrid microgrid renewable energy system for rural electrification sustainability using HOMER and grasshopper optimization algorithm,https://doi.org/10.1016/j.renene.2024.120712
+969,966,renumbered,"Techno-economic investigation of an environmentally friendly small-scale solar tracker-based PV/wind/Battery hybrid system for off-grid rural electrification in the mount bamboutos, Cameroon",https://doi.org/10.1016/j.esr.2023.101107
+970,967,renumbered,Techno-Economic Feasibility Study of Renewable Power Systems for a Small-Scale Plasma-Assisted Nitric Acid Plant in Africa,https://doi.org/10.3390/pr4040054
+971,968,renumbered,Techno-economic feasibility study of a hybrid Biomass/PV/Diesel/Battery system for powering the village of Imlil in High Atlas of Morocco,https://doi.org/10.1109/irec.2018.8362541
+972,969,renumbered,"Techno-Economic Feasibility of Small Scale Hydropower in Ethiopia: The Case of the Kulfo River, in Southern Ethiopia",https://doi.org/10.1155/2016/8037892
+973,970,renumbered,Techno-Economic Feasibility of Off-Grid Renewable Energy Electriﬁcation Schemes: A Case Study of an Informal Settlement in Namibia,https://doi.org/10.3390/en15124235
+974,971,renumbered,Techno-economic Feasibility of Hybrid Renewable Energy System for Rural Health Centre (RHC): The Wayward for Quality Health Delivery,https://doi.org/10.1109/ICECEN.2015.7448208
+975,972,renumbered,Techno-economic feasibility of a PV/battery/fuel cell/electrolyzer/biogas hybrid system for energy and hydrogen production in the far north region of cameroon by using HOMER pro,https://doi.org/10.1016/j.esr.2022.100988
+976,973,renumbered,Techno-economic feasibility assessment of a solar-biomass-diesel energy system for a remote rural health facility in Nigeria,https://doi.org/10.1080/15567036.2020.1813848
+977,974,renumbered,Techno-Economic Feasibility Assessment for the promotion of Grid-Connected Rooftop PV Systems in Botswana: A Case Study,https://doi.org/10.48084/etasr.5668
+978,975,renumbered,"Techno-economic feasibility assessment and performance analysis of standalone solar photo voltaic-biomass hybrid system with optimized storage: a case study—Grand Bassa, Liberia",https://doi.org/10.3389/fenrg.2024.1326558
+979,976,renumbered,Techno-economic feasibility and performance analysis of an islanded hybrid renewable energy system with hydrogen storage in Morocco,https://doi.org/10.1016/j.est.2023.107853
+980,977,renumbered,TECHNO-ECONOMIC FEASIBILITY AND OPTIMIZATION OF OFF-GRID HYBRID RENEWABLE ENERGY SYSTEMS FOR RURAL ELECTRIFICATION IN ETHIOPIA,https://doi.org/10.55640/ijrgse-v02i06-03
+981,978,renumbered,Techno-economic feasibility analysis of hybrid renewable energy system for off-grid African communities: Insights from a Zambian case study,https://doi.org/10.61435/ijred.2026.61421
+982,979,renumbered,Techno-Economic Feasibility Analysis of an Off-grid Hybrid Energy System for Rural Electrification in Nigeria,https://www.researchgate.net/publication/332652177_Techno-Economic_Feasibility_Analysis_of_an_Off-grid_Hybrid_Energy_System_for_Rural_Electrification_in_Nigeria
+983,980,renumbered,"Techno-Economic Feasibility Analysis of an Off-Grid Solar-Wind-Battery Hybrid Renewable Energy System for the Kara Adishuho Community, Northern Ethiopia",https://doi.org/10.53941/rset.2026.100003
+984,981,renumbered,Techno-Economic Feasibility Analysis of a Solar Photovoltaic Hybrid System for Rural Electrification in Sierra Leone for Zero Carbon Emission,https://doi.org/10.1155/2022/6349229
+985,982,renumbered,"TECHNO-ECONOMIC FEASIBILITY ANALYSIS OF A LARGE-SCALE PARABOLIC TROUGH THERMAL POWER PLANT IN EFFURUN-WARRI, NIGERIA",https://doi.org/10.55088/ijesg.1234523
+986,983,renumbered,"Techno-economic feasibility analysis of a hybrid wind-PV-diesel energy system for Kiltu village, Oromia, Ethiopia using HOMER pro",https://doi.org/10.1088/2515-7620/add242
+987,984,renumbered,Techno-economic feasibility analysis of a hybrid off grid AC-DC microgrid to support a health clinic,https://doi.org/10.1016/j.asej.2025.103888
+988,985,renumbered,Techno-economic Evaluation of Grid-connected Hybrid Energy System Based on Run-of-River and Solar Energy Plants for Sustainable Electrification of a Rural Community,https://doi.org/10.53982/ajerd.2025.0802.01-j
+989,986,renumbered,Techno-Economic Evaluation of a Hybrid Energy System for an Educational Institution: A Case Study,https://doi.org/10.3390/en15155606
+990,987,renumbered,Techno-Economic Design and Sensitivity Analysis of a DC Microgrid for a Remote Community: A Case Study in Ghana,https://doi.org/10.37256/jeee.4120256509
+991,988,renumbered,Techno-Economic Design and Optimization of Hybrid Energy Systems,https://doi.org/10.3390/en17164176
+992,989,renumbered,Techno-economic comparative study of grid-connected PV/reformer/FC hybrid systems with distinct solar tracking systems,https://doi.org/10.1016/j.ecmx.2023.100360
+993,990,renumbered,Techno-economic Assessment of Wind Energy to Supply the Demand of Electricity for a Residential Community in Ethiopia,https://www.diva-portal.org/smash/get/diva2:442988/FULLTEXT01.pdf
+994,991,renumbered,Techno-Economic Assessment of Solar–Grid–Battery Hybrid Energy Systems for Grid-Connected University Campuses in Kenya,https://doi.org/10.3390/electricity5010004
+995,992,renumbered,Techno-Economic Assessment of Solar Photovoltaic for Agro-Processing in Rural Africa: Evidence from Shea Butter Processing Facility,https://doi.org/10.3390/en19092163
+996,993,renumbered,Techno-Economic Assessment of Renewable Hybrid Systems for Rural Electrification and Distributed Generation in Selected Sites across Nigeria,https://doi.org/10.5171/2015.124767
+997,994,renumbered,Techno-Economic Assessment of Distributed Generation in Nigeria’s Low Voltage Distribution Network,https://doi.org/10.9734/JERR/2023/v25i121055
+998,995,renumbered,"Techno-economic assessment of centralised solar PV deployment in Burkina Faso: Pathways for electricity generation, green hydrogen, and ammonia fertiliser production",https://doi.org/10.1177/27533735251394262
+999,996,renumbered,Techno-economic assessment of a utility-scale wind power plant in Ghana,https://doi.org/10.1016/j.ecmx.2023.100375
+1000,997,renumbered,Techno-economic assessment of a central grid-connected wind farm in Ghana using RETScreen® Expert,https://doi.org/10.1016/j.heliyon.2023.e12902
+1001,998,renumbered,"TECHNO-ECONOMIC ASSESSMENT OF A 25 MW SOLAR PHOTOVOLTAIC SYSTEM FOR ELECTRICITY GENERATION IN EFFURUN-WARRI, NIGERIA",https://doi.org/10.29081/jesr.v28i2.008
+1002,999,renumbered,Techno-economic assessment and modeling of green hydrogen production using renewable energy: a case study of Moroccan regions,https://doi.org/10.1016/j.ecmx.2026.101893
+1003,1000,renumbered,Techno-Economic and Sensitivity Analyses for an Optimal Hybrid Power System Which Is Adaptable and Eﬀective for Rural Electriﬁcation: A Case Study of Nigeria,https://doi.org/10.3390/su11184959
+1004,1001,renumbered,Techno-Economic and Life Cycle Analysis of Energy Generation Using Concentrated Solar Power (CSP) Technology in Sokoto State. Nigeria,https://doi.org/10.4314/jasem.v23i5.1
+1005,1002,renumbered,"Techno-economic and environmental evaluation of demand side management techniques for rural electriﬁcation in Ibadan, Nigeria",https://doi.org/10.1007/s40095-014-0132-2
+1006,1003,renumbered,Techno-economic and environmental estimation assessment of floating solar PV power generation on Akosombo dam reservoir in Ghana,https://doi.org/10.1016/j.egyr.2023.09.073
+1007,1004,renumbered,Techno-economic and environmental analysis of power generation expansion plan of Ghana,https://doi.org/10.1016/j.enpol.2017.01.034
+1008,1005,renumbered,Techno-Economic and Environmental Analysis of Energy Scenarios in Ghana,https://doi.org/10.4236/sgre.2021.126006
+1009,1006,renumbered,Techno-Economic and Environmental Analysis of a Grid-Tied Solar PV System for an Institution of Higher Learning Using PVSyst: Case of the University of Botswana,https://doi.org/10.32628/IJSRST24114204
+1010,1007,renumbered,Techno-economic and environmental analysis of a fully renewable hybrid energy system for sustainable power infrastructure advancement,https://doi.org/10.1038/s41598-025-96401-z
+1011,1008,renumbered,Techno-economic analysis to develop the first wind farm in the Egyptian western desert at Elkharga Oasis,https://doi.org/10.1093/ce/zkac006
+1012,1009,renumbered,"Techno‐Economic Analysis of Solar‐Wind Hybrid Systems for Green Hydrogen Production in South Africa, KwaZulu‐Natal Province",https://doi.org/10.1002/ese3.70257
+1013,1010,renumbered,Techno-economic analysis of solar energy system for electriﬁcation of rural school in Southern Ethiopia,https://doi.org/10.1080/23311916.2021.2021838
+1014,1011,renumbered,Techno-Economic Analysis of Solar Energy Developing Technologies in Libyan Residential Communities,https://doi.org/10.51646/jsesd.v14iFICTS-2024.447
+1015,1012,renumbered,Techno-Economic Analysis of Off-grid Renewable Energy Systems for Rural Electrification in North-eastern Nigeria,https://www.researchgate.net/publication/328661183_Techno-Economic_Analysis_of_Off-grid_Renewable_Energy_Systems_for_Rural_Electrification_in_Northeastern_Nigeria
+1016,1013,renumbered,Techno-economic analysis of off-grid PV-Diesel power generation system for rural electrification: A case study of Chilubi district in Zambia,https://doi.org/10.1016/j.renene.2022.12.112
+1017,1014,renumbered,Techno-economic analysis of off-grid hydrokinetic-based hybrid energy systems for onshore/remote area in South Africa,https://doi.org/10.1016/j.energy.2014.01.100
+1018,1015,renumbered,Techno-Economic Analysis of Off-Grid Hybrid Renewable Energy System for Ethiopian Rural Electrification,https://doi.org/10.5772/geet.20240030
+1019,1016,renumbered,"TECHNO-ECONOMIC ANALYSIS OF OFF-GRID HYBRID PV-DIESEL-BATTERY SYSTEM IN KATSINA STATE, NIGERIA",https://www.academia.edu/93371275/Techno_Economic_Analysis_of_Off_Grid_Hybrid_PV_Diesel_Battery_System_in_Katsina_State_Nigeria
+1020,1017,renumbered,Techno-economic Analysis of Hybrid Renewable Energy Systems Considering Demand Side Management,https://doi.org/10.21608/SVUSRC.2024.250110.1162
+1021,1018,renumbered,Techno-economic Analysis of Hybrid Renewable Energy System for Hydrogen Production in the Demnate Region of Morocco,https://doi.org/10.37394/232016.2024.19.28
+1022,1019,renumbered,Techno-Economic Analysis of Hybrid Renewable Energy System for a Rural Community Health Centre in Uganda,https://doi.org/10.1051/e3sconf/202668403008
+1023,1020,renumbered,Techno-economic Analysis of Hybrid Energy System Connected to an Unreliable Grid: A Case Study of a Rural Community in Nigeria,https://doi.org/10.1109/NIGERCON54645.2022.9803128
+1024,1021,renumbered,Techno-economic analysis of grid-integrated PV/wind systems for electricity reliability enhancement in Ethiopian industrial park,https://doi.org/10.1016/j.scs.2019.101915
+1025,1022,renumbered,Techno-Economic Analysis of Grid-Connected PV Power Plants in Different Zones of Egypt,https://doi.org/10.21608/erjm.2024.285916.1327
+1026,1023,renumbered,Techno-economic analysis of energy storage integration for solar PV in Burkina Faso,https://www.diva-portal.org/smash/get/diva2:1369220/FULLTEXT01.pdf
+1027,1024,renumbered,Techno-economic analysis of energy micro-grids with hydrogen storage and fuel cell in Moroccan farming systems,https://doi.org/10.1016/j.sciaf.2025.e03087
+1028,1025,renumbered,Techno-economic analysis of a utility-scale grid-tied solar photovoltaic system in Benin republic,https://doi.org/10.1016/j.clet.2023.100633
+1029,1026,renumbered,Techno-economic analysis of a PV/WT/biomass off-grid hybrid power system for rural electrification in northern Morocco using HOMER,https://doi.org/10.1016/j.renene.2024.120904
+1030,1027,renumbered,Techno-economic analysis of a PV system with a battery energy storage system for small households: A case study in Rwanda,https://doi.org/10.3389/fenrg.2022.957564
+1031,1028,renumbered,Techno-economic analysis of a hybrid system to power a mine in an oﬀ-grid area in Ghana,https://doi.org/10.1016/j.seta.2017.09.001
+1032,1029,renumbered,Techno-economic analysis of a grid/fuel cell/PV/electrolyzer system for hydrogen and electricity production in the countries of African and Malagasy council for higher education (CAMES),https://doi.org/10.1016/j.esr.2024.101392
+1033,1030,renumbered,Techno-Economic Analysis for the Optimal Design of a National Network of Agro-Energy Biomass Power Plants in Egypt,https://doi.org/10.3390/en14113063
+1034,1031,renumbered,Techno-economic analysis for a 100% renewable hybrid energy systems integration in a research facility in Morocco,https://doi.org/10.1016/j.isci.2025.113132
+1035,1032,renumbered,Techno-economic analysis and viability assessment of concentrating solar power under climatic conditions of Rwanda,https://doi.org/10.1007/s42108-021-00161-1
+1036,1033,renumbered,Techno-Economic Evaluation of Hybrid Energy Isolated Micro-Grids for Rural Areas in Four Zones of Egypt,https://doi.org/10.21608/jaet.2021.39959.1034
+1037,1034,renumbered,"Technical, economical, and environmental optimization analysis of the hybrid energy system on Djerba Island",https://doi.org/10.1109/ICAIGE62696.2024.10776735
+1038,1035,renumbered,"Technical, economic, and environmental evaluation of a grid-connected hybrid PV/biogas generator/battery microgrid system",https://doi.org/10.1016/j.esr.2025.101819
+1039,1036,renumbered,"Technical, economic and environmental assessment and optimization of four hybrid renewable energy models for rural electrification",https://doi.org/10.1016/j.solcom.2024.100087
+1040,1037,renumbered,Technical-economic performance of fuel cell integration in autonomous hybrid systems,https://doi.org/10.11591/eei.v14i3.8683
+1041,1038,renumbered,Technical potential appraisal and optimal site screening comparing AHP and fuzzy AHP methods for large-scale CSP plants: A GIS-MCDM approach in Morocco,https://doi.org/10.1016/j.seta.2024.103877
+1042,1039,renumbered,Technical Performance of Grid-Connected Rooftop Solar PVs,https://doi.org/10.47238/ijeca.v8i2.223
+1043,1040,renumbered,Technical and geographic potential analysis for large-scale wind energy production using a GIS-AHP multi-criteria in Cameroon,https://doi.org/10.1016/j.rineng.2024.102765
+1044,1041,renumbered,"Technical and Economical Investigation of a Centralized and Decentralized Hybrid Renewable Energy System in Cadaado, Somalia",https://doi.org/10.3390/pr10040667
+1045,1042,renumbered,Technical and Economic Feasibility Study of a Hybrid Hydrogen-based Renewable Energy System,https://doi.org/10.51485/ajss.v8i2.195
+1046,1043,renumbered,Technical and economic feasibility assessment of hybrid renewable energy system at Kenyan institutional building: A case study,https://doi.org/10.1016/j.seta.2021.101939
+1047,1044,renumbered,Technical and economic feasibility assessment for a solar PV mini-grid for Matekenya village,https://doi.org/10.1080/23311916.2022.2110707
+1048,1045,renumbered,Technical and Economic Assessment of solar PV/diesel Hybrid Power System for Rural School Electrification in Ethiopia,https://izlik.org/JA76DC97DP
+1049,1046,renumbered,Technical and economic appraisal for harnessing a proposed hybrid energy system nexus for power generation and CO2 mitigation in Cross River State Nigeria,https://doi.org/10.31763/aet.v2i2.1075
+1050,1047,renumbered,Technical and Economic Analysis of Hybrid Solar PV-Wind Mini-grid Power System for Sokoto Energy Research Center (SERC),https://doi.org/10.57233/ijsgs.v11i4.997
+1051,1048,renumbered,Technical Analysis to support the update of South Africa’s First NDC’s mitigation target ranges,https://doi.org/10.25375/uct.16691950
+1052,1049,renumbered,Tackling Complexity: Understanding the Food-Energy-Environment Nexus in Ethiopia’s Lake Tana Sub-basin,https://www.water-alternatives.org/index.php/all-abs/273-a8-1-6/file
+1053,1050,renumbered,"Optimizing Technical and Economic Aspects of Off-Grid Hybrid Renewable Systems: A Case Study of Manoka Island, Cameroon",https://doi.org/10.1109/ACCESS.2023.3332693

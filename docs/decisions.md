@@ -253,6 +253,50 @@ reminder.
 Approved as it was, it became an inventory record invisible on the map, the tool pages and
 the scope filters, and counted in the headline figures the thesis validated.
 
+## D-18 · 2026-12-16 · decided · The database is the reference; the workbook is frozen at v1.0.0
+
+**Decision.** The hosted database is the reference copy of the inventory. `data/Models_Africa_v2.xlsm`
+stays as it was in release 1.0.0 (Zenodo 10.5281/zenodo.23749376) and is no longer edited; each
+data release carries an Excel export produced from the database instead (`/export/all.zip`).
+`data/enermod.db` remains the seed file and receives the same corrections as the database.
+
+**Why.** Studies approved on the site exist only in the database, and the workbook's formulas and
+charts do not survive row deletions made by a script. Owner's choice, 16 December 2026.
+
+**Consequences.** Do not reseed from the workbook (`--workbook`, `--reset`): it would bring back the
+withdrawn studies and erase the studies born on the site. To undo, apply the December corrections
+to the workbook by hand and resume editing it.
+
+## D-19 · 2026-12-16 · decided · Content corrections, three studies withdrawn, inventory renumbered
+
+**Decision.** 36 content corrections validated row by row by the owner (34 study fields, the 46
+countries of study 620, the year of the Namibian electrification rate; plus the power_pool text
+of study 11 in the seed file, the only place that column exists), three studies withdrawn
+(72, a conference abstract; 235 and 558, which also cover countries outside Africa) and the
+inventory renumbered without gaps, 1,053 → 1,050 studies. Correspondence old → new number:
+`data/renumbering_2026-12.csv`, also stored in `settings` (`corrections_2026_12`). The hosted
+database is corrected once at start-up by `services/corrections.py`, which writes nothing if any
+record differs from what the audit saw.
+
+Coding rules fixed on that occasion:
+- `local_ownership` is coded from affiliations only: an African author at a non-African
+  institution does not make a study African-led or mixed (diaspora researchers are therefore
+  under-counted; say so in the limitations);
+- an author with an African and a non-African affiliation counts on both sides: `partial` when
+  that is the study's only African link, `author_origin` lists both countries;
+- `scale` describes the level of each case: site studies in two countries stay `subnational`;
+- only studies of African countries are in scope; a study that also covers other countries is
+  withdrawn;
+- a study of Sub-Saharan Africa that includes Mauritania counts it in the WAPP, not COMELEC.
+
+**Why.** Owner's decisions on the audit table (`corrections_a_valider_2026-12-16.xlsx`, project
+files). Renumbering chosen over gaps by the owner.
+
+**Consequences.** Links to `/observatory/studies/{id}` and citations of study numbers made before
+December 2026 point to other records; the correspondence table resolves them. Usage events keep
+the old numbers. Counts in the tests moved (1,050 studies, 273 full / 777 light, 618 African-led,
+HOMER 511); readiness scores and the African-led share of full studies did not.
+
 ## Proposed (waiting for the owner)
 
 - **P-01** Scopus re-query through an institutional API key, as a second discovery arm.

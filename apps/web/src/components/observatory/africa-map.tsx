@@ -73,22 +73,22 @@ const HALO: CSSProperties = {
 };
 const T_ISO: CSSProperties = {
   ...HALO,
+  stroke: "var(--sea)",
   fontFamily: "var(--font-sans)",
-  fontSize: "calc(10.5px * var(--k))",
-  fontWeight: 600,
-  letterSpacing: "0.06em",
-  fill: "var(--muted-foreground)",
+  fontSize: "calc(13px * var(--k))",
+  fontWeight: 500,
+  fill: "var(--ink-2)",
 };
-const T_CALLOUT: CSSProperties = { ...HALO, fontFamily: "var(--font-sans)", fontSize: "calc(12.5px * var(--k))", fontWeight: 600, fill: "var(--foreground)" };
+const T_CALLOUT: CSSProperties = { ...HALO, fontFamily: "var(--font-sans)", fontSize: "calc(14.5px * var(--k))", fontWeight: 600, fill: "var(--foreground)" };
 const T_CALLOUT_NOTE: CSSProperties = {
   ...HALO,
   fontFamily: "var(--font-sans)",
-  fontSize: "calc(13px * var(--k))",
+  fontSize: "calc(14.5px * var(--k))",
   fill: "var(--muted-foreground)",
 };
 const T_DEGREE: CSSProperties = {
   fontFamily: "var(--font-sans)",
-  fontSize: "calc(10.5px * var(--k))",
+  fontSize: "calc(12.5px * var(--k))",
   fontWeight: 500,
   fill: "var(--muted-foreground)",
   fontVariantNumeric: "tabular-nums",
@@ -133,6 +133,10 @@ export type AfricaMapProps = {
   zeroLabel?: string;
   /** Called on click instead of following `href` (or for countries without `href`). */
   onSelect?: (iso3: string) => void;
+  /** Country kept outlined in ink (the one whose figures are shown next to the map). */
+  selected?: string | null;
+  /** Countries drawn as plain land, without a class colour (outside the chosen power pool). */
+  muted?: ReadonlySet<string>;
   formatValue?: (v: number) => string;
   /** Unit appended to values in the tooltip and the callout ("studies"); ignored with formatValue. */
   unit?: string;
@@ -164,6 +168,8 @@ export function AfricaMap({
   emptyLabel,
   zeroLabel,
   onSelect,
+  selected,
+  muted,
   formatValue,
   unit,
   callout,
@@ -203,7 +209,7 @@ export function AfricaMap({
   const fillOf = (iso3: string) => {
     if (iso3 === "ESH") return `url(#${hatchId})`;
     const d = byIso.get(iso3);
-    if (!d) return "var(--sand-200)";
+    if (!d || muted?.has(iso3)) return "var(--land)";
     const c = classOf(d.value, breaks);
     return c < 0 ? `url(#${hatchId})` : ramp[c];
   };
@@ -307,12 +313,13 @@ export function AfricaMap({
         <g
           key={iso3}
           data-key={iso3}
-          role="link"
+          role="button"
           tabIndex={0}
+          aria-pressed={selected === iso3}
           aria-label={ariaOf(iso3)}
           className="cursor-pointer outline-none"
           onClick={() => onSelect(iso3)}
-          onKeyDown={(e: KeyboardEvent) => { if (e.key === "Enter") onSelect(iso3); }}
+          onKeyDown={(e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(iso3); } }}
           {...h}
         >
           {shape}
@@ -360,8 +367,8 @@ export function AfricaMap({
             </pattern>
           </defs>
           <g clipPath={`url(#${clipId})`}>
-            <rect x={X0} y={Y0} width={X1 - X0} height={Y1 - Y0} fill="var(--background)" />
-            <path d={G.context} fill="var(--sand-200)" stroke="var(--background)" strokeWidth={0.6} aria-hidden />
+            <rect x={X0} y={Y0} width={X1 - X0} height={Y1 - Y0} fill="var(--sea)" />
+            <path d={G.context} fill="var(--land)" stroke="var(--sea)" strokeWidth={0.6} aria-hidden />
             <g>
               {G.countries.map((c) =>
                 wrap(
@@ -383,19 +390,23 @@ export function AfricaMap({
               )}
             </g>
             <g aria-hidden pointerEvents="none">
-              {G.islands.map((i) => (
-                <text
-                  key={i.iso3}
-                  x={i.pos === "e" ? i.x + 7 : i.pos === "w" ? i.x - 7 : i.x}
-                  y={i.pos === "n" ? i.y - 6.5 : i.pos === "s" ? i.y + 6.5 : i.y}
-                  dy={i.pos === "s" ? "0.8em" : i.pos === "n" ? undefined : "0.35em"}
-                  textAnchor={i.pos === "e" ? "start" : i.pos === "w" ? "end" : "middle"}
-                  style={T_ISO}
-                  data-obstacle
-                >
-                  {i.iso3}
-                </text>
-              ))}
+              {G.islands.map((i) => {
+                // names near the east edge are set flush right so they stay inside the frame
+                const edge = i.x > X1 - 70 && (i.pos === "n" || i.pos === "s");
+                return (
+                  <text
+                    key={i.iso3}
+                    x={edge ? i.x + 9 : i.pos === "e" ? i.x + 7 : i.pos === "w" ? i.x - 7 : i.x}
+                    y={i.pos === "n" ? i.y - 6.5 : i.pos === "s" ? i.y + 6.5 : i.y}
+                    dy={i.pos === "s" ? "0.8em" : i.pos === "n" ? undefined : "0.35em"}
+                    textAnchor={edge ? "end" : i.pos === "e" ? "start" : i.pos === "w" ? "end" : "middle"}
+                    style={T_ISO}
+                    data-obstacle
+                  >
+                    {nameOf(i.iso3)}
+                  </text>
+                );
+              })}
             </g>
             {top && coAt && (
               <g ref={calloutRef} aria-hidden pointerEvents="none" visibility={placed ? undefined : "hidden"} data-callout={coAt.join(",")}>
@@ -418,7 +429,17 @@ export function AfricaMap({
                 </text>
               </g>
             )}
-            {/* hover: 2px ink outline; keyboard focus: 2px lapis ring over a paper halo, so it reads on lapis fills */}
+            {selected && (() => {
+              const sc = G.countries.find((c) => c.iso3 === selected);
+              const si = G.islands.find((c) => c.iso3 === selected);
+              return (
+                <g pointerEvents="none" fill="none" stroke="var(--foreground)" strokeWidth={2.5} strokeLinejoin="round">
+                  {sc && <path d={sc.d} vectorEffect="non-scaling-stroke" />}
+                  {si && <circle cx={si.x} cy={si.y} r={ISLAND_R + 1.5} vectorEffect="non-scaling-stroke" />}
+                </g>
+              );
+            })()}
+            {/* hover: 2px ink outline; keyboard focus: 2px ring over a paper halo, so it reads on dark fills */}
             {activeCountry && (
               <g pointerEvents="none" fill="none" strokeLinejoin="round">
                 {active?.focus && <path d={activeCountry.d} stroke="var(--background)" strokeWidth={5} vectorEffect="non-scaling-stroke" />}

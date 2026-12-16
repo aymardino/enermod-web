@@ -64,7 +64,8 @@
       "studies": "Études",
       "tools": "Outils",
       "countries": "Pays",
-      "recommender": "Recommandeur"
+      "recommender": "Recommandeur",
+      "authors": "Auteurs"
     },
     "footer": {
       "explore": "Explorer",
@@ -264,6 +265,32 @@
     "trend": {
       "lastYear": "études publiées en {year}",
       "growth": "fois plus qu’en {year}"
+    },
+    "ctaMethod": "Lire la méthodologie",
+    "figures": {
+      "studies": "études",
+      "countries": "pays",
+      "tools": "outils"
+    },
+    "mapLegend": "Nombre d’études par pays",
+    "mapHint": "Cliquez sur un pays pour ouvrir sa fiche.",
+    "entries": {
+      "map": {
+        "title": "Carte",
+        "text": "Combien d’études modélisent chaque pays, avec une fiche pour chacun."
+      },
+      "authors": {
+        "title": "Auteurs",
+        "text": "Les pays où travaillent les auteurs des études, en Afrique et ailleurs."
+      },
+      "studies": {
+        "title": "Études",
+        "text": "Tout l’inventaire, à filtrer par pays, outil, échelle et année."
+      },
+      "tools": {
+        "title": "Outils",
+        "text": "Les outils de modélisation recensés et la fréquence d’usage de chacun."
+      }
     }
   },
   "observatory": {
@@ -652,7 +679,74 @@
       "showTable": "Tableau",
       "showChart": "Graphique",
       "year": "Année",
-      "total": "Total"
+      "total": "Total",
+      "backMap": "Carte de l’Afrique",
+      "other": "Autre pays",
+      "csv": "Ses études (CSV)",
+      "tabs": {
+        "overview": "Vue d’ensemble",
+        "studies": "Études",
+        "tools": "Outils",
+        "who": "Qui modélise",
+        "context": "Contexte"
+      },
+      "keyFigures": "Chiffres clés",
+      "fig": {
+        "studies": "Études",
+        "tools": "Outils distincts",
+        "readiness": "Score de préparation",
+        "elec": "Taux d’électrification"
+      },
+      "outOf10": "sur 10",
+      "mapAria": "Carte : {name}, ses divisions administratives de premier niveau et les pays voisins",
+      "mapCaption": "{name} et ses divisions administratives de premier niveau. Sous le nom de chaque pays voisin, le nombre d’études qui le modélisent. Fond de carte : Natural Earth ; les tracés de frontières sont indicatifs.",
+      "mapMissing": "La carte de ce pays n’a pas pu être chargée.",
+      "capital": "Capitale",
+      "leadership": "Qui pilote ses études",
+      "roundNote": "Parts arrondies : leur somme peut différer de 100 %.",
+      "scaleFilter": "Échelle",
+      "allScales": "Toutes les échelles",
+      "col": {
+        "study": "Étude",
+        "year": "Année",
+        "tools": "Outils",
+        "scale": "Échelle",
+        "lead": "Pilotage",
+        "studies": "Études",
+        "share": "Part",
+        "indicator": "Indicateur",
+        "value": "Valeur",
+        "source": "Source"
+      },
+      "more": "Afficher {n, plural, one {l’étude suivante} other {les # études suivantes}}",
+      "shown": "{shown, number} sur {total, number} affichées",
+      "listCut": "Cette liste contient les {shown, number} études les plus récentes sur {total, number}.",
+      "withFilters": "Les voir toutes avec les filtres",
+      "toolsShown": "Outils employés dans au moins deux études du pays.",
+      "toolsAll": "Nombre d’études du pays qui emploient chaque outil.",
+      "toolsOnce": "{n, plural, one {# autre outil est employé dans une seule étude.} other {# autres outils sont employés chacun dans une seule étude.}}",
+      "toolsOnceShow": "Les afficher",
+      "toolsOnceHide": "Les masquer",
+      "toolsCut": "{n, plural, one {# outil moins utilisé n’est} other {# outils moins utilisés ne sont}} pas listé{n, plural, one {} other {s}} ici.",
+      "assessed": "Sur {n, number} études dont les affiliations sont connues.",
+      "authorCountries": "Pays des institutions des auteurs",
+      "authorCountriesDesc": "Les dix plus fréquents, ex æquo compris. Une étude compte une fois pour chaque pays.",
+      "authorMap": "Où travaillent les auteurs de ses études",
+      "ctx": {
+        "region": "Région",
+        "pool": "Pool énergétique",
+        "riseScore": "Score de gouvernance RISE",
+        "emberScore": "Score de transparence des données",
+        "elec": "Accès à l’électricité, part de la population",
+        "ndcFull": "Contribution déterminée au niveau national (CDN)",
+        "ltsFull": "Stratégie à long terme (SLT)",
+        "gap": "Score d’écart, de 0 à 100",
+        "readiness": "Score de préparation, de 0 à 10",
+        "computed": "Calculé par l’observatoire",
+        "inventory": "EnerMod Africa",
+        "na": "Non disponible"
+      },
+      "features2": "Spécificités africaines couvertes par ses études"
     },
     "recommender": {
       "title": "Choisir un outil de modélisation",
@@ -687,6 +781,73 @@
       "allToolsTitle": "Pas encore décidé ?",
       "allToolsLede": "Parcourez l'inventaire complet avec ses licences, courbes d'apprentissage et expériences.",
       "browseTools": "Parcourir tous les outils"
+    },
+    "atlas": {
+      "title": "Où l’Afrique est modélisée",
+      "summary": "{studies, number} études, {countries, number} pays, {tools, number} outils",
+      "indicator": "Indicateur",
+      "ind": {
+        "studies": "Nombre d’études",
+        "readiness": "Score de préparation",
+        "electrification": "Taux d’électrification"
+      },
+      "legend": {
+        "studies": "Études par pays",
+        "readiness": "Score de préparation, de 0 à 10",
+        "electrification": "Population ayant accès à l’électricité, en %"
+      },
+      "note": {
+        "studies": "Une étude compte une fois pour chaque pays qu’elle modélise.",
+        "readiness": "Gouvernance, données, électrification et engagements climat.",
+        "electrification": "World Development Indicators, dernière année disponible pour chaque pays."
+      },
+      "pool": "Pool énergétique",
+      "allPools": "Tous les pools",
+      "search": "Chercher un pays",
+      "ranking": "Classement",
+      "rankNote": "Rang dans la sélection. Les ex æquo partagent le même rang.",
+      "noMatch": "Aucun pays ne correspond.",
+      "pick": "Cliquez sur un pays, sur la carte ou dans la liste, pour voir ses chiffres.",
+      "open": "Ouvrir la fiche pays",
+      "rankOf": "{rank, selectordinal, one {#er} other {#e}} rang sur {n, number}",
+      "notRanked": "Non classé",
+      "outOf10": "{value} sur 10",
+      "wdi": "WDI {year}",
+      "fig": {
+        "studies": "Études",
+        "tools": "Outils distincts",
+        "readiness": "Préparation",
+        "electrification": "Électrification"
+      },
+      "byYear": "Études par année de publication",
+      "byYearDesc": "Études du système énergétique complet à la base de chaque barre, études ciblées au-dessus.",
+      "topTools": "Outils les plus utilisés",
+      "topToolsDesc": "Nombre d’études qui emploient chaque outil.",
+      "allTools": "Tous les outils",
+      "csv": "Tableau des pays (CSV)",
+      "mapAria": "Carte de l’Afrique : {indicator}"
+    },
+    "authors": {
+      "title": "Où travaillent les auteurs",
+      "lede": "Pays des institutions auxquelles les auteurs sont affiliés. Une étude compte une fois pour chaque pays.",
+      "show": "Afficher",
+      "groups": {
+        "all": "Tous les pays",
+        "africa": "En Afrique",
+        "outside": "Hors d’Afrique"
+      },
+      "legendAfrica": "Études, institutions en Afrique",
+      "legendOutside": "Études, institutions hors d’Afrique",
+      "none": "Aucun auteur dans l’inventaire",
+      "selected": "{n, plural, one {# étude compte} other {# études comptent}} au moins un auteur affilié à une institution de ce pays.",
+      "rank": "{rank, selectordinal, one {#er} other {#e}} rang sur {n, number} pays{group, select, africa { d’Afrique} outside { hors d’Afrique} other {}}.",
+      "pick": "Cliquez sur un pays, sur la carte ou dans la liste, pour voir son décompte.",
+      "noAuthor": "Aucune étude de l’inventaire n’a d’auteur affilié dans ce pays.",
+      "leads": "Qui pilote les études",
+      "leadsDesc": "D’après les affiliations des auteurs : pilotée par l’Afrique quand le premier auteur, ou tous les auteurs, sont dans des institutions africaines.",
+      "roundNote": "Parts arrondies : leur somme peut différer de 100 %.",
+      "assessed": "{n, number} études dont les affiliations sont connues.",
+      "mapAria": "Carte du monde des pays où travaillent les auteurs"
     }
   },
   "recommender": {
@@ -1465,7 +1626,12 @@
       "westernSahara": "Sahara occidental",
       "most": "{value}, le maximum",
       "world": "Carte du monde des pays des auteurs",
-      "worldNone": "Aucun auteur"
+      "worldNone": "Aucun auteur",
+      "outsideSelection": "Hors de la sélection",
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière",
+      "zoomReset": "Monde entier",
+      "smallStates": "Petits États insulaires, en points"
     },
     "chart": {
       "yearToDate": "{year}, année en cours",
@@ -1475,7 +1641,10 @@
       "nStudies": "{n, plural, one {# étude} other {# études}}",
       "otherRegions": "Autres régions",
       "scatter": "Préparation et score de lacune, un panneau par région",
-      "axes": "{x} en abscisse, {y} en ordonnée"
+      "axes": "{x} en abscisse, {y} en ordonnée",
+      "axisYear": "Année de publication",
+      "axisStudies": "Nombre d’études",
+      "axisShare": "Part des études évaluées"
     }
   },
   "notFound": {

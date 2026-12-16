@@ -12,9 +12,9 @@ const NAMES: Record<Locale, { short: string; long: string }> = {
 };
 
 /** Language switch: text links "EN / FR" (utility strip, mobile sheet) or, with `long`,
- *  "English / Français" (footer). Keeps the current path; the current language carries
- *  aria-current and a 2px rubric underline. Each link has lang and hrefLang. */
-export function LanguageSwitch({ long = false, className }: { long?: boolean; className?: string }) {
+ *  "English / Français" (footer). English first, as in the routing. Keeps the current path; the
+ *  current language is set in bold and carries aria-current. Each link has lang and hrefLang. */
+export function LanguageSwitch({ long = false, tone = "light", className }: { long?: boolean; tone?: "light" | "dark"; className?: string }) {
   const locale = useLocale();
   const pathname = usePathname();
   const t = useTranslations("nav");
@@ -24,7 +24,7 @@ export function LanguageSwitch({ long = false, className }: { long?: boolean; cl
         const current = l === locale;
         return (
           <Fragment key={l}>
-            {i > 0 && <span aria-hidden="true" className="text-input">/</span>}
+            {i > 0 && <span aria-hidden="true" className={tone === "dark" ? "text-white/45" : "text-input"}>/</span>}
             <Link
               href={pathname}
               locale={l}
@@ -33,8 +33,10 @@ export function LanguageSwitch({ long = false, className }: { long?: boolean; cl
               aria-current={current ? "true" : undefined}
               aria-label={long ? undefined : NAMES[l].long}
               className={cn(
-                "inline-flex min-h-7 min-w-7 items-center justify-center px-1 no-underline hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                current ? "font-semibold text-foreground underline decoration-rubric decoration-2 underline-offset-[5px]" : "text-muted-foreground",
+                "inline-flex min-h-7 min-w-7 items-center justify-center px-1 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                tone === "dark"
+                  ? current ? "font-semibold text-white" : "text-white/70 hover:text-white"
+                  : current ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground",
               )}
             >
               {long ? NAMES[l].long : NAMES[l].short}

@@ -63,12 +63,19 @@ def origin_shares(studies: list[dict]) -> dict:
             "mixed_pct": pct("Mixed"), "non_african_pct": pct("Non-African")}
 
 
-def top_tools(studies: list[dict], n: int = 12) -> list[dict]:
+def top_tools(studies: list[dict], n: int = 12, ties: bool = False) -> list[dict]:
+    """The n most used tools, most used first, names breaking ties. With `ties`, the tools that
+    equal the n-th are kept too, so a published ranking never cuts through a tie."""
     c: Counter = Counter()
     for d in studies:
         for t in d["tools"]:
             c[t] += 1
-    return [{"tool": t, "studies": k} for t, k in c.most_common(n)]
+    ranked = sorted(c.items(), key=lambda x: (-x[1], x[0].lower()))
+    cut = n
+    if ties and len(ranked) > n:
+        while cut < len(ranked) and ranked[cut][1] == ranked[n - 1][1]:
+            cut += 1
+    return [{"tool": t, "studies": k} for t, k in ranked[:cut]]
 
 
 def overview(corpus: Corpus) -> dict:
@@ -92,7 +99,7 @@ def overview(corpus: Corpus) -> dict:
         "grey": coverage(studies, "grey_literature")["positive"],
         "by_year": by_year(studies),
         "origin_map": origin_map(studies, corpus),
-        "top_tools": top_tools(studies, 10),
+        "top_tools": top_tools(studies, 10, ties=True),
         "latest": [{"study_id": d["study_id"], "title": d["full_title"] or d["model_name"], "year": d["year"],
                     "tools": d["tools"][:3], "source": d["source"]} for d in latest],
         "pools": [{"code": p["pool_code"], "name": p["pool_name"],
@@ -192,14 +199,16 @@ def country_detail(corpus: Corpus, iso: str) -> dict | None:
     return {
         **country_summary(c),
         "by_year": by_year(cs),
-        "tools": [{"tool": t, "studies": n} for t, n in tool_counts.most_common(15)],
+        # every tool, most used first; names break ties so a cut never falls inside a tie at random
+        "tools": [{"tool": t, "studies": n} for t, n in sorted(tool_counts.items(), key=lambda x: (-x[1], x[0].lower()))],
         "scales": dict(Counter(s(d.get("scale")) or "unspecified" for d in cs)),
         "categories": dict(Counter(tok for d in cs for tok in tokens(d.get("study_category")))),
         "origin": origin_shares(cs),
+        "origin_map": origin_map(cs, corpus),
         "features": [{"key": f, **coverage(cs, f)} for f in FEATURE_FIELDS],
         "national_studies": sum(1 for d in cs if s(d.get("scale")) in ("national", "subnational")),
         "pool": pool,
-        "studies": [study_card(d) for d in sorted(cs, key=lambda d: (-(d["year"] or 0), d["study_id"]))[:200]],
+        "studies": [study_card(d) for d in sorted(cs, key=lambda d: (-(d["year"] or 0), d["study_id"]))],
     }
 
 

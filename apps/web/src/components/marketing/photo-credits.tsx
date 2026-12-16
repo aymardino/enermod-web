@@ -7,7 +7,7 @@ export function PhotoCredits({ title, locale }: { title: string; locale: string 
   return (
     <section id="photo-credits" className="mt-12 border-t border-border pt-8">
       <h2 className="text-[24px] font-bold">{title}</h2>
-      <ul className="mt-5 space-y-3 text-[15px] leading-[1.55]">
+      <ul className="mt-5 space-y-3 text-[16px] leading-[1.55]">
         {rows.map(([id, p]) => (
           <li key={id}>
             <span className="font-medium">{locale === "fr" ? p.fr : p.en}</span>

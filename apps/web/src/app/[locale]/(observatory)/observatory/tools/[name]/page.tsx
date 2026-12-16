@@ -33,7 +33,7 @@ function sources(text: string): { label: string; url: string }[] {
 }
 
 function Fact({ k, v }: { k: string; v: React.ReactNode }) {
-  return <div className="rounded-lg border border-border bg-card px-3 py-2"><p className="text-[11px] uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-0.5 text-sm font-medium">{v}</p></div>;
+  return <div className="rounded-lg border border-border bg-card px-3 py-2"><p className="text-[13px] uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-0.5 text-sm font-medium">{v}</p></div>;
 }
 
 export default function ToolPage() {
@@ -59,9 +59,9 @@ export default function ToolPage() {
         lede={<>{d.full_name}{d.origin_institution ? ` · ${d.origin_institution}` : ""}</>}
       >
         <div className="mt-5 flex flex-wrap gap-2">
-          <span className="rounded-full bg-white/15 px-3 py-1 text-[13px] font-medium text-white">{label("license", d.license)}</span>
-          <span className="rounded-full bg-white/15 px-3 py-1 text-[13px] font-medium text-white">{label("type", d.type)}</span>
-          {d.free_for_developing === "yes" && d.license !== "open_source" && <span className="rounded-full bg-white/15 px-3 py-1 text-[13px] font-medium text-white">{t("freeLic")}</span>}
+          <span className="border border-rule px-2 py-0.5 text-[14.5px] font-medium text-ink-2">{label("license", d.license)}</span>
+          <span className="border border-rule px-2 py-0.5 text-[14.5px] font-medium text-ink-2">{label("type", d.type)}</span>
+          {d.free_for_developing === "yes" && d.license !== "open_source" && <span className="border border-rule px-2 py-0.5 text-[14.5px] font-medium text-ink-2">{t("freeLic")}</span>}
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
           {d.website_url && <Button size="sm" className="bg-white text-brand-800 hover:bg-brand-50" asChild><a href={d.website_url} target="_blank" rel="noreferrer"><ExternalLink />{t("website")}</a></Button>}
@@ -94,11 +94,11 @@ export default function ToolPage() {
           </section>
           <Section title={t("usageTitle")} lede={t("usageLede")} className="mt-0">
             <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-              <div className="rounded-2xl border border-border bg-card p-4 shadow-card">
+              <div className="border-t-2 border-foreground pt-4">
                 <p className="text-sm font-semibold">{t("byYear")}</p>
                 <YearBars rows={d.by_year} stacked height={200} labels={{ studies: c("studies"), full: c("full"), light: c("light") }} />
               </div>
-              <div className="rounded-2xl border border-border bg-card p-3 shadow-card">
+              <div className="border-t-2 border-foreground pt-3">
                 <p className="px-1 text-sm font-semibold">{t("whereUsed")}</p>
                 <AfricaMap data={d.countries.map((x) => ({ iso3: x.iso3, value: x.studies, label: x.name, href: `/observatory/countries/${x.iso2}` }))} legend={{ low: "0", high: String(d.countries[0]?.studies ?? 1) }} />
               </div>
@@ -114,7 +114,7 @@ export default function ToolPage() {
           </Section>
         </div>
         <aside className="space-y-4">
-          <div className="rounded-xl border border-border bg-card p-4 shadow-card">
+          <div className="border-t-2 border-foreground pt-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("trackerTitle")}</p>
             {m ? (
               <>
@@ -125,11 +125,11 @@ export default function ToolPage() {
                   <div className="rounded-md bg-muted px-2 py-1.5">{m.contributors ?? "–"} <span className="text-xs text-muted-foreground">{t("contributors")}</span></div>
                 </div>
                 <p className="mt-2 text-xs text-muted-foreground">{t("lastCommit")}: {formatDate(m.last_commit_at, locale)} · {m.repo_license || "–"} · {m.language || "–"}{m.archived ? ` · ${t("archived")}` : ""}</p>
-                <p className="mt-1 text-[11px] text-muted-foreground">{t("fetched")}: {formatDate(m.fetched_at, locale)}</p>
+                <p className="mt-1 text-[13px] text-muted-foreground">{t("fetched")}: {formatDate(m.fetched_at, locale)}</p>
               </>
             ) : <p className="mt-2 text-sm text-muted-foreground">{d.repo_url ? t("noMetricsYet") : t("noRepo")}</p>}
           </div>
-          <div className="rounded-xl border border-border bg-card p-4 shadow-card">
+          <div className="border-t-2 border-foreground pt-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("sources")}</p>
             {src.length ? <ul className="mt-2 space-y-1 text-sm">{src.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="text-primary hover:underline">{s.label}</a></li>)}</ul> : <p className="mt-2 text-sm text-muted-foreground">{t("sourcesInventory", { n: d.n_studies })}</p>}
             {d.info_date && <p className="mt-2 text-xs text-muted-foreground">{t("checked")}: {d.info_date}</p>}

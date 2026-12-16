@@ -63,7 +63,7 @@ const DialogTitle = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Tit
 );
 DialogTitle.displayName = "DialogTitle";
 const DialogDescription = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Description>, React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>>(
-  ({ className, ...props }, ref) => <DialogPrimitive.Description ref={ref} className={cn("text-[13.5px] leading-[1.5] text-muted-foreground", className)} {...props} />,
+  ({ className, ...props }, ref) => <DialogPrimitive.Description ref={ref} className={cn("text-[15px] leading-[1.5] text-muted-foreground", className)} {...props} />,
 );
 DialogDescription.displayName = "DialogDescription";
 
@@ -97,7 +97,7 @@ SheetContent.displayName = "SheetContent";
 function SheetHeader({ title, className }: { title: React.ReactNode; className?: string }) {
   return (
     <div className={cn("flex items-center justify-between gap-4 border-b-2 border-rule pb-2.5", className)}>
-      <DialogPrimitive.Title className="font-sans text-[13px] font-semibold tracking-normal">{title}</DialogPrimitive.Title>
+      <DialogPrimitive.Title className="font-sans text-[14.5px] font-semibold tracking-normal">{title}</DialogPrimitive.Title>
       <CloseX className="-mr-1.5" />
     </div>
   );

@@ -45,12 +45,12 @@ export function EnermodWordmark({ className, size, compact = false, inverse = fa
             className={cn(
               "mt-[5px] whitespace-nowrap font-sans font-semibold uppercase max-[480px]:hidden",
               inverse ? "text-white/75" : "text-muted-foreground",
-              mode === "responsive" && !fr && "text-[9px] tracking-[0.12em] md:text-[10.5px] md:tracking-[0.14em]",
-              mode === "responsive" && fr && "text-[8.5px] tracking-[0.06em] md:text-[10px] md:tracking-[0.1em]",
-              mode === "large" && !fr && "text-[10.5px] tracking-[0.14em]",
-              mode === "large" && fr && "text-[10px] tracking-[0.1em]",
-              mode === "small" && !fr && "text-[9px] tracking-[0.12em]",
-              mode === "small" && fr && "text-[8.5px] tracking-[0.06em]",
+              mode === "responsive" && !fr && "text-[11px] tracking-[0.12em] md:text-[12.5px] md:tracking-[0.14em]",
+              mode === "responsive" && fr && "text-[10.5px] tracking-[0.06em] md:text-[12px] md:tracking-[0.1em]",
+              mode === "large" && !fr && "text-[12.5px] tracking-[0.14em]",
+              mode === "large" && fr && "text-[12px] tracking-[0.1em]",
+              mode === "small" && !fr && "text-[11px] tracking-[0.12em]",
+              mode === "small" && fr && "text-[10.5px] tracking-[0.06em]",
             )}
           >
             {t("subline")}

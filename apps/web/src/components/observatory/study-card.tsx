@@ -158,7 +158,7 @@ export function StudyCard({ s, compact = false, className }: { s: StudyCardT; co
             <h3 className="font-display text-[18.5px] font-semibold leading-[1.28] tracking-[-0.003em]">
               <Link href={href} className="no-underline decoration-link decoration-1 underline-offset-4 hover:underline">{s.title}</Link>
             </h3>
-            {s.authors && <p className="mt-[3px] font-display text-[14.5px] text-ink-2">{s.authors}</p>}
+            {s.authors && <p className="mt-[3px] font-display text-[16px] text-ink-2">{s.authors}</p>}
             {tags.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1">
                 {tags.map((x) => <Tag key={x.text} variant="plain">{x.key && <Key kind={x.key} />}{x.text}</Tag>)}
@@ -166,7 +166,7 @@ export function StudyCard({ s, compact = false, className }: { s: StudyCardT; co
             )}
           </div>
           {hasRight && (
-            <div className="min-w-0 text-[13px] leading-[1.6] text-muted-foreground">
+            <div className="min-w-0 text-[14.5px] leading-[1.6] text-muted-foreground">
               {s.tools.length > 0 && <p><span>{t("tools")}</span> <span className="text-foreground"><ToolLinks tools={s.tools} /></span></p>}
               {countries.length > 0 && <p className="text-foreground"><CountryLinks countries={countries} many={t("nCountries", { n: countries.length })} /></p>}
             </div>
@@ -187,20 +187,20 @@ export function StudyCard({ s, compact = false, className }: { s: StudyCardT; co
       <h3 className="mt-2.5 font-display text-[21px] font-semibold leading-[1.24] tracking-[-0.005em]">
         <Link href={href} className="no-underline decoration-link decoration-1 underline-offset-4 hover:underline">{s.title}</Link>
       </h3>
-      {byline && <p className="mt-[7px] font-display text-[15px] text-ink-2">{byline}</p>}
+      {byline && <p className="mt-[7px] font-display text-[16px] text-ink-2">{byline}</p>}
       {tags.length > 0 && (
         <div className="mt-3.5 flex flex-wrap gap-1.5">
           {tags.map((x) => <Tag key={x.text}>{x.key && <Key kind={x.key} />}{x.text}</Tag>)}
         </div>
       )}
       {(s.tools.length > 0 || countries.length > 0) && (
-        <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-[5px] border-t border-border pt-3 text-[13px]">
+        <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-[5px] border-t border-border pt-3 text-[14.5px]">
           {s.tools.length > 0 && <><dt className="text-muted-foreground">{t("tools")}</dt><dd><ToolLinks tools={s.tools} /></dd></>}
           {countries.length > 0 && <><dt className="text-muted-foreground">{t("countries")}</dt><dd><CountryLinks countries={countries} many={t("nCountries", { n: countries.length })} /></dd></>}
         </dl>
       )}
       {s.link && (
-        <p className="mt-auto min-w-0 pt-4 text-[13px]">
+        <p className="mt-auto min-w-0 pt-4 text-[14.5px]">
           <a href={s.link} target="_blank" rel="noreferrer" className="inline-flex max-w-full items-center gap-1.5 font-medium no-underline hover:text-link">
             <ExternalLink className="size-[13px] shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span className="truncate">{t("source")} · {source}</span>

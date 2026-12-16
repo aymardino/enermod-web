@@ -23,7 +23,7 @@ const PAIR = "grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-12 max-lg:grid
 /** "not ranked", "not assessed" set as a KPI value: italic serif, muted, never a figure. */
 const NOT_ASSESSED = "text-[20px] font-normal tracking-normal text-muted-foreground";
 /** The italic "none" line of an empty block. */
-const EMPTY = "text-[15px] text-muted-foreground";
+const EMPTY = "text-[16px] text-muted-foreground";
 
 export default function CountryPage() {
   const { iso } = useParams<{ iso: string }>();

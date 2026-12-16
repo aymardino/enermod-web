@@ -17,7 +17,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <Link href="/" aria-label={t("home")} className="inline-flex min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             <EnermodWordmark size={34} compact />
           </Link>
-          <LanguageSwitch className="-mr-1 text-[12.5px]" />
+          <LanguageSwitch className="-mr-1 text-[14.5px]" />
         </div>
         <div className="mt-8">{children}</div>
       </div>

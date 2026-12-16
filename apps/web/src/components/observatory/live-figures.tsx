@@ -34,15 +34,15 @@ export function LiveFigures() {
           {t("live")}
         </span>
       </div>
-      <dl className="border-t border-rule text-[13.5px]">
+      <dl className="border-t border-rule text-[15px]">
         {rows.map(([k, v]) => (
           <div key={k} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 border-b border-border py-[7px]">
             <dt className="text-muted-foreground">{k}</dt>
-            <dd className="text-[15px] font-semibold tabular-nums">{v}</dd>
+            <dd className="text-[16px] font-semibold tabular-nums">{v}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-[12.5px] leading-[1.5] text-muted-foreground">{t("kpiNote")}</p>
+      <p className="mt-3 text-[14.5px] leading-[1.5] text-muted-foreground">{t("kpiNote")}</p>
       <p className="mt-2.5 text-sm">
         <Link href="/observatory" className="link inline-flex min-h-6 items-center gap-1.5 font-medium">
           {t("ctaPrimary")}

@@ -80,7 +80,7 @@ export function Section({ title, lede, children, className, actions }: { title: 
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
           <h2 className="font-display text-[23px] font-semibold leading-[1.2] tracking-[-0.005em]">{title}</h2>
-          {lede && <p className="mt-1 max-w-[46em] text-[13px] leading-[1.5] text-muted-foreground">{lede}</p>}
+          {lede && <p className="mt-1 max-w-[46em] text-[14.5px] leading-[1.5] text-muted-foreground">{lede}</p>}
         </div>
         {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
       </div>
@@ -95,7 +95,7 @@ export function Callout({ children, tone = "amber", className }: { children: Rea
   return (
     <div
       className={cn(
-        "border-l-2 py-0.5 pl-3.5 font-display text-[15px] leading-[1.45] text-ink-2",
+        "border-l-2 py-0.5 pl-3.5 font-display text-[16px] leading-[1.45] text-ink-2",
         "[&_a]:text-foreground [&_a]:underline [&_a]:decoration-link [&_a]:decoration-1 [&_a]:underline-offset-3 [&_a:hover]:text-link",
         tone === "brand" ? "border-rubric" : "border-amber-500",
         className,
@@ -113,7 +113,7 @@ export function BetaBanner({ text, className }: { text?: string; className?: str
   const t = useTranslations("ui.beta");
   const sentence = text ? text.replace(/^\s*b[eê]ta\s*[:   ]*\s*/i, "") : t("text");
   return (
-    <p className={cn("flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] leading-[1.4] text-amber-700", className)}>
+    <p className={cn("flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14.5px] leading-[1.4] text-amber-700", className)}>
       <BetaTag>{t("tag")}</BetaTag>
       <span>{sentence.charAt(0).toUpperCase() + sentence.slice(1)}</span>
     </p>

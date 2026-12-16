@@ -79,6 +79,8 @@ export type CountryDetail = CountrySummary & {
   by_year: YearRow[]; tools: { tool: string; studies: number }[]; scales: Record<string, number>; categories: Record<string, number>;
   origin: Origin; features: Coverage[]; national_studies: number; pool: { pool_code: string; pool_name: string; member_countries: string } | null;
   studies: StudyCard[];
+  /** countries of the authors' institutions for this country's studies (absent on older API builds) */
+  origin_map?: OriginMapRow[];
 };
 export type Gaps = {
   level: string; n_studies: number; features: Coverage[]; feature_median: number; origin: Origin; origin_map: OriginMapRow[]; n_map_studies: number;

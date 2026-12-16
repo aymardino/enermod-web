@@ -142,7 +142,9 @@ def gaps(corpus: Corpus, level: str = "full", regions: list[str] | None = None) 
     mechanisms = sum(1 for d in studies if s(d.get("financing_mechanism")).lower() not in ("", "none", "no"))
     fin = coverage(studies, "financing_modelling")
 
-    top_gap = sorted(countries, key=lambda c: (-c["gap_score"], c["country_name"]))[:15]
+    # the fifteen highest gap scores; countries level with the fifteenth are kept (no cut through ties)
+    by_gap = sorted(countries, key=lambda c: (-c["gap_score"], c["country_name"]))
+    top_gap = [c for c in by_gap if c["gap_score"] >= by_gap[14]["gap_score"]] if len(by_gap) > 15 else by_gap
     return {
         "level": level, "n_studies": len(studies),
         "features": features, "feature_median": median,

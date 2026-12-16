@@ -71,7 +71,7 @@ export function SiteHeader({ variant = "site" }: { wide?: boolean; variant?: "si
       </a>
 
       <header className={cn("z-40", dark ? "bg-hero text-white" : "sticky top-0 border-b border-border bg-background")}>
-        <div className={cn(WRAP, "flex h-[72px] items-stretch justify-between gap-8 max-md:h-16")}>
+        <div className={cn(WRAP, "flex h-[72px] items-stretch justify-between gap-8 max-md:h-16 max-sm:gap-3")}>
           <div className="flex items-stretch gap-8 2xl:gap-10">
             <Link href="/" aria-label={t("home")} className="flex shrink-0 items-center no-underline">
               <EnermodWordmark compact inverse={dark} />
@@ -101,7 +101,7 @@ export function SiteHeader({ variant = "site" }: { wide?: boolean; variant?: "si
                 );
               })}
             </nav>
-            <div className={cn("flex items-center gap-4 text-[16px]", dark ? "text-white" : "text-ink-2")}>
+            <div className={cn("flex items-center gap-4 text-[16px] max-sm:gap-3", dark ? "text-white" : "text-ink-2")}>
               <span aria-hidden="true" className={cn("hidden h-5 w-px lg:block", dark ? "bg-white/30" : "bg-border")} />
               <LanguageSwitch tone={dark ? "dark" : "light"} />
               {me ? (
@@ -141,7 +141,8 @@ function MobileMenu({ dark, wide }: { dark: boolean; wide: boolean }) {
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className={cn(wide ? "xl:hidden" : "lg:hidden", dark && "border-white/70 bg-transparent text-white hover:bg-white/10")}>
           <Menu strokeWidth={1.5} aria-hidden="true" />
-          {t("menu")}
+          {/* on narrow phones the button keeps its icon; the word stays for screen readers */}
+          <span className="max-[430px]:sr-only">{t("menu")}</span>
         </Button>
       </DialogTrigger>
       <SheetContent side="top" aria-describedby={undefined}>

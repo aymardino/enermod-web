@@ -1,101 +1,117 @@
 # EnerMod Africa design system
 
-A conventional institutional layout, in the manner of the IAEA or US DOE websites: a full-width
-green header bar, a green banner with breadcrumb and title on every page, content in white cards
-on a light grey background, a dark green footer in columns, Roboto throughout, and colour in charts
-and maps only where it carries data.
-It replaces the look inherited from Krinea (teal green, Inter, white cards on off-white) so the
-two products no longer resemble each other.
+A data observatory in the manner of the World Bank, IEA and ESMAP data sites: a white page, one
+green, large readable type, maps first, and charts with graduated axes. Sections are separated by
+thin lines and 2px ink rules; there are no cards, no pills, no shadows and no rounded panels.
+Orange, yellow and amber are not used anywhere.
 
 Tokens live in `apps/web/src/app/globals.css`; components in `apps/web/src/components`.
+The site has a light theme only. Every colour is a token, so a dark theme is one more block of
+tokens.
 
 ## 1. Principles
 
-1. **Full width and familiar.** Header, banners, home sections and footer run edge to edge;
-   content sits in a 1248px container (1400px on wide observatory pages). Observatory pages use
-   white cards on light grey (`bg-muted`); home sections alternate white and light grey.
-2. **AISESA green is the brand.** Buttons, links, active navigation, eyebrow labels, the logo
-   mark, the top strip (light green) and the footer (deep green) use the green of the AISESA
-   logo (`#217842`). The AISESA logo itself keeps its own colours.
-3. **One typeface.** Roboto for everything (headings bold, body regular), self-hosted through
-   `@fontsource-variable/roboto`. Tabular figures in tables and axes.
-4. **Data colours have one meaning each** (section 4) and never decorate the interface.
-5. **Readable in English and French**, WCAG 2.1 AA contrast, no horizontal scroll at 390 px.
+1. **Maps first.** The home page and the observatory open on a map; every country has its own
+   map. A page shows one main thing and is never crowded.
+2. **Lines, not boxes.** A block is a title under a 2px ink rule (`Block`). Corners are 2px
+   (`--radius`). Tags and filters are plain rectangles.
+3. **One green.** Buttons, links, active navigation and focus use the brand green. Data keep
+   their own colours (section 4), which never decorate the interface.
+4. **Large type.** Libre Franklin throughout, self-hosted through
+   `@fontsource-variable/libre-franklin`; body 17px. Tabular figures in tables and axes.
+5. **Charts read like charts.** Both axes are drawn, graduated from zero and titled
+   (`YearBars`, `RowBars`, `Columns` in `components/observatory/charts.tsx`).
+6. **No figure in the texts.** Counts come from the API. A ranking is never cut through a tie:
+   countries or tools level with the last place shown are shown too.
+7. **English and French**, English first in the language switch, WCAG 2.1 AA contrast, no
+   horizontal scroll at 390px.
 
 ## 2. Tokens
 
-| Token | Value | Use | Contrast on white |
-|---|---|---|---:|
-| `--background`, `--card` | `#ffffff` | page, cards | |
-| `--foreground` | `#172133` | text | 16.1 |
-| `--ink-2` | `#334155` | ledes, secondary paragraphs | 10.4 |
-| `--muted-foreground` | `#5b6576` | secondary text | 5.9 |
-| `--muted` | `#f4f6f9` | bands, tags, hover | |
-| `--border` | `#e1e5ea` | hairlines, card borders | |
-| `--rule` | `#d3d9e1` | section and table rules | |
-| `--input` | `#7d8796` | control borders | 3.6 |
-| `--primary` | `#217842` | buttons (white text 5.3:1), focus ring | 5.3 |
-| `--link` | `#1b6437` | links | 6.6 |
-| `--rubric` | `#217842` | eyebrow labels, study numbers, sort carets | 5.3 |
-| `--brand-50 … 950` | `#eef7f0 … #0a2716` | green scale (strip `brand-50`, footer `brand-900`) | |
-| `--radius` | 6px (sm 4, lg 8, xl 10) | controls and cards | |
+| Token | Value | Use |
+|---|---|---|
+| `--background`, `--card` | `#ffffff` | page |
+| `--foreground` | `#14211b` | text, 2px rules, axis lines |
+| `--ink-2` | `#33423a` | ledes, secondary paragraphs |
+| `--muted-foreground` | `#586459` | notes, captions (6.2:1 on white) |
+| `--muted` | `#f3f5f3` | hover tint, skeletons |
+| `--border` / `--rule` | `#dde2de` / `#c5cdc7` | hairlines / table rules |
+| `--input` | `#7c8881` | control borders (3.7:1) |
+| `--primary`, `--ring` | `#1d7040` | buttons (white text 6.1:1), focus outline |
+| `--link` | `#17603a` | links (7.4:1) |
+| `--hero` | `#0b2e1b` | home hero; `.on-hero` remaps the tokens on it |
+| `--land` / `--sea` / `--coast` | `#e4e7e4` / `#f1f4f5` / `#5e6e65` | map context land, map ground, country outline |
+| `--nodata` | `#a4aea7` | hatch for "not ranked" and "not in the inventory" |
+| `--brand-50 … 950` | `#eef5f0 … #0b2e1b` | green scale |
+| `--radius` | 2px | every corner |
 
-Vocabulary used in code comments: *ink* = the text colour, *paper* = the page background,
-*rubric* = the green eyebrow colour, *block* = a titled section under a thin rule, *plate* = a
-bordered, rounded panel, *booktabs* = tables ruled top and bottom without vertical lines,
-*kicker* = the eyebrow label above a title, *neatline* = the 1px line under the header.
+The legacy names `--amber-*` and `--coral-*` are kept by components: "amber" is a neutral
+grey-green (notes), "coral" a wine red (errors).
 
 ## 3. Typography
 
 | Role | Size / weight |
 |---|---|
-| Home title | 34 → 52px, 700; second sentence in green, 600 |
-| Page title (h1) | 34 → 44px, 700 |
-| Section title (h2) | 26 → 32px, 700 |
-| Block title (h3) | 22–23px, 700 |
-| Body | 16px / 1.55; reading pages 17px / 1.7 |
-| Eyebrow (`.sc`) | 12px, 700, uppercase, 0.06em, green |
-| Field label | 14px, 600 |
-| KPI value | 34px, 700 (home figures 40px) |
+| Home title | 42 → 62px, 700 |
+| Page title (h1) | 34 → 48px, 700 (map pages 34px, country pages 40px) |
+| Block title (h2) | 22px, 700 |
+| Body | 17px / 1.55 |
+| Navigation, controls | 16 → 17px |
+| Notes, captions, axis ticks | 14.5px (axis titles 13.5px) |
+| Key figure | 30px, 700, tabular |
 
 ## 4. Data colours
 
 | Meaning | Colour |
 |---|---|
-| Studies (map counts) | blue five-class ramp `--seq-count-1…5` (`#85add7` → `#172b65`) |
-| Whole energy-system / focused | deep blue `--full` `#2d4d95` / mid blue `--light` `#5a8bc7`, square vs half-filled key |
-| African-led | green `--africa` `#237c49`; mixed teams = green/violet stripes; non-African = violet `--outside` `#8a4fc0` |
-| Gap score | red-brown ramp `--seq-gap-*` |
-| Readiness | green ramp `--seq-ready-*` (never in the same view as authorship) |
-| Single series (rankings, meters, sparklines) | slate `--mark-ink` `#475467` |
+| Studies, readiness, electrification (maps) | green five-class ramp `--seq-count-1…5` (`#c2dfc8` → `#14512c`); `--seq-hero-*` on the dark hero |
+| Whole energy-system / focused studies | deep green `--full` / light green `--light` |
+| African-led, institutions in Africa | green `--africa`, ramp `--seq-africa-*` |
+| Non-African, institutions outside Africa | blue `--outside`, ramp `--seq-outside-*` |
+| Mixed teams | neutral grey `--mixed` |
+| Gap score | plum ramp `--seq-gap-*` |
+| Single series (bars, meters) | green `--mark-ink` |
 
-Maps use the Lambert azimuthal equal-area projection (precomputed by
-`apps/web/scripts/build-geo.mjs` into `src/data/geo-africa.json`, run with `pnpm geo`), five
-fixed classes with a stepped legend, island states as dots and a hatch for missing data.
-Country links on maps do not prefetch.
+Maps have five fixed classes with a stepped legend (`map-classes.ts`): the classes do not move
+with the data, so a map can be compared over time. Ranks are competition ranks inside the
+selection; ties share a rank.
 
-## 5. Layout and components
+## 5. Maps
 
-- **Header**: a thin white utility bar (AISESA logo and partner line, contact, source code,
-  EN / FR, sign in), then a sticky full-width green bar (`brand-700`) with the white EnerMod
-  lockup, the main navigation in uppercase and a search box that opens the study explorer.
-  The observatory adds a white tab bar.
-- **Page banner** (`components/marketing/page-banner.tsx`, used by `PageHead` and the reading
-  layout): deep green band with breadcrumb, eyebrow, white title, accent bar, lede, optional
-  actions; the continent in watermark. Inside a page container it bleeds to the viewport edges.
-- **Home**: green hero (title, lede, two buttons, the live map in a white card), key figures in a
-  white card overlapping the hero, six illustrated entry cards, the publication trend, the
-  inventory, the latest studies, how the inventory stays alive, partners.
-- **Observatory pages**: banner, scope tabs, KPI strip in a card (green top edge), titled blocks
-  as white cards with charts, maps and tables; studies as entries with tags and keys.
-- **Reading pages**: banner, contents column, 680–720px text column, live figures card.
-- **Footer**: deep green band with link columns (bold white headings) and a contribute button,
-  then a darker band with the institutions, licences, partner logos on white and the language.
-- **Buttons**: green filled (primary), outlined (secondary), white on green surfaces; 38px
-  default, 46px large. Photos can be added later as banner backgrounds.
+- **Africa** (`africa-map.tsx`): Natural Earth 1:110m, Lambert azimuthal equal-area, built by
+  `pnpm geo` into `src/data/geo-africa.json`. Island states are dots, missing data is hatched.
+- **World, authors' countries** (`world-map.tsx`): Equal Earth, one ramp for institutions in
+  Africa and one for the others, zoom buttons, small states as dots.
+- **One country** (`country-map.tsx`): first-level administrative divisions in one flat green,
+  neighbours in grey with their name and number of studies, lakes, a few cities. Built by
+  `pnpm geo:countries` into `public/geo/countries/<ISO2>.json`. The divisions come from
+  geoBoundaries (gbOpen, ADM1); each country has its own source and licence, shown under the map
+  and listed in `public/geo/countries/SOURCES.md`. Neighbours, lakes and cities come from
+  Natural Earth. No city is marked as the capital. Boundaries are indicative.
 
-## 6. Checks before release
+## 6. Pages
 
-- `cd apps/web && pnpm lint && pnpm build`, then look at the main pages in EN and FR at 1366
-  and 390 px (no console errors, no horizontal scroll).
+- **Header**: one white bar: logo, the observatory's sections (Map, Authors, Studies, Tools,
+  Readiness, Gap analysis, Recommender), EN / FR, sign in. On the home page the bar sits on the
+  dark hero. Below 1280px the sections move into the Menu sheet.
+- **Home**: dark green hero with the title, three live figures, one button to the observatory and
+  the map of Africa; then four entries (Map, Authors, Studies, Tools) and the partners.
+- **Observatory** (`/observatory`): a side column (indicator, legend, power pool, search,
+  ranking), the map, the figures of the picked country with a link to its page; below, studies
+  per year and the most used tools.
+- **Authors** (`/observatory/authors`): the world map of the authors' countries with the same
+  side column, and who leads the studies.
+- **Country** (`/observatory/countries/<ISO2>`): name, region and power pool, then five tabs:
+  Overview (map, key figures, who leads, studies per year), Studies (table, scale filter),
+  Tools, Who models (leadership, authors' countries, world map), Context (indicators with their
+  sources, African specificities).
+- **Studies, Tools, Readiness, Gap analysis, Recommender and reading pages**: a title, a lede,
+  then ruled blocks with charts, maps and booktabs tables.
+- **Footer**: white, link columns, how to cite, licences, partner logos.
+
+## 7. Checks before release
+
+- `cd apps/web && pnpm lint && pnpm build`, then look at the main pages in EN and FR at 1440
+  and 390px (no console errors, no horizontal scroll).
+- `cd apps/api && python -m pytest`.
 - New colours: contrast ≥ 4.5:1 for text, ≥ 3:1 for controls and data marks.

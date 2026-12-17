@@ -10,13 +10,13 @@ export type RankRow = { key: string; name: string; value: number | null; rank: n
 
 /** Field class of the sidebar controls (native select and search box): square, 44px, 1px ink-grey. */
 export const SIDE_INPUT =
-  "h-11 w-full rounded-sm border border-input bg-background px-3 text-[16.5px] text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring";
+  "h-11 w-full rounded-sm border border-input bg-background px-3 text-[17.5px] text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring";
 
 /** A sidebar control under its 2px ink rule and bold label. */
 export function SideField({ label, htmlFor, children, className }: { label: ReactNode; htmlFor: string; children: ReactNode; className?: string }) {
   return (
     <div className={cn("border-t-2 border-foreground pt-3.5", className)}>
-      <label htmlFor={htmlFor} className="mb-2 block text-[15px] font-bold">{label}</label>
+      <label htmlFor={htmlFor} className="mb-2 block text-[16px] font-bold">{label}</label>
       {children}
     </div>
   );
@@ -49,7 +49,7 @@ export function RankList({ rows, query, selected, onSelect, format, empty, none,
 }) {
   const needle = fold(query.trim());
   const shown = needle ? rows.filter((r) => fold(r.name).includes(needle)) : rows;
-  if (!shown.length) return <p className="mt-3 text-[16px] text-muted-foreground">{empty}</p>;
+  if (!shown.length) return <p className="mt-3 text-[17px] text-muted-foreground">{empty}</p>;
   return (
     <ol className={cn("overflow-y-auto border-y border-border", className)}>
       {shown.map((r) => {
@@ -61,7 +61,7 @@ export function RankList({ rows, query, selected, onSelect, format, empty, none,
               aria-pressed={on}
               onClick={() => onSelect(on ? null : r.key)}
               className={cn(
-                "grid w-full grid-cols-[2.4em_minmax(0,1fr)_auto] items-baseline gap-2 px-1.5 py-[7px] text-left text-[16px] hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                "grid w-full grid-cols-[2.4em_minmax(0,1fr)_auto] items-baseline gap-2 px-1.5 py-[7px] text-left text-[17px] hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
                 on && "bg-accent font-semibold",
               )}
             >

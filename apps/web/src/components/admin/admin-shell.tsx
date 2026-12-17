@@ -69,9 +69,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     return (
       <main id="main" className="mx-auto w-full max-w-[480px] px-4 pb-20 pt-16">
         <EnermodMark className="size-[34px]" />
-        <h1 className="mt-6 font-display text-[32px] font-bold leading-[1.1] tracking-[-0.018em]">{t("noAccessTitle")}</h1>
+        <h1 className="mt-6 font-display text-[34px] font-bold leading-[1.1] tracking-[-0.018em]">{t("noAccessTitle")}</h1>
         <div className="mt-5 border-t-2 border-rule pt-4">
-          <p className="font-display text-[18px] leading-[1.5] text-ink-2">{t("noAccessText", { email: me.email })}</p>
+          <p className="font-display text-[19px] leading-[1.5] text-ink-2">{t("noAccessText", { email: me.email })}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button variant="outline" asChild>
               <Link href="/">{t("backHome")}</Link>
@@ -107,7 +107,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             </Link>
             <Tag variant="solid">{t("title")}</Tag>
           </div>
-          <div className="flex flex-none items-center gap-1.5 text-[14.5px] text-muted-foreground sm:gap-2.5">
+          <div className="flex flex-none items-center gap-1.5 text-[15.5px] text-muted-foreground sm:gap-2.5">
             <span className="hidden max-w-[26em] truncate lg:inline" title={me.email}>
               <span className="sr-only">{t("signedInAs", { email: me.email, role })}</span>
               <span aria-hidden="true">

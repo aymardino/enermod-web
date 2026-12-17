@@ -139,7 +139,7 @@ export default function DiscoveryPage() {
             )}
           </div>
           <FieldHint className="mt-2 max-w-[60em]">{t("relevanceHint")}</FieldHint>
-          <p className="mt-4 text-[14.5px] tabular-nums text-muted-foreground" aria-live="polite">
+          <p className="mt-4 text-[15.5px] tabular-nums text-muted-foreground" aria-live="polite">
             {cands.data ? t("count", { n: cands.data.total }) : c("loading")}
             {cands.data && status === "new" && minRelevance !== "all" && cands.data.weak > 0 && <> · {t("weakHidden", { n: cands.data.weak })}</>}
           </p>
@@ -152,7 +152,7 @@ export default function DiscoveryPage() {
                 {cands.data.items.map((x) => (
                   <li key={x.id} className="border-b border-border py-4 last:border-b-0">
                     <article className="min-w-0">
-                      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] tabular-nums text-muted-foreground">
+                      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15.5px] tabular-nums text-muted-foreground">
                         <span className="font-semibold text-foreground">{x.year ?? t("noDate")}</span>
                         {x.relevance !== null && (
                           <Tag variant={x.bucket === "strong" ? "solid" : x.bucket === "possible" ? undefined : "warn"} title={`${t("relevance")}: ${x.relevance}`}>
@@ -172,7 +172,7 @@ export default function DiscoveryPage() {
                           </Tag>
                         )}
                       </p>
-                      <h3 className="mt-2 font-display text-[18.5px] font-semibold leading-[1.28]">
+                      <h3 className="mt-2 font-display text-[19.5px] font-semibold leading-[1.28]">
                         {x.doi || x.url ? (
                           <a href={x.doi ? `https://doi.org/${x.doi}` : x.url} target="_blank" rel="noreferrer" className="no-underline decoration-link decoration-1 underline-offset-[3px] hover:underline">
                             {x.title}
@@ -181,17 +181,17 @@ export default function DiscoveryPage() {
                           x.title
                         )}
                       </h3>
-                      {x.authors && <p className="mt-1 line-clamp-2 font-display text-[16px] leading-[1.4] text-ink-2">{x.authors}</p>}
+                      {x.authors && <p className="mt-1 line-clamp-2 font-display text-[17px] leading-[1.4] text-ink-2">{x.authors}</p>}
                       {(x.signals_in.length > 0 || x.signals_out.length > 0) && (
-                        <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[14.5px] leading-[1.4]">
+                        <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[15.5px] leading-[1.4]">
                           {x.signals_in.length > 0 && <span className="text-brand-800"><span className="font-semibold">{t("signalsIn")}</span> {x.signals_in.join(", ")}</span>}
                           {x.signals_out.length > 0 && <span className="text-coral-700"><span className="font-semibold">{t("signalsOut")}</span> {x.signals_out.join(", ")}</span>}
                         </p>
                       )}
                       {x.abstract && (
                         <details className="mt-2 text-sm">
-                          <summary className="link inline-flex min-h-6 cursor-pointer items-center text-[14.5px]">{t("abstract")}</summary>
-                          <p className="mt-1.5 max-w-[48em] font-display text-[16.5px] leading-[1.55] text-ink-2">{x.abstract}</p>
+                          <summary className="link inline-flex min-h-6 cursor-pointer items-center text-[15.5px]">{t("abstract")}</summary>
+                          <p className="mt-1.5 max-w-[48em] font-display text-[17.5px] leading-[1.55] text-ink-2">{x.abstract}</p>
                         </details>
                       )}
                       <div className="mt-3 flex flex-wrap gap-2">
@@ -227,7 +227,7 @@ export default function DiscoveryPage() {
             )}
           </div>
           {cands.data && cands.data.total > 30 && (
-            <div className="mt-5 flex items-center justify-between gap-3 text-[14.5px]">
+            <div className="mt-5 flex items-center justify-between gap-3 text-[15.5px]">
               <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
                 {c("previous")}
               </Button>
@@ -242,20 +242,20 @@ export default function DiscoveryPage() {
         <aside className="min-w-0 space-y-12">
           <Block title={t("runs")}>
             {setup.data?.api_key === false && (
-              <p role="alert" className="mb-4 border-l-2 border-amber-500 py-0.5 pl-3.5 text-[15.5px] leading-[1.5] text-ink-2">{t("noKey")}</p>
+              <p role="alert" className="mb-4 border-l-2 border-amber-500 py-0.5 pl-3.5 text-[16.5px] leading-[1.5] text-ink-2">{t("noKey")}</p>
             )}
             <ul className="border-b-2 border-t border-rule">
-              {runs.data?.length === 0 && <li className="not-assessed py-3 text-[16px]">{t("noRuns")}</li>}
+              {runs.data?.length === 0 && <li className="not-assessed py-3 text-[17px]">{t("noRuns")}</li>}
               {runs.data?.slice(0, 10).map((r) => (
                 <li key={r.id} className="border-b border-border py-3 last:border-b-0">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="min-w-0 text-[15.5px] font-semibold">{r.mode === "full" ? t("runFull") : t("runSince")}</span>
+                    <span className="min-w-0 text-[16.5px] font-semibold">{r.mode === "full" ? t("runFull") : t("runSince")}</span>
                     <JobStatus status={r.status} />
                   </div>
-                  <p className="mt-1 text-[14.5px] leading-[1.45] tabular-nums text-muted-foreground">
+                  <p className="mt-1 text-[15.5px] leading-[1.45] tabular-nums text-muted-foreground">
                     {formatDate(r.started_at, locale)} · {t("sinceLabel")} {r.since_date} · {t("fetched", { f: r.n_fetched, n: r.n_new, k: r.n_known })}
                   </p>
-                  {r.error && <p className="mt-1 text-[14.5px] leading-[1.45] text-destructive [overflow-wrap:anywhere]">{r.error}</p>}
+                  {r.error && <p className="mt-1 text-[15.5px] leading-[1.45] text-destructive [overflow-wrap:anywhere]">{r.error}</p>}
                 </li>
               ))}
             </ul>
@@ -264,7 +264,7 @@ export default function DiscoveryPage() {
             <SldSteps ariaLabel={t("workflowTitle")} className="mt-1">
               {(["w1", "w2", "w3", "w4"] as const).map((k, i) => (
                 <SldStep key={k}>
-                  <p className="text-[15.5px] leading-[1.5] text-ink-2">
+                  <p className="text-[16.5px] leading-[1.5] text-ink-2">
                     <span aria-hidden="true" className="mr-2 font-semibold tabular-nums text-rubric">{i + 1}</span>
                     {t(k)}
                   </p>

@@ -16,8 +16,8 @@ import { Label } from "@/components/ui/label";
 export function AuthHead({ title, children }: { title: React.ReactNode; children?: React.ReactNode }) {
   return (
     <header className="border-b-2 border-rule pb-5">
-      <h1 className="text-balance font-display text-[32px] font-bold leading-[1.1] tracking-[-0.018em]">{title}</h1>
-      {children && <div className="mt-2.5 font-display text-[17.5px] leading-[1.5] text-ink-2">{children}</div>}
+      <h1 className="text-balance font-display text-[34px] font-bold leading-[1.1] tracking-[-0.018em]">{title}</h1>
+      {children && <div className="mt-2.5 font-display text-[18.5px] leading-[1.5] text-ink-2">{children}</div>}
     </header>
   );
 }
@@ -25,7 +25,7 @@ export function AuthHead({ title, children }: { title: React.ReactNode; children
 /** A sentence in a note block: ochre rule for a problem, green rule for a confirmation. */
 function Note({ tone = "ok", children }: { tone?: "ok" | "warn"; children: React.ReactNode }) {
   return (
-    <div role="status" className={`border-l-2 py-0.5 pl-3.5 font-display text-[16px] leading-[1.45] text-ink-2 ${tone === "warn" ? "border-amber-500" : "border-rubric"}`}>
+    <div role="status" className={`border-l-2 py-0.5 pl-3.5 font-display text-[17px] leading-[1.45] text-ink-2 ${tone === "warn" ? "border-amber-500" : "border-rubric"}`}>
       {children}
     </div>
   );
@@ -123,7 +123,7 @@ export function AuthForm({ mode, next: rawNext, error }: { mode: "sign-in" | "si
       {google && (
         <div className="mt-6">
           <GoogleButton next={next} />
-          <p aria-hidden="true" className="mt-5 flex items-center gap-3 text-[14.5px] uppercase tracking-[0.08em] text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+          <p aria-hidden="true" className="mt-5 flex items-center gap-3 text-[15.5px] uppercase tracking-[0.08em] text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
             {t("or")}
           </p>
         </div>
@@ -141,7 +141,7 @@ export function AuthForm({ mode, next: rawNext, error }: { mode: "sign-in" | "si
           <div className="flex items-baseline justify-between gap-4">
             <Label htmlFor="password">{t("password")}</Label>
             {mode === "sign-in" && emailLinks && (
-              <Link href="/forgot-password" className="link mb-[9px] inline-flex min-h-6 items-center text-[14.5px]">{t("forgot")}</Link>
+              <Link href="/forgot-password" className="link mb-[9px] inline-flex min-h-6 items-center text-[15.5px]">{t("forgot")}</Link>
             )}
           </div>
           <Input
@@ -171,14 +171,14 @@ export function AuthForm({ mode, next: rawNext, error }: { mode: "sign-in" | "si
                   {t("magicSent")}
                   {magicSent && <> <a className="link not-italic" href={magicSent}>(dev link)</a></>}
                 </p>
-                <button type="button" className="link mt-1.5 inline-flex min-h-6 items-center font-sans text-[15px] not-italic" onClick={() => setMagicSent(null)}>{t("magicAgain")}</button>
+                <button type="button" className="link mt-1.5 inline-flex min-h-6 items-center font-sans text-[16px] not-italic" onClick={() => setMagicSent(null)}>{t("magicAgain")}</button>
               </Note>
             </div>
           )}
         </section>
       )}
 
-      <p className="mt-8 border-t border-border pt-5 text-[15.5px] text-muted-foreground">
+      <p className="mt-8 border-t border-border pt-5 text-[16.5px] text-muted-foreground">
         {mode === "sign-in" ? t("noAccount") : t("haveAccount")}{" "}
         <Link href={mode === "sign-in" ? "/sign-up" : "/sign-in"} className="link inline-flex min-h-6 items-center font-medium">{mode === "sign-in" ? c("signUp") : c("signIn")}</Link>
       </p>
@@ -228,11 +228,11 @@ export function ForgotPasswordForm() {
               {t("forgotSent")}
               {sent && <> <a className="link not-italic" href={sent}>(dev link)</a></>}
             </p>
-            <button type="button" className="link mt-1.5 inline-flex min-h-6 items-center font-sans text-[15px] not-italic" onClick={() => setSent(null)}>{t("forgotAgain")}</button>
+            <button type="button" className="link mt-1.5 inline-flex min-h-6 items-center font-sans text-[16px] not-italic" onClick={() => setSent(null)}>{t("forgotAgain")}</button>
           </Note>
         </div>
       )}
-      <p className="mt-8 border-t border-border pt-5 text-[15.5px] text-muted-foreground">
+      <p className="mt-8 border-t border-border pt-5 text-[16.5px] text-muted-foreground">
         <Link href="/sign-in" className="link inline-flex min-h-6 items-center font-medium">{c("signIn")}</Link>
       </p>
     </div>
@@ -297,7 +297,7 @@ export function NewPasswordForm({ reset = false }: { reset?: boolean }) {
         <div className="mt-6">
           <Note tone="warn">
             <p>{c("error")}</p>
-            <button type="button" className="link mt-1.5 inline-flex min-h-6 items-center font-sans text-[15px] not-italic" onClick={() => refetch()}>{c("retry")}</button>
+            <button type="button" className="link mt-1.5 inline-flex min-h-6 items-center font-sans text-[16px] not-italic" onClick={() => refetch()}>{c("retry")}</button>
           </Note>
         </div>
       )}
@@ -326,7 +326,7 @@ export function NewPasswordForm({ reset = false }: { reset?: boolean }) {
       {done && (
         <div className="mt-6">
           <Note><p>{t("passwordSaved")}</p></Note>
-          <p className="mt-5 text-[15.5px]">
+          <p className="mt-5 text-[16.5px]">
             <Link href={me && (me.role === "curator" || me.role === "admin") ? "/admin" : "/contribute"} className="link inline-flex min-h-6 items-center font-medium">
               {me && (me.role === "curator" || me.role === "admin") ? t("toAdmin") : c("account")}
             </Link>

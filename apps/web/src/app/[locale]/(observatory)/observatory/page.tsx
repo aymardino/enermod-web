@@ -78,16 +78,16 @@ export default function ObservatoryPage() {
     <div className={WRAP}>
       <div className="grid grid-cols-[330px_minmax(0,1fr)] gap-x-12 gap-y-8 pt-9 max-lg:grid-cols-1 max-md:pt-6">
         <aside className="min-w-0">
-          <h1 className="text-balance text-[34px] font-bold leading-[1.12] tracking-[-0.02em]">{t("title")}</h1>
-          <p className="mt-2.5 text-[17px] leading-[1.45] text-ink-2">
+          <h1 className="text-balance text-[36px] font-bold leading-[1.12] tracking-[-0.02em]">{t("title")}</h1>
+          <p className="mt-2.5 text-[18px] leading-[1.45] text-ink-2">
             {d ? t("summary", { studies: d.n_studies, countries: d.countries_covered, tools: d.n_tools }) : " "}
           </p>
 
           <fieldset className="mt-7 border-t-2 border-foreground pt-3.5">
-            <legend className="float-left mb-2 w-full text-[15px] font-bold">{t("indicator")}</legend>
+            <legend className="float-left mb-2 w-full text-[16px] font-bold">{t("indicator")}</legend>
             <div className="clear-both space-y-1">
               {INDICATORS.map((k) => (
-                <label key={k} className="flex cursor-pointer items-center gap-2.5 py-1 text-[16.5px]">
+                <label key={k} className="flex cursor-pointer items-center gap-2.5 py-1 text-[17.5px]">
                   <input type="radio" name="indicator" value={k} checked={ind === k} onChange={() => setInd(k)} className="size-[18px] accent-primary" />
                   {t(`ind.${k}`)}
                 </label>
@@ -108,7 +108,7 @@ export default function ObservatoryPage() {
                   {hasNull && <LegendKey kind="nodata" label={t("notRanked")} />}
                   {pool && <LegendKey kind="zero" label={tm("outsideSelection")} />}
                 </div>
-                <p className="mt-3 text-[14.5px] leading-[1.45] text-muted-foreground">{t(`note.${ind}`)}</p>
+                <p className="mt-3 text-[15.5px] leading-[1.45] text-muted-foreground">{t(`note.${ind}`)}</p>
               </>
             ) : (
               <Skeleton className="h-[120px] w-full" />
@@ -132,7 +132,7 @@ export default function ObservatoryPage() {
           ) : (
             <Skeleton className="mt-2 h-[420px] w-full" />
           )}
-          <p className="mt-2.5 text-[14.5px] leading-[1.45] text-muted-foreground">{t("rankNote")}</p>
+          <p className="mt-2.5 text-[15.5px] leading-[1.45] text-muted-foreground">{t("rankNote")}</p>
         </aside>
 
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_300px] items-start gap-x-10 gap-y-8 max-xl:grid-cols-1">
@@ -158,10 +158,10 @@ export default function ObservatoryPage() {
           <section aria-live="polite" className="min-w-0 border-t-2 border-foreground pt-4 xl:sticky xl:top-[96px]">
             {picked ? (
               <>
-                <p className="text-[14.5px] text-muted-foreground">{[label("region", picked.region), picked.power_pool].filter(Boolean).join(" · ")}</p>
-                <h2 className="mt-1 text-[28px] font-bold leading-[1.15] tracking-[-0.015em]">{nameOf(picked)}</h2>
+                <p className="text-[15.5px] text-muted-foreground">{[label("region", picked.region), picked.power_pool].filter(Boolean).join(" · ")}</p>
+                <h2 className="mt-1 text-[30px] font-bold leading-[1.15] tracking-[-0.015em]">{nameOf(picked)}</h2>
                 {pickedRank?.rank != null && (
-                  <p className="mt-1.5 text-[16px] text-ink-2">
+                  <p className="mt-1.5 text-[17px] text-ink-2">
                     {t(`ind.${ind}`)} : {t("rankOf", { rank: pickedRank.rank, n: ranked.filter((r) => r.rank !== null).length })}
                   </p>
                 )}
@@ -183,21 +183,21 @@ export default function ObservatoryPage() {
                     ] as const
                   ).map(([k, v]) => (
                     <div key={k} className="flex items-baseline justify-between gap-4 border-b border-border py-2.5">
-                      <dt className="text-[16px] text-ink-2">{k}</dt>
-                      <dd className="text-right text-[17px] font-semibold tabular-nums">{v}</dd>
+                      <dt className="text-[17px] text-ink-2">{k}</dt>
+                      <dd className="text-right text-[18px] font-semibold tabular-nums">{v}</dd>
                     </div>
                   ))}
                 </dl>
                 <Link
                   href={`/observatory/countries/${picked.iso_code}`}
-                  className="mt-5 inline-flex h-[46px] items-center gap-2 bg-primary px-5 text-[16.5px] font-semibold text-primary-foreground no-underline hover:bg-brand-800"
+                  className="mt-5 inline-flex h-[46px] items-center gap-2 bg-primary px-5 text-[17.5px] font-semibold text-primary-foreground no-underline hover:bg-brand-800"
                 >
                   {t("open")}
                   <ArrowRight aria-hidden="true" className="size-[18px]" />
                 </Link>
               </>
             ) : (
-              <p className="text-[16.5px] leading-[1.5] text-ink-2">{t("pick")}</p>
+              <p className="text-[17.5px] leading-[1.5] text-ink-2">{t("pick")}</p>
             )}
           </section>
         </div>
@@ -215,7 +215,7 @@ export default function ObservatoryPage() {
           title={t("topTools")}
           description={t("topToolsDesc")}
           actions={
-            <Link href="/observatory/tools" className="text-[15.5px] text-foreground underline decoration-link decoration-1 underline-offset-4 hover:text-link">
+            <Link href="/observatory/tools" className="text-[16.5px] text-foreground underline decoration-link decoration-1 underline-offset-4 hover:text-link">
               {t("allTools")}
             </Link>
           }
@@ -228,7 +228,7 @@ export default function ObservatoryPage() {
         </Block>
       </div>
 
-      <p className={cn("mt-10 border-t border-border pt-4 text-[15.5px]")}>
+      <p className={cn("mt-10 border-t border-border pt-4 text-[16.5px]")}>
         <a href={api.url("/export/countries.csv")} className="inline-flex items-center gap-2 text-foreground underline decoration-link decoration-1 underline-offset-4 hover:text-link">
           <Download aria-hidden="true" className="size-4" strokeWidth={1.6} />
           {t("csv")}

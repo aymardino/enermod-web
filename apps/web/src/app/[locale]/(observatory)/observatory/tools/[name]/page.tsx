@@ -33,7 +33,7 @@ function sources(text: string): { label: string; url: string }[] {
 }
 
 function Fact({ k, v }: { k: string; v: React.ReactNode }) {
-  return <div className="rounded-lg border border-border bg-card px-3 py-2"><p className="text-[13px] uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-0.5 text-sm font-medium">{v}</p></div>;
+  return <div className="min-w-0 rounded-lg border border-border bg-card px-3 py-2"><p className="text-[14px] uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-0.5 text-sm font-medium [overflow-wrap:anywhere]">{v}</p></div>;
 }
 
 export default function ToolPage() {
@@ -59,9 +59,9 @@ export default function ToolPage() {
         lede={<>{d.full_name}{d.origin_institution ? ` · ${d.origin_institution}` : ""}</>}
       >
         <div className="mt-5 flex flex-wrap gap-2">
-          <span className="border border-rule px-2 py-0.5 text-[14.5px] font-medium text-ink-2">{label("license", d.license)}</span>
-          <span className="border border-rule px-2 py-0.5 text-[14.5px] font-medium text-ink-2">{label("type", d.type)}</span>
-          {d.free_for_developing === "yes" && d.license !== "open_source" && <span className="border border-rule px-2 py-0.5 text-[14.5px] font-medium text-ink-2">{t("freeLic")}</span>}
+          <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("license", d.license)}</span>
+          <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("type", d.type)}</span>
+          {d.free_for_developing === "yes" && d.license !== "open_source" && <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{t("freeLic")}</span>}
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
           {d.website_url && <Button size="sm" className="bg-white text-brand-800 hover:bg-brand-50" asChild><a href={d.website_url} target="_blank" rel="noreferrer"><ExternalLink />{t("website")}</a></Button>}
@@ -75,7 +75,7 @@ export default function ToolPage() {
         <Kpi label={t("horizon")} value={<span className="text-xl">{list("horizon", d.time_horizon)}</span>} hint={`${t("scale")}: ${list("toolscale", d.scale)}`} />
         <Kpi label={t("data")} value={label("data_intensity", d.data_intensity)} hint={`${t("os")}: ${list("os", d.os)}`} />
       </div>
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-8">
           <section className="grid gap-6 md:grid-cols-2">
             <div><h2 className="font-display text-xl font-semibold">{t("strengths")}</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d.strengths || t("notRecorded")}</p></div>
@@ -125,7 +125,7 @@ export default function ToolPage() {
                   <div className="rounded-md bg-muted px-2 py-1.5">{m.contributors ?? "–"} <span className="text-xs text-muted-foreground">{t("contributors")}</span></div>
                 </div>
                 <p className="mt-2 text-xs text-muted-foreground">{t("lastCommit")}: {formatDate(m.last_commit_at, locale)} · {m.repo_license || "–"} · {m.language || "–"}{m.archived ? ` · ${t("archived")}` : ""}</p>
-                <p className="mt-1 text-[13px] text-muted-foreground">{t("fetched")}: {formatDate(m.fetched_at, locale)}</p>
+                <p className="mt-1 text-[14px] text-muted-foreground">{t("fetched")}: {formatDate(m.fetched_at, locale)}</p>
               </>
             ) : <p className="mt-2 text-sm text-muted-foreground">{d.repo_url ? t("noMetricsYet") : t("noRepo")}</p>}
           </div>

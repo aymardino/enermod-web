@@ -33,9 +33,9 @@ export function EnermodWordmark({ className, size, compact = false, inverse = fa
         <span
           className={cn(
             "whitespace-nowrap font-bold tracking-[-0.01em]",
-            mode === "responsive" && "text-[20px] md:text-[24px]",
-            mode === "large" && "text-[24px]",
-            mode === "small" && "text-[20px]",
+            mode === "responsive" && "text-[21px] md:text-[26px]",
+            mode === "large" && "text-[26px]",
+            mode === "small" && "text-[21px]",
           )}
         >
           EnerMod <span className={cn("font-medium", inverse ? "text-brand-100" : "text-brand-700")}>Africa</span>
@@ -45,12 +45,12 @@ export function EnermodWordmark({ className, size, compact = false, inverse = fa
             className={cn(
               "mt-[5px] whitespace-nowrap font-sans font-semibold uppercase max-[480px]:hidden",
               inverse ? "text-white/75" : "text-muted-foreground",
-              mode === "responsive" && !fr && "text-[11px] tracking-[0.12em] md:text-[12.5px] md:tracking-[0.14em]",
-              mode === "responsive" && fr && "text-[10.5px] tracking-[0.06em] md:text-[12px] md:tracking-[0.1em]",
-              mode === "large" && !fr && "text-[12.5px] tracking-[0.14em]",
-              mode === "large" && fr && "text-[12px] tracking-[0.1em]",
-              mode === "small" && !fr && "text-[11px] tracking-[0.12em]",
-              mode === "small" && fr && "text-[10.5px] tracking-[0.06em]",
+              mode === "responsive" && !fr && "text-[12px] tracking-[0.12em] md:text-[13.5px] md:tracking-[0.14em]",
+              mode === "responsive" && fr && "text-[11.5px] tracking-[0.06em] md:text-[13px] md:tracking-[0.1em]",
+              mode === "large" && !fr && "text-[13.5px] tracking-[0.14em]",
+              mode === "large" && fr && "text-[13px] tracking-[0.1em]",
+              mode === "small" && !fr && "text-[12px] tracking-[0.12em]",
+              mode === "small" && fr && "text-[11.5px] tracking-[0.06em]",
             )}
           >
             {t("subline")}

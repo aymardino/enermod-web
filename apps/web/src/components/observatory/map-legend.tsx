@@ -27,7 +27,7 @@ export function StepLegend({
   return (
     <div className={cn("min-w-0 max-md:w-full", className)}>
       {title && (
-        <p className="mb-2 text-[14.5px] font-semibold leading-snug text-foreground">
+        <p className="mb-2 text-[15.5px] font-semibold leading-snug text-foreground">
           {title}
           {counts && perClass && <span className="font-normal text-muted-foreground"> · {t("perClass")}</span>}
         </p>
@@ -37,7 +37,7 @@ export function StepLegend({
           <i key={`k${i}`} aria-hidden className="block h-3 border-r-2 border-background" style={{ background: c }} />
         ))}
         {labels.map((l, i) => (
-          <span key={`l${i}`} className="mt-[5px] min-w-0 pr-1 text-[13.5px] leading-[1.3] tabular-nums text-muted-foreground">
+          <span key={`l${i}`} className="mt-[5px] min-w-0 pr-1 text-[14.5px] leading-[1.3] tabular-nums text-muted-foreground">
             <b className="block font-semibold text-foreground">{l}</b>
             {counts && (
               <>
@@ -58,7 +58,7 @@ export type LegendKeyKind = "nodata" | "zero" | "island";
  *  island dot ("Island states, as dots"). */
 export function LegendKey({ kind, label, color }: { kind: LegendKeyKind; label: ReactNode; color?: string }) {
   return (
-    <span className="inline-flex items-center gap-2 text-[14.5px] leading-tight text-muted-foreground">
+    <span className="inline-flex items-center gap-2 text-[15.5px] leading-tight text-muted-foreground">
       {kind === "nodata" && <span aria-hidden className="hatch-nodata h-3 w-[18px] flex-none shadow-[inset_0_0_0_1px_var(--coast)]" />}
       {kind === "zero" && <span aria-hidden className="h-3 w-[18px] flex-none bg-land shadow-[inset_0_0_0_1px_var(--coast)]" />}
       {kind === "island" && (

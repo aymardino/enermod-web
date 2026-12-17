@@ -26,10 +26,10 @@ export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDiv
   return <div className={cn("flex items-start justify-between gap-4", className)} {...props} />;
 }
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn("font-display text-[23px] font-semibold leading-[1.2] tracking-[-0.005em]", className)} {...props} />;
+  return <h3 className={cn("font-display text-[25px] font-semibold leading-[1.2] tracking-[-0.005em]", className)} {...props} />;
 }
 export function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn("mt-1 max-w-[46em] text-[14.5px] leading-[1.5] text-muted-foreground", className)} {...props} />;
+  return <p className={cn("mt-1 max-w-[46em] text-[15.5px] leading-[1.5] text-muted-foreground", className)} {...props} />;
 }
 export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn("mt-4 min-w-0", className)} {...props} />;
@@ -52,11 +52,11 @@ export function Plate({ fig, title, meta, children, className, ...props }: Omit<
 export function PlateHeader({ fig, title, meta, className }: { fig?: React.ReactNode; title?: React.ReactNode; meta?: React.ReactNode; className?: string }) {
   return (
     <div className={cn("mt-1 flex items-baseline justify-between gap-2.5", className)}>
-      <p className="min-w-0 font-display text-[19px] font-semibold leading-[1.25]">
-        {fig && <span className="mr-2 text-[14.5px] font-semibold text-muted-foreground">{fig}</span>}
+      <p className="min-w-0 font-display text-[20px] font-semibold leading-[1.25]">
+        {fig && <span className="mr-2 text-[15.5px] font-semibold text-muted-foreground">{fig}</span>}
         {title}
       </p>
-      {meta && <span className="sc shrink-0 text-[12.5px] text-muted-foreground">{meta}</span>}
+      {meta && <span className="sc shrink-0 text-[13.5px] text-muted-foreground">{meta}</span>}
     </div>
   );
 }

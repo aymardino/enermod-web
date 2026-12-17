@@ -64,7 +64,7 @@ export function SldStep({ label, title, children, className, headingLevel = "h3"
   return (
     <li className={cn(className)}>
       {label && <span className="sc mb-1.5">{label}</span>}
-      {title && <H className="font-display text-[21px] font-semibold leading-[1.25] tracking-[-0.005em]">{title}</H>}
+      {title && <H className="font-display text-[22px] font-semibold leading-[1.25] tracking-[-0.005em]">{title}</H>}
       {children !== undefined && <div className={cn(title || label ? "mt-3" : undefined)}>{children}</div>}
     </li>
   );

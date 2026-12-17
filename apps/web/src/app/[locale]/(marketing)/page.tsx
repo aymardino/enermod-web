@@ -49,9 +49,9 @@ function FieldPhoto({ id, sizes, priority = false }: { id: PhotoId; sizes: strin
       <div className="relative aspect-[3/2] overflow-hidden bg-muted">
         <Image src={p.src} alt={photoAlt(id, locale)} fill sizes={sizes} priority={priority} className="object-cover" style={{ objectPosition: p.position }} />
       </div>
-      <figcaption className="mt-2.5 text-[15px] leading-[1.45] text-ink-2">
+      <figcaption className="mt-2.5 text-[16px] leading-[1.45] text-ink-2">
         {photoAlt(id, locale)}
-        <span className="block text-[13.5px] text-muted-foreground">
+        <span className="block text-[14.5px] text-muted-foreground">
           {locale === "fr" ? "Photo : " : "Photo: "}
           {p.creator}
           {p.licenseUrl ? (
@@ -86,21 +86,21 @@ function Home() {
   return (
     <>
       {/* Hero: the question, three figures, the way in, and the map */}
-      <section className="bg-hero text-white">
+      <section className="on-hero bg-hero text-foreground">
         <div className={cn(WRAP, "grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center gap-x-16 gap-y-10 pb-16 pt-12 max-lg:grid-cols-1 max-md:pb-12 max-md:pt-8")}>
           <div className="min-w-0">
             <h1 className="max-w-[15em] text-balance text-[42px] font-bold leading-[1.08] tracking-[-0.02em] md:text-[62px]">{t("title")}</h1>
-            <p className="mt-6 max-w-[34em] text-[19px] leading-[1.5] text-white/85 md:text-[21px]">{t("lede")}</p>
+            <p className="mt-6 max-w-[34em] text-[20px] leading-[1.5] text-ink-2 md:text-[22px]">{t("lede")}</p>
             <HomeFigures className="mt-10" />
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link
                 href="/observatory"
-                className="inline-flex h-[52px] items-center gap-2.5 bg-white px-6 text-[18px] font-semibold text-hero no-underline hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-[52px] items-center gap-2.5 rounded-sm bg-primary px-6 text-[19px] font-semibold text-primary-foreground no-underline hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {t("ctaPrimary")}
                 <ArrowRight aria-hidden="true" className="size-5" />
               </Link>
-              <Link href="/methodology" className="text-[18px] text-white underline decoration-white/60 decoration-1 underline-offset-[5px] hover:decoration-white hover:decoration-2">
+              <Link href="/methodology" className="text-[19px] text-foreground underline decoration-ink-2/60 decoration-1 underline-offset-[5px] hover:decoration-foreground hover:decoration-2">
                 {t("ctaMethod")}
               </Link>
             </div>
@@ -109,17 +109,17 @@ function Home() {
         </div>
       </section>
 
-      {/* Four ways in */}
-      <section className="py-16 max-md:py-10">
+      {/* Four ways in, on the hero's pale green under a hairline */}
+      <section className="border-t border-border bg-hero py-16 max-md:py-10">
         <ul className={cn(WRAP, "grid grid-cols-4 gap-x-10 gap-y-9 max-lg:grid-cols-2 max-md:grid-cols-1")}>
           {ENTRIES.map((e) => (
             <li key={e.key} className="border-t-2 border-foreground pt-4">
               <Link href={e.href} className="group block no-underline">
-                <span className="flex items-center justify-between gap-3 text-[25px] font-bold leading-tight text-foreground group-hover:text-primary">
+                <span className="flex items-center justify-between gap-3 text-[27px] font-bold leading-tight text-foreground group-hover:text-primary">
                   {t(`entries.${e.key}.title`)}
                   <ArrowRight aria-hidden="true" className="size-[22px] shrink-0 transition-transform group-hover:translate-x-1" />
                 </span>
-                <span className="mt-2.5 block text-[17.5px] leading-[1.5] text-ink-2">{t(`entries.${e.key}.text`)}</span>
+                <span className="mt-2.5 block text-[18.5px] leading-[1.5] text-ink-2">{t(`entries.${e.key}.text`)}</span>
               </Link>
             </li>
           ))}
@@ -130,8 +130,8 @@ function Home() {
       <section className="border-t border-border py-16 max-md:py-10">
         <div className={cn(WRAP, "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-16 gap-y-10 max-lg:grid-cols-1")}>
           <div className="min-w-0">
-            <h2 className="text-[25px] font-bold leading-[1.25]">{t("partnersTitle")}</h2>
-            <p className="mt-3 max-w-[40em] text-[17.5px] leading-[1.6] text-ink-2">{t("partnersText")}</p>
+            <h2 className="text-[27px] font-bold leading-[1.25]">{t("partnersTitle")}</h2>
+            <p className="mt-3 max-w-[40em] text-[18.5px] leading-[1.6] text-ink-2">{t("partnersText")}</p>
             <PartnerLogos height={52} className="mt-8 gap-x-10" />
           </div>
           <FieldPhoto id="aisesa-congress-talk" sizes="(min-width: 1024px) 50vw, 100vw" />

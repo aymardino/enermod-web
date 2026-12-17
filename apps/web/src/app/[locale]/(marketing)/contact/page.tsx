@@ -18,7 +18,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   return <Contact />;
 }
 
-const actionClass = "link inline-flex min-h-6 items-center gap-1.5 text-[16px] font-medium [&_svg]:size-4 [&_svg]:shrink-0";
+const actionClass = "link inline-flex min-h-6 items-center gap-1.5 text-[17px] font-medium [&_svg]:size-4 [&_svg]:shrink-0";
 
 function Contact() {
   const t = useTranslations("contact");
@@ -34,7 +34,7 @@ function Contact() {
             <li key={k} className="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-2 border-b border-border py-5 md:grid-cols-[200px_minmax(0,1fr)]">
               <h2 className="sc pt-[5px] text-foreground">{t(`${k}.title`)}</h2>
               <div className="min-w-0">
-                <p className="max-w-[38em] font-display text-[18.5px] leading-[1.5] text-ink-2">{t(`${k}.text`)}</p>
+                <p className="max-w-[38em] font-display text-[19.5px] leading-[1.5] text-ink-2">{t(`${k}.text`)}</p>
                 {k === "community" && (
                   <p className="mt-3"><Link href="/contribute" className={actionClass}>{t("community.cta")}<ArrowRight aria-hidden="true" strokeWidth={1.5} /></Link></p>
                 )}
@@ -51,14 +51,14 @@ function Contact() {
         <aside className="min-w-0 border-t-2 border-rule pt-3.5" aria-labelledby="contact-email">
           <h2 id="contact-email" className="sc text-foreground">{t("byEmail")}</h2>
           {CONTACT_EMAIL ? (
-            <p className="mt-4 font-display text-[18.5px] leading-[1.5] text-ink-2">
+            <p className="mt-4 font-display text-[19.5px] leading-[1.5] text-ink-2">
               {t("email")}{" "}
               <a className="link font-medium text-foreground" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             </p>
           ) : (
-            <p className="mt-4 font-display text-[18.5px] leading-[1.5] text-ink-2">{t("emailSoon")}</p>
+            <p className="mt-4 font-display text-[19.5px] leading-[1.5] text-ink-2">{t("emailSoon")}</p>
           )}
-          <p className="mt-4 border-l-2 border-rubric py-0.5 pl-3.5 font-display text-[16px] leading-[1.45] text-ink-2">{t("response")}</p>
+          <p className="mt-4 border-l-2 border-rubric py-0.5 pl-3.5 font-display text-[17px] leading-[1.45] text-ink-2">{t("response")}</p>
         </aside>
       </div>
     </div>

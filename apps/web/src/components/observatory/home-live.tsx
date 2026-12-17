@@ -29,12 +29,12 @@ export function HomeFigures({ className }: { className?: string }) {
     [t("tools"), d?.n_tools],
   ];
   return (
-    <dl className={cn("grid max-w-[560px] grid-cols-3 border-y border-white/25", className)}>
+    <dl className={cn("grid max-w-[560px] grid-cols-3 border-y border-rule", className)}>
       {cells.map(([label, value], i) => (
-        <div key={label} className={cn("flex flex-col-reverse py-5", i > 0 && "border-l border-white/25 pl-6 max-md:pl-4")}>
-          <dt className="mt-1.5 text-[16px] text-white/80">{label}</dt>
-          <dd className="text-[44px] font-bold leading-none tracking-[-0.02em] tabular-nums max-md:text-[34px]">
-            {value === undefined ? <span className="text-white/40">–</span> : f.number(value)}
+        <div key={label} className={cn("flex flex-col-reverse py-5", i > 0 && "border-l border-rule pl-6 max-md:pl-4")}>
+          <dt className="mt-1.5 text-[17px] text-muted-foreground">{label}</dt>
+          <dd className="text-[44px] font-bold leading-none tracking-[-0.02em] tabular-nums max-md:text-[36px]">
+            {value === undefined ? <span className="text-muted-foreground">–</span> : f.number(value)}
           </dd>
         </div>
       ))}
@@ -42,20 +42,20 @@ export function HomeFigures({ className }: { className?: string }) {
   );
 }
 
-/** The map of the hero: studies per country on the dark ground, each country a link to its page. */
+/** The map of the hero: studies per country on the pale green ground, each country a link to its page. */
 export function HomeMap({ className }: { className?: string }) {
   const t = useTranslations("home");
   const tc = useTranslations("ui.chart");
   const locale = useLocale();
   const countries = useCountries();
   if (!countries) {
-    return <Skeleton className={cn("aspect-[520/590] w-full bg-white/10", className)} aria-busy="true" />;
+    return <Skeleton className={cn("aspect-[520/590] w-full", className)} aria-busy="true" />;
   }
   return (
     <div className={cn("on-hero min-w-0", className)}>
       <AfricaMap
         metric="studies"
-        ramp="hero"
+        ramp="count"
         data={countries.map((x) => ({
           iso3: x.iso3,
           value: x.n_studies,

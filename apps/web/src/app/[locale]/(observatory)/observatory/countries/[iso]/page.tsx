@@ -23,7 +23,7 @@ import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-ca
 import { WorldOriginMap, type OriginRow } from "@/components/observatory/world-map";
 
 const WRAP = "mx-auto w-full max-w-[1800px] px-6 pb-[72px] lg:px-12 max-md:px-4";
-const NOTE = "text-[14.5px] leading-[1.45] text-muted-foreground";
+const NOTE = "text-[15.5px] leading-[1.45] text-muted-foreground";
 const TEXT_LINK = "text-foreground underline decoration-link decoration-1 underline-offset-4 hover:text-link";
 /** Studies shown at first in the Studies tab, and added by each "show more". */
 const STEP = 12;
@@ -184,29 +184,29 @@ export default function CountryPage() {
       </p>
     </>
   ) : (
-    <p className="text-[16px] text-muted-foreground">{t("noStudies")}</p>
+    <p className="text-[17px] text-muted-foreground">{t("noStudies")}</p>
   );
 
   return (
     <div className={WRAP}>
       <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pt-8 max-md:pt-6">
         <div className="min-w-0">
-          <Link href="/observatory" className={cn("inline-flex items-center gap-1.5 text-[15.5px]", TEXT_LINK)}>
+          <Link href="/observatory" className={cn("inline-flex items-center gap-1.5 text-[16.5px]", TEXT_LINK)}>
             <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={1.8} />
             {t("backMap")}
           </Link>
-          <h1 className="mt-3 text-balance text-[40px] font-bold leading-[1.1] tracking-[-0.02em] max-md:text-[32px]">{name}</h1>
-          <p className="mt-2 text-[17px] text-ink-2">{[label("region", d.region), poolName].filter(Boolean).join(" · ")}</p>
+          <h1 className="mt-3 text-balance text-[40px] font-bold leading-[1.1] tracking-[-0.02em] max-md:text-[34px]">{name}</h1>
+          <p className="mt-2 text-[18px] text-ink-2">{[label("region", d.region), poolName].filter(Boolean).join(" · ")}</p>
         </div>
         <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
           <label className="block">
-            <span className="mb-1 block text-[14.5px] font-semibold">{t("other")}</span>
+            <span className="mb-1 block text-[15.5px] font-semibold">{t("other")}</span>
             <select value={d.iso_code} onChange={(e) => router.push(`/observatory/countries/${e.target.value}`)} className={cn(SIDE_INPUT, "w-[250px] max-w-full")}>
               {others.length ? others.map((x) => <option key={x.iso} value={x.iso}>{x.name}</option>) : <option value={d.iso_code}>{name}</option>}
             </select>
           </label>
           {d.studies.length > 0 && (
-            <button type="button" onClick={() => downloadCsv(d.studies, `enermod_${d.iso3}_studies.csv`)} className={cn("inline-flex h-[44px] items-center gap-2 text-[15.5px]", TEXT_LINK)}>
+            <button type="button" onClick={() => downloadCsv(d.studies, `enermod_${d.iso3}_studies.csv`)} className={cn("inline-flex h-[44px] items-center gap-2 text-[16.5px]", TEXT_LINK)}>
               <Download aria-hidden="true" className="size-4" strokeWidth={1.6} />
               {t("csv")}
             </button>
@@ -225,7 +225,7 @@ export default function CountryPage() {
               ["context", t("tabs.context"), null],
             ] as const
           ).map(([key, text, n]) => (
-            <TabsTrigger key={key} value={key} className="py-3 text-[17px] font-semibold">
+            <TabsTrigger key={key} value={key} className="py-3 text-[18px] font-semibold">
               {text}
               {n !== null && <TabCount>{f.number(n)}</TabCount>}
             </TabsTrigger>
@@ -241,8 +241,8 @@ export default function CountryPage() {
                 <dl className="grid grid-cols-2 gap-x-10 border-t border-border">
                   {figures.map(([k, v, hint]) => (
                     <div key={k} className="border-b border-border py-3.5">
-                      <dt className="text-[15.5px] text-ink-2">{k}</dt>
-                      <dd className="mt-1 text-[30px] font-bold leading-[1.1] tracking-[-0.015em] tabular-nums">{v}</dd>
+                      <dt className="text-[16.5px] text-ink-2">{k}</dt>
+                      <dd className="mt-1 text-[32px] font-bold leading-[1.1] tracking-[-0.015em] tabular-nums">{v}</dd>
                       {hint && <dd className={cn(NOTE, "mt-1")}>{hint}</dd>}
                     </div>
                   ))}
@@ -257,7 +257,7 @@ export default function CountryPage() {
             {d.by_year.length ? (
               <YearBars rows={d.by_year} stacked height={320} labels={{ studies: c("studies"), full: c("full"), light: c("light") }} ariaLabel={t("byYear")} />
             ) : (
-              <p className="text-[16px] text-muted-foreground">{t("noStudies")}</p>
+              <p className="text-[17px] text-muted-foreground">{t("noStudies")}</p>
             )}
           </Block>
         </TabsContent>
@@ -268,7 +268,7 @@ export default function CountryPage() {
             {d.studies.length ? (
               <>
                 {scales.length > 1 && (
-                  <label className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[15.5px]">
+                  <label className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[16.5px]">
                     <span className="font-semibold">{t("scaleFilter")}</span>
                     <select value={view.scale} onChange={(e) => setList({ ...view, scale: e.target.value, shown: STEP })} className={cn(SIDE_INPUT, "w-[250px] max-w-full")}>
                       <option value="">{t("allScales")}</option>
@@ -280,7 +280,7 @@ export default function CountryPage() {
                     </select>
                   </label>
                 )}
-                <Table className="text-[16px]">
+                <Table className="text-[17px]">
                   <THead>
                     <TR>
                       <TH>{t("col.study")}</TH>
@@ -299,7 +299,7 @@ export default function CountryPage() {
                             <Link href={`/observatory/studies/${s.study_id}`} className="font-semibold text-foreground no-underline hover:text-link hover:underline">
                               {s.title}
                             </Link>
-                            {s.authors && <span className="mt-0.5 block text-[14.5px] text-muted-foreground">{s.authors}</span>}
+                            {s.authors && <span className="mt-0.5 block text-[15.5px] text-muted-foreground">{s.authors}</span>}
                           </TD>
                           <TD numeric>{s.year ?? "–"}</TD>
                           <TD lowPriority className="max-w-[260px] whitespace-normal">
@@ -335,7 +335,7 @@ export default function CountryPage() {
                     <button
                       type="button"
                       onClick={() => setList({ ...view, shown: view.shown + STEP })}
-                      className="inline-flex h-[44px] items-center border border-foreground px-4 text-[16px] font-semibold hover:bg-foreground hover:text-background"
+                      className="inline-flex h-[44px] items-center border border-foreground px-4 text-[17px] font-semibold hover:bg-foreground hover:text-background"
                     >
                       {t("more", { n: next })}
                     </button>
@@ -343,14 +343,14 @@ export default function CountryPage() {
                   <p className={NOTE} aria-live="polite">
                     {t("shown", { shown: visible.length, total: listed.length })}
                   </p>
-                  <Link href={studiesHref} className={cn("text-[15.5px]", TEXT_LINK)}>
+                  <Link href={studiesHref} className={cn("text-[16.5px]", TEXT_LINK)}>
                     {t("withFilters")}
                   </Link>
                 </div>
                 {d.studies.length < d.n_studies && <p className={cn(NOTE, "mt-3")}>{t("listCut", { shown: d.studies.length, total: d.n_studies })}</p>}
               </>
             ) : (
-              <p className="text-[16px] text-muted-foreground">{t("noStudies")}</p>
+              <p className="text-[17px] text-muted-foreground">{t("noStudies")}</p>
             )}
           </Block>
         </TabsContent>
@@ -366,7 +366,7 @@ export default function CountryPage() {
                   rows={(allTools ? d.tools : several).map((x) => ({ label: x.tool, value: x.studies, href: `/observatory/tools/${encodeURIComponent(x.tool)}` }))}
                 />
                 {several.length > 0 && single.length > 0 && (
-                  <p className="mt-4 text-[16px] text-ink-2">
+                  <p className="mt-4 text-[17px] text-ink-2">
                     {t("toolsOnce", { n: single.length })}{" "}
                     <button type="button" onClick={() => setList({ ...view, once: !view.once })} aria-expanded={view.once} className={TEXT_LINK}>
                       {view.once ? t("toolsOnceHide") : t("toolsOnceShow")}
@@ -376,7 +376,7 @@ export default function CountryPage() {
                 {toolsMissing > 0 && <p className={cn(NOTE, "mt-3")}>{t("toolsCut", { n: toolsMissing })}</p>}
               </>
             ) : (
-              <p className="text-[16px] text-muted-foreground">{d.n_studies ? t("noTools") : t("noStudies")}</p>
+              <p className="text-[17px] text-muted-foreground">{d.n_studies ? t("noTools") : t("noStudies")}</p>
             )}
           </Block>
         </TabsContent>
@@ -409,7 +409,7 @@ export default function CountryPage() {
         <TabsContent value="context" className="mt-8">
           <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-start gap-x-14 gap-y-10 max-lg:grid-cols-1">
             <Block title={t("ctxTitle")}>
-              <Table className="text-[16px]">
+              <Table className="text-[17px]">
                 <THead>
                   <TR>
                     <TH>{t("col.indicator")}</TH>
@@ -438,7 +438,7 @@ export default function CountryPage() {
               {d.n_studies ? (
                 <CoverageBars rows={d.features.map((x) => ({ label: label("feature", x.key), pct: x.pct, positive: x.positive, assessed: x.assessed }))} ariaLabel={t("features2")} />
               ) : (
-                <p className="text-[16px] text-muted-foreground">{t("noStudies")}</p>
+                <p className="text-[17px] text-muted-foreground">{t("noStudies")}</p>
               )}
             </Block>
           </div>

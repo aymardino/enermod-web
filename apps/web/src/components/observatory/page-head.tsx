@@ -26,7 +26,7 @@ export function inSection(pathname: string, href: string): boolean {
 
 /** Small label above a page title. */
 export function Kicker({ children, className }: { numeral?: React.ReactNode; children: React.ReactNode; className?: string }) {
-  return <p className={cn("text-[15.5px] font-medium text-muted-foreground", className)}>{children}</p>;
+  return <p className={cn("text-[16.5px] font-medium text-muted-foreground", className)}>{children}</p>;
 }
 
 /** Label of an observatory page, from OBSERVATORY_SECTIONS and `nav.obs`. */
@@ -86,8 +86,8 @@ export function Block({ title, description, actions, children, className, conten
       {(title || description || actions) && (
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            {title && <Title className="text-[22px] font-bold leading-[1.25]">{title}</Title>}
-            {description && <p className="mt-1 max-w-[46em] text-[15.5px] leading-[1.5] text-muted-foreground">{description}</p>}
+            {title && <Title className="text-[24px] font-bold leading-[1.25]">{title}</Title>}
+            {description && <p className="mt-1 max-w-[46em] text-[16.5px] leading-[1.5] text-muted-foreground">{description}</p>}
           </div>
           {actions && <div className="-mt-0.5 flex shrink-0 items-center gap-1">{actions}</div>}
         </div>

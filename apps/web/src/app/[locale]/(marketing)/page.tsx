@@ -1,11 +1,13 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { PartnerLogos } from "@/components/brand/logo";
 import { HomeFigures, HomeMap } from "@/components/observatory/home-live";
 import { AISESA_URL, DOI, REPO_URL, SITE_URL, TTI_URL, localePath } from "@/lib/site";
+import { PHOTOS, photoAlt, type Photo, type PhotoId } from "@/data/photos";
 
 const WRAP = "mx-auto w-full max-w-[1800px] px-6 lg:px-12 max-md:px-4";
 
@@ -35,6 +37,43 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Home />
     </>
+  );
+}
+
+/** Three photos from the field, people at work first; each one captioned and credited. */
+const FIELD: PhotoId[] = ["solar-technicians", "lake-turkana-wind", "akosombo-dam"];
+
+/** A credited photo: the picture cropped to 3:2, then the place, the author, the licence and the source. */
+function FieldPhoto({ id, sizes, priority = false }: { id: PhotoId; sizes: string; priority?: boolean }) {
+  const locale = useLocale();
+  const p: Photo = PHOTOS[id];
+  return (
+    <figure className="min-w-0">
+      <div className="relative aspect-[3/2] overflow-hidden bg-muted">
+        <Image src={p.src} alt={photoAlt(id, locale)} fill sizes={sizes} priority={priority} className="object-cover" style={{ objectPosition: p.position }} />
+      </div>
+      <figcaption className="mt-2.5 text-[15px] leading-[1.45] text-ink-2">
+        {photoAlt(id, locale)}
+        <span className="block text-[13.5px] text-muted-foreground">
+          {locale === "fr" ? "Photo : " : "Photo: "}
+          {p.creator}
+          {p.licenseUrl ? (
+            <>
+              {", "}
+              <a href={p.licenseUrl} target="_blank" rel="noreferrer" className="text-muted-foreground underline decoration-1 underline-offset-2 hover:text-foreground">{p.license}</a>
+            </>
+          ) : (
+            `, ${p.license}`
+          )}
+          {p.source && (
+            <>
+              {", "}
+              <a href={p.source} target="_blank" rel="noreferrer" className="text-muted-foreground underline decoration-1 underline-offset-2 hover:text-foreground">Wikimedia Commons</a>
+            </>
+          )}
+        </span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -90,14 +129,24 @@ function Home() {
         </ul>
       </section>
 
-      {/* Partners */}
-      <section className="border-t border-border py-14 max-md:py-10">
-        <div className={cn(WRAP, "grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-center gap-x-16 gap-y-8 max-lg:grid-cols-1")}>
+      {/* From the field: three credited photos */}
+      <section className="pb-16 max-md:pb-10">
+        <div className={cn(WRAP, "grid grid-cols-3 gap-x-10 gap-y-9 max-lg:grid-cols-2 max-md:grid-cols-1")}>
+          {FIELD.map((id, i) => (
+            <FieldPhoto key={id} id={id} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" priority={i === 0} />
+          ))}
+        </div>
+      </section>
+
+      {/* Partners, with the presentation of this mapping at the AISESA congress */}
+      <section className="border-t border-border py-16 max-md:py-10">
+        <div className={cn(WRAP, "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-16 gap-y-10 max-lg:grid-cols-1")}>
           <div className="min-w-0">
             <h2 className="text-[25px] font-bold leading-[1.25]">{t("partnersTitle")}</h2>
-            <p className="mt-3 max-w-[44em] text-[17.5px] leading-[1.6] text-ink-2">{t("partnersText")}</p>
+            <p className="mt-3 max-w-[40em] text-[17.5px] leading-[1.6] text-ink-2">{t("partnersText")}</p>
+            <PartnerLogos height={52} className="mt-8 gap-x-10" />
           </div>
-          <PartnerLogos height={56} className="gap-x-12 lg:justify-self-end" />
+          <FieldPhoto id="aisesa-congress-talk" sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
       </section>
     </>

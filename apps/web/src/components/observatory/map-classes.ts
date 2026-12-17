@@ -36,8 +36,6 @@ export const RAMPS = {
   ready: ["var(--seq-ready-1)", "var(--seq-ready-2)", "var(--seq-ready-3)", "var(--seq-ready-4)", "var(--seq-ready-5)"],
   africa: ["var(--seq-africa-1)", "var(--seq-africa-2)", "var(--seq-africa-3)", "var(--seq-africa-4)", "var(--seq-africa-5)"],
   outside: ["var(--seq-outside-1)", "var(--seq-outside-2)", "var(--seq-outside-3)", "var(--seq-outside-4)", "var(--seq-outside-5)"],
-  /** on the dark home hero: dark to light, so the highest class is the brightest */
-  hero: ["var(--seq-hero-1)", "var(--seq-hero-2)", "var(--seq-hero-3)", "var(--seq-hero-4)", "var(--seq-hero-5)"],
 } as const;
 export type RampKey = keyof typeof RAMPS;
 

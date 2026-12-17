@@ -18,7 +18,7 @@ tokens.
 3. **One green.** Buttons, links, active navigation and focus use the brand green. Data keep
    their own colours (section 4), which never decorate the interface.
 4. **Large type.** Libre Franklin throughout, self-hosted through
-   `@fontsource-variable/libre-franklin`; body 17px. Tabular figures in tables and axes.
+   `@fontsource-variable/libre-franklin`; body 18px. Tabular figures in tables and axes.
 5. **Charts read like charts.** Both axes are drawn, graduated from zero and titled
    (`YearBars`, `RowBars`, `Columns` in `components/observatory/charts.tsx`).
 6. **No figure in the texts.** Counts come from the API. A ranking is never cut through a tie:
@@ -39,7 +39,8 @@ tokens.
 | `--input` | `#7c8881` | control borders (3.7:1) |
 | `--primary`, `--ring` | `#1d7040` | buttons (white text 6.1:1), focus outline |
 | `--link` | `#17603a` | links (7.4:1) |
-| `--hero` | `#0b2e1b` | home hero; `.on-hero` remaps the tokens on it |
+| `--hero` | `#eef5f0` | home hero and its header bar, the four entries below it; `.on-hero` sets the map's ground |
+| `--footer` | `#14512c` | site footer; `.on-dark` remaps the tokens on it (white 9.4:1) |
 | `--land` / `--sea` / `--coast` | `#e4e7e4` / `#f1f4f5` / `#5e6e65` | map context land, map ground, country outline |
 | `--nodata` | `#a4aea7` | hatch for "not ranked" and "not in the inventory" |
 | `--brand-50 … 950` | `#eef5f0 … #0b2e1b` | green scale |
@@ -53,18 +54,18 @@ grey-green (notes), "coral" a wine red (errors).
 | Role | Size / weight |
 |---|---|
 | Home title | 42 → 62px, 700 |
-| Page title (h1) | 34 → 48px, 700 (map pages 34px, country pages 40px) |
-| Block title (h2) | 22px, 700 |
-| Body | 17px / 1.55 |
-| Navigation, controls | 16 → 17px |
-| Notes, captions, axis ticks | 14.5px (axis titles 13.5px) |
-| Key figure | 30px, 700, tabular |
+| Page title (h1) | 36 → 48px, 700 (map pages 36px, country pages 40px) |
+| Block title (h2) | 24px, 700 |
+| Body | 18px / 1.55 |
+| Navigation, controls | 17 → 18px |
+| Notes, captions | 15.5px (axis ticks 14px, axis titles 14.5px) |
+| Key figure | 32 → 36px, 700, tabular |
 
 ## 4. Data colours
 
 | Meaning | Colour |
 |---|---|
-| Studies, readiness, electrification (maps) | green five-class ramp `--seq-count-1…5` (`#c2dfc8` → `#14512c`); `--seq-hero-*` on the dark hero |
+| Studies, readiness, electrification (maps) | green five-class ramp `--seq-count-1…5` (`#c2dfc8` → `#14512c`), on the home hero too |
 | Whole energy-system / focused studies | deep green `--full` / light green `--light` |
 | African-led, institutions in Africa | green `--africa`, ramp `--seq-africa-*` |
 | Non-African, institutions outside Africa | blue `--outside`, ramp `--seq-outside-*` |
@@ -92,10 +93,11 @@ selection; ties share a rank.
 ## 6. Pages
 
 - **Header**: one white bar: logo, the observatory's sections (Map, Authors, Studies, Tools,
-  Readiness, Gap analysis, Recommender), EN / FR, sign in. On the home page the bar sits on the
-  dark hero. Below 1280px the sections move into the Menu sheet.
-- **Home**: dark green hero with the title, three live figures, one button to the observatory and
-  the map of Africa; then four entries (Map, Authors, Studies, Tools) and the partners.
+  Readiness, Gap analysis, Recommender), EN / FR, sign in. On the home page the bar takes the
+  hero's pale green. Below 1280px the sections move into the Menu sheet.
+- **Home**: pale green hero with the title, three live figures, one button to the observatory and
+  the map of Africa; then four entries (Map, Authors, Studies, Tools) on the same pale green under
+  a hairline, and the partners on white.
 - **Observatory** (`/observatory`): a side column (indicator, legend, power pool, search,
   ranking), the map, the figures of the picked country with a link to its page; below, studies
   per year and the most used tools.
@@ -107,7 +109,8 @@ selection; ties share a rank.
   sources, African specificities).
 - **Studies, Tools, Readiness, Gap analysis, Recommender and reading pages**: a title, a lede,
   then ruled blocks with charts, maps and booktabs tables.
-- **Footer**: white, link columns, how to cite, licences, partner logos.
+- **Footer**: deep green, white text: link columns, how to cite, licences, partner logos on a
+  white plate.
 
 ## 7. Checks before release
 

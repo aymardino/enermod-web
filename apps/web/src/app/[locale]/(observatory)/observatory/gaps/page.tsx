@@ -195,7 +195,7 @@ export default function GapsPage() {
                     ))}
                   </TBody>
                 </Table>
-                <p className="mt-2.5 text-[14.5px] leading-[1.45] text-muted-foreground">{t("gapTableCaption")}</p>
+                <p className="mt-2.5 text-[15.5px] leading-[1.45] text-muted-foreground">{t("gapTableCaption")}</p>
               </div>
             </div>
           </Block>

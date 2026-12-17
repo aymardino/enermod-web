@@ -59,7 +59,7 @@ export default function ToolsPage() {
           </div>
         </div>
       )}
-      <p className="mt-6 text-[15.5px] leading-[1.5] text-muted-foreground">{t("trackerNote")}</p>
+      <p className="mt-6 text-[16.5px] leading-[1.5] text-muted-foreground">{t("trackerNote")}</p>
       <div className="mt-6 grid gap-4 border-t-2 border-foreground pt-4 lg:grid-cols-[1fr_auto]">
         <div className="grid gap-4 sm:grid-cols-2">
           <ChipGroup label={t("licence")} value={lics} onChange={setLics} options={licences.map((x) => ({ value: x, label: label("license", x) }))} />
@@ -81,10 +81,10 @@ export default function ToolsPage() {
                 <TR key={x.tool_name}>
                   <TD><Link href={`/observatory/tools/${encodeURIComponent(x.tool_name)}`} className="font-medium hover:text-primary">{x.tool_name}</Link>{x.full_name && <span className="block max-w-[260px] truncate text-xs text-muted-foreground" title={x.full_name}>{x.full_name}</span>}</TD>
                   <TD className="text-muted-foreground">{label("type", x.type)}</TD>
-                  <TD><Badge variant={x.license === "open_source" ? "brand" : x.license === "internal" ? "secondary" : "outline"}>{label("license", x.license)}</Badge>{x.free_for_developing === "yes" && x.license !== "open_source" && <span className="ml-1 text-[12px] text-muted-foreground">{t("freeLic")}</span>}</TD>
+                  <TD><Badge variant={x.license === "open_source" ? "brand" : x.license === "internal" ? "secondary" : "outline"}>{label("license", x.license)}</Badge>{x.free_for_developing === "yes" && x.license !== "open_source" && <span className="ml-1 text-[13px] text-muted-foreground">{t("freeLic")}</span>}</TD>
                   <TD className="text-muted-foreground">{label("programming", x.programming_required)}</TD>
                   <TD className="tabular text-right font-medium">{x.n_studies}</TD>
-                  <TD><Sparkline values={x.sparkline} /><span className="block text-[12px] text-muted-foreground">{x.span[0]}–{x.span[1]}</span></TD>
+                  <TD><Sparkline values={x.sparkline} /><span className="block text-[13px] text-muted-foreground">{x.span[0]}–{x.span[1]}</span></TD>
                   <TD>{x.metrics ? <span className="inline-flex items-center gap-2 text-xs text-muted-foreground" title={x.metrics.fetched_at}><Star className="size-3" />{x.metrics.stars?.toLocaleString()}<GitBranch className="size-3" />{x.metrics.forks?.toLocaleString()}</span> : x.repo_url ? <a href={x.repo_url} target="_blank" rel="noreferrer" className="text-xs text-primary hover:underline">{t("repoLink")}</a> : <span className="text-xs text-muted-foreground">–</span>}</TD>
                 </TR>
               ))}

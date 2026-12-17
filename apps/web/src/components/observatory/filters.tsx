@@ -34,7 +34,7 @@ export function ChipGroup({ label, options, value, onChange, className, max, lim
       <ul className={cn(list ? "flex flex-col" : "flex flex-wrap gap-x-5 gap-y-1")}>
         {shown.map((o) => (
           <li key={o.value} className="min-w-0">
-            <label className={cn("flex min-h-[30px] cursor-pointer items-center gap-[9px] text-[15.5px] leading-[1.35] hover:text-primary", list && "w-full")}>
+            <label className={cn("flex min-h-[30px] cursor-pointer items-center gap-[9px] text-[16.5px] leading-[1.35] hover:text-primary", list && "w-full")}>
               <input
                 type="checkbox"
                 checked={value.includes(o.value)}
@@ -42,13 +42,13 @@ export function ChipGroup({ label, options, value, onChange, className, max, lim
                 className="cbx focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               />
               <span className={cn("min-w-0", list && "flex-1 truncate")}>{o.label}</span>
-              {o.n !== undefined && <span className="shrink-0 text-[14.5px] tabular-nums text-muted-foreground">{format.number(o.n)}</span>}
+              {o.n !== undefined && <span className="shrink-0 text-[15.5px] tabular-nums text-muted-foreground">{format.number(o.n)}</span>}
             </label>
           </li>
         ))}
       </ul>
       {collapsible && (hidden > 0 || open) && (
-        <button type="button" className="link mt-1.5 inline-block py-[3px] text-[14.5px]" aria-expanded={open} onClick={() => setOpen((x) => !x)}>
+        <button type="button" className="link mt-1.5 inline-block py-[3px] text-[15.5px]" aria-expanded={open} onClick={() => setOpen((x) => !x)}>
           {open ? t("less") : t("more", { n: hidden })}
         </button>
       )}
@@ -106,7 +106,7 @@ export function YearRange({ min, max, value, onChange, label, className }: { min
       }}
       onBlur={(e) => commit(i, e.target.value, true)}
       onKeyDown={(e) => { if (e.key === "Enter") commit(i, e.currentTarget.value, true); }}
-      className="h-[38px] w-full min-w-0 rounded-sm border border-input bg-card px-3 text-[16px] tabular-nums text-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="h-[38px] w-full min-w-0 rounded-sm border border-input bg-card px-3 text-[17px] tabular-nums text-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     />
   );
   return (
@@ -143,7 +143,7 @@ export function LevelFilter({ value, onChange, counts, labels, className, hideHe
           </button>
         ))}
       </div>
-      {labels.help && !hideHelp && <p className="mt-3 max-w-[38em] text-[14.5px] leading-[1.45] text-muted-foreground">{labels.help}</p>}
+      {labels.help && !hideHelp && <p className="mt-3 max-w-[38em] text-[15.5px] leading-[1.45] text-muted-foreground">{labels.help}</p>}
     </div>
   );
 }
@@ -226,7 +226,7 @@ export function FilterPanel({ children, activeCount = 0, onReset, doneLabel, tit
           <SheetHeader title={heading} />
           <div className="flex-1">{groups}</div>
           <div className="sticky bottom-0 -mx-4 mt-4 flex items-center justify-between gap-3 border-t border-rule bg-background px-4 py-3">
-            {onReset ? <button type="button" onClick={onReset} className="link py-1 text-[14.5px]">{t("reset")}</button> : <span />}
+            {onReset ? <button type="button" onClick={onReset} className="link py-1 text-[15.5px]">{t("reset")}</button> : <span />}
             <DialogClose asChild><Button size="sm">{doneLabel ?? t("done")}</Button></DialogClose>
           </div>
         </SheetContent>
@@ -235,7 +235,7 @@ export function FilterPanel({ children, activeCount = 0, onReset, doneLabel, tit
         aria-label={heading}
         className={cn("border-t-2 border-rule max-lg:hidden", sticky && "lg:sticky lg:top-[136px] lg:-mx-1 lg:max-h-[calc(100dvh-152px)] lg:overflow-y-auto lg:px-1")}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-border py-3 text-[14.5px]">
+        <div className="flex items-center justify-between gap-3 border-b border-border py-3 text-[15.5px]">
           <span className="font-semibold">{heading}</span>
           {onReset && <button type="button" onClick={onReset} className="link py-[3px]">{t("reset")}</button>}
         </div>

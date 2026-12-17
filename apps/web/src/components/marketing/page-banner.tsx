@@ -33,7 +33,7 @@ export function PageBanner({ crumbs, eyebrow, title, lede, children, inset = fal
       <div className={cn(!inset && WRAP, "pb-9 pt-9 max-md:pb-7 max-md:pt-6")}>
         {crumbs && crumbs.length > 0 && (
           <nav aria-label={t("breadcrumb")} className="mb-4">
-            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15.5px] text-muted-foreground">
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[16.5px] text-muted-foreground">
               <li><Link href="/" className="underline-offset-3 hover:text-foreground hover:underline">{t("crumbHome")}</Link></li>
               {crumbs.map((c, i) => (
                 <li key={i} className="flex items-center gap-2">
@@ -48,9 +48,9 @@ export function PageBanner({ crumbs, eyebrow, title, lede, children, inset = fal
             </ol>
           </nav>
         )}
-        {eyebrow && <p className="mb-2 text-[15.5px] font-medium text-muted-foreground">{eyebrow}</p>}
-        <h1 className="max-w-[22em] text-balance text-[34px] font-bold leading-[1.1] md:text-[48px]">{title}</h1>
-        {lede && <div className="mt-4 max-w-[46em] text-[18px] leading-[1.55] text-ink-2 md:text-[19.5px] [&_a]:text-link [&_a]:underline">{lede}</div>}
+        {eyebrow && <p className="mb-2 text-[16.5px] font-medium text-muted-foreground">{eyebrow}</p>}
+        <h1 className="max-w-[22em] text-balance text-[36px] font-bold leading-[1.1] md:text-[48px]">{title}</h1>
+        {lede && <div className="mt-4 max-w-[46em] text-[19px] leading-[1.55] text-ink-2 md:text-[20.5px] [&_a]:text-link [&_a]:underline">{lede}</div>}
         {children}
       </div>
     </header>

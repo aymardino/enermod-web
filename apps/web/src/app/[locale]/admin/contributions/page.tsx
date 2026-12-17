@@ -101,8 +101,8 @@ export default function ContributionsPage() {
                           </Tag>
                         )}
                       </span>
-                      <span className="mt-2 block font-display text-[18px] font-semibold leading-[1.28] text-foreground">{x.title || kind(x.kind)}</span>
-                      <span className="mt-1 block text-[14.5px] leading-[1.4] text-muted-foreground">
+                      <span className="mt-2 block font-display text-[19px] font-semibold leading-[1.28] text-foreground">{x.title || kind(x.kind)}</span>
+                      <span className="mt-1 block text-[15.5px] leading-[1.4] text-muted-foreground">
                         {x.submitter_name || t("anonymous")}
                         {x.submitter_org ? ` · ${x.submitter_org}` : ""} · <span className="tabular-nums">{formatDate(x.created_at, locale)}</span>
                       </span>
@@ -118,7 +118,7 @@ export default function ContributionsPage() {
         <div className="min-w-0">
           {!openId && (
             <div className="border-t-2 border-rule pt-4">
-              <p className="not-assessed text-[16.5px]">{t("pick")}</p>
+              <p className="not-assessed text-[17.5px]">{t("pick")}</p>
             </div>
           )}
           {openId && !d && <Skeleton className="h-64" />}
@@ -131,10 +131,10 @@ export default function ContributionsPage() {
                     <Tag variant="plain" className="text-muted-foreground">{source(d.source)}</Tag>
                     <StatusTag status={d.status}>{state(d.status)}</StatusTag>
                   </div>
-                  <h2 id="contribution-title" className="mt-3 text-balance font-display text-[26px] font-semibold leading-[1.18] tracking-[-0.01em]">
+                  <h2 id="contribution-title" className="mt-3 text-balance font-display text-[28px] font-semibold leading-[1.18] tracking-[-0.01em]">
                     {d.title || kind(d.kind)}
                   </h2>
-                  <p className="mt-2 text-[15px] text-muted-foreground">
+                  <p className="mt-2 text-[16px] text-muted-foreground">
                     {d.submitter_name || t("anonymous")}
                     {d.submitter_email && (
                       <>
@@ -164,7 +164,7 @@ export default function ContributionsPage() {
                     </Callout>
                   )}
                   {d.target_study_id && (
-                    <p className="text-[15.5px]">
+                    <p className="text-[16.5px]">
                       <span className="text-muted-foreground">{t("target")}{colon}</span>{" "}
                       <Link href={`/observatory/studies/${d.target_study_id}`} className="link">
                         #{d.target_study_id}
@@ -172,7 +172,7 @@ export default function ContributionsPage() {
                     </p>
                   )}
                   {d.target_tool_name && (
-                    <p className="text-[15.5px]">
+                    <p className="text-[16.5px]">
                       <span className="text-muted-foreground">{t("target")}{colon}</span>{" "}
                       <Link href={`/observatory/tools/${encodeURIComponent(d.target_tool_name)}`} className="link">
                         {d.target_tool_name}
@@ -185,14 +185,14 @@ export default function ContributionsPage() {
               {d.message && (
                 <figure className="mt-6">
                   <figcaption className="sc text-muted-foreground">{t("message")}</figcaption>
-                  <blockquote className="mt-2 whitespace-pre-line border-l-2 border-rubric pl-4 font-display text-[17px] leading-[1.5] text-ink-2">{d.message}</blockquote>
+                  <blockquote className="mt-2 whitespace-pre-line border-l-2 border-rubric pl-4 font-display text-[18px] leading-[1.5] text-ink-2">{d.message}</blockquote>
                 </figure>
               )}
 
               {d.errors && d.errors.length > 0 && (
                 <div className="mt-6 border-l-2 border-destructive pl-4" role="note">
                   <p className="sc text-destructive">{t("errors")}</p>
-                  <ul className="mt-1.5 space-y-1 text-[15px] leading-[1.45] text-destructive">
+                  <ul className="mt-1.5 space-y-1 text-[16px] leading-[1.45] text-destructive">
                     {d.errors.map((e) => (
                       <li key={e} className="flex gap-2">
                         <X aria-hidden="true" strokeWidth={1.75} className="mt-[3px] size-3.5 shrink-0" />
@@ -206,8 +206,8 @@ export default function ContributionsPage() {
               {d.kind === "study" && d.status === "pending" && missing.length > 0 && (
                 <div className="mt-6 border-l-2 border-destructive pl-4" role="note">
                   <p className="sc text-destructive">{t("missing")}</p>
-                  <p className="mt-1.5 max-w-[48em] text-[15px] leading-[1.45] text-destructive">{t("missingText")}</p>
-                  <ul className="mt-1.5 space-y-1 text-[15px] leading-[1.45] text-destructive">
+                  <p className="mt-1.5 max-w-[48em] text-[16px] leading-[1.45] text-destructive">{t("missingText")}</p>
+                  <ul className="mt-1.5 space-y-1 text-[16px] leading-[1.45] text-destructive">
                     {missing.map((m) => (
                       <li key={m} className="flex gap-2">
                         <X aria-hidden="true" strokeWidth={1.75} className="mt-[3px] size-3.5 shrink-0" />
@@ -223,7 +223,7 @@ export default function ContributionsPage() {
 
               {d.kind === "study" && d.status === "pending" && (
                 <section className="mt-8">
-                  <h3 className="font-display text-[19px] font-semibold leading-[1.25]">{t("essentials")}</h3>
+                  <h3 className="font-display text-[20px] font-semibold leading-[1.25]">{t("essentials")}</h3>
                   {(() => {
                     const form = ess ?? essentialsFrom((d.payload ?? {}) as Record<string, unknown>);
                     const set = (k: keyof typeof form, v: string) => setEss({ ...form, [k]: v });
@@ -267,14 +267,14 @@ export default function ContributionsPage() {
 
               {d.kind !== "correction" && (
                 <section className="mt-8">
-                  <h3 className="font-display text-[19px] font-semibold leading-[1.25]">{t("payload")}</h3>
+                  <h3 className="font-display text-[20px] font-semibold leading-[1.25]">{t("payload")}</h3>
                   {d.completeness && (
-                    <p className="mt-1 text-[14.5px] tabular-nums text-muted-foreground">{t("completeness", { filled: d.completeness.filled, total: d.completeness.total })}</p>
+                    <p className="mt-1 text-[15.5px] tabular-nums text-muted-foreground">{t("completeness", { filled: d.completeness.filled, total: d.completeness.total })}</p>
                   )}
-                  <dl className="mt-3 grid grid-cols-[minmax(0,13em)_minmax(0,1fr)] border-b-2 border-t border-rule text-[15.5px] max-md:grid-cols-[minmax(0,1fr)]">
+                  <dl className="mt-3 grid grid-cols-[minmax(0,13em)_minmax(0,1fr)] border-b-2 border-t border-rule text-[16.5px] max-md:grid-cols-[minmax(0,1fr)]">
                     {fields.map(([k, v]) => (
                       <div key={k} className="contents">
-                        <dt className="border-b border-border py-2 pr-4 text-[14.5px] leading-[1.6] text-muted-foreground max-md:border-b-0 max-md:pb-0">{k}</dt>
+                        <dt className="border-b border-border py-2 pr-4 text-[15.5px] leading-[1.6] text-muted-foreground max-md:border-b-0 max-md:pb-0">{k}</dt>
                         <dd className="break-words border-b border-border py-2 leading-[1.5] [overflow-wrap:anywhere]">{Array.isArray(v) ? v.join(", ") : String(v)}</dd>
                       </div>
                     ))}
@@ -293,7 +293,7 @@ export default function ContributionsPage() {
 
               {d.status === "pending" ? (
                 <section className="mt-8 border-t-2 border-rule pt-4">
-                  <h3 className="font-display text-[19px] font-semibold leading-[1.25]">{t("decision")}</h3>
+                  <h3 className="font-display text-[20px] font-semibold leading-[1.25]">{t("decision")}</h3>
                   <div className="mt-4 max-w-[46rem]">
                     <Label htmlFor="review-note">{t("noteLabel")}</Label>
                     <Textarea id="review-note" placeholder={t("notePlaceholder")} value={note} onChange={(e) => setNote(e.target.value)} />
@@ -308,14 +308,14 @@ export default function ContributionsPage() {
                       {t("reject")}
                     </Button>
                   </div>
-                  <p className="mt-3 max-w-[48em] font-display text-[16px] leading-[1.45] text-muted-foreground">
+                  <p className="mt-3 max-w-[48em] font-display text-[17px] leading-[1.45] text-muted-foreground">
                     {d.kind === "study" ? t("approveHint") : d.kind === "tool" ? t("approveToolHint") : t("approveCorrectionHint")}
                   </p>
                 </section>
               ) : (
-                <p className="mt-8 border-t-2 border-rule pt-4 text-[15.5px] text-muted-foreground">
+                <p className="mt-8 border-t-2 border-rule pt-4 text-[16.5px] text-muted-foreground">
                   <span className="tabular-nums">{t("reviewed", { d: formatDate(d.reviewed_at, locale) })}</span>
-                  {d.review_note ? <span className="font-display text-[16px] text-ink-2"> · {d.review_note}</span> : ""}
+                  {d.review_note ? <span className="font-display text-[17px] text-ink-2"> · {d.review_note}</span> : ""}
                 </p>
               )}
             </article>

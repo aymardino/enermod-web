@@ -48,7 +48,7 @@ export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivEl
 }
 
 export function Kbd({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <kbd className={cn("inline-flex h-5 min-w-5 items-center justify-center rounded-sm border border-input bg-card px-1.5 font-sans text-[13px] font-medium text-muted-foreground", className)}>{children}</kbd>;
+  return <kbd className={cn("inline-flex h-5 min-w-5 items-center justify-center rounded-sm border border-input bg-card px-1.5 font-sans text-[14px] font-medium text-muted-foreground", className)}>{children}</kbd>;
 }
 
 /** Empty state: a square dashed frame, a 24px muted icon, a serif title and an italic note. */
@@ -56,8 +56,8 @@ export function EmptyState({ icon, title, description, action, className }: { ic
   return (
     <div className={cn("flex flex-col items-center justify-center border border-dashed border-input px-6 py-8 text-center", className)}>
       {icon && <div aria-hidden="true" className="mb-3 text-muted-foreground [&_svg]:size-6 [&_svg]:stroke-[1.5]">{icon}</div>}
-      <p className="font-display text-[20px] font-semibold leading-[1.25]">{title}</p>
-      {description && <p className="mt-1.5 max-w-md font-display text-[16px] leading-[1.45] text-muted-foreground">{description}</p>}
+      <p className="font-display text-[21px] font-semibold leading-[1.25]">{title}</p>
+      {description && <p className="mt-1.5 max-w-md font-display text-[17px] leading-[1.45] text-muted-foreground">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -81,8 +81,8 @@ export function PageHeader({ title, description, actions, kicker, className }: {
     <div className={cn("mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-4", className)}>
       <div className="min-w-0 max-w-full">
         {kicker && <p className="kicker sc mb-3">{kicker}</p>}
-        <h1 className="text-balance font-display text-[30px] font-bold leading-[1.08] tracking-[-0.018em] md:text-[38px]">{title}</h1>
-        {description && <p className="mt-3 max-w-[44em] font-display text-[18px] leading-[1.5] text-ink-2 md:text-[19px]">{description}</p>}
+        <h1 className="text-balance font-display text-[32px] font-bold leading-[1.08] tracking-[-0.018em] md:text-[38px]">{title}</h1>
+        {description && <p className="mt-3 max-w-[44em] font-display text-[19px] leading-[1.5] text-ink-2 md:text-[20px]">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>

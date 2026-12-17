@@ -20,7 +20,7 @@ export default function NotFound() {
           <h1 className="mt-3.5 max-w-[18em] text-balance font-display text-[36px] font-bold leading-[1.06] tracking-[-0.02em] md:text-[48px]">
             {t("title")}
           </h1>
-          <p className="mt-4 max-w-[36em] font-display text-[18px] leading-[1.5] text-ink-2 md:text-[18.5px]">{t("lede")}</p>
+          <p className="mt-4 max-w-[36em] font-display text-[19px] leading-[1.5] text-ink-2 md:text-[19.5px]">{t("lede")}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-1 max-md:flex-col max-md:items-stretch">
             <Button size="lg" asChild>
               <Link href="/">
@@ -28,7 +28,7 @@ export default function NotFound() {
                 <ArrowRight strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </Button>
-            <Link href="/observatory" className="link inline-flex min-h-11 items-center text-[16.5px] font-medium max-md:justify-center">
+            <Link href="/observatory" className="link inline-flex min-h-11 items-center text-[17.5px] font-medium max-md:justify-center">
               {t("observatory")}
             </Link>
           </div>
@@ -42,7 +42,7 @@ export default function NotFound() {
                     href={s.href}
                     className="group grid min-h-[52px] grid-cols-[40px_minmax(0,1fr)_20px] items-center gap-x-2 no-underline hover:bg-sand-100"
                   >
-                    <span className="font-display text-[21px] font-bold leading-[1.25] tracking-[-0.005em] group-hover:underline group-hover:decoration-link group-hover:underline-offset-4">
+                    <span className="font-display text-[22px] font-bold leading-[1.25] tracking-[-0.005em] group-hover:underline group-hover:decoration-link group-hover:underline-offset-4">
                       {o(s.key)}
                     </span>
                     <ArrowRight className="size-4 text-muted-foreground group-hover:text-foreground" strokeWidth={1.5} aria-hidden="true" />

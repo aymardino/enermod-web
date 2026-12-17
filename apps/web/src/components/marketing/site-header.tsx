@@ -42,7 +42,7 @@ function currentFor(pathname: string, href: string): "page" | "true" | undefined
 /** Site header: one bar. The lockup, the navigation, EN / FR and the account link.
  *  - on the site: the five sections;
  *  - in the observatory (`variant="observatory"`): its pages as tabs, then Methodology and Contribute;
- *  - on the home page: the same bar on the dark green of the hero.
+ *  - on the home page: the same bar on the pale green of the hero, scrolling away with it.
  *  Below 1024px the navigation moves into the "Menu" sheet. */
 export function SiteHeader({ variant = "site" }: { wide?: boolean; variant?: "site" | "observatory" }) {
   const t = useTranslations("nav");
@@ -50,15 +50,13 @@ export function SiteHeader({ variant = "site" }: { wide?: boolean; variant?: "si
   const { data: me } = useMe();
   const pathname = usePathname();
   const curator = isCurator(me);
-  const dark = variant === "site" && pathname === "/";
+  const home = variant === "site" && pathname === "/";
   const observatory = variant === "observatory";
 
   const item = (active: boolean) =>
     cn(
-      "inline-flex h-full items-center whitespace-nowrap border-b-2 pt-0.5 text-[16px] no-underline 2xl:text-[16.5px]",
-      dark
-        ? active ? "border-white font-semibold text-white" : "border-transparent font-medium text-white/85 hover:text-white"
-        : active ? "border-primary font-semibold text-foreground" : "border-transparent font-medium text-ink-2 hover:text-foreground",
+      "inline-flex h-full items-center whitespace-nowrap border-b-2 pt-0.5 text-[17px] no-underline 2xl:text-[17.5px]",
+      active ? "border-primary font-semibold text-foreground" : "border-transparent font-medium text-ink-2 hover:text-foreground",
     );
 
   return (
@@ -70,11 +68,11 @@ export function SiteHeader({ variant = "site" }: { wide?: boolean; variant?: "si
         {t("skip")}
       </a>
 
-      <header className={cn("z-40", dark ? "bg-hero text-white" : "sticky top-0 border-b border-border bg-background")}>
+      <header className={cn("z-40 border-b border-border", home ? "bg-hero" : "sticky top-0 bg-background")}>
         <div className={cn(WRAP, "flex h-[72px] items-stretch justify-between gap-8 max-md:h-16 max-sm:gap-3")}>
           <div className="flex items-stretch gap-8 2xl:gap-10">
             <Link href="/" aria-label={t("home")} className="flex shrink-0 items-center no-underline">
-              <EnermodWordmark compact inverse={dark} />
+              <EnermodWordmark compact />
             </Link>
             {observatory && (
               <nav aria-label={t("sections")} className="hidden items-stretch gap-5 xl:flex 2xl:gap-7">
@@ -101,19 +99,19 @@ export function SiteHeader({ variant = "site" }: { wide?: boolean; variant?: "si
                 );
               })}
             </nav>
-            <div className={cn("flex items-center gap-4 text-[16px] max-sm:gap-3", dark ? "text-white" : "text-ink-2")}>
-              <span aria-hidden="true" className={cn("hidden h-5 w-px lg:block", dark ? "bg-white/30" : "bg-border")} />
-              <LanguageSwitch tone={dark ? "dark" : "light"} />
+            <div className="flex items-center gap-4 text-[17px] text-ink-2 max-sm:gap-3">
+              <span aria-hidden="true" className="hidden h-5 w-px bg-border lg:block" />
+              <LanguageSwitch />
               {me ? (
-                <Link href={curator ? "/admin" : "/contribute"} className={cn("max-w-[11em] truncate font-medium no-underline hover:underline max-md:hidden", dark ? "text-white" : "text-foreground")}>
+                <Link href={curator ? "/admin" : "/contribute"} className="max-w-[11em] truncate font-medium text-foreground no-underline hover:underline max-md:hidden">
                   {curator ? t("admin") : me.name || c("account")}
                 </Link>
               ) : (
-                <Link href="/sign-in" className={cn("whitespace-nowrap font-medium no-underline hover:underline max-md:hidden", dark ? "text-white" : "text-foreground")}>
+                <Link href="/sign-in" className="whitespace-nowrap font-medium text-foreground no-underline hover:underline max-md:hidden">
                   {c("signIn")}
                 </Link>
               )}
-              <MobileMenu dark={dark} wide={observatory} />
+              <MobileMenu wide={observatory} />
             </div>
           </div>
         </div>
@@ -124,7 +122,7 @@ export function SiteHeader({ variant = "site" }: { wide?: boolean; variant?: "si
 
 /** Mobile menu: a full-height sheet from the top. The sections, the observatory's pages under
  *  "Observatory", then EN / FR, sign in or account, contact and source code. */
-function MobileMenu({ dark, wide }: { dark: boolean; wide: boolean }) {
+function MobileMenu({ wide }: { wide: boolean }) {
   const t = useTranslations("nav");
   const c = useTranslations("common");
   const locale = useLocale();
@@ -139,7 +137,7 @@ function MobileMenu({ dark, wide }: { dark: boolean; wide: boolean }) {
   return (
     <Dialog open={open} onOpenChange={(v) => setOpenAt(v ? here : null)}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className={cn(wide ? "xl:hidden" : "lg:hidden", dark && "border-white/70 bg-transparent text-white hover:bg-white/10")}>
+        <Button variant="outline" size="sm" className={wide ? "xl:hidden" : "lg:hidden"}>
           <Menu strokeWidth={1.5} aria-hidden="true" />
           {/* on narrow phones the button keeps its icon; the word stays for screen readers */}
           <span className="max-[430px]:sr-only">{t("menu")}</span>
@@ -158,7 +156,7 @@ function MobileMenu({ dark, wide }: { dark: boolean; wide: boolean }) {
                       href={n.href}
                       onClick={close}
                       aria-current={current}
-                      className="flex min-h-[52px] items-center text-[18px] font-medium text-foreground no-underline hover:bg-sand-100"
+                      className="flex min-h-[52px] items-center text-[19px] font-medium text-foreground no-underline hover:bg-sand-100"
                     >
                       <span className={cn("border-b-2 py-0.5", current ? "border-primary" : "border-transparent")}>{t(n.key)}</span>
                     </Link>
@@ -173,7 +171,7 @@ function MobileMenu({ dark, wide }: { dark: boolean; wide: boolean }) {
                                 onClick={close}
                                 aria-current={active ? "page" : undefined}
                                 className={cn(
-                                  "flex min-h-11 items-center py-2.5 text-[16.5px] font-medium no-underline hover:bg-sand-100 hover:text-foreground",
+                                  "flex min-h-11 items-center py-2.5 text-[17.5px] font-medium no-underline hover:bg-sand-100 hover:text-foreground",
                                   active ? "text-foreground" : "text-muted-foreground",
                                 )}
                               >
@@ -190,7 +188,7 @@ function MobileMenu({ dark, wide }: { dark: boolean; wide: boolean }) {
             </ol>
           </nav>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-[16px]">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-[17px]">
             <LanguageSwitch />
             {me ? (
               <span className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
@@ -203,7 +201,7 @@ function MobileMenu({ dark, wide }: { dark: boolean; wide: boolean }) {
               <Link href="/sign-in" onClick={close} className="link inline-flex min-h-7 items-center">{c("signIn")}</Link>
             )}
           </div>
-          <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border pt-3 text-[16px] text-muted-foreground">
+          <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border pt-3 text-[17px] text-muted-foreground">
             {isCurator(me) && (
               <li>
                 <Button variant="outline" size="sm" asChild>

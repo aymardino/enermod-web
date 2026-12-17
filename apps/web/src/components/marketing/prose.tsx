@@ -162,7 +162,7 @@ function Contents({ items, label }: { items: TocItem[]; label: string }) {
           <li key={h.id} className="py-[3px]">
             <a
               href={`#${h.id}`}
-              className="inline-block min-h-6 py-[3px] text-[15px] leading-[1.35] text-ink-2 no-underline hover:text-link hover:underline hover:underline-offset-3"
+              className="inline-block min-h-6 py-[3px] text-[16px] leading-[1.35] text-ink-2 no-underline hover:text-link hover:underline hover:underline-offset-3"
             >
               {h.text}
             </a>
@@ -199,7 +199,7 @@ export function ProseLayout({ kicker, title, lede, meta, toc, tocLabel, aside, p
   return (
     <>
     <PageBanner crumbs={[{ label: kicker }]} title={title} lede={lede} photo={photo}>
-      {meta && <div className="mt-3 text-[15.5px] leading-[1.45] text-white/70">{meta}</div>}
+      {meta && <div className="mt-3 text-[16.5px] leading-[1.45] text-white/70">{meta}</div>}
     </PageBanner>
     <div className="mx-auto w-full max-w-[1800px] px-6 lg:px-12 pb-[72px] pt-12 max-md:px-4 max-md:pb-14 max-md:pt-9">
       <div

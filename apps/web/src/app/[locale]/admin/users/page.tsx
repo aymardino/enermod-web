@@ -69,14 +69,14 @@ export default function UsersPage() {
                     ))}
                   </NativeSelect>
                 </TD>
-                <TD lowPriority className="text-[14.5px] tabular-nums text-muted-foreground">{formatDate(u.created_at, locale)}</TD>
-                <TD className="text-[14.5px] tabular-nums text-muted-foreground">{formatDate(u.last_login_at, locale)}</TD>
+                <TD lowPriority className="text-[15.5px] tabular-nums text-muted-foreground">{formatDate(u.created_at, locale)}</TD>
+                <TD className="text-[15.5px] tabular-nums text-muted-foreground">{formatDate(u.last_login_at, locale)}</TD>
               </TR>
             ))}
           </TBody>
         </Table>
       )}
-      <p className="mt-4 max-w-[52em] font-display text-[16px] leading-[1.45] text-muted-foreground">{t("hint")}</p>
+      <p className="mt-4 max-w-[52em] font-display text-[17px] leading-[1.45] text-muted-foreground">{t("hint")}</p>
     </AdminPage>
   );
 }

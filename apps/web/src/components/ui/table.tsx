@@ -36,7 +36,7 @@ export function TH({ className, numeric, lowPriority, sort, ...props }: React.Th
       scope="col"
       aria-sort={sort}
       className={cn(
-        "whitespace-nowrap border-b border-t-2 border-rule px-3 pb-2 pt-2.5 text-left align-bottom text-[13px] font-semibold uppercase leading-[1.3] tracking-[0.09em] text-muted-foreground first:pl-0 last:pr-0",
+        "whitespace-nowrap border-b border-t-2 border-rule px-3 pb-2 pt-2.5 text-left align-bottom text-[14px] font-semibold uppercase leading-[1.3] tracking-[0.09em] text-muted-foreground first:pl-0 last:pr-0",
         numeric && "text-right",
         lowPriority && "max-md:hidden",
         className,
@@ -61,7 +61,7 @@ export function TD({ className, numeric, lowPriority, ...props }: React.TdHTMLAt
 
 /** ISO3 prefix in a country cell: `<IsoCode>NGA</IsoCode><Link …>Nigeria</Link>`. */
 export function IsoCode({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
-  return <span className={cn("inline-block w-[34px] shrink-0 text-[13px] font-semibold tabular-nums tracking-[0.06em] text-muted-foreground", className)} {...props} />;
+  return <span className={cn("inline-block w-[34px] shrink-0 text-[14px] font-semibold tabular-nums tracking-[0.06em] text-muted-foreground", className)} {...props} />;
 }
 
 /** Class for the country name link in a table cell: ink, 600, lapis underline on hover, 24px target. */
@@ -73,7 +73,7 @@ export function Meter({ value, max, label, empty, className }: { value: number |
   const pct = value === null ? 0 : Math.max(0, Math.min(100, (value / max) * 100));
   return (
     <span className={cn("inline-flex items-center justify-end gap-2 tabular-nums", className)}>
-      {value === null ? <span className="not-assessed text-[15px]">{empty}</span> : <span>{label ?? value}</span>}
+      {value === null ? <span className="not-assessed text-[16px]">{empty}</span> : <span>{label ?? value}</span>}
       <i aria-hidden="true" className="relative inline-block h-2 w-14 shrink-0 bg-sand-200 max-md:hidden">
         <b className="absolute inset-y-0 left-0 bg-mark-ink" style={{ width: `${pct}%` }} />
       </i>

@@ -23,7 +23,7 @@ export default function AnalyticsPage() {
   const n = (v: number) => format.number(v);
   const [days, setDays] = useState(30);
   const { data: d } = useQuery<Analytics>({ queryKey: ["analytics", days], queryFn: () => api.get(`/admin/analytics?days=${days}`) });
-  const nothing = <p className="not-assessed text-[16px]">{t("nothing")}</p>;
+  const nothing = <p className="not-assessed text-[17px]">{t("nothing")}</p>;
   const country = (code: string) => {
     const c = countryInfo(code, locale);
     return c.name === code ? code : `${c.name} · ${c.iso3}`;
@@ -82,7 +82,7 @@ export default function AnalyticsPage() {
 
           <Block title={t("questions")} className="mt-12">
             {d.chat.recent.length === 0 ? (
-              <p className="not-assessed text-[16px]">{t("noQuestions")}</p>
+              <p className="not-assessed text-[17px]">{t("noQuestions")}</p>
             ) : (
               <Table>
                 <THead>
@@ -96,12 +96,12 @@ export default function AnalyticsPage() {
                 <TBody className="[&>tr:last-child>td]:border-b-2 [&>tr:last-child>td]:border-rule">
                   {d.chat.recent.map((q, i) => (
                     <TR key={i}>
-                      <TD className="min-w-[16em] whitespace-normal font-display text-[16.5px] leading-[1.4]">{q.question}</TD>
+                      <TD className="min-w-[16em] whitespace-normal font-display text-[17.5px] leading-[1.4]">{q.question}</TD>
                       <TD>
                         <StatusTag status={q.ok ? "ok" : "failed"}>{q.ok ? t("nCitations", { n: q.n_citations }) : t("failed")}</StatusTag>
                       </TD>
-                      <TD lowPriority className="text-[14.5px] uppercase text-muted-foreground">{q.locale}</TD>
-                      <TD numeric className="text-[14.5px] text-muted-foreground">{formatDate(q.at, locale)}</TD>
+                      <TD lowPriority className="text-[15.5px] uppercase text-muted-foreground">{q.locale}</TD>
+                      <TD numeric className="text-[15.5px] text-muted-foreground">{formatDate(q.at, locale)}</TD>
                     </TR>
                   ))}
                 </TBody>

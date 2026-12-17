@@ -21,6 +21,9 @@ import { SIDE_INPUT } from "@/components/observatory/rank-list";
 import { cn } from "@/lib/utils";
 import { PageHead } from "@/components/observatory/page-head";
 
+const SORTS = ["year_desc", "year_asc", "title", "recent", "id"];
+const PAGE_SIZES = [25, 50, 100];
+
 export default function StudiesPage() {
   return <Suspense fallback={<div className="mx-auto max-w-[1800px] px-4 py-8 lg:px-12"><Skeleton className="h-96" /></div>}><Studies /></Suspense>;
 }
@@ -35,26 +38,35 @@ function Studies() {
   const [q, setQ] = useState(sp.get("q") ?? "");
   const [debounced, setDebounced] = useState(q);
   // The year range defaults to the facets' bounds until the visitor moves a slider.
-  const [yearsPicked, setYears] = useState<[number, number] | null>(null);
+  // The whole state of the list (search, filters, sort, page, page size) lives in the address too, so that
+  // coming back from a study, or sharing the link, finds the list as it was left.
+  const [yearsPicked, setYears] = useState<[number, number] | null>(() => {
+    const lo = Number(sp.get("year_min")), hi = Number(sp.get("year_max"));
+    return sp.get("year_min") && sp.get("year_max") && Number.isFinite(lo) && Number.isFinite(hi) ? [lo, hi] : null;
+  });
   const yearMin = facets.data?.year_min ?? 2000;
   const yearMax = facets.data?.year_max ?? 2026;
   const years = useMemo<[number, number]>(() => yearsPicked ?? [yearMin, yearMax], [yearsPicked, yearMin, yearMax]);
   const [levels, setLevels] = useState<string[]>(sp.getAll("level"));
   const [scales, setScales] = useState<string[]>(sp.getAll("scale"));
-  const [approaches, setApproaches] = useState<string[]>([]);
-  const [methods, setMethods] = useState<string[]>([]);
+  const [approaches, setApproaches] = useState<string[]>(sp.getAll("approach"));
+  const [methods, setMethods] = useState<string[]>(sp.getAll("method"));
   const [lics, setLics] = useState<string[]>(sp.getAll("open_source"));
   const [cats, setCats] = useState<string[]>(sp.getAll("category"));
   const [countries, setCountries] = useState<string[]>(sp.getAll("country"));
   const [tools, setTools] = useState<string[]>(sp.getAll("tool"));
-  const [features, setFeatures] = useState<string[]>([]);
-  const [techs, setTechs] = useState<string[]>([]);
-  const [flags, setFlags] = useState({ sdg7: false, sdg13: false, ndc: false, local: false, grey: false });
-  const [sort, setSort] = useState(sp.get("sort") ?? "year_desc");
-  const [pageSize, setPageSize] = useState(25);
+  const [features, setFeatures] = useState<string[]>(sp.getAll("feature"));
+  const [techs, setTechs] = useState<string[]>(sp.getAll("tech"));
+  const [flags, setFlags] = useState(() => ({
+    sdg7: sp.get("sdg7") === "true", sdg13: sp.get("sdg13") === "true", ndc: sp.get("ndc") === "true",
+    local: sp.get("local") === "true", grey: sp.get("grey") === "true",
+  }));
+  const [sort, setSort] = useState(() => { const v = sp.get("sort") ?? ""; return SORTS.includes(v) ? v : "year_desc"; });
+  const [pageSize, setPageSize] = useState(() => { const n = Number(sp.get("page_size")); return PAGE_SIZES.includes(n) ? n : 25; });
   // Pagination is scoped to the current filter set: changing any filter (or the page size) brings the list back to page 1.
-  const filterKey = JSON.stringify([debounced, years, levels, scales, approaches, methods, lics, cats, countries, tools, features, techs, flags, sort, pageSize]);
-  const [pageState, setPageState] = useState({ key: filterKey, page: 1 });
+  // The years count only once picked, so the facets' bounds arriving after the first render do not reset the page.
+  const filterKey = JSON.stringify([debounced, yearsPicked, levels, scales, approaches, methods, lics, cats, countries, tools, features, techs, flags, sort, pageSize]);
+  const [pageState, setPageState] = useState(() => ({ key: filterKey, page: Math.max(1, Math.floor(Number(sp.get("page"))) || 1) }));
   const page = pageState.key === filterKey ? pageState.page : 1;
   // A new page starts at the top of the results, whichever pager was used.
   const resultsTop = useRef<HTMLDivElement>(null);
@@ -78,6 +90,19 @@ function Studies() {
     grey: flags.grey ? "true" : undefined, sort, page, page_size: pageSize,
   }), [debounced, years, levels, scales, approaches, methods, lics, cats, countries, tools, features, techs, flags, sort, page, pageSize]);
   const data = useQuery<StudyPage>({ queryKey: ["studies", query], queryFn: () => api.get(`/studies${query}`), placeholderData: (prev) => prev });
+  // A page number past the end (an old link, fewer results since) moves to the last page instead of an empty list.
+  const lastPage = data.data && !data.isPlaceholderData && data.data.total > 0 ? data.data.pages : null;
+  if (lastPage !== null && page > lastPage) setPageState({ key: filterKey, page: lastPage });
+  // Mirror the state in the address without a new history entry: Back from a study returns here as it was,
+  // and Back from here leaves the page rather than stepping through every filter change.
+  const address = useMemo(() => qs({
+    q: debounced, year_min: yearsPicked?.[0], year_max: yearsPicked?.[1], level: levels, scale: scales, approach: approaches, method: methods,
+    open_source: lics, category: cats, country: countries, tool: tools, feature: features, tech: techs, ...flags,
+    sort: sort === "year_desc" ? undefined : sort, page: page > 1 ? page : undefined, page_size: pageSize === 25 ? undefined : pageSize,
+  }), [debounced, yearsPicked, levels, scales, approaches, methods, lics, cats, countries, tools, features, techs, flags, sort, page, pageSize]);
+  useEffect(() => {
+    if (address !== window.location.search) window.history.replaceState(null, "", `${window.location.pathname}${address}`);
+  }, [address]);
   const f = facets.data;
   const active = [levels, scales, approaches, methods, lics, cats, countries, tools, features, techs].reduce((n, x) => n + x.length, 0)
     + Object.values(flags).filter(Boolean).length + (yearsPicked ? 1 : 0);

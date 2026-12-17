@@ -391,15 +391,17 @@ export function AfricaMap({
             </g>
             <g aria-hidden pointerEvents="none">
               {G.islands.map((i) => {
-                // names near the east edge are set flush right so they stay inside the frame
-                const edge = i.x > X1 - 70 && (i.pos === "n" || i.pos === "s");
+                // names near the east or west edge are set flush to that side so they stay inside the frame
+                const above = i.pos === "n" || i.pos === "s";
+                const east = above && i.x > X1 - 70;
+                const west = above && i.x < X0 + 70;
                 return (
                   <text
                     key={i.iso3}
-                    x={edge ? i.x + 9 : i.pos === "e" ? i.x + 7 : i.pos === "w" ? i.x - 7 : i.x}
+                    x={east ? i.x + 9 : west ? i.x - 9 : i.pos === "e" ? i.x + 7 : i.pos === "w" ? i.x - 7 : i.x}
                     y={i.pos === "n" ? i.y - 6.5 : i.pos === "s" ? i.y + 6.5 : i.y}
                     dy={i.pos === "s" ? "0.8em" : i.pos === "n" ? undefined : "0.35em"}
-                    textAnchor={edge ? "end" : i.pos === "e" ? "start" : i.pos === "w" ? "end" : "middle"}
+                    textAnchor={east ? "end" : west ? "start" : i.pos === "e" ? "start" : i.pos === "w" ? "end" : "middle"}
                     style={T_ISO}
                     data-obstacle
                   >

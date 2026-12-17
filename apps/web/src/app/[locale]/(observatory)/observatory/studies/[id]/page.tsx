@@ -45,11 +45,11 @@ export default function StudyPage() {
         lede={[s.authors, s.year, s.model_name].filter(Boolean).join(" · ")}
       >
         <div className="mt-5 flex flex-wrap gap-2">
-          <span className="rounded-full bg-white/15 px-3 py-1 text-[13px] font-medium text-white">{label("level", s.level)}</span>
-          {s.scale && <span className="rounded-full bg-white/15 px-3 py-1 text-[13px] font-medium text-white">{label("scale", s.scale)}</span>}
-          {s.open_source && <span className="rounded-full bg-white/15 px-3 py-1 text-[13px] font-medium text-white">{label("open_source", s.open_source)}</span>}
-          {s.grey_literature === "yes" && <span className="rounded-full bg-white/15 px-3 py-1 text-[13px] font-medium text-white">{label("grey", "yes")}</span>}
-          <span className="rounded-full bg-white/15 px-3 py-1 text-[13px] font-medium text-white">{label("source", s.source)}</span>
+          <span className="border border-rule px-2 py-0.5 text-[14.5px] font-medium text-ink-2">{label("level", s.level)}</span>
+          {s.scale && <span className="border border-rule px-2 py-0.5 text-[14.5px] font-medium text-ink-2">{label("scale", s.scale)}</span>}
+          {s.open_source && <span className="border border-rule px-2 py-0.5 text-[14.5px] font-medium text-ink-2">{label("open_source", s.open_source)}</span>}
+          {s.grey_literature === "yes" && <span className="border border-rule px-2 py-0.5 text-[14.5px] font-medium text-ink-2">{label("grey", "yes")}</span>}
+          <span className="border border-rule px-2 py-0.5 text-[14.5px] font-medium text-ink-2">{label("source", s.source)}</span>
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
           {s.link && <Button size="sm" className="bg-white text-brand-800 hover:bg-brand-50" asChild><a href={s.link} target="_blank" rel="noreferrer"><ExternalLink />{t("openSource")}</a></Button>}
@@ -87,21 +87,21 @@ export default function StudyPage() {
           </section>
         </div>
         <aside className="space-y-4">
-          <div className="rounded-xl border border-border bg-card p-4 shadow-card">
+          <div className="border-t-2 border-foreground pt-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("tools")}</p>
             <ul className="mt-2 space-y-1.5">
               {s.tool_profiles.map((tp) => <li key={tp.tool_name}><Link href={`/observatory/tools/${encodeURIComponent(tp.tool_name)}`} className="font-medium hover:text-primary">{tp.tool_name}</Link><span className="block text-xs text-muted-foreground">{label("license", tp.license)} · {label("type", tp.type)}</span></li>)}
               {s.tool_profiles.length === 0 && <li className="text-sm text-muted-foreground">{t("noTool")}</li>}
             </ul>
           </div>
-          <div className="rounded-xl border border-border bg-card p-4 shadow-card">
+          <div className="border-t-2 border-foreground pt-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("countries")} ({s.countries.length})</p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {s.countries.map((iso, i) => <li key={iso}><Link href={`/observatory/countries/${iso}`} className="rounded-md border border-border px-2 py-0.5 text-xs hover:border-brand-400" title={s.country_names[i]}>{s.country_names[i] ?? iso}</Link></li>)}
             </ul>
             {s.pools.length > 0 && <p className="mt-3 text-xs text-muted-foreground">{t("pools")}: {s.pools.join(", ")}</p>}
           </div>
-          <div className="rounded-xl border border-border bg-card p-4 text-xs text-muted-foreground shadow-card">
+          <div className="border-t-2 border-foreground pt-4 text-xs text-muted-foreground">
             <p>{t("provenance")}</p>
             <p className="mt-2"><Link href="/methodology" className="text-primary underline">{t("methodLink")}</Link></p>
           </div>

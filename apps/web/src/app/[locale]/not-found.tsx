@@ -20,7 +20,7 @@ export default function NotFound() {
           <h1 className="mt-3.5 max-w-[18em] text-balance font-display text-[36px] font-bold leading-[1.06] tracking-[-0.02em] md:text-[48px]">
             {t("title")}
           </h1>
-          <p className="mt-4 max-w-[36em] font-display text-[17px] leading-[1.5] text-ink-2 md:text-[18.5px]">{t("lede")}</p>
+          <p className="mt-4 max-w-[36em] font-display text-[18px] leading-[1.5] text-ink-2 md:text-[18.5px]">{t("lede")}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-1 max-md:flex-col max-md:items-stretch">
             <Button size="lg" asChild>
               <Link href="/">
@@ -28,7 +28,7 @@ export default function NotFound() {
                 <ArrowRight strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </Button>
-            <Link href="/observatory" className="link inline-flex min-h-11 items-center text-[15.5px] font-medium max-md:justify-center">
+            <Link href="/observatory" className="link inline-flex min-h-11 items-center text-[16.5px] font-medium max-md:justify-center">
               {t("observatory")}
             </Link>
           </div>

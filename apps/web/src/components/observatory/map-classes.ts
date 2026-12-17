@@ -18,6 +18,8 @@ export const BREAKS = {
   gap: [35, 45, 55, 65],
   /** readiness 0–10: <2 · 2–3.9 · 4–5.9 · 6–7.9 · 8+ (not ranked = hatched) */
   readiness: [2, 4, 6, 8],
+  /** access to electricity, % of the population: <25 · 25–49.9 · 50–74.9 · 75–99.9 · 100 */
+  electrification: [25, 50, 75, 100],
   /** authors' countries (world map, Africa and outside): 1 · 2–4 · 5–9 · 10–24 · 25+ */
   authorship: [2, 5, 10, 25],
   /** studies per country for a single tool (tool pages; not in, same steps as authorship) */
@@ -34,24 +36,28 @@ export const RAMPS = {
   ready: ["var(--seq-ready-1)", "var(--seq-ready-2)", "var(--seq-ready-3)", "var(--seq-ready-4)", "var(--seq-ready-5)"],
   africa: ["var(--seq-africa-1)", "var(--seq-africa-2)", "var(--seq-africa-3)", "var(--seq-africa-4)", "var(--seq-africa-5)"],
   outside: ["var(--seq-outside-1)", "var(--seq-outside-2)", "var(--seq-outside-3)", "var(--seq-outside-4)", "var(--seq-outside-5)"],
+  /** on the dark home hero: dark to light, so the highest class is the brightest */
+  hero: ["var(--seq-hero-1)", "var(--seq-hero-2)", "var(--seq-hero-3)", "var(--seq-hero-4)", "var(--seq-hero-5)"],
 } as const;
 export type RampKey = keyof typeof RAMPS;
 
-/** Which ramp a metric is drawn with: lapis = studies, oxide = gap, malachite = readiness. */
+/** Which ramp a metric is drawn with: green for counts, readiness and access, plum for the gap score. */
 export const METRIC_RAMP: Record<MapMetric, RampKey> = {
   studies: "count", full: "count", light: "count", tools: "count", toolStudies: "count",
-  gap: "gap", readiness: "ready", authorship: "africa",
+  gap: "gap", readiness: "ready", electrification: "count", authorship: "africa",
 };
 
 /** How the first class is written in the legend, as in the table: from the data minimum
  *  ("10–29") or as an open bound ("<20"). */
 const FIRST_FROM_MIN: Record<MapMetric, boolean> = {
-  studies: true, full: false, light: true, tools: true, toolStudies: true, gap: false, readiness: false, authorship: true,
+  studies: true, full: false, light: true, tools: true, toolStudies: true, gap: false, readiness: false, electrification: false, authorship: true,
 };
 /** Metrics with one decimal (readiness 0–10); the others are integers. */
 const DECIMALS: Record<MapMetric, number> = {
-  studies: 0, full: 0, light: 0, tools: 0, toolStudies: 0, gap: 0, readiness: 1, authorship: 0,
+  studies: 0, full: 0, light: 0, tools: 0, toolStudies: 0, gap: 0, readiness: 1, electrification: 1, authorship: 0,
 };
+/** Metrics whose last threshold is the highest possible value: the last class reads "100", not "100+". */
+const CAPPED: Partial<Record<MapMetric, boolean>> = { electrification: true };
 
 /** Class index 0–4 of a value (d3 scaleThreshold), or -1 when there is no value. */
 export function classOf(value: number | null | undefined, breaks: Breaks): number {
@@ -85,7 +91,8 @@ export function classLabels(
     fromMin && min !== undefined && Number.isFinite(min) && min < breaks[0]
       ? range(Math.floor(min * 10 ** dp) / 10 ** dp, breaks[0])
       : `<${nf.format(breaks[0])}`;
-  return [first, range(breaks[0], breaks[1]), range(breaks[1], breaks[2]), range(breaks[2], breaks[3]), `${nf.format(breaks[3])}+`];
+  const last = metric && CAPPED[metric] ? nf.format(breaks[3]) : `${nf.format(breaks[3])}+`;
+  return [first, range(breaks[0], breaks[1]), range(breaks[1], breaks[2]), range(breaks[2], breaks[3]), last];
 }
 
 /** Legacy maps passed a colour list and a domain; infer the class scheme they meant. New code passes

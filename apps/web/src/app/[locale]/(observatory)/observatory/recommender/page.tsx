@@ -64,7 +64,7 @@ export default function RecommenderPage() {
     <div className="mx-auto w-full max-w-[1800px] px-6 lg:px-12 pb-[72px] max-md:px-4">
       <PageHead section="recommender" title={t("title")} lede={t("lede")} />
       {!opts.data ? <Skeleton className="h-64" /> : (
-        <form className="rounded-2xl border border-border bg-card p-5 shadow-card" onSubmit={(e) => { e.preventDefault(); run.mutate(); }}>
+        <form className="border-t-2 border-foreground pt-5" onSubmit={(e) => { e.preventDefault(); run.mutate(); }}>
           <div className="grid gap-5 md:grid-cols-2">
             <Pick label={`1. ${r("q.objective")}`} value={a.objective} onChange={setObjective} options={opts.data.objectives} render={(v) => r(`objective.${v}`)} placeholder={c("choose")} />
             <Pick label={`4. ${r("q.capacity")}`} value={a.capacity} onChange={(v) => setA({ ...a, capacity: v })} options={opts.data.capacities} render={(v) => r(`capacity.${v}`)} placeholder={c("choose")} />
@@ -134,7 +134,7 @@ function TopCard({ x, rank }: { x: Recommendation; rank: number }) {
   const label = useLabel();
   const list = useListLabel();
   return (
-    <div className={`rounded-2xl border p-5 shadow-card ${rank === 0 ? "border-brand-500 bg-brand-50 dark:bg-brand-950" : "border-border bg-card"}`}>
+    <div className={`rounded-2xl border p-5 ${rank === 0 ? "border-brand-500 bg-brand-50 dark:bg-brand-950" : "border-border bg-card"}`}>
       <div className="flex items-center justify-between"><Badge variant={rank === 0 ? "brand" : "secondary"}>{rank === 0 ? t("best") : `#${rank + 1}`}</Badge><span className="font-display text-2xl font-semibold tabular">{x.score}</span></div>
       <h3 className="mt-3 font-display text-xl font-semibold"><Link href={`/observatory/tools/${encodeURIComponent(x.tool_name)}`} className="hover:text-primary">{x.tool_name}</Link></h3>
       <p className="text-sm text-muted-foreground">{x.full_name}</p>

@@ -66,8 +66,8 @@ function Studies() {
       <PageHead section="studies" title={t("title")} lede={t("lede")}>
         <Button variant="outline" className="mt-7 border-white bg-white text-brand-800 hover:bg-brand-50" asChild><a href={api.url("/export/studies.csv")} onClick={() => track("download", "studies.csv")}><Download />{t("download")}</a></Button>
       </PageHead>
-      <div className="grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <aside className="space-y-5 rounded-2xl border border-border bg-card p-4 shadow-card lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:self-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <aside className="min-w-0 space-y-5 border-t-2 border-foreground pt-4 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:self-start">
           <div className="flex items-center justify-between"><p className="text-sm font-semibold">{t("filters")}</p><button type="button" onClick={reset} className="text-xs text-primary hover:underline">{c("reset")}</button></div>
           {f && <YearRange min={f.year_min} max={f.year_max} value={years} onChange={setYears} label={t("year")} />}
           <ChipGroup label={t("scope")} value={levels} onChange={setLevels} options={(f?.level ?? []).map((o) => ({ value: o.value, label: label("level", o.value), n: o.n }))} />

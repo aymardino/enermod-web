@@ -64,7 +64,8 @@
       "studies": "Studies",
       "tools": "Tools",
       "countries": "Countries",
-      "recommender": "Recommender"
+      "recommender": "Recommender",
+      "authors": "Authors"
     },
     "footer": {
       "explore": "Explore",
@@ -264,6 +265,32 @@
     "trend": {
       "lastYear": "studies published in {year}",
       "growth": "times as many as in {year}"
+    },
+    "ctaMethod": "Read the methodology",
+    "figures": {
+      "studies": "studies",
+      "countries": "countries",
+      "tools": "tools"
+    },
+    "mapLegend": "Number of studies per country",
+    "mapHint": "Click a country to open its page.",
+    "entries": {
+      "map": {
+        "title": "Map",
+        "text": "How many studies model each country, with a page for every country."
+      },
+      "authors": {
+        "title": "Authors",
+        "text": "The countries where the studies’ authors work, in Africa and elsewhere."
+      },
+      "studies": {
+        "title": "Studies",
+        "text": "The whole inventory, to filter by country, tool, scale and year."
+      },
+      "tools": {
+        "title": "Tools",
+        "text": "The modelling tools on record and how often each one is used."
+      }
     }
   },
   "observatory": {
@@ -392,7 +419,7 @@
       "data": "Data",
       "governance": "Governance",
       "elec": "Electrification",
-      "gapTableCaption": "The 15 highest-gap countries in the selected regions.",
+      "gapTableCaption": "The fifteen countries with the highest gap score in the selected regions, ties included.",
       "financeTitle": "Do the models account for how projects are financed?",
       "financeLede": "Capital cost and financing assumptions shape every investment result, yet are often left implicit or uniform.",
       "modeRate": "Most common discount rate",
@@ -427,7 +454,7 @@
       "strongGov": "Strong energy governance",
       "lts": "Long-term strategy submitted",
       "mapTitle": "Readiness score map",
-      "mapCaption": "{n} countries without RISE coverage, mostly small island states, are not ranked rather than scored as unready.",
+      "mapCaption": "{n} countries without RISE coverage are not ranked rather than scored as unready.",
       "notRanked": "not ranked",
       "scatterTitle": "Where modelling gaps meet institutional readiness",
       "readinessAxis": "Readiness (0–10)",
@@ -652,7 +679,83 @@
       "showTable": "Table",
       "showChart": "Chart",
       "year": "Year",
-      "total": "Total"
+      "total": "Total",
+      "backMap": "Map of Africa",
+      "other": "Other country",
+      "csv": "Its studies (CSV)",
+      "tabs": {
+        "overview": "Overview",
+        "studies": "Studies",
+        "tools": "Tools",
+        "who": "Who models",
+        "context": "Context"
+      },
+      "keyFigures": "Key figures",
+      "fig": {
+        "studies": "Studies",
+        "tools": "Distinct tools",
+        "readiness": "Readiness score",
+        "elec": "Electrification rate"
+      },
+      "outOf10": "out of 10",
+      "mapAria": "Map of {name}, its first-level administrative divisions and the neighbouring countries",
+      "mapCaption": "{name} and its {n, plural, one {# first-level administrative division} other {# first-level administrative divisions}}; point at a division to read its name. Under each neighbouring country, the number of studies that model it.",
+      "mapMissing": "The map of this country could not be loaded.",
+      "leadership": "Who leads its studies",
+      "roundNote": "Shares are rounded: they may not add up to 100%.",
+      "scaleFilter": "Scale",
+      "allScales": "All scales",
+      "col": {
+        "study": "Study",
+        "year": "Year",
+        "tools": "Tools",
+        "scale": "Scale",
+        "lead": "Leadership",
+        "studies": "Studies",
+        "share": "Share",
+        "indicator": "Indicator",
+        "value": "Value",
+        "source": "Source"
+      },
+      "more": "Show the next {n, plural, one {study} other {# studies}}",
+      "shown": "{shown, number} of {total, number} shown",
+      "listCut": "This list holds the {shown, number} most recent of the {total, number} studies.",
+      "withFilters": "See them all with filters",
+      "toolsShown": "Tools used in at least two of this country’s studies.",
+      "toolsAll": "Number of this country’s studies that use each tool.",
+      "toolsOnce": "{n, plural, one {# other tool is used in a single study.} other {# other tools are each used in a single study.}}",
+      "toolsOnceShow": "Show them",
+      "toolsOnceHide": "Hide them",
+      "toolsCut": "{n, plural, one {# less used tool is} other {# less used tools are}} not listed here.",
+      "assessed": "Out of {n, number} studies with known affiliations.",
+      "authorCountries": "Countries of the authors’ institutions",
+      "authorCountriesDesc": "The ten most frequent, ties included. A study counts once for each country.",
+      "authorMap": "Where the authors of its studies work",
+      "ctx": {
+        "region": "Region",
+        "pool": "Power pool",
+        "riseScore": "RISE governance score",
+        "emberScore": "Data transparency score",
+        "elec": "Access to electricity, share of the population",
+        "ndcFull": "Nationally determined contribution (NDC)",
+        "ltsFull": "Long-term strategy (LTS)",
+        "gap": "Gap score, from 0 to 100",
+        "readiness": "Readiness score, from 0 to 10",
+        "computed": "Computed by the observatory",
+        "inventory": "EnerMod Africa",
+        "na": "Not available"
+      },
+      "features2": "African specificities covered by its studies",
+      "mapSource": "Divisions: {source}, through geoBoundaries ({license}). Neighbouring countries, lakes and cities: Natural Earth. Boundaries are indicative.",
+      "mapDivisions": "{n, plural, one {Name of its division} other {Names of its # divisions}}",
+      "ctxTitle": "Indicators of the country",
+      "outOf5": "{value} out of 5",
+      "outOf10v": "{value} out of 10",
+      "outOf100": "{value} out of 100",
+      "wdi": "WDI {year}",
+      "noTools": "No tool is recorded for the studies of this country.",
+      "authors": "Authors",
+      "mapOver": "{name} is drawn apart, in grey, with the outline of Natural Earth."
     },
     "recommender": {
       "title": "Choosing a modelling tool",
@@ -687,6 +790,73 @@
       "allToolsTitle": "Not sure yet?",
       "allToolsLede": "Browse the full inventory with its licences, learning curves and track records.",
       "browseTools": "Browse all tools"
+    },
+    "atlas": {
+      "title": "Where Africa is modelled",
+      "summary": "{studies, number} studies, {countries, number} countries, {tools, number} tools",
+      "indicator": "Indicator",
+      "ind": {
+        "studies": "Number of studies",
+        "readiness": "Readiness score",
+        "electrification": "Electrification rate"
+      },
+      "legend": {
+        "studies": "Studies per country",
+        "readiness": "Readiness score, from 0 to 10",
+        "electrification": "Population with access to electricity, in %"
+      },
+      "note": {
+        "studies": "A study counts once for every country it models.",
+        "readiness": "Governance, data, electrification and climate commitments.",
+        "electrification": "World Development Indicators, latest year available for each country."
+      },
+      "pool": "Power pool",
+      "allPools": "All power pools",
+      "search": "Find a country",
+      "ranking": "Ranking",
+      "rankNote": "Rank within the selection. Tied countries share a rank.",
+      "noMatch": "No country matches.",
+      "pick": "Click a country, on the map or in the list, to see its figures.",
+      "open": "Open the country page",
+      "rankOf": "Rank {rank, number} of {n, number}",
+      "notRanked": "Not ranked",
+      "outOf10": "{value} out of 10",
+      "wdi": "WDI {year}",
+      "fig": {
+        "studies": "Studies",
+        "tools": "Distinct tools",
+        "readiness": "Readiness",
+        "electrification": "Electrification"
+      },
+      "byYear": "Studies per publication year",
+      "byYearDesc": "Whole energy-system studies at the base of each bar, focused studies above.",
+      "topTools": "Most used tools",
+      "topToolsDesc": "Number of studies that use each tool.",
+      "allTools": "All tools",
+      "csv": "Country table (CSV)",
+      "mapAria": "Map of Africa: {indicator}"
+    },
+    "authors": {
+      "title": "Where the authors work",
+      "lede": "Countries of the institutions the authors are affiliated with. A study counts once for each country.",
+      "show": "Show",
+      "groups": {
+        "all": "All countries",
+        "africa": "In Africa",
+        "outside": "Outside Africa"
+      },
+      "legendAfrica": "Studies, institutions in Africa",
+      "legendOutside": "Studies, institutions outside Africa",
+      "none": "No author in the inventory",
+      "selected": "{n, plural, one {# study has} other {# studies have}} at least one author affiliated with an institution in this country.",
+      "rank": "Rank {rank, number} of {n, number} countries{group, select, africa { in Africa} outside { outside Africa} other {}}.",
+      "pick": "Click a country, on the map or in the list, to see its count.",
+      "noAuthor": "No study of the inventory has an author affiliated in this country.",
+      "leads": "Who leads the studies",
+      "leadsDesc": "From the authors’ affiliations: African-led when the first author, or all authors, are at African institutions.",
+      "roundNote": "Shares are rounded: they may not add up to 100%.",
+      "assessed": "{n, number} studies with known affiliations.",
+      "mapAria": "World map of the countries where the authors work"
     }
   },
   "recommender": {
@@ -1465,7 +1635,12 @@
       "westernSahara": "Western Sahara",
       "most": "{value}, the most",
       "world": "World map of author countries",
-      "worldNone": "No author"
+      "worldNone": "No author",
+      "outsideSelection": "Outside the selection",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoomReset": "Whole world",
+      "smallStates": "Small island states, as dots"
     },
     "chart": {
       "yearToDate": "{year}, year to date",
@@ -1475,7 +1650,10 @@
       "nStudies": "{n, plural, one {# study} other {# studies}}",
       "otherRegions": "Other regions",
       "scatter": "Readiness against gap score, one panel per region",
-      "axes": "{x} across, {y} up"
+      "axes": "{x} across, {y} up",
+      "axisYear": "Publication year",
+      "axisStudies": "Number of studies",
+      "axisShare": "Share of assessed studies"
     }
   },
   "notFound": {

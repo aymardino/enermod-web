@@ -162,7 +162,7 @@ function Contents({ items, label }: { items: TocItem[]; label: string }) {
           <li key={h.id} className="py-[3px]">
             <a
               href={`#${h.id}`}
-              className="inline-block min-h-6 py-[3px] text-[13.5px] leading-[1.35] text-ink-2 no-underline hover:text-link hover:underline hover:underline-offset-3"
+              className="inline-block min-h-6 py-[3px] text-[15px] leading-[1.35] text-ink-2 no-underline hover:text-link hover:underline hover:underline-offset-3"
             >
               {h.text}
             </a>
@@ -195,11 +195,11 @@ export function ProseLayout({ kicker, title, lede, meta, toc, tocLabel, aside, p
   const rail = hasToc && !!aside;
   const split = !!figure;
   const prose = "prose-enermod [&_blockquote_em]:not-italic [&_h2]:scroll-mt-28 [&_h3]:scroll-mt-28";
-  const card = aside && <div className={cn("mt-14 max-w-[380px] rounded-lg border border-border bg-card p-5 shadow-card", rail && "xl:hidden")}>{aside}</div>;
+  const card = aside && <div className={cn("mt-14 max-w-[380px] border-t-2 border-foreground pt-5", rail && "xl:hidden")}>{aside}</div>;
   return (
     <>
     <PageBanner crumbs={[{ label: kicker }]} title={title} lede={lede} photo={photo}>
-      {meta && <div className="mt-3 text-[14px] leading-[1.45] text-white/70">{meta}</div>}
+      {meta && <div className="mt-3 text-[15.5px] leading-[1.45] text-white/70">{meta}</div>}
     </PageBanner>
     <div className="mx-auto w-full max-w-[1800px] px-6 lg:px-12 pb-[72px] pt-12 max-md:px-4 max-md:pb-14 max-md:pt-9">
       <div
@@ -222,7 +222,7 @@ export function ProseLayout({ kicker, title, lede, meta, toc, tocLabel, aside, p
         </article>
         {rail && (
           <aside className={cn("min-w-0 max-xl:hidden", split && "xl:col-start-3 xl:row-start-1")}>
-            <div className="sticky top-28 rounded-lg border border-border bg-card p-5 shadow-card">{aside}</div>
+            <div className="sticky top-28 border-t-2 border-foreground pt-5">{aside}</div>
           </aside>
         )}
         {split && (

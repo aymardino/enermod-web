@@ -42,14 +42,14 @@ export default function ImportsPage() {
       <div role="status" aria-live="polite">
         {result && (
           <Callout tone="brand" className="mb-12 max-w-[60em] not-italic">
-            <p className="font-display text-[16px] text-foreground">{t("result", { kind: resultKind, rows: result.r.rows, created: result.r.created })}</p>
+            <p className="font-display text-[17px] text-foreground">{t("result", { kind: resultKind, rows: result.r.rows, created: result.r.created })}</p>
             {result.r.mapping && (
-              <p className="mt-2 font-sans text-[12.5px] not-italic text-muted-foreground [overflow-wrap:anywhere]">
-                {t("mappingUsed")}{colon} <code className="font-mono text-[12px]">{JSON.stringify(result.r.mapping)}</code>
+              <p className="mt-2 font-sans text-[14.5px] not-italic text-muted-foreground [overflow-wrap:anywhere]">
+                {t("mappingUsed")}{colon} <code className="font-mono text-[14px]">{JSON.stringify(result.r.mapping)}</code>
               </p>
             )}
             {result.r.errors.length > 0 && (
-              <ul className="mt-2 space-y-1 font-sans text-[13px] not-italic leading-[1.45] text-destructive">
+              <ul className="mt-2 space-y-1 font-sans text-[14.5px] not-italic leading-[1.45] text-destructive">
                 {result.r.errors.map((e, i) => (
                   <li key={i} className="flex gap-2">
                     <X aria-hidden="true" strokeWidth={1.75} className="mt-[3px] size-3.5 shrink-0" />
@@ -66,14 +66,14 @@ export default function ImportsPage() {
 
       <div className="grid gap-x-12 gap-y-14 md:grid-cols-2">
         <Block title={t("krinea.title")}>
-          <p className="max-w-[44em] text-[14.5px] leading-[1.55] text-ink-2">
+          <p className="max-w-[44em] text-[16px] leading-[1.55] text-ink-2">
             {t("krinea.text")}{" "}
             <a href={KRINEA_URL} target="_blank" rel="noreferrer" className="link">
               Krinea
             </a>
             .
           </p>
-          <ol className="mt-4 border-t border-border text-[14px] leading-[1.5]">
+          <ol className="mt-4 border-t border-border text-[15.5px] leading-[1.5]">
             {(["s1", "s2", "s3"] as const).map((k, i) => (
               <li key={k} className="grid grid-cols-[22px_minmax(0,1fr)] gap-x-2 border-b border-border py-2">
                 <span aria-hidden="true" className="font-semibold tabular-nums text-rubric">{i + 1}</span>
@@ -91,7 +91,7 @@ export default function ImportsPage() {
         </Block>
 
         <Block title={t("survey.title")}>
-          <p className="max-w-[44em] text-[14.5px] leading-[1.55] text-ink-2">{t("survey.text")}</p>
+          <p className="max-w-[44em] text-[16px] leading-[1.55] text-ink-2">{t("survey.text")}</p>
           <div className="mt-6">
             <Label htmlFor="import-survey">{t("responses")}</Label>
             <Input id="import-survey" type="file" accept=".csv,.xlsx,.tsv" onChange={(e) => setSurvey(e.target.files?.[0] ?? null)} />
@@ -113,7 +113,7 @@ export default function ImportsPage() {
 
         <Block title={t("metrics.title")} className="md:col-span-2">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-            <p className="max-w-[52em] text-[14.5px] leading-[1.55] text-ink-2">{t("metrics.text")}</p>
+            <p className="max-w-[52em] text-[16px] leading-[1.55] text-ink-2">{t("metrics.text")}</p>
             <Button variant="outline" onClick={() => metrics.mutate()} disabled={metrics.isPending}>
               {t("metrics.run")}
             </Button>

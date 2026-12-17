@@ -32,7 +32,7 @@ const TOOL_TYPES = ["capacity_expansion", "production_cost", "geospatial_electri
 function FormSection({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <fieldset className="min-w-0">
-      <legend className="float-left w-full border-t-2 border-rule pt-3 text-[12.5px] font-semibold uppercase leading-[1.35] tracking-[0.11em] text-foreground">
+      <legend className="float-left w-full border-t-2 border-rule pt-3 text-[14.5px] font-semibold uppercase leading-[1.35] tracking-[0.11em] text-foreground">
         <span aria-hidden="true" className="text-rubric">{n} · </span>
         {title}
       </legend>
@@ -72,7 +72,7 @@ function ChoiceChips({ value, onChange, options, label, group }: { value: string
               type="button"
               aria-pressed={on}
               onClick={() => onChange(on ? "" : o)}
-              className="group inline-flex h-[30px] max-w-full items-center gap-1.5 rounded-sm border border-input px-2.5 text-[13px] font-medium text-foreground hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:pl-2 aria-pressed:text-card"
+              className="group inline-flex h-[30px] max-w-full items-center gap-1.5 rounded-sm border border-input px-2.5 text-[14.5px] font-medium text-foreground hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:pl-2 aria-pressed:text-card"
             >
               <Check aria-hidden="true" strokeWidth={1.8} className="hidden size-[13px] shrink-0 group-aria-pressed:block" />
               <span className="truncate">{lab(group, o)}</span>
@@ -134,16 +134,16 @@ export function ContributionForm({ initialKind = "study", targetStudyId, targetT
   if (done) {
     return (
       <section aria-labelledby="contribution-received" className="border-l-2 border-rubric py-1 pl-5">
-        <p className="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-muted-foreground">
+        <p className="text-[13.5px] font-semibold uppercase tracking-[0.11em] text-muted-foreground">
           {t("reference")}{" "}
-          <span className="ml-1 text-[13px] normal-case tracking-[0.04em] text-rubric tabular-nums">C-{done.id.replace(/-/g, "").slice(0, 8).toUpperCase()}</span>
+          <span className="ml-1 text-[14.5px] normal-case tracking-[0.04em] text-rubric tabular-nums">C-{done.id.replace(/-/g, "").slice(0, 8).toUpperCase()}</span>
         </p>
         <h2 id="contribution-received" ref={receivedRef} tabIndex={-1} className="mt-2 font-display text-[30px] font-bold leading-[1.12] tracking-[-0.015em] focus:outline-none">
           {t("received")}
         </h2>
-        <p className="mt-3 max-w-[36em] font-display text-[17px] leading-[1.5] text-ink-2">{t("thanksTitle")} {t("thanksText")}</p>
+        <p className="mt-3 max-w-[36em] font-display text-[18px] leading-[1.5] text-ink-2">{t("thanksTitle")} {t("thanksText")}</p>
         {done.duplicate_of && (
-          <p className="mt-3 text-[14px] leading-[1.5] text-ink-2">
+          <p className="mt-3 text-[15.5px] leading-[1.5] text-ink-2">
             {t("duplicate")}{" "}
             <Link href={`/observatory/studies/${done.duplicate_of}`} className="link font-semibold tabular-nums">
               <span aria-hidden="true">{u("no")} </span>{done.duplicate_of}
@@ -171,8 +171,8 @@ export function ContributionForm({ initialKind = "study", targetStudyId, targetT
                 className="mt-[3px] size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-input bg-card checked:border-[5px] checked:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               />
               <span className="min-w-0">
-                <span className="block text-[15px] font-medium leading-[1.35] text-foreground">{t(`kinds.${k}`)}</span>
-                <span className="mt-1 block text-[13.5px] leading-[1.45] text-muted-foreground">{t(`${k}Intro`)}</span>
+                <span className="block text-[16px] font-medium leading-[1.35] text-foreground">{t(`kinds.${k}`)}</span>
+                <span className="mt-1 block text-[15px] leading-[1.45] text-muted-foreground">{t(`${k}Intro`)}</span>
               </span>
             </label>
           ))}
@@ -180,7 +180,7 @@ export function ContributionForm({ initialKind = "study", targetStudyId, targetT
       </FormSection>
 
       <FormSection n={2} title={t(`step.${kind}`)}>
-        <p className="-mt-1 mb-5 text-[12.5px] leading-[1.45] text-muted-foreground">{t("requiredNote")}</p>
+        <p className="-mt-1 mb-5 text-[14.5px] leading-[1.45] text-muted-foreground">{t("requiredNote")}</p>
         {kind === "study" && (
           <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
             <Field id="cf-title" label={t("f.title")} required className="md:col-span-2">
@@ -209,7 +209,7 @@ export function ContributionForm({ initialKind = "study", targetStudyId, targetT
                 required
                 value={study.countries}
                 onChange={(e) => setStudy({ ...study, countries: Array.from(e.target.selectedOptions).map((o) => o.value) })}
-                className="scrollbar-thin block h-44 w-full min-w-0 rounded-sm border border-input bg-card p-1 text-[14.5px] text-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>option]:rounded-[1px] [&>option]:px-2 [&>option]:py-[3px]"
+                className="scrollbar-thin block h-44 w-full min-w-0 rounded-sm border border-input bg-card p-1 text-[16px] text-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>option]:rounded-[1px] [&>option]:px-2 [&>option]:py-[3px]"
               >
                 {countryOptions.map((o) => <option key={o.value} value={o.value}>{o.name}</option>)}
               </select>
@@ -290,7 +290,7 @@ export function ContributionForm({ initialKind = "study", targetStudyId, targetT
       </FormSection>
 
       <FormSection n={3} title={t("you")}>
-        <p className="-mt-1 mb-5 max-w-[44em] text-[13.5px] leading-[1.5] text-muted-foreground">{me ? t("signedAs", { email: me.email }) : t("youHint")}</p>
+        <p className="-mt-1 mb-5 max-w-[44em] text-[15px] leading-[1.5] text-muted-foreground">{me ? t("signedAs", { email: me.email }) : t("youHint")}</p>
         <div className="grid gap-x-6 gap-y-5 md:grid-cols-3">
           <Field id="cf-name" label={t("f.name")}>
             <Input id="cf-name" value={who.name} onChange={(e) => setWho({ ...who, name: e.target.value })} autoComplete="name" />
@@ -307,7 +307,7 @@ export function ContributionForm({ initialKind = "study", targetStudyId, targetT
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-rule pt-5 max-md:flex-col max-md:items-stretch">
         <Button type="submit" size="lg" disabled={busy} className="max-md:w-full">{busy ? c("sending") : t("submit")}</Button>
-        <p className="min-w-0 flex-1 basis-[18em] font-display text-[14.5px] leading-[1.45] text-muted-foreground max-md:basis-auto">{t("consent")}</p>
+        <p className="min-w-0 flex-1 basis-[18em] font-display text-[16px] leading-[1.45] text-muted-foreground max-md:basis-auto">{t("consent")}</p>
       </div>
     </form>
   );

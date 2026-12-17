@@ -41,15 +41,15 @@ function Magic() {
       <AuthHead title={t("signInTitle")} />
       <div role="status" className="mt-6">
         {failed ? (
-          <div className="border-l-2 border-amber-500 py-0.5 pl-3.5 font-display text-[15px] leading-[1.45] text-ink-2">
+          <div className="border-l-2 border-amber-500 py-0.5 pl-3.5 font-display text-[16px] leading-[1.45] text-ink-2">
             <p>{t("magicInvalid")}</p>
           </div>
         ) : (
-          <p className="font-display text-[16.5px] leading-[1.5] text-muted-foreground">{t("magicChecking")}</p>
+          <p className="font-display text-[17.5px] leading-[1.5] text-muted-foreground">{t("magicChecking")}</p>
         )}
       </div>
       {failed && (
-        <p className="mt-5 text-[14px]">
+        <p className="mt-5 text-[15.5px]">
           <Link href={reset ? "/forgot-password" : "/sign-in"} className="link inline-flex min-h-6 items-center font-medium">{t(reset ? "forgotLinkAgain" : "backToSignIn")}</Link>
         </p>
       )}

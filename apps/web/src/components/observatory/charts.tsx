@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 /* ── shared chart styling ──────────────────────────────────────────────────────────── */
 
 export const AXIS_TICK = {
-  fontSize: 11,
+  fontSize: 13,
   fill: "var(--muted-foreground)",
   fontFamily: "var(--font-sans)",
   fontVariantNumeric: "tabular-nums",
@@ -22,14 +22,18 @@ export const TOOLTIP_STYLE: CSSProperties = {
   border: "1px solid var(--rule)",
   borderRadius: 2,
   color: "var(--foreground)",
-  fontSize: 12.5,
+  fontSize: 14.5,
   boxShadow: "var(--shadow-pop)",
   padding: "6px 9px",
 };
 export const CURSOR = { fill: "var(--muted)" };
+/** Axis lines and tick marks: ink, so the two axes read as axes. */
+export const AXIS_LINE = { stroke: "var(--foreground)", strokeWidth: 1 } as const;
+/** Axis titles ("Publication year", "Number of studies"). */
+export const AXIS_TITLE: CSSProperties = { fontSize: 13.5, fontWeight: 500, fill: "var(--ink-2)", fontFamily: "var(--font-sans)" };
 /** First tooltip line: the year, or "NGA · WAPP". */
-const TIP_HEAD: CSSProperties = { fontSize: 11, fontWeight: 600, letterSpacing: "0.06em", color: "var(--muted-foreground)", lineHeight: 1.4 };
-const DIRECT_LABEL: CSSProperties = { fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, fill: "var(--foreground)", fontVariantNumeric: "tabular-nums" };
+const TIP_HEAD: CSSProperties = { fontSize: 13, fontWeight: 600, letterSpacing: "0.06em", color: "var(--muted-foreground)", lineHeight: 1.4 };
+const DIRECT_LABEL: CSSProperties = { fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 600, fill: "var(--foreground)", fontVariantNumeric: "tabular-nums" };
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -62,6 +66,22 @@ function valueTicks(max: number, target = 3) {
   const top = Math.max(step, Math.ceil(max / step) * step);
   const ticks: number[] = [];
   for (let v = step; v <= top + 1e-9; v += step) ticks.push(v);
+  return { ticks, top };
+}
+/** Graduations of a value axis: the round step (1, 2, 2.5 or 5 × 10ⁿ, whole numbers only) whose
+ *  number of intervals up to `max` comes closest to `target`. */
+function axisTicks(max: number, target = 6) {
+  const m = Math.max(max, 1);
+  const p = 10 ** Math.floor(Math.log10(m / target));
+  let best = 1, gap = Infinity;
+  for (const c of [p, 2 * p, 2.5 * p, 5 * p, 10 * p, 20 * p]) {
+    if (c < 1 || !Number.isInteger(c)) continue;
+    const g = Math.abs(Math.ceil(m / c) - target);
+    if (g < gap) { best = c; gap = g; }
+  }
+  const top = Math.max(best, Math.ceil(m / best) * best);
+  const ticks: number[] = [];
+  for (let v = best; v <= top + 1e-9; v += best) ticks.push(v);
   return { ticks, top };
 }
 function useNumber() {
@@ -111,7 +131,7 @@ export function YearLegend({
 }) {
   const t = useTranslations("ui.chart");
   return (
-    <div className={cn("flex flex-wrap gap-x-[18px] gap-y-1.5 text-[12.5px] leading-tight text-foreground", className)}>
+    <div className={cn("flex flex-wrap gap-x-[18px] gap-y-1.5 text-[14.5px] leading-tight text-foreground", className)}>
       {stacked && (
         <>
           <span className="inline-flex items-center gap-[7px]"><Key kind="full" size="lg" />{labels.full}</span>
@@ -146,6 +166,7 @@ export function YearBars({
   legend,
   directLabels = true,
   labelYears,
+  axisTitles,
   ariaLabel,
   className,
 }: {
@@ -163,6 +184,8 @@ export function YearBars({
   directLabels?: boolean;
   /** years to label; default the last complete year and the partial year */
   labelYears?: number[];
+  /** axis titles; default "Publication year" and "Number of studies"; false hides both */
+  axisTitles?: { x?: string; y?: string } | false;
   ariaLabel?: string;
   className?: string;
 }) {
@@ -170,6 +193,8 @@ export function YearBars({
   const num = useNumber();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [wrapRef, width] = useWidth<HTMLDivElement>();
+  const xTitle = axisTitles === false ? undefined : axisTitles?.x ?? t("axisYear");
+  const yTitle = axisTitles === false ? undefined : axisTitles?.y ?? t("axisStudies");
 
   const data = useMemo<YearDatum[]>(() => {
     if (!rows.length) return [];
@@ -194,12 +219,13 @@ export function YearBars({
     return new Set([last, py].filter((y): y is number => typeof y === "number"));
   }, [data, directLabels, labelYears, py]);
 
-  const { ticks: yTicks, top } = valueTicks(Math.max(0, ...data.map((d) => d.total)));
-  const narrow = width > 0 && width < 480;
-  const first = data[0]?.year ?? 0;
-  const xTicks = data
-    .map((d) => d.year)
-    .filter((y) => (narrow ? y === first || (y % 10 === 0 && y - first >= 5) : (y - first) % 5 === 0));
+  // graduated axes: about five steps up the value axis from zero, a year label every 1, 2 or 5
+  // years depending on the room
+  const { ticks: yStep, top } = axisTicks(Math.max(0, ...data.map((d) => d.total)), 6);
+  const yTicks = [0, ...yStep];
+  const perYear = width > 0 && data.length > 0 ? (width - 70) / data.length : 0;
+  const every = perYear >= 44 ? 1 : perYear >= 22 ? 2 : perYear >= 9 ? 5 : 10;
+  const xTicks = data.map((d) => d.year).filter((y) => y % every === 0);
   const showLegend = legend ?? (stacked || py !== null);
 
   const shape = (series: Series) =>
@@ -254,7 +280,7 @@ export function YearBars({
       <div ref={wrapRef} style={{ height }} className="w-full" role="img" aria-label={ariaLabel ?? t("byYear")}>
         {data.length > 0 && (
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data} margin={{ top: 20, right: 12, bottom: 0, left: 0 }} barCategoryGap="19%" accessibilityLayer={false}>
+            <BarChart data={data} margin={{ top: 20, right: 12, bottom: xTitle ? 22 : 0, left: yTitle ? 14 : 0 }} barCategoryGap="19%" accessibilityLayer={false}>
               <defs>
                 {(["full", "light", "ink"] as const).map((s) => (
                   <pattern key={s} id={`yb-${s}-${uid}`} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -264,8 +290,30 @@ export function YearBars({
                 ))}
               </defs>
               <CartesianGrid vertical={false} stroke="var(--border)" />
-              <XAxis dataKey="year" ticks={xTicks} interval={0} tickLine={false} axisLine={{ stroke: "var(--rule)" }} tick={AXIS_TICK} tickMargin={6} />
-              <YAxis width={36} axisLine={false} tickLine={false} tick={AXIS_TICK} ticks={yTicks} domain={[0, top]} allowDecimals={false} tickFormatter={num.axis} />
+              <XAxis
+                dataKey="year"
+                ticks={xTicks}
+                interval={0}
+                tickLine={AXIS_LINE}
+                tickSize={5}
+                axisLine={AXIS_LINE}
+                tick={AXIS_TICK}
+                tickMargin={5}
+                label={xTitle ? { value: xTitle, position: "insideBottom", offset: -16, style: AXIS_TITLE } : undefined}
+              />
+              <YAxis
+                width={44}
+                axisLine={AXIS_LINE}
+                tickLine={AXIS_LINE}
+                tickSize={5}
+                tick={AXIS_TICK}
+                ticks={yTicks}
+                interval={0}
+                domain={[0, top]}
+                allowDecimals={false}
+                tickFormatter={num.axis}
+                label={yTitle ? { value: yTitle, angle: -90, position: "insideLeft", offset: -4, style: { ...AXIS_TITLE, textAnchor: "middle" } } : undefined}
+              />
               <Tooltip cursor={CURSOR} content={(p) => tip(p)} isAnimationActive={false} />
               {stacked ? (
                 <>
@@ -309,6 +357,8 @@ export function RowBars({
   median,
   medianLabel,
   labelWidth = "default",
+  axis = true,
+  axisTitle,
   ariaLabel,
 }: {
   rows: RowBarDatum[];
@@ -325,11 +375,21 @@ export function RowBars({
   medianLabel?: string;
   /** label column: default 9.5em, wide 13em (feature names) */
   labelWidth?: "default" | "wide";
+  /** graduated value axis under the rows, with its title ("Number of studies"); false hides it */
+  axis?: boolean;
+  axisTitle?: string;
   ariaLabel?: string;
 }) {
   const t = useTranslations("ui.chart");
   const num = useNumber();
-  const m = max ?? Math.max(1, ...rows.map((r) => r.value), median ?? 0);
+  const dataMax = max ?? Math.max(1, ...rows.map((r) => r.value), median ?? 0);
+  // with an axis the scale ends on a round graduation, so the last tick closes the plot
+  const scale = !axis ? null : unit === "%" && dataMax === 100 ? { ticks: [25, 50, 75, 100], top: 100 } : axisTicks(dataMax, 5);
+  const m = scale ? scale.top : dataMax;
+  const ticks = scale ? [0, ...scale.ticks] : [];
+  const gridStyle: CSSProperties | undefined = scale
+    ? { backgroundImage: "linear-gradient(to right, var(--border) 1px, transparent 1px)", backgroundSize: `${100 / scale.ticks.length}% 100%` }
+    : undefined;
   const pct = (v: number) => `${Math.max(0, Math.min(100, (v / m) * 100))}%`;
   const valueText = (r: RowBarDatum) => r.hint ?? (format ? format(r.value) : unit === "%" ? num.pct(r.value) : num.n(r.value));
   const grid =
@@ -346,7 +406,7 @@ export function RowBars({
           <span className="relative h-full">
             <span
               className={cn(
-                "absolute bottom-1.5 whitespace-nowrap font-display text-[12.5px] leading-none text-muted-foreground",
+                "absolute bottom-1.5 whitespace-nowrap font-display text-[14.5px] leading-none text-muted-foreground",
                 medianRight ? "-translate-x-full pr-1.5" : "pl-1.5",
               )}
               style={{ left: medianPos }}
@@ -358,7 +418,7 @@ export function RowBars({
           <span />
         </div>
       )}
-      <ol className="border-t border-rule" aria-label={ariaLabel}>
+      <ol className={cn("border-t", scale ? "border-border" : "border-rule")} aria-label={ariaLabel}>
         {rows.map((r, i) => (
           <li key={`${r.label}-${i}`} className={cn("grid h-[34px] items-center gap-3 border-b border-border text-sm", grid)} title={r.detail}>
             {r.href ? (
@@ -370,17 +430,34 @@ export function RowBars({
                 {r.label}
               </span>
             )}
-            <span aria-hidden className="relative h-[9px]">
-              {r.value > 0 && <i className="absolute inset-y-0 left-0 min-w-px rounded-r-[2px] bg-mark-ink" style={{ width: pct(r.value) }} />}
-              {medianPos && <i className="absolute -inset-y-[13px] w-px bg-[repeating-linear-gradient(to_bottom,var(--foreground)_0_4px,transparent_4px_7px)]" style={{ left: medianPos }} />}
+            <span aria-hidden className={cn("relative h-full", scale && "border-r border-border")} style={gridStyle}>
+              {r.value > 0 && <i className="absolute left-0 top-1/2 h-[11px] min-w-px -translate-y-1/2 bg-mark-ink" style={{ width: pct(r.value) }} />}
+              {medianPos && <i className="absolute inset-y-0 w-px bg-[repeating-linear-gradient(to_bottom,var(--foreground)_0_4px,transparent_4px_7px)]" style={{ left: medianPos }} />}
             </span>
-            <span className="text-right text-[13px] tabular-nums text-muted-foreground">
+            <span className="text-right text-[14.5px] tabular-nums text-muted-foreground">
               {valueText(r)}
               {r.detail && <span className="sr-only">, {r.detail}</span>}
             </span>
           </li>
         ))}
       </ol>
+      {scale && (
+        <div aria-hidden className={cn("grid gap-3 text-sm", grid)}>
+          <span />
+          <span className="relative block h-[44px] border-t border-foreground">
+            {ticks.map((v) => (
+              <span key={v} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: pct(v) }}>
+                <i className="block h-[5px] w-px bg-foreground" />
+                <span className="mt-[3px] whitespace-nowrap text-[13px] leading-none tabular-nums text-muted-foreground">{unit === "%" ? num.pct(v) : num.axis(v)}</span>
+              </span>
+            ))}
+            <span className="absolute inset-x-0 bottom-0 text-center text-[13.5px] font-medium leading-none text-ink-2">
+              {axisTitle ?? (unit === "%" ? t("axisShare") : t("axisStudies"))}
+            </span>
+          </span>
+          <span />
+        </div>
+      )}
     </div>
   );
 }
@@ -475,13 +552,14 @@ export function Columns({
           <XAxis
             dataKey="label"
             tick={AXIS_TICK}
-            tickLine={false}
-            axisLine={{ stroke: "var(--rule)" }}
+            tickLine={AXIS_LINE}
+            tickSize={5}
+            axisLine={AXIS_LINE}
             interval={few ? 0 : "preserveStartEnd"}
             tickFormatter={(v: string) => `${v}${u}`}
             tickMargin={6}
           />
-          <YAxis width={36} tick={AXIS_TICK} tickLine={false} axisLine={false} allowDecimals={false} ticks={ticks} domain={[0, top]} tickFormatter={num.axis} />
+          <YAxis width={40} tick={AXIS_TICK} tickLine={AXIS_LINE} tickSize={5} axisLine={AXIS_LINE} allowDecimals={false} ticks={[0, ...ticks]} interval={0} domain={[0, top]} tickFormatter={num.axis} />
           <Tooltip cursor={CURSOR} content={(p) => tip(p)} isAnimationActive={false} />
           <Bar dataKey="value" maxBarSize={24} isAnimationActive={false} shape={shape} />
         </BarChart>
@@ -594,7 +672,7 @@ export function ReadinessScatter({
   const sy = (v: number) => pad.t + (1 - Math.max(0, Math.min(100, v)) / 100) * (panelHeight - pad.t - pad.b);
   const label: CSSProperties = {
     fontFamily: "var(--font-sans)",
-    fontSize: 10.5,
+    fontSize: 12.5,
     fontWeight: 600,
     letterSpacing: "0.06em",
     fill: "var(--muted-foreground)",
@@ -603,7 +681,7 @@ export function ReadinessScatter({
     strokeWidth: 2.5,
     strokeLinejoin: "round",
   };
-  const tick: CSSProperties = { ...AXIS_TICK, fontSize: 10.5 };
+  const tick: CSSProperties = { ...AXIS_TICK, fontSize: 12.5 };
 
   return (
     <div ref={ref} className={cn("w-full min-w-0", className)} role="group" aria-label={ariaLabel ?? t("scatter")}>
@@ -622,8 +700,8 @@ export function ReadinessScatter({
             return (
               <figure key={region} className="relative min-w-0">
                 <figcaption className="flex items-baseline justify-between gap-2 border-t border-rule pb-1 pt-1.5">
-                  <span className="truncate text-[11.5px] font-semibold uppercase tracking-[0.09em]">{regionLabel(region)}</span>
-                  <span className="text-[12px] tabular-nums text-muted-foreground">{num.n(mine.length)}</span>
+                  <span className="truncate text-[13.5px] font-semibold uppercase tracking-[0.09em]">{regionLabel(region)}</span>
+                  <span className="text-[14px] tabular-nums text-muted-foreground">{num.n(mine.length)}</span>
                 </figcaption>
                 <svg
                   width={pw}
@@ -689,7 +767,7 @@ export function ReadinessScatter({
           })}
         </div>
       )}
-      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-muted-foreground">
+      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14.5px] text-muted-foreground">
         <span>{t("axes", { x: xLabel, y: yLabel })}</span>
         <span className="inline-flex items-center gap-1.5"><span aria-hidden className="size-1.5 rounded-full bg-border" />{t("otherRegions")}</span>
       </p>
@@ -804,7 +882,7 @@ export function OriginBar({
             <li key={p.key} className="grid grid-cols-[12px_minmax(0,1fr)_auto] items-center gap-2.5 border-b border-border py-2 text-sm">
               <Key kind={p.kind} size="lg" />
               <span>{labels[p.key]}</span>
-              <span className="text-[13px] tabular-nums text-muted-foreground">
+              <span className="text-[14.5px] tabular-nums text-muted-foreground">
                 <b className="font-semibold text-foreground">{num.n(p.value)}</b> · {num.pct((p.value / total) * 100)}
               </span>
             </li>

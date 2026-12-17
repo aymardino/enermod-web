@@ -3,311 +3,237 @@
 import { useMemo, useState } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Download, Rows3 } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { api, type CountrySummary, type Overview, type YearRow } from "@/lib/api";
+import { api, type CountrySummary, type Overview } from "@/lib/api";
 import { useLabel } from "@/lib/labels";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Key } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/misc";
-import { IsoCode, Meter, Table, TBody, TD, TH, THead, TR, countryLinkClass } from "@/components/ui/table";
-import { Kpi, KpiStrip } from "@/components/observatory/kpi";
-import { Block, PageHead } from "@/components/observatory/page-head";
-import { LevelFilter } from "@/components/observatory/filters";
 import { AfricaMap } from "@/components/observatory/africa-map";
-import { OriginBar, RowBars, YearBars, YearLegend } from "@/components/observatory/charts";
-import { AFRICA_COUNTRIES, StudyCard, StudyLedger, countryInfo } from "@/components/observatory/study-card";
-import { useRecentStudies } from "@/components/observatory/home-live";
+import { BREAKS, METRIC_RAMP, RAMPS, classCounts, classLabels, type Breaks } from "@/components/observatory/map-classes";
+import { LegendKey, StepLegend } from "@/components/observatory/map-legend";
+import { RowBars, YearBars } from "@/components/observatory/charts";
+import { Block } from "@/components/observatory/page-head";
+import { RankList, rankRows, SideField, SIDE_INPUT } from "@/components/observatory/rank-list";
+import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
 
-type Scope = "all" | "full" | "light";
-const CURRENT_YEAR = new Date().getFullYear();
-const WRAP = "mx-auto w-full max-w-[1800px] px-6 lg:px-12 pb-[72px] max-md:px-4";
-const GRID = "grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-12 max-lg:grid-cols-[minmax(0,1fr)]";
+type Indicator = "studies" | "readiness" | "electrification";
+const INDICATORS: Indicator[] = ["studies", "readiness", "electrification"];
+const WRAP = "mx-auto w-full max-w-[1800px] px-6 pb-[72px] lg:px-12 max-md:px-4";
 
-/** Studies of a country for the scope. */
-const countOf = (x: CountrySummary, scope: Scope) => (scope === "full" ? x.n_full : scope === "light" ? x.n_light : x.n_studies);
+const valueOf = (x: CountrySummary, ind: Indicator): number | null =>
+  ind === "studies" ? x.n_studies : ind === "readiness" ? x.readiness_score : x.electrification_rate;
 
-export default function DashboardPage() {
-  const t = useTranslations("observatory.dashboard");
+/** The observatory opens on the map: one indicator at a time, the ranking next to it, and the
+ *  figures of the country that is picked. */
+export default function ObservatoryPage() {
+  const t = useTranslations("observatory.atlas");
   const c = useTranslations("common");
   const tc = useTranslations("ui.chart");
-  const tm = useTranslations("observatory.map");
+  const tm = useTranslations("ui.map");
   const label = useLabel();
   const locale = useLocale();
   const f = useFormatter();
   const ov = useQuery<Overview>({ queryKey: ["overview"], queryFn: () => api.get("/stats/overview") });
   const countries = useQuery<CountrySummary[]>({ queryKey: ["countries"], queryFn: () => api.get("/countries") });
-  const recent = useRecentStudies();
-  const [scope, setScope] = useState<Scope>("all");
-  const [yearTable, setYearTable] = useState(false);
+  const [ind, setInd] = useState<Indicator>("studies");
+  const [pool, setPool] = useState("");
+  const [q, setQ] = useState("");
+  const [sel, setSel] = useState<string | null>(null);
   const d = ov.data;
-  const pct = (v: number) => f.number(v / 100, { style: "percent", maximumFractionDigits: 0 });
+  const all = useMemo(() => countries.data ?? [], [countries.data]);
+
   const nameOf = (x: CountrySummary) => (AFRICA_COUNTRIES[x.iso_code] ? countryInfo(x.iso_code, locale).name : x.country_name);
+  const fmt = (v: number) =>
+    ind === "studies"
+      ? tc("nStudies", { n: v })
+      : ind === "readiness"
+        ? t("outOf10", { value: f.number(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })
+        : f.number(v / 100, { style: "percent", maximumFractionDigits: 1 });
+  const short = (v: number) =>
+    ind === "studies" ? f.number(v) : ind === "readiness" ? f.number(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : f.number(v / 100, { style: "percent", maximumFractionDigits: 1 });
 
+  // the selection: the countries of the chosen power pool, ranked on the indicator
+  const members = useMemo(() => all.filter((x) => !pool || x.power_pool === pool), [all, pool]);
   const ranked = useMemo(
-    () => [...(countries.data ?? [])].sort((a, b) => countOf(b, scope) - countOf(a, scope) || a.country_name.localeCompare(b.country_name)),
-    [countries.data, scope],
+    () => rankRows(members.map((x) => ({ key: x.iso3, name: AFRICA_COUNTRIES[x.iso_code] ? countryInfo(x.iso_code, locale).name : x.country_name, value: valueOf(x, ind) })), locale),
+    [members, ind, locale],
   );
-  const covered = countries.data ? countries.data.filter((x) => countOf(x, scope) > 0).length : null;
+  const muted = useMemo(() => new Set(pool ? all.filter((x) => x.power_pool !== pool).map((x) => x.iso3) : []), [all, pool]);
+  const picked = sel ? all.find((x) => x.iso3 === sel) : undefined;
+  const pickedRank = sel ? ranked.find((r) => r.key === sel) : undefined;
+  const choosePool = (code: string) => {
+    setPool(code);
+    // a country outside the new selection is no longer shown as picked
+    if (sel && code && all.find((x) => x.iso3 === sel)?.power_pool !== code) setSel(null);
+  };
 
-  // year chart for the scope: both scopes stacked, or one scope alone in its own hue
-  const yearRows: YearRow[] = useMemo(
-    () => (d?.by_year ?? []).map((r) => (scope === "all" ? r : { ...r, full: scope === "full" ? r.full : 0, light: scope === "light" ? r.light : 0 })),
-    [d, scope],
-  );
-  const partialYear = (d?.by_year ?? []).some((r) => r.year === CURRENT_YEAR) ? CURRENT_YEAR : null;
-  const yearLabels = { studies: c("studies"), full: t("scope.full"), light: t("scope.light") };
-
-  const scopeTabs = d ? (
-    <LevelFilter
-      value={scope}
-      onChange={setScope}
-      counts={{ full: d.n_full, light: d.n_light }}
-      labels={{ title: t("scope.title"), all: t("scope.all"), full: t("scope.full"), light: t("scope.light") }}
-      hideHelp
-    />
-  ) : undefined;
+  const breaks = BREAKS[ind] as Breaks;
+  const ramp = RAMPS[METRIC_RAMP[ind]];
+  const values = members.map((x) => valueOf(x, ind));
+  const numbers = values.filter((v): v is number => v !== null);
+  const hasNull = values.some((v) => v === null);
 
   return (
     <div className={WRAP}>
-      <PageHead section="dashboard" beta title={t("title")} lede={t("lede")} aside={scopeTabs} />
+      <div className="grid grid-cols-[330px_minmax(0,1fr)] gap-x-12 gap-y-8 pt-9 max-lg:grid-cols-1 max-md:pt-6">
+        <aside className="min-w-0">
+          <h1 className="text-balance text-[34px] font-bold leading-[1.12] tracking-[-0.02em]">{t("title")}</h1>
+          <p className="mt-2.5 text-[17px] leading-[1.45] text-ink-2">
+            {d ? t("summary", { studies: d.n_studies, countries: d.countries_covered, tools: d.n_tools }) : " "}
+          </p>
 
-      {!d ? (
-        <Skeleton className="mt-[30px] h-[132px] w-full border-t-2 border-rule" />
-      ) : (
-        <>
-          <KpiStrip className="mt-[30px]">
-            <Kpi
-              label={c("studies")}
-              value={f.number(scope === "all" ? d.n_studies : scope === "full" ? d.n_full : d.n_light)}
-              hint={scope === "all" ? t("studiesHint", { full: d.n_full, light: d.n_light }) : t("ofStudies", { n: d.n_studies })}
-              href={scope === "all" ? "/observatory/studies" : `/observatory/studies?level=${scope}`}
-            />
-            <Kpi
-              label={t("countriesCovered")}
-              value={scope === "all" ? f.number(d.countries_covered) : covered === null ? "–" : f.number(covered)}
-              suffix={`/${f.number(d.n_countries)}`}
-              hint={scope === "all" ? t("countriesHint", { n: d.n_countries }) : t(scope === "full" ? "countriesFull" : "countriesLight")}
-            />
-            <Kpi label={c("tools")} value={f.number(d.n_tools)} hint={t("toolsUsed", { n: d.n_tools_used })} href="/observatory/tools" />
-            <Kpi
-              label={t("africanLed")}
-              value={pct(scope === "all" ? d.origin.african_led_pct : scope === "full" ? d.african_led_full_pct : d.african_led_light_pct)}
-              hint={
-                scope === "all"
-                  ? t("africanLedHint", { full: d.african_led_full_pct, light: d.african_led_light_pct })
-                  : t(scope === "full" ? "africanLedFull" : "africanLedLight")
-              }
-            />
-            <Kpi label={t("open")} value={pct(d.open_pct)} hint={t("openHint", { n: d.open_assessed })} />
-          </KpiStrip>
-          {scope !== "all" && <p className="mt-2.5 font-display text-[14.5px] leading-[1.45] text-muted-foreground">{t("bothScopes")}</p>}
-        </>
-      )}
+          <fieldset className="mt-7 border-t-2 border-foreground pt-3.5">
+            <legend className="float-left mb-2 w-full text-[15px] font-bold">{t("indicator")}</legend>
+            <div className="clear-both space-y-1">
+              {INDICATORS.map((k) => (
+                <label key={k} className="flex cursor-pointer items-center gap-2.5 py-1 text-[16.5px]">
+                  <input type="radio" name="indicator" value={k} checked={ind === k} onChange={() => setInd(k)} className="size-[18px] accent-primary" />
+                  {t(`ind.${k}`)}
+                </label>
+              ))}
+            </div>
+          </fieldset>
 
-      <div className={cn(GRID, "mt-11")}>
-        <Block
-          title={t("byYear")}
-          description={t(scope === "all" ? "byYearDesc" : scope === "full" ? "byYearDescFull" : "byYearDescLight")}
-          actions={
-            <Button variant="ghost" size="xs" aria-pressed={yearTable} onClick={() => setYearTable((v) => !v)}>
-              <Rows3 strokeWidth={1.4} aria-hidden="true" />
-              {yearTable ? t("chart") : t("table")}
-            </Button>
-          }
-          contentClassName="mt-3"
-        >
-          {!d ? (
-            <Skeleton className="h-[250px] w-full" />
-          ) : yearTable ? (
-            <Table>
-              <THead>
-                <TR>
-                  <TH>{t("year")}</TH>
-                  {scope !== "light" && <TH numeric>{t("scope.full")}</TH>}
-                  {scope !== "full" && <TH numeric>{t("scope.light")}</TH>}
-                  {scope === "all" && <TH numeric>{t("total")}</TH>}
-                </TR>
-              </THead>
-              <TBody>
-                {[...d.by_year].sort((a, b) => b.year - a.year).map((r) => (
-                  <TR key={r.year}>
-                    <TD className="tabular-nums">{r.year === partialYear ? tc("yearToDate", { year: String(r.year) }) : r.year}</TD>
-                    {scope !== "light" && <TD numeric>{f.number(r.full)}</TD>}
-                    {scope !== "full" && <TD numeric>{f.number(r.light)}</TD>}
-                    {scope === "all" && <TD numeric className="font-semibold">{f.number(r.full + r.light)}</TD>}
-                  </TR>
-                ))}
-              </TBody>
-            </Table>
-          ) : (
-            <>
-              {scope === "all" ? (
-                <YearLegend labels={yearLabels} partialYear={partialYear} className="mb-2.5" />
-              ) : (
-                <div className="mb-2.5 flex flex-wrap gap-x-[18px] gap-y-1.5 text-[12.5px] leading-tight">
-                  <span className="inline-flex items-center gap-[7px]"><Key kind={scope} size="lg" />{t(`scope.${scope}`)}</span>
-                  {partialYear && (
-                    <span className="inline-flex items-center gap-[7px] text-muted-foreground">
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "size-3 flex-none",
-                          scope === "full"
-                            ? "bg-[repeating-linear-gradient(45deg,var(--full)_0_1.3px,var(--background)_1.3px_3.4px)] shadow-[inset_0_0_0_1px_var(--full)]"
-                            : "bg-[repeating-linear-gradient(45deg,var(--light)_0_1.3px,var(--background)_1.3px_3.4px)] shadow-[inset_0_0_0_1px_var(--light)]",
-                        )}
-                      />
-                      {tc("yearToDate", { year: String(partialYear) })}
-                    </span>
-                  )}
+          <div className="mt-6">
+            {countries.data ? (
+              <>
+                <StepLegend
+                  title={t(`legend.${ind}`)}
+                  colors={ramp}
+                  labels={classLabels(breaks, { locale, metric: ind, min: numbers.length ? Math.min(...numbers) : undefined })}
+                  counts={classCounts(values, breaks)}
+                />
+                <div className="mt-3 flex flex-col gap-2">
+                  {hasNull && <LegendKey kind="nodata" label={t("notRanked")} />}
+                  {pool && <LegendKey kind="zero" label={tm("outsideSelection")} />}
                 </div>
-              )}
-              <YearBars rows={yearRows} stacked legend={false} height={230} years={[d.year_min, d.year_max]} labels={yearLabels} ariaLabel={t("byYear")} />
-            </>
-          )}
-        </Block>
+                <p className="mt-3 text-[14.5px] leading-[1.45] text-muted-foreground">{t(`note.${ind}`)}</p>
+              </>
+            ) : (
+              <Skeleton className="h-[120px] w-full" />
+            )}
+          </div>
 
-        <Block title={t("whoLeads")} description={t("whoLeadsHint")}>
-          {d ? (
-            <OriginBar origin={d.origin} labels={{ african_led: t("origin.africanLed"), mixed: t("origin.mixed"), non_african: t("origin.nonAfrican") }} />
-          ) : (
-            <Skeleton className="h-44 w-full" />
-          )}
-        </Block>
-      </div>
+          <SideField label={t("pool")} htmlFor="atlas-pool" className="mt-7">
+            <select id="atlas-pool" value={pool} onChange={(e) => choosePool(e.target.value)} className={SIDE_INPUT}>
+              <option value="">{t("allPools")}</option>
+              {(d?.pools ?? []).map((p) => (
+                <option key={p.code} value={p.code}>{p.code} · {p.name}</option>
+              ))}
+            </select>
+          </SideField>
 
-      <div className={cn(GRID, "mt-12")}>
-        <Block
-          title={t("mapTitle")}
-          description={t("mapDesc")}
-          actions={
-            <Button variant="ghost" size="xs" asChild>
-              <Link href="/observatory/map">{t("openMap")}<ArrowRight strokeWidth={1.5} aria-hidden="true" /></Link>
-            </Button>
-          }
-        >
+          <SideField label={t("ranking")} htmlFor="atlas-search" className="mt-7">
+            <input id="atlas-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("search")} className={SIDE_INPUT} />
+          </SideField>
           {countries.data ? (
-            <AfricaMap
-              className="mx-auto max-w-[620px] lg:max-w-none"
-              metric={scope === "all" ? "studies" : scope}
-              data={countries.data.map((x) => ({
-                iso3: x.iso3,
-                value: countOf(x, scope),
-                label: nameOf(x),
-                hint: t("nTools", { n: x.n_tools }),
-                href: `/observatory/countries/${x.iso_code}`,
-              }))}
-              legendTitle={scope === "all" ? t("mapTitle") : t(scope === "full" ? "legendFull" : "legendLight")}
-              formatValue={(v) => tc("nStudies", { n: v })}
-              callout
-              ariaLabel={t("mapTitle")}
-            />
+            <RankList rows={ranked} query={q} selected={sel} onSelect={setSel} format={short} empty={t("noMatch")} none="–" className="mt-2 max-h-[420px]" />
           ) : (
-            <Skeleton className="aspect-[600/640] w-full" />
+            <Skeleton className="mt-2 h-[420px] w-full" />
           )}
-        </Block>
-        <div className="min-w-0 space-y-12">
-          <Block
-            title={t("topTools")}
-            description={t("topToolsHint")}
-            actions={<Button variant="ghost" size="xs" asChild><Link href="/observatory/tools">{c("viewAll")}</Link></Button>}
-          >
-            {d ? (
-              <RowBars
-                ariaLabel={t("topTools")}
-                rows={d.top_tools.map((x) => ({ label: x.tool, value: x.studies, href: `/observatory/tools/${encodeURIComponent(x.tool)}` }))}
+          <p className="mt-2.5 text-[14.5px] leading-[1.45] text-muted-foreground">{t("rankNote")}</p>
+        </aside>
+
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_300px] items-start gap-x-10 gap-y-8 max-xl:grid-cols-1">
+          <div className="min-w-0">
+            {countries.data ? (
+              <AfricaMap
+                className="max-w-[780px]"
+                metric={ind}
+                data={all.map((x) => ({ iso3: x.iso3, value: valueOf(x, ind), label: nameOf(x) }))}
+                emptyLabel={t("notRanked")}
+                formatValue={fmt}
+                legend={false}
+                muted={muted}
+                selected={sel}
+                onSelect={(iso3) => setSel((cur) => (cur === iso3 ? null : iso3))}
+                ariaLabel={t("mapAria", { indicator: t(`ind.${ind}`) })}
               />
             ) : (
-              <Skeleton className="h-80 w-full" />
+              <Skeleton className="aspect-[520/590] w-full max-w-[780px]" />
             )}
-          </Block>
-          <Block title={t("pools")} description={t("poolsHint")}>
-            {d ? (
-              <RowBars
-                ariaLabel={t("pools")}
-                rows={[...d.pools].sort((a, b) => b.studies - a.studies).map((p) => ({ label: p.code, value: p.studies, detail: p.name }))}
-              />
+          </div>
+
+          <section aria-live="polite" className="min-w-0 border-t-2 border-foreground pt-4 xl:sticky xl:top-[96px]">
+            {picked ? (
+              <>
+                <p className="text-[14.5px] text-muted-foreground">{[label("region", picked.region), picked.power_pool].filter(Boolean).join(" · ")}</p>
+                <h2 className="mt-1 text-[28px] font-bold leading-[1.15] tracking-[-0.015em]">{nameOf(picked)}</h2>
+                {pickedRank?.rank != null && (
+                  <p className="mt-1.5 text-[16px] text-ink-2">
+                    {t(`ind.${ind}`)} : {t("rankOf", { rank: pickedRank.rank, n: ranked.filter((r) => r.rank !== null).length })}
+                  </p>
+                )}
+                <dl className="mt-4 border-t border-border">
+                  {(
+                    [
+                      [t("fig.studies"), f.number(picked.n_studies)],
+                      [t("fig.tools"), f.number(picked.n_tools)],
+                      [
+                        t("fig.readiness"),
+                        picked.readiness_score === null
+                          ? t("notRanked")
+                          : t("outOf10", { value: f.number(picked.readiness_score, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }),
+                      ],
+                      [
+                        t("fig.electrification"),
+                        `${f.number(picked.electrification_rate / 100, { style: "percent", maximumFractionDigits: 1 })}${picked.electrification_year ? ` (${t("wdi", { year: String(picked.electrification_year) })})` : ""}`,
+                      ],
+                    ] as const
+                  ).map(([k, v]) => (
+                    <div key={k} className="flex items-baseline justify-between gap-4 border-b border-border py-2.5">
+                      <dt className="text-[16px] text-ink-2">{k}</dt>
+                      <dd className="text-right text-[17px] font-semibold tabular-nums">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Link
+                  href={`/observatory/countries/${picked.iso_code}`}
+                  className="mt-5 inline-flex h-[46px] items-center gap-2 bg-primary px-5 text-[16.5px] font-semibold text-primary-foreground no-underline hover:bg-brand-800"
+                >
+                  {t("open")}
+                  <ArrowRight aria-hidden="true" className="size-[18px]" />
+                </Link>
+              </>
             ) : (
-              <Skeleton className="h-44 w-full" />
+              <p className="text-[16.5px] leading-[1.5] text-ink-2">{t("pick")}</p>
             )}
-          </Block>
+          </section>
         </div>
       </div>
 
-      <Block
-        className="mt-12"
-        title={t("tableTitle")}
-        description={t("tableDesc")}
-        actions={
-          <Button variant="ghost" size="xs" asChild>
-            <a href={api.url("/export/countries.csv")} aria-label={t("csvLabel")}>
-              <Download strokeWidth={1.4} aria-hidden="true" />
-              {t("csv")}
-            </a>
-          </Button>
-        }
-        contentClassName="mt-3"
-      >
-        {countries.data ? (
-          <Table stickyFirst>
-            <THead>
-              <TR>
-                <TH>{c("country")}</TH>
-                <TH numeric sort="descending">{scope === "all" ? c("studies") : t(`scope.${scope}`)}</TH>
-                <TH numeric lowPriority>{c("tools")}</TH>
-                <TH numeric>{t("gapScore")}</TH>
-                <TH numeric>{t("readiness")}</TH>
-                <TH lowPriority>{tm("region")}</TH>
-                <TH lowPriority>{tm("pool")}</TH>
-              </TR>
-            </THead>
-            <TBody>
-              {ranked.map((x) => (
-                <TR key={x.iso_code}>
-                  <TD>
-                    <IsoCode>{x.iso3}</IsoCode>
-                    <Link href={`/observatory/countries/${x.iso_code}`} className={countryLinkClass}>{nameOf(x)}</Link>
-                  </TD>
-                  <TD numeric>{f.number(countOf(x, scope))}</TD>
-                  <TD numeric lowPriority>{f.number(x.n_tools)}</TD>
-                  <TD numeric><Meter value={x.gap_score} max={100} label={f.number(x.gap_score, { maximumFractionDigits: 0 })} /></TD>
-                  <TD numeric>
-                    <Meter
-                      value={x.readiness_score}
-                      max={10}
-                      label={x.readiness_score === null ? undefined : f.number(x.readiness_score, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
-                      empty={t("notRanked")}
-                    />
-                  </TD>
-                  <TD lowPriority>{label("region", x.region)}</TD>
-                  <TD lowPriority>{x.power_pool}</TD>
-                </TR>
-              ))}
-            </TBody>
-          </Table>
-        ) : (
-          <Skeleton className="h-96 w-full" />
-        )}
-        <p className="mt-2.5 text-[12.5px] leading-[1.5] text-muted-foreground">{t("tableNote")}</p>
-      </Block>
+      <div className="mt-16 grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-12 max-lg:grid-cols-1">
+        <Block title={t("byYear")} description={t("byYearDesc")}>
+          {d ? (
+            <YearBars rows={d.by_year} stacked height={340} years={[d.year_min, d.year_max]} labels={{ studies: c("studies"), full: c("full"), light: c("light") }} ariaLabel={t("byYear")} />
+          ) : (
+            <Skeleton className="h-[340px] w-full" />
+          )}
+        </Block>
+        <Block
+          title={t("topTools")}
+          description={t("topToolsDesc")}
+          actions={
+            <Link href="/observatory/tools" className="text-[15.5px] text-foreground underline decoration-link decoration-1 underline-offset-4 hover:text-link">
+              {t("allTools")}
+            </Link>
+          }
+        >
+          {d ? (
+            <RowBars ariaLabel={t("topTools")} rows={d.top_tools.map((x) => ({ label: x.tool, value: x.studies, href: `/observatory/tools/${encodeURIComponent(x.tool)}` }))} />
+          ) : (
+            <Skeleton className="h-[380px] w-full" />
+          )}
+        </Block>
+      </div>
 
-      <Block
-        className="mt-12"
-        title={t("latest")}
-        description={t("latestHint")}
-        actions={<Button variant="outline" size="sm" asChild><Link href="/observatory/studies?sort=recent">{c("viewAll")}</Link></Button>}
-        contentClassName="mt-3"
-      >
-        {recent.data ? (
-          <StudyLedger ruled={false} className="[&>article:last-child]:border-b-0">
-            {recent.data.items.map((s) => <StudyCard key={s.study_id} compact s={s} />)}
-          </StudyLedger>
-        ) : (
-          <Skeleton className="h-80 w-full" />
-        )}
-      </Block>
+      <p className={cn("mt-10 border-t border-border pt-4 text-[15.5px]")}>
+        <a href={api.url("/export/countries.csv")} className="inline-flex items-center gap-2 text-foreground underline decoration-link decoration-1 underline-offset-4 hover:text-link">
+          <Download aria-hidden="true" className="size-4" strokeWidth={1.6} />
+          {t("csv")}
+        </a>
+      </p>
     </div>
   );
 }

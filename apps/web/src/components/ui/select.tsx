@@ -14,7 +14,7 @@ const SelectTrigger = React.forwardRef<React.ElementRef<typeof SelectPrimitive.T
     <SelectPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex h-[38px] w-full min-w-0 items-center justify-between gap-2 whitespace-nowrap rounded-sm border border-input bg-card px-3 text-left text-[14.5px] text-foreground data-[placeholder]:text-muted-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:truncate",
+        "flex h-[38px] w-full min-w-0 items-center justify-between gap-2 whitespace-nowrap rounded-sm border border-input bg-card px-3 text-left text-[16px] text-foreground data-[placeholder]:text-muted-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:truncate",
         className,
       )}
       {...props}
@@ -69,7 +69,7 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttribu
   <span className={cn("relative inline-flex w-full min-w-0", className)}>
     <select
       ref={ref}
-      className="h-[38px] w-full min-w-0 appearance-none truncate rounded-sm border border-input bg-card pl-3 pr-9 text-[14.5px] text-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
+      className="h-[38px] w-full min-w-0 appearance-none truncate rounded-sm border border-input bg-card pl-3 pr-9 text-[16px] text-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
       {...props}
     >
       {children}

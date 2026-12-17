@@ -58,3 +58,30 @@ def test_origin_map_includes_institutions_outside_africa(client):
     assert groups == {"africa", "outside"}
     codes = {r["iso3"] for r in rows if r["group"] == "outside"}
     assert {"GBR", "USA", "DEU"} <= codes
+
+
+def test_rankings_are_not_cut_through_ties(client):
+    """A top-N list keeps every entry level with the N-th: no country or tool is dropped by the
+    alphabet."""
+    countries = client.get("/countries").json()
+    gaps = sorted((c["gap_score"] for c in countries), reverse=True)
+    expected = {c["iso_code"] for c in countries if c["gap_score"] >= gaps[14]}
+    top_gap = client.get("/stats/gaps").json()["top_gap"]
+    assert {c["iso2"] for c in top_gap} == expected and len(top_gap) >= 15
+
+    tools = client.get("/tools").json()["items"]
+    used = sorted((t["n_studies"] for t in tools), reverse=True)
+    top = client.get("/stats/overview").json()["top_tools"]
+    assert len(top) == sum(1 for n in used if n >= used[9]) >= 10
+    assert [t["studies"] for t in top] == used[:len(top)]
+
+
+def test_country_page_lists_are_complete(client):
+    """The country page receives every tool and every study of the country, and the countries of
+    their authors."""
+    d = client.get("/countries/KE").json()
+    assert len(d["tools"]) == d["n_tools"] and len(d["studies"]) == d["n_studies"]
+    counts = [t["studies"] for t in d["tools"]]
+    assert counts == sorted(counts, reverse=True)
+    assert {r["group"] for r in d["origin_map"]} == {"africa", "outside"}
+    assert all(r["n"] <= d["n_studies"] for r in d["origin_map"])

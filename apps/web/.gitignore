@@ -43,3 +43,6 @@ next-env.d.ts
 # side-by-side dev servers
 /.next-*
 /messages/.lock
+
+# downloaded map sources (scripts/build-country-geo.mjs)
+/.cache/

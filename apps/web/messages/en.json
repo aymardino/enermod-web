@@ -520,7 +520,8 @@
       "empty": "No study matches the current filters",
       "emptyHint": "Try relaxing some constraints.",
       "source": "Source",
-      "nCountries": "{n} countries"
+      "nCountries": "{n} countries",
+      "sortLabel": "Sort the studies"
     },
     "study": {
       "back": "All studies",

@@ -520,7 +520,8 @@
       "empty": "Aucune étude ne correspond aux filtres",
       "emptyHint": "Essayez d'assouplir certaines contraintes.",
       "source": "Source",
-      "nCountries": "{n} pays"
+      "nCountries": "{n} pays",
+      "sortLabel": "Trier les études"
     },
     "study": {
       "back": "Toutes les études",

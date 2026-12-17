@@ -2,19 +2,21 @@
 
 import * as React from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { Check, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogTrigger, SheetContent, SheetHeader } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 type Option = { value: string; label: string; n?: number };
 
-/** Filter chips: square, 3.39:1 boundary; pressed = ink fill + check glyph + aria-pressed.
- *  Counts are live facet counts (tabular, muted; on ink when pressed). `max` shows only the first
- *  options; `limit` does the same with a "Show n more / Show fewer" toggle (selected options always
- *  stay visible). */
-export function ChipGroup({ label, options, value, onChange, className, max, limit, hideLabel = false }: {
+/** A group of filter checkboxes with their live facet counts (tabular, muted).
+ *  `layout="list"`: one option per row, the count flush right (filter sidebars).
+ *  `layout="inline"` (default): options side by side, wrapping (filter bars above a table).
+ *  `max` shows only the first options; `limit` does the same with a "Show n more / Show fewer"
+ *  toggle (selected options always stay visible). */
+export function ChipGroup({ label, options, value, onChange, className, max, limit, hideLabel = false, layout = "inline" }: {
   label: string; options: Option[]; value: string[]; onChange: (v: string[]) => void; className?: string; max?: number; limit?: number; hideLabel?: boolean;
+  layout?: "list" | "inline";
 }) {
   const t = useTranslations("ui.filters");
   const format = useFormatter();
@@ -25,26 +27,28 @@ export function ChipGroup({ label, options, value, onChange, className, max, lim
   if (collapsible && !open) shown = shown.filter((o, i) => i < limit || value.includes(o.value));
   const hidden = options.length - shown.length;
   const toggle = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
+  const list = layout === "list";
   return (
     <div className={cn("min-w-0", className)} role="group" aria-labelledby={`${id}-l`}>
-      <p id={`${id}-l`} className={cn("field-label mb-2.5", hideLabel && "sr-only")}>{label}</p>
-      <div className="flex flex-wrap gap-1.5">
+      <p id={`${id}-l`} className={cn("field-label mb-2", hideLabel && "sr-only")}>{label}</p>
+      <ul className={cn(list ? "flex flex-col" : "flex flex-wrap gap-x-5 gap-y-1")}>
         {shown.map((o) => (
-          <button
-            key={o.value}
-            type="button"
-            onClick={() => toggle(o.value)}
-            aria-pressed={value.includes(o.value)}
-            className="group inline-flex h-[30px] max-w-full items-center gap-1.5 rounded-sm border border-input px-2.5 text-[14.5px] font-medium text-foreground hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:pl-2 aria-pressed:text-card"
-          >
-            <Check aria-hidden="true" strokeWidth={1.8} className="hidden size-[13px] shrink-0 group-aria-pressed:block" />
-            <span className="truncate">{o.label}</span>
-            {o.n !== undefined && <span className="tabular-nums text-muted-foreground group-aria-pressed:text-on-ink-muted">{format.number(o.n)}</span>}
-          </button>
+          <li key={o.value} className="min-w-0">
+            <label className={cn("flex min-h-[30px] cursor-pointer items-center gap-[9px] text-[15.5px] leading-[1.35] hover:text-primary", list && "w-full")}>
+              <input
+                type="checkbox"
+                checked={value.includes(o.value)}
+                onChange={() => toggle(o.value)}
+                className="cbx focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              />
+              <span className={cn("min-w-0", list && "flex-1 truncate")}>{o.label}</span>
+              {o.n !== undefined && <span className="shrink-0 text-[14.5px] tabular-nums text-muted-foreground">{format.number(o.n)}</span>}
+            </label>
+          </li>
         ))}
-      </div>
+      </ul>
       {collapsible && (hidden > 0 || open) && (
-        <button type="button" className="link mt-2 inline-block py-[3px] text-[14.5px]" aria-expanded={open} onClick={() => setOpen((x) => !x)}>
+        <button type="button" className="link mt-1.5 inline-block py-[3px] text-[14.5px]" aria-expanded={open} onClick={() => setOpen((x) => !x)}>
           {open ? t("less") : t("more", { n: hidden })}
         </button>
       )}

@@ -14,7 +14,7 @@ from enermod_api.db import create_all
 from enermod_api.routers import admin, auth, chat, contributions, events, public, recommend
 from enermod_api.seed import fix_origin_codes, seed_if_empty, tidy_studies
 from enermod_api.services import screening
-from enermod_api.services.corrections import apply_corrections
+from enermod_api.services.corrections import apply_corrections, apply_pool_fixes, sync_corrected_dois
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
@@ -32,6 +32,12 @@ async def lifespan(app: FastAPI):
             except Exception:            # noqa: BLE001  nothing half-written: roll back, keep the other maintenance
                 db.rollback()
                 logging.getLogger("enermod").exception("content corrections failed, nothing written")
+            try:
+                sync_corrected_dois(db)  # doi of the studies whose link the corrections changed
+                apply_pool_fixes(db)     # name of a power pool in the reference table
+            except Exception:            # noqa: BLE001
+                db.rollback()
+                logging.getLogger("enermod").exception("follow-up corrections failed")
             tidy_studies(db)         # one spelling per value (case, link prefixes, stray line breaks)
             screening.backfill(db)   # scores the candidates found before the screening aid existed
     except Exception:                # noqa: BLE001

@@ -18,6 +18,13 @@ Rules decided with the curator on 16 December 2026, applied to these rows:
 - an author with an African and a non-African affiliation counts on both sides;
 - scale describes the level of each case, so site studies in two countries stay subnational;
 - studies that also cover countries outside Africa are out of scope and withdrawn.
+
+Two later steps (17 December 2026) run at every start-up and write only where something is
+still wrong:
+- `sync_corrected_dois`: the `doi` column is derived from `link_doi`; the corrections changed five
+  links without refreshing it, which left two studies with a `doi` that contradicted their link;
+- `apply_pool_fixes`: the name of a power pool in the reference table, checked against the value
+  it replaces.
 """
 from __future__ import annotations
 
@@ -27,6 +34,7 @@ from sqlalchemy import delete, insert, literal, select, update
 from sqlalchemy.orm import Session
 
 from enermod_api import models
+from enermod_api.services.biblio import clean_doi
 from enermod_api.services.data import ISO2_TO_ISO3, invalidate
 
 log = logging.getLogger("enermod.corrections")
@@ -85,6 +93,13 @@ COUNTRY_LINKS_BEFORE: dict[int, int] = {620: 28}
 # (iso code, field, value expected now, corrected value) in the countries table.
 COUNTRY_FIXES: list[tuple[str, str, object, object]] = [
     ("NA", "electrification_year", None, 2024),     # the 53 other countries are dated 2024
+]
+
+
+# (pool code, field, value expected now, corrected value) in the power_pools table.
+POOL_FIXES: list[tuple[str, str, str, str]] = [
+    # the pool names itself the Eastern Africa Power Pool (eappool.org); validated by the curator, 17 December 2026
+    ("EAPP", "pool_name", "East African Power Pool", "Eastern Africa Power Pool"),
 ]
 
 
@@ -216,6 +231,46 @@ def apply_corrections(db: Session) -> dict:
     return {"status": "applied", "renumbered": len(mapping)}
 
 
+def sync_corrected_dois(db: Session) -> dict:
+    """Brings `doi` back in line with `link_doi` for the studies whose link the corrections
+    changed, as every other write of a link does. Nothing happens before the corrections are in
+    place (the studies would not have their new numbers yet)."""
+    if db.get(models.Setting, MARKER) is None:
+        return {"status": "corrections_not_applied", "studies": []}
+    fixed = []
+    for old in (n for n, field, _, _ in STUDY_FIXES if field == "link_doi"):
+        st = db.get(models.Study, new_number(old))
+        if st is not None and (st.doi or "") != clean_doi(st.link_doi):
+            st.doi = clean_doi(st.link_doi)
+            fixed.append(st.study_id)
+    if fixed:
+        db.commit()
+        invalidate()
+        log.info("doi brought in line with the corrected link: studies %s", fixed)
+    return {"status": "applied" if fixed else "nothing_to_do", "studies": fixed}
+
+
+def apply_pool_fixes(db: Session) -> dict:
+    """Corrects the labels of `POOL_FIXES`. A pool is touched only while it still holds the value
+    the fix expects: once corrected, or if someone has edited it since, it is left as it is."""
+    fixed, skipped = 0, []
+    for code, field, expected, value in POOL_FIXES:
+        pool = db.get(models.PowerPool, code)
+        found = None if pool is None else _blank(getattr(pool, field))
+        if found == expected:
+            setattr(pool, field, value)
+            fixed += 1
+        elif found != value:
+            skipped.append(f"pool {code}.{field}: expected {expected!r}, found {found!r}")
+    for line in skipped:
+        log.warning("pool label not corrected: %s", line)
+    if fixed:
+        db.commit()
+        invalidate()
+        log.info("pool labels corrected: %d", fixed)
+    return {"status": "applied" if fixed else "nothing_to_do", "fixed": fixed, "skipped": skipped}
+
+
 # ── The bundled seed file ───────────────────────────────────────────────────────
 def fix_bundled_sqlite(path) -> dict:
     """The same corrections on data/enermod.db (the seed file, whose studies table keeps the
@@ -273,6 +328,20 @@ def fix_bundled_sqlite(path) -> dict:
     return {"status": "applied", "renumbered": moved}
 
 
+def fix_bundled_pools(path) -> dict:
+    """`POOL_FIXES` on data/enermod.db, with the same rule as `apply_pool_fixes`. Run once:
+    `python -m enermod_api.services.corrections data/enermod.db pools`."""
+    import sqlite3
+
+    con = sqlite3.connect(str(path))
+    fixed = 0
+    for code, field, expected, value in POOL_FIXES:
+        fixed += con.execute(f"UPDATE power_pools SET {field}=? WHERE pool_code=? AND {field}=?", (value, code, expected)).rowcount
+    con.commit()
+    con.close()
+    return {"status": "applied" if fixed else "nothing_to_do", "fixed": fixed}
+
+
 def correspondence_rows(last_old: int = 1053) -> list[tuple[int, int | None]]:
     """(old number, new number or None if withdrawn) for the published correspondence table."""
     return [(old, new_number(old)) for old in range(1, last_old + 1)]
@@ -281,4 +350,4 @@ def correspondence_rows(last_old: int = 1053) -> list[tuple[int, int | None]]:
 if __name__ == "__main__":
     import sys
 
-    print(fix_bundled_sqlite(sys.argv[1]))
+    print(fix_bundled_pools(sys.argv[1]) if sys.argv[2:] == ["pools"] else fix_bundled_sqlite(sys.argv[1]))

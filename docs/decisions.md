@@ -297,6 +297,18 @@ December 2026 point to other records; the correspondence table resolves them. Us
 the old numbers. Counts in the tests moved (1,050 studies, 273 full / 777 light, 618 African-led,
 HOMER 511); readiness scores and the African-led share of full studies did not.
 
+## D-20 · 2026-12-17 · decided · The EAPP is named Eastern Africa Power Pool
+
+**Decision.** In the `power_pools` reference table the EAPP is named "Eastern Africa Power Pool",
+no longer "East African Power Pool". Validated by the owner on 17 December 2026.
+
+**Why.** It is the name the pool gives itself (https://eappool.org).
+
+**Consequences.** The name shown on the pages of the pool's countries and in the pool filter
+changes. The hosted database is corrected at start-up by `apply_pool_fixes`
+(`services/corrections.py`), only where the old name is still stored; `data/enermod.db` carries
+the new name. The label is not part of the export files.
+
 ## Proposed (waiting for the owner)
 
 - **P-01** Scopus re-query through an institutional API key, as a second discovery arm.

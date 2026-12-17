@@ -40,9 +40,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   );
 }
 
-/** Three photos from the field, people at work first; each one captioned and credited. */
-const FIELD: PhotoId[] = ["solar-technicians", "lake-turkana-wind", "akosombo-dam"];
-
 /** A credited photo: the picture cropped to 3:2, then the place, the author, the licence and the source. */
 function FieldPhoto({ id, sizes, priority = false }: { id: PhotoId; sizes: string; priority?: boolean }) {
   const locale = useLocale();
@@ -127,15 +124,6 @@ function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* From the field: three credited photos */}
-      <section className="pb-16 max-md:pb-10">
-        <div className={cn(WRAP, "grid grid-cols-3 gap-x-10 gap-y-9 max-lg:grid-cols-2 max-md:grid-cols-1")}>
-          {FIELD.map((id, i) => (
-            <FieldPhoto key={id} id={id} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" priority={i === 0} />
-          ))}
-        </div>
       </section>
 
       {/* Partners, with the presentation of this mapping at the AISESA congress */}

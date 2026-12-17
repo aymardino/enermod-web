@@ -43,7 +43,10 @@
     "github": "Code source sur GitHub",
     "menu": "Menu",
     "retry": "Réessayer",
-    "sort": "Trier"
+    "sort": "Trier",
+    "pagination": "Pages",
+    "goToPage": "Aller à la page",
+    "perPage": "Par page"
   },
   "nav": {
     "observatory": "Observatoire",

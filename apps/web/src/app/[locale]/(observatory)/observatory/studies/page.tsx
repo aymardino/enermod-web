@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Key, type KeyKind } from "@/components/ui/badge";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Pagination } from "@/components/ui/pagination";
 import { ChipGroup, FilterPanel, Toggle, YearRange } from "@/components/observatory/filters";
 import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
 import { SIDE_INPUT } from "@/components/observatory/rank-list";
@@ -50,18 +51,32 @@ function Studies() {
   const [techs, setTechs] = useState<string[]>([]);
   const [flags, setFlags] = useState({ sdg7: false, sdg13: false, ndc: false, local: false, grey: false });
   const [sort, setSort] = useState(sp.get("sort") ?? "year_desc");
-  // Pagination is scoped to the current filter set: changing any filter brings the list back to page 1.
-  const filterKey = JSON.stringify([debounced, years, levels, scales, approaches, methods, lics, cats, countries, tools, features, techs, flags, sort]);
+  const [pageSize, setPageSize] = useState(25);
+  // Pagination is scoped to the current filter set: changing any filter (or the page size) brings the list back to page 1.
+  const filterKey = JSON.stringify([debounced, years, levels, scales, approaches, methods, lics, cats, countries, tools, features, techs, flags, sort, pageSize]);
   const [pageState, setPageState] = useState({ key: filterKey, page: 1 });
   const page = pageState.key === filterKey ? pageState.page : 1;
-  const setPage = (p: number) => setPageState({ key: filterKey, page: p });
+  // A new page starts at the top of the results, whichever pager was used.
+  const resultsTop = useRef<HTMLDivElement>(null);
+  const toResultsTop = () => {
+    const el = resultsTop.current;
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+  };
+  const setPage = (p: number) => {
+    setPageState({ key: filterKey, page: p });
+    toResultsTop();
+  };
+  const changePageSize = (n: number) => {
+    setPageSize(n);
+    toResultsTop();
+  };
   useEffect(() => { const h = setTimeout(() => setDebounced(q), 300); return () => clearTimeout(h); }, [q]);
   useEffect(() => { if (debounced) track("search", debounced.slice(0, 80)); }, [debounced]);
   const query = useMemo(() => qs({
     q: debounced, year_min: years[0], year_max: years[1], level: levels, scale: scales, approach: approaches, method: methods, open_source: lics,
     category: cats, country: countries, tool: tools, feature: features, tech: techs, sdg7: flags.sdg7, sdg13: flags.sdg13, ndc: flags.ndc, local: flags.local,
-    grey: flags.grey ? "true" : undefined, sort, page, page_size: 25,
-  }), [debounced, years, levels, scales, approaches, methods, lics, cats, countries, tools, features, techs, flags, sort, page]);
+    grey: flags.grey ? "true" : undefined, sort, page, page_size: pageSize,
+  }), [debounced, years, levels, scales, approaches, methods, lics, cats, countries, tools, features, techs, flags, sort, page, pageSize]);
   const data = useQuery<StudyPage>({ queryKey: ["studies", query], queryFn: () => api.get(`/studies${query}`), placeholderData: (prev) => prev });
   const f = facets.data;
   const active = [levels, scales, approaches, methods, lics, cats, countries, tools, features, techs].reduce((n, x) => n + x.length, 0)
@@ -96,25 +111,24 @@ function Studies() {
             </div>
           </div>
         </FilterPanel>
-        <div>
+        <div ref={resultsTop} className="scroll-mt-24">
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative min-w-[240px] flex-1"><SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} aria-label={t("searchPlaceholder")} className="h-[44px] pl-9" /></div>
             <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={t("sortLabel")} className={cn(SIDE_INPUT, "h-[44px] w-[230px] max-sm:w-full")}>
               <option value="year_desc">{t("sort.yearDesc")}</option><option value="year_asc">{t("sort.yearAsc")}</option><option value="title">{t("sort.title")}</option><option value="recent">{t("sort.recent")}</option><option value="id">{t("sort.id")}</option>
             </select>
           </div>
-          <p className="mt-4 text-[15.5px] text-muted-foreground" aria-live="polite">{data.data ? t("showing", { n: data.data.total }) : c("loading")}</p>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <p className="text-[15.5px] text-muted-foreground" aria-live="polite">{data.data ? t("showing", { n: data.data.total }) : c("loading")}</p>
+            {data.data && data.data.pages > 1 && <Pagination compact page={page} pages={data.data.pages} onChange={setPage} />}
+          </div>
           <div className="mt-4">
             {data.isLoading && [0, 1, 2].map((i) => <Skeleton key={i} className="mb-3 h-16" />)}
             {data.data && data.data.items.length === 0 && <EmptyState title={t("empty")} description={t("emptyHint")} action={<Button variant="outline" onClick={reset}>{c("reset")}</Button>} />}
             {data.data && data.data.items.length > 0 && <StudyTable rows={data.data.items} />}
           </div>
-          {data.data && data.data.pages > 1 && (
-            <div className="mt-6 flex items-center justify-between text-sm">
-              <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>{c("previous")}</Button>
-              <span className="text-muted-foreground">{c("page")} {page} {c("of")} {data.data.pages}</span>
-              <Button variant="outline" size="sm" disabled={page >= data.data.pages} onClick={() => setPage(page + 1)}>{c("next")}</Button>
-            </div>
+          {data.data && data.data.total > 0 && (data.data.pages > 1 || pageSize !== 25) && (
+            <Pagination className="mt-6" page={page} pages={data.data.pages} onChange={setPage} pageSize={pageSize} pageSizes={[25, 50, 100]} onPageSize={changePageSize} />
           )}
         </div>
       </div>

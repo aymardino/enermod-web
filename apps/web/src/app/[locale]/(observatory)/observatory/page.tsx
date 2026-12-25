@@ -14,7 +14,9 @@ import { BREAKS, METRIC_RAMP, RAMPS, classCounts, classLabels, type Breaks } fro
 import { LegendKey, StepLegend } from "@/components/observatory/map-legend";
 import { RowBars, YearBars } from "@/components/observatory/charts";
 import { Block } from "@/components/observatory/page-head";
-import { RankList, rankRows, SideField, SIDE_INPUT } from "@/components/observatory/rank-list";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/select";
+import { RankList, rankRows, SideField } from "@/components/observatory/rank-list";
 import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
 
 type Indicator = "studies" | "readiness" | "electrification";
@@ -116,16 +118,16 @@ export default function ObservatoryPage() {
           </div>
 
           <SideField label={t("pool")} htmlFor="atlas-pool" className="mt-7">
-            <select id="atlas-pool" value={pool} onChange={(e) => choosePool(e.target.value)} className={SIDE_INPUT}>
+            <NativeSelect id="atlas-pool" value={pool} onChange={(e) => choosePool(e.target.value)}>
               <option value="">{t("allPools")}</option>
               {(d?.pools ?? []).map((p) => (
                 <option key={p.code} value={p.code}>{p.code} · {p.name}</option>
               ))}
-            </select>
+            </NativeSelect>
           </SideField>
 
           <SideField label={t("ranking")} htmlFor="atlas-search" className="mt-7">
-            <input id="atlas-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("search")} className={SIDE_INPUT} />
+            <Input id="atlas-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("search")} />
           </SideField>
           {countries.data ? (
             <RankList rows={ranked} query={q} selected={sel} onSelect={setSel} format={short} empty={t("noMatch")} none="–" className="mt-2 max-h-[420px]" />

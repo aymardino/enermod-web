@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogTrigger, SheetContent, SheetHeader } from "@/components/ui/dialog";
+import { CONTROL } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 type Option = { value: string; label: string; n?: number };
@@ -106,7 +107,7 @@ export function YearRange({ min, max, value, onChange, label, className }: { min
       }}
       onBlur={(e) => commit(i, e.target.value, true)}
       onKeyDown={(e) => { if (e.key === "Enter") commit(i, e.currentTarget.value, true); }}
-      className="h-[38px] w-full min-w-0 rounded-sm border border-input bg-card px-3 text-md tabular-nums text-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className={cn(CONTROL, "tabular-nums")}
     />
   );
   return (

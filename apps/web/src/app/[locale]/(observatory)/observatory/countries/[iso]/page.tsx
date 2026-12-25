@@ -18,7 +18,7 @@ import { TabCount, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components
 import { CoverageBars, OriginBar, RowBars, YearBars } from "@/components/observatory/charts";
 import { CountryMap } from "@/components/observatory/country-map";
 import { Block } from "@/components/observatory/page-head";
-import { SIDE_INPUT } from "@/components/observatory/rank-list";
+import { NativeSelect } from "@/components/ui/select";
 import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
 import { WorldOriginMap, type OriginRow } from "@/components/observatory/world-map";
 
@@ -201,9 +201,9 @@ export default function CountryPage() {
         <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
           <label className="block">
             <span className="mb-1 block text-sm font-semibold">{t("other")}</span>
-            <select value={d.iso_code} onChange={(e) => router.push(`/observatory/countries/${e.target.value}`)} className={cn(SIDE_INPUT, "w-[250px] max-w-full")}>
+            <NativeSelect value={d.iso_code} onChange={(e) => router.push(`/observatory/countries/${e.target.value}`)} className="w-[250px] max-w-full">
               {others.length ? others.map((x) => <option key={x.iso} value={x.iso}>{x.name}</option>) : <option value={d.iso_code}>{name}</option>}
-            </select>
+            </NativeSelect>
           </label>
           {d.studies.length > 0 && (
             <button type="button" onClick={() => downloadCsv(d.studies, `enermod_${d.iso3}_studies.csv`)} className={cn("inline-flex h-[44px] items-center gap-2 text-md", TEXT_LINK)}>
@@ -270,14 +270,14 @@ export default function CountryPage() {
                 {scales.length > 1 && (
                   <label className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-md">
                     <span className="font-semibold">{t("scaleFilter")}</span>
-                    <select value={view.scale} onChange={(e) => setList({ ...view, scale: e.target.value, shown: STEP })} className={cn(SIDE_INPUT, "w-[250px] max-w-full")}>
+                    <NativeSelect value={view.scale} onChange={(e) => setList({ ...view, scale: e.target.value, shown: STEP })} className="w-[250px] max-w-full">
                       <option value="">{t("allScales")}</option>
                       {scales.map((s) => (
                         <option key={s} value={s}>
                           {label("scale", s)} ({f.number(d.scales[s])})
                         </option>
                       ))}
-                    </select>
+                    </NativeSelect>
                   </label>
                 )}
                 <Table className="text-md">

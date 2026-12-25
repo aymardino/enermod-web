@@ -10,9 +10,9 @@ export type BannerImage = { src: string; alt?: string; credit?: string; creditHr
 
 const WRAP = "mx-auto w-full max-w-[1800px] px-6 lg:px-12 max-md:px-4";
 
-/** Page head on white: breadcrumb, small label, large title, lede, optional extra content, closed
- *  by a hairline. `inset` is for a head that already sits inside a page container (it takes the
- *  container's width); otherwise it brings its own container. */
+/** Page head on white: breadcrumb, small label, large title, lede, optional extra content. The rule
+ *  under it is the one that opens the page's content. `inset` is for a head that already sits inside
+ *  a page container (it takes the container's width); otherwise it brings its own container. */
 export function PageBanner({ crumbs, eyebrow, title, lede, children, inset = false, className }: {
   crumbs?: Crumb[];
   eyebrow?: React.ReactNode;
@@ -29,8 +29,8 @@ export function PageBanner({ crumbs, eyebrow, title, lede, children, inset = fal
 }) {
   const t = useTranslations("nav");
   return (
-    <header className={cn("border-b border-border", className)}>
-      <div className={cn(!inset && WRAP, "pb-9 pt-9 max-md:pb-7 max-md:pt-6")}>
+    <header className={className}>
+      <div className={cn(!inset && WRAP, "pb-2 pt-9 max-md:pt-6")}>
         {crumbs && crumbs.length > 0 && (
           <nav aria-label={t("breadcrumb")} className="mb-4">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-md text-muted-foreground">

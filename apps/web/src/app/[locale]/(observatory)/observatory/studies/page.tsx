@@ -17,8 +17,7 @@ import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { Pagination } from "@/components/ui/pagination";
 import { ChipGroup, FilterPanel, Toggle, YearRange } from "@/components/observatory/filters";
 import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
-import { SIDE_INPUT } from "@/components/observatory/rank-list";
-import { cn } from "@/lib/utils";
+import { NativeSelect } from "@/components/ui/select";
 import { PageHead } from "@/components/observatory/page-head";
 
 const SORTS = ["year_desc", "year_asc", "title", "recent", "id"];
@@ -138,10 +137,10 @@ function Studies() {
         </FilterPanel>
         <div ref={resultsTop} className="scroll-mt-24">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="relative min-w-[240px] flex-1"><SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} aria-label={t("searchPlaceholder")} className="h-[44px] pl-9" /></div>
-            <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={t("sortLabel")} className={cn(SIDE_INPUT, "h-[44px] w-[230px] max-sm:w-full")}>
+            <div className="relative min-w-[240px] flex-1"><SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} aria-label={t("searchPlaceholder")} className="pl-9" /></div>
+            <NativeSelect value={sort} onChange={(e) => setSort(e.target.value)} aria-label={t("sortLabel")} className="w-[230px] max-sm:w-full">
               <option value="year_desc">{t("sort.yearDesc")}</option><option value="year_asc">{t("sort.yearAsc")}</option><option value="title">{t("sort.title")}</option><option value="recent">{t("sort.recent")}</option><option value="id">{t("sort.id")}</option>
-            </select>
+            </NativeSelect>
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
             <p className="text-md text-muted-foreground" aria-live="polite">{data.data ? t("showing", { n: data.data.total }) : c("loading")}</p>

@@ -8,10 +8,6 @@ import { cn } from "@/lib/utils";
 
 export type RankRow = { key: string; name: string; value: number | null; rank: number | null };
 
-/** Field class of the sidebar controls (native select and search box): square, 44px, 1px ink-grey. */
-export const SIDE_INPUT =
-  "h-11 w-full rounded-sm border border-input bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring";
-
 /** A sidebar control under its 2px ink rule and bold label. */
 export function SideField({ label, htmlFor, children, className }: { label: ReactNode; htmlFor: string; children: ReactNode; className?: string }) {
   return (

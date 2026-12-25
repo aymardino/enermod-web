@@ -9,7 +9,8 @@ import { BREAKS, RAMPS, classCounts, classLabels } from "@/components/observator
 import { LegendKey, StepLegend } from "@/components/observatory/map-legend";
 import { OriginBar } from "@/components/observatory/charts";
 import { Block } from "@/components/observatory/page-head";
-import { RankList, rankRows, SideField, SIDE_INPUT } from "@/components/observatory/rank-list";
+import { Input } from "@/components/ui/input";
+import { RankList, rankRows, SideField } from "@/components/observatory/rank-list";
 import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
 import { WorldOriginMap, type OriginGroup, type OriginRow } from "@/components/observatory/world-map";
 
@@ -109,7 +110,7 @@ export default function AuthorsPage() {
           </div>
 
           <SideField label={ta("ranking")} htmlFor="authors-search" className="mt-7">
-            <input id="authors-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={ta("search")} className={SIDE_INPUT} />
+            <Input id="authors-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={ta("search")} />
           </SideField>
           {d ? (
             <RankList rows={ranked} query={q} selected={sel} onSelect={setSel} format={(v) => new Intl.NumberFormat(locale).format(v)} empty={ta("noMatch")} none="–" className="mt-2 max-h-[420px]" />

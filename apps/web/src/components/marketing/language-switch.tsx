@@ -31,15 +31,14 @@ export function LanguageSwitch({ long = false, tone = "light", className }: { lo
               lang={l}
               hrefLang={l}
               aria-current={current ? "true" : undefined}
-              aria-label={long ? undefined : NAMES[l].long}
               className={cn(
-                "inline-flex min-h-7 min-w-7 items-center justify-center px-1 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                "relative inline-flex min-h-7 min-w-7 items-center justify-center px-1 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 tone === "dark"
                   ? current ? "font-semibold text-white" : "text-white/70 hover:text-white"
                   : current ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground",
               )}
             >
-              {long ? NAMES[l].long : NAMES[l].short}
+              {long ? NAMES[l].long : <>{NAMES[l].short}<span className="sr-only"> {NAMES[l].long}</span></>}
             </Link>
           </Fragment>
         );

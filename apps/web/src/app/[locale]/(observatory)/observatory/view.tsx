@@ -133,7 +133,7 @@ export default function MapView() {
         <div className="relative min-w-0 max-lg:-mt-3 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:max-w-[max(806px,calc((100svh-176px)*1.16))] 2xl:row-span-2">
           {countries.data ? (
             <AfricaMap
-              africaOnly
+              
               listed
               metric={ind}
               data={all.map((x) => ({ iso3: x.iso3, value: valueOf(x, ind), label: nameOf(x) }))}

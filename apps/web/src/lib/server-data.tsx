@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { HydrationBoundary, QueryClient, dehydrate, type QueryKey } from "@tanstack/react-query";
 import { upstreamUrl } from "@/lib/upstream";
 
@@ -15,8 +16,12 @@ export async function readApi<T>(path: string, once = false): Promise<{ data: T 
 }
 
 /** Renders a page with the answers its `useQuery` calls will look for, so that the first HTML
- *  already holds the figures. `key` is the query key of the component, `path` its API path. */
+ *  already holds the figures. `key` is the query key of the component, `path` its API path.
+ *
+ *  Such a page is rendered on request, never during the build (the API is not reachable there);
+ *  the answers themselves are kept five minutes. */
 export async function WithData({ queries, children }: { queries: { key: QueryKey; path: string; once?: boolean }[]; children: React.ReactNode }) {
+  await connection();
   const client = new QueryClient();
   await Promise.all(queries.map(async ({ key, path, once }) => {
     const { data } = await readApi(path, once);

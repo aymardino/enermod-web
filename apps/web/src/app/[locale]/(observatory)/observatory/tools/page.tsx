@@ -4,8 +4,6 @@ import { pageMetadata } from "@/lib/metadata";
 import { WithData } from "@/lib/server-data";
 import ToolsView from "./view";
 
-export const revalidate = 300;
-
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

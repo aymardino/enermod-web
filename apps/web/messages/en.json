@@ -42,7 +42,8 @@
     "sort": "Sort",
     "pagination": "Pages",
     "goToPage": "Go to page",
-    "perPage": "Per page"
+    "perPage": "Per page",
+    "paginationTop": "Pages, top of the list"
   },
   "nav": {
     "observatory": "Observatory",

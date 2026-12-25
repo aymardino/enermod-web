@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { PartnerLogos } from "@/components/brand/logo";
 import { HomeAnswer, HomeLede, HomeMap } from "@/components/observatory/home-live";
+import { WithData } from "@/lib/server-data";
 import { AISESA_URL, DOI, REPO_URL, SITE_URL, TTI_URL, localePath } from "@/lib/site";
 
 const WRAP = "mx-auto w-full max-w-[1800px] px-6 lg:px-12 max-md:px-4";
@@ -38,7 +39,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Home />
+      <WithData queries={[{ key: ["overview"], path: "/stats/overview" }, { key: ["countries"], path: "/countries" }]}>
+        <Home />
+      </WithData>
     </>
   );
 }

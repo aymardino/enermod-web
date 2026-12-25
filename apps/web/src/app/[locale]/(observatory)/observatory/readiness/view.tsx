@@ -105,7 +105,7 @@ export default function ReadinessView() {
           <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start gap-x-14 gap-y-11 max-lg:grid-cols-[minmax(0,1fr)]">
             <Block title={t("mapTitle")} description={t("mapLede")}>
               <AfricaMap
-                africaOnly
+                
                 listed
                 data={d.countries.map((x) => ({
                   iso3: x.iso3,

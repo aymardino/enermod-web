@@ -34,8 +34,8 @@ export function LeadBars({ rows, className }: { rows: { label: string; origin: O
                   const v = origin[`${p.key}_pct`];
                   return v > 0 ? (
                     <span key={p.key} className={cn("flex min-w-0 items-center overflow-hidden pl-2.5 text-md font-semibold tabular-nums", p.tone)} style={{ flex: `${v} 1 0%` }}>
-                      <span className="sr-only">{t(p.key)}: </span>
-                      {v >= 6 && pct(v)}
+                      <span className="sr-only">{t(p.key)} </span>
+                      {v >= 6 ? pct(v) : <span className="sr-only">{pct(v)}</span>}
                     </span>
                   ) : null;
                 })}

@@ -46,20 +46,16 @@ tokens.
 | `--brand-50 … 950` | `#eef5f0 … #0b2e1b` | green scale |
 | `--radius` | 2px | every corner |
 
-The legacy names `--amber-*` and `--coral-*` are kept by components: "amber" is a neutral
-grey-green (notes), "coral" a wine red (errors).
+`--note-*` is the neutral grey-green of notes, `--alert-*` the wine red of errors.
 
 ## 3. Typography
 
-| Role | Size / weight |
-|---|---|
-| Home title | 42 → 62px, 700 |
-| Page title (h1) | 36 → 48px, 700 (map pages 36px, country pages 40px) |
-| Block title (h2) | 24px, 700 |
-| Body | 18px / 1.55 |
-| Navigation, controls | 17 → 18px |
-| Notes, captions | 15.5px (axis ticks 14px, axis titles 14.5px) |
-| Key figure | 32 → 36px, 700, tabular |
+One typeface, Libre Franklin, loaded from the site itself (`src/lib/fonts.ts`) and preloaded; the
+fallback is set to the same widths, so lines do not break again when it arrives.
+
+Ten sizes and no other: `text-xs` 14, `sm` 16, `md` 17, `base` 18 (body), `lg` 20, `xl` 24 (block
+titles), `2xl` 28, `3xl` 36, `4xl` 48, `5xl` 60px. Labels are never set in capitals.
+Buttons, fields and lists are 44px high (36px for small ones).
 
 ## 4. Data colours
 
@@ -81,6 +77,8 @@ selection; ties share a rank.
 
 - **Africa** (`africa-map.tsx`): Natural Earth 1:110m, Lambert azimuthal equal-area, built by
   `pnpm geo` into `src/data/geo-africa.json`. Island states are dots, missing data is hatched.
+  Only the 54 countries are shown. The Tab key stops once on the map, then the arrows go from
+  country to country and Enter opens one. On phones the map comes before its settings and ranking.
 - **World, authors' countries** (`world-map.tsx`): Equal Earth, one ramp for institutions in
   Africa and one for the others, zoom buttons, small states as dots.
 - **One country** (`country-map.tsx`): first-level administrative divisions in one flat green,
@@ -109,6 +107,11 @@ selection; ties share a rank.
   sources, African specificities).
 - **Studies, Tools, Readiness, Gap analysis, Recommender and reading pages**: a title, a lede,
   then ruled blocks with charts, maps and booktabs tables.
+- **Account** (`/account`): the contributor's proposals with their state and the curator's answer,
+  password, sign out. Errors of the sign-in forms are written beside the field.
+- **Figures in the first HTML**: `<WithData>` renders the page on request with the API's answers,
+  kept five minutes. Do not use `revalidate` on these pages: preloads could hang while a page was
+  being rebuilt.
 - **Footer**: deep green, white text: link columns, how to cite, licences, partner logos on a
   white plate.
 

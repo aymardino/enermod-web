@@ -82,7 +82,7 @@ export function PrismaDiagram({ d }: { d: PrismaData }) {
   );
 
   return (
-    <figure className="pf" role="group" aria-label={t("aria")}>
+    <figure className="pf" aria-label={t("aria")}>
       {/* wide: the PRISMA 2020 template */}
       <div className="pf-grid">
         <p className="pf-head" style={at("3 / 6", 1)}>{t("headDatabases")}</p>

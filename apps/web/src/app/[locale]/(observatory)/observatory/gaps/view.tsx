@@ -12,7 +12,8 @@ import { NotAssessed } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/misc";
 import { Meter, Table, TBody, TD, TH, THead, TR, countryLinkClass } from "@/components/ui/table";
-import { AfricaMap, WorldOriginMap } from "@/components/observatory/africa-map";
+import { AfricaMap } from "@/components/observatory/africa-map";
+import { WorldOriginMap } from "@/components/observatory/world-map";
 import { CoverageBars, OriginBar, RateBars } from "@/components/observatory/charts";
 import { CountryBrief } from "@/components/observatory/country-brief";
 import { ChipGroup, Choice } from "@/components/observatory/filters";
@@ -146,7 +147,7 @@ export default function GapsView() {
           <Block titleAs="h3" className="mt-8" title={t("gapMapTitle")} description={t("gapMapLede")}>
             <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-12 max-xl:grid-cols-[minmax(0,1fr)]">
               <AfricaMap
-                africaOnly
+                
                 listed
                 data={d.gap_map.map((x) => ({
                   iso3: x.iso3,

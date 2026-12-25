@@ -150,7 +150,7 @@ export default function ToolView({ name }: { name: string }) {
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-semibold">{t("whereUsed")}</h3>
-                  <AfricaMap africaOnly metric="studies" className="mt-2 max-w-[600px]" data={d.countries.map((x) => ({ iso3: x.iso3, value: x.studies, label: x.name, href: `/observatory/countries/${x.iso2}` }))} />
+                  <AfricaMap metric="toolStudies" className="mt-2 max-w-[600px]" data={d.countries.map((x) => ({ iso3: x.iso3, value: x.studies, label: x.name, href: `/observatory/countries/${x.iso2}` }))} />
                 </div>
               </div>
               {(d.co_used.length > 0 || linked) && (

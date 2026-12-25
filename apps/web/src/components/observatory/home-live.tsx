@@ -64,7 +64,7 @@ export function HomeMap({ className }: { className?: string }) {
   return (
     <div className={cn("on-hero min-w-0", className)}>
       <AfricaMap
-        africaOnly
+        
         metric="studies"
         ramp="count"
         data={countries.map((x) => ({

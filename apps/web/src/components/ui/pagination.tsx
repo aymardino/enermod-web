@@ -61,7 +61,7 @@ export function Pagination({ page, pages, onChange, pageSize, pageSizes, onPageS
 
   if (compact) {
     return (
-      <nav aria-label={c("pagination")} className={cn("flex items-center gap-2", className)}>
+      <nav aria-label={c("paginationTop")} className={cn("flex items-center gap-2", className)}>
         <button type="button" className={cn(arrow, "px-2")} disabled={page <= 1} onClick={() => go(page - 1)} aria-label={c("previous")}>
           <ChevronLeft aria-hidden="true" className="size-4" />
         </button>

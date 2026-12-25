@@ -17,10 +17,10 @@ export default function NotFound() {
       <main id="main" className="flex-1">
         <div className="mx-auto w-full max-w-[1800px] px-6 lg:px-12 pb-[72px] pt-12 max-md:px-4 max-md:pb-14 max-md:pt-9">
           <Kicker>{t("kicker")}</Kicker>
-          <h1 className="mt-3.5 max-w-[18em] text-balance font-display text-3xl font-bold leading-[1.06] tracking-[-0.02em] md:text-4xl">
+          <h1 className="mt-3.5 max-w-[18em] text-balance text-3xl font-bold leading-[1.06] tracking-[-0.02em] md:text-4xl">
             {t("title")}
           </h1>
-          <p className="mt-4 max-w-[36em] font-display text-lg leading-[1.5] text-ink-2">{t("lede")}</p>
+          <p className="mt-4 max-w-[36em] text-lg leading-[1.5] text-ink-2">{t("lede")}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-1 max-md:flex-col max-md:items-stretch">
             <Button size="lg" asChild>
               <Link href="/">

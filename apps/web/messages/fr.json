@@ -4,7 +4,6 @@
     "description": "Un observatoire ouvert des études et des outils de modélisation énergétique appliqués aux pays africains, tenu à jour grâce aux contributions et à des recherches bibliographiques régulières. Chaque ajout est vérifié par un curateur."
   },
   "common": {
-    "appName": "EnerMod Africa",
     "tagline": "Un inventaire ouvert des études de modélisation énergétique sur les pays africains, tenu à jour par des curateurs et des contributeurs.",
     "signIn": "Se connecter",
     "signUp": "Créer un compte",
@@ -12,7 +11,6 @@
     "account": "Mes contributions",
     "save": "Enregistrer",
     "saved": "Enregistré",
-    "cancel": "Annuler",
     "close": "Fermer",
     "loading": "Chargement…",
     "search": "Rechercher",
@@ -30,13 +28,11 @@
     "language": "Langue",
     "reset": "Réinitialiser",
     "sending": "Envoi…",
-    "viewAll": "Tout voir",
     "studies": "Études",
     "tools": "Outils",
     "country": "Pays",
     "full": "Système énergétique complet",
     "light": "Ciblé",
-    "beta": "Bêta : les données et les fonctions évoluent",
     "admin": "Curation",
     "contribute": "Contribuer",
     "contact": "Contact",
@@ -87,188 +83,34 @@
       "copied": "Référence copiée"
     },
     "skip": "Aller au contenu",
-    "utilities": "Utilitaires",
     "main": "Principal",
     "home": "EnerMod Africa, accueil",
-    "partner": "Une activité du Cluster 1 d’AISESA",
     "sourceCode": "Code source",
     "sections": "Sections de l’observatoire",
-    "search": "Rechercher dans les études",
-    "searchPlaceholder": "Études, outils, pays…",
     "breadcrumb": "Fil d’Ariane",
     "crumbHome": "Accueil",
-    "beta": "Bêta",
-    "betaTitle": "La plateforme est en version bêta : les données et les fonctionnalités évoluent encore.",
     "password": "Changer de mot de passe"
   },
   "home": {
     "title": "Qui modélise l’avenir énergétique de l’Afrique ?",
     "lede": "Un observatoire ouvert des études de modélisation énergétique sur les pays africains et des outils qu’elles utilisent.",
     "ctaPrimary": "Explorer l’observatoire",
-    "ctaSecondary": "Trouver le bon outil",
-    "trust": "Chaque étude vérifiée individuellement · chaque score documenté · chaque chiffre mis à jour avec l’inventaire.",
     "kpiTitle": "L’inventaire aujourd’hui",
     "kpis": {
       "studies": "Études",
       "countries": "Pays couverts",
-      "countriesHint": "sur les 54 pays africains",
       "tools": "Outils de modélisation",
-      "toolsHint": "{n} utilisés dans au moins une étude",
       "africanLed": "Pilotées par l’Afrique",
-      "africanLedHint": "{full} % des études système complet · {light} % des études ciblées",
       "open": "Licence ouverte ou mixte",
-      "byYear": "Études par année de publication"
+      "full": "Système complet",
+      "light": "Ciblé"
     },
     "kpiNote": "Les chiffres sont calculés en direct depuis la base et changent à chaque ajout d’étude.",
-    "questionsTitle": "Conçu pour répondre à des questions comme",
-    "questions": {
-      "q1": "Quels pays sont abondamment modélisés, et lesquels à peine étudiés ?",
-      "q2": "Quels outils dominent, et sont-ils ouverts ou verrouillés par des licences ?",
-      "q3": "Quelle part de cette recherche est menée par des institutions africaines ?",
-      "q4": "Les modèles saisissent-ils ce qui façonne les systèmes énergétiques africains : économie informelle, charbon de bois et biomasse, alimentation peu fiable, urbanisation rapide ?",
-      "q5": "Quels pays ont les institutions et les données pour mettre les modèles au travail ?"
-    },
-    "originTitle": "Où sont basés les auteurs",
-    "originLede": "Institutions des auteurs par pays, comptées une fois par étude. Les chercheurs africains mènent désormais la majorité du corpus, mais ce leadership s’amenuise là où l’enjeu est le plus grand : la planification du système énergétique complet.",
-    "originCaption": "Deux dégradés : institutions africaines en vert, institutions hors d’Afrique en brun. Survolez un pays pour son nombre d’études.",
-    "mapAfrica": "Institutions africaines",
-    "mapOutside": "Hors d’Afrique",
-    "scopeTitle": "Ce que contient l’inventaire",
-    "scopeText": "Les études sont regroupées selon le périmètre du modèle ; mélanger les deux peut tromper, aussi chaque page analytique filtre par périmètre.",
-    "fullTitle": "études système énergétique complet",
-    "fullText": "Modèles de planification long terme : MESSAGE, OSeMOSYS, TIMES, LEAP, PLEXOS, Balmorel. Les 51 champs extraits.",
-    "lightTitle": "études ciblées",
-    "lightText": "Technico-économique, SIG, mini-réseaux, électrification et calculateurs : HOMER, OnSSET, RETScreen. Champs de base uniquement.",
-    "topToolsTitle": "Outils les plus utilisés",
-    "allTools": "Tous les outils et leurs tendances",
-    "latestTitle": "Derniers ajouts",
-    "latestText": "Les études entrées le plus récemment dans l’inventaire, par la revue, les contributions ou la découverte.",
-    "storyTitle": "Suivre le fil",
-    "storyLede": "Six pages, une question : commencez par la carte, terminez par la méthodologie qui rend chaque chiffre vérifiable.",
-    "story": {
-      "map": {
-        "text": "Où l’Afrique est-elle modélisée ? Études par pays, par périmètre, échelle et période."
-      },
-      "gaps": {
-        "text": "Qui modélise, et que laissent de côté les modèles ? Couverture des spécificités africaines et score d’écart."
-      },
-      "readiness": {
-        "text": "Quels pays ont la gouvernance, les données et les engagements pour mettre les modèles au travail ?"
-      },
-      "studies": {
-        "text": "Toute la preuve : filtrez l’inventaire jusqu’à la fiche individuelle et sa source."
-      },
-      "recommender": {
-        "text": "Quel outil convient à votre objectif, votre échelle, votre budget, votre équipe et vos données ? Une présélection transparente."
-      },
-      "methodology": {
-        "title": "Méthodologie",
-        "text": "Flux PRISMA, formules des scores, provenance des données : comment chaque chiffre est calculé."
-      }
-    },
-    "hub": {
-      "contribute": {
-        "title": "Un inventaire vivant",
-        "text": "Proposez une étude manquante, une correction ou un profil d’outil. Les curateurs vérifient chaque proposition avant son entrée dans l’inventaire.",
-        "cta": "Contribuer"
-      },
-      "discovery": {
-        "title": "Une revue qui continue de tourner",
-        "text": "Le hub relance la stratégie de recherche de la revue sur OpenAlex, confronte les résultats au corpus et transmet les nouveaux candidats aux curateurs, et à Krinea pour le tri et l’extraction.",
-        "cta": "Comment l’inventaire reste vivant"
-      },
-      "data": {
-        "title": "Données ouvertes et API",
-        "text": "Chaque table est téléchargeable (CC BY 4.0) et chaque page repose sur une API JSON interrogeable.",
-        "cta": "Données et API"
-      }
-    },
     "partnersTitle": "Le Cluster 1 d’AISESA",
     "partnersText": "EnerMod Africa réalise l’Activité 1 du Cluster 1 d’AISESA (trajectoires d’énergie propre pour le développement durable) : cartographier les outils de modélisation énergétique et les capacités d’analyse qui existent déjà sur le continent. La revue initiale et la première version de la plateforme ont été réalisées à MINES Paris-PSL (The Transition Institute 1.5).",
-    "krineaText": "L’outil d’extraction construit pour la revue est devenu un atelier open source de revue systématique,",
-    "ctaText": "ou trouver le bon outil pour votre étude",
-    "figs": {
-      "studiesHint": "{from}–{to} · {full, number} système complet, {light, number} ciblées"
-    },
-    "fig1": "Études par pays, {from}–{to}, en cinq classes ; la seconde ligne donne le nombre de pays par classe. Une étude compte une fois pour chaque pays modélisé. Projection azimutale équivalente de Lambert : les surfaces se comparent fidèlement.",
     "mapAria": "Carte de l’Afrique : études par pays",
-    "aside": "Le pays le plus modélisé, {top}, apparaît dans {n, number} des {total, number} études ; le moins modélisé, {bottom}, dans {m, number}.",
-    "horizonTitle": "Études par année de publication et périmètre du modèle",
-    "fig1b": "Études par an, système complet à la base. {n1, number} études en {y1} et {n2, number} en {y2}{partial, select, none {.} other { ; {partial} compte l’année en cours.}}",
-    "see": "Voir <link>{page}</link>",
-    "seeWho": "Voir <link>{page}</link>, qui pilote la modélisation",
-    "sec": {
-      "questions": "Questions",
-      "inventory": "L’inventaire",
-      "latest": "Derniers ajouts",
-      "contents": "Sommaire",
-      "living": "Un inventaire vivant",
-      "deliveredBy": "Porté par"
-    },
-    "note": {
-      "questions": "Chaque question a sa page dans l’observatoire ; le renvoi figure dessous.",
-      "inventory": "Le lapis désigne toujours des études ; <b>foncé</b> pour les modèles du système complet, <b>moyen</b> pour les modèles ciblés.",
-      "latest": "Les études entrent par la revue, les contributions ou la découverte ; le numéro de fiche ne change jamais.",
-      "living": "Dessiné comme un schéma unifilaire : deux arrivées vers un jeu de barres vérifié, deux sorties."
-    },
-    "inventoryTitle": "Ce que contient l’inventaire, et qui pilote le travail",
-    "scopeHead": "Périmètre du modèle",
-    "scopeFullText": "MESSAGE, OSeMOSYS, TIMES, LEAP, PLEXOS, Balmorel. Les 51 champs extraits.",
-    "scopeLightText": "HOMER, OnSSET, RETScreen, analyses SIG. Champs de base uniquement.",
-    "whoLeadsDesc": "D’après les affiliations : pilotée par l’Afrique quand le premier auteur, ou tous, sont dans des institutions africaines.",
-    "topToolsDesc": "Études par outil, deux périmètres.",
-    "allToolsN": "Les {n, number} outils et leurs tendances",
-    "viewAllN": "Voir les {n, number}",
-    "living": {
-      "title": "Comment l’inventaire reste vivant",
-      "aria": "Les contributions et la revue relancée alimentent l’inventaire curaté, qui publie des données ouvertes",
-      "feeder": "Source {n}",
-      "output": "Résultat {n}",
-      "f1Title": "Contributions",
-      "f1Text": "Proposez une étude manquante, une correction ou un profil d’outil.",
-      "f1Link": "Contribuer",
-      "f2Title": "Une revue qui continue de tourner",
-      "f2Text": "La stratégie de recherche est relancée sur OpenAlex ; les candidats vont aux curateurs, et à <krinea>Krinea</krinea> pour le tri.",
-      "f2Link": "Comment fonctionne la découverte",
-      "busName": "Inventaire curaté",
-      "busNote": "rien n’entre sans vérification d’un curateur",
-      "records": "{n, plural, one {# fiche} other {# fiches}}",
-      "o1Title": "L’observatoire",
-      "o1Text": "Cartes, scores d’écart et de préparation, explorateur d’études et recommandeur, recalculés depuis le jeu de barres.",
-      "o1Link": "Ouvrir l’observatoire",
-      "o2Title": "Données ouvertes et API",
-      "o2Text": "Chaque table se télécharge sous CC BY 4.0, et chaque page repose sur une API JSON.",
-      "o2Link": "Données et API"
-    },
-    "open": "Ouvrir",
-    "trendTitle": "L’activité de modélisation s’accélère",
-    "trendLede": "Études par année de publication depuis 2001. Les études du système énergétique complet forment la base de chaque barre, les études ciblées sont au-dessus.",
-    "partnersPhotoAlt": "Participants du 3e Congrès AISESA à Kampala, septembre 2026",
-    "partnersPhotoCredit": "3e Congrès AISESA, Kampala, septembre 2026",
-    "stats": {
-      "africanLedHint": "des études pilotées par des institutions africaines"
-    },
-    "who": {
-      "title": "Où sont basés les auteurs",
-      "text": "Institutions des auteurs par pays, comptées une fois par étude. Les institutions africaines pilotent désormais la majorité des travaux, mais une grande partie de la modélisation se fait encore depuis l’Europe, l’Amérique du Nord et l’Asie.",
-      "cta": "Voir l’analyse des lacunes"
-    },
-    "exploreTitle": "Explorer l’observatoire",
-    "cards": {
-      "map": "Où l’Afrique est modélisée, pays par pays, par périmètre et par période.",
-      "gaps": "Ce que les modèles négligent : économie informelle, biomasse, coupures.",
-      "readiness": "Quels pays ont les institutions et les données pour utiliser les modèles.",
-      "studies": "Cherchez dans l’inventaire et ouvrez chaque étude avec sa source.",
-      "tools": "Les outils dominants, ouverts ou sous licence, et leurs usages.",
-      "recommender": "Trouvez l’outil adapté à votre question, votre équipe et vos données."
-    },
-    "trend": {
-      "lastYear": "études publiées en {year}",
-      "growth": "fois plus qu’en {year}"
-    },
     "ctaMethod": "Lire la méthodologie",
     "mapLegend": "Nombre d’études par pays",
-    "mapHint": "Cliquez sur un pays pour ouvrir sa fiche.",
     "entries": {
       "map": {
         "title": "Carte",
@@ -301,105 +143,6 @@
     }
   },
   "observatory": {
-    "dashboard": {
-      "title": "L’observatoire en un coup d’œil",
-      "lede": "Chiffres clés de l’inventaire, géographie de l’activité de modélisation et outils qui la portent. Chaque nombre renvoie aux études dont il est calculé.",
-      "countriesCovered": "Pays couverts",
-      "toolsUsed": "{n, number} utilisés dans au moins une étude",
-      "africanLed": "Études pilotées par l’Afrique",
-      "africanLedHint": "{full} % système complet · {light} % ciblées",
-      "open": "Licence ouverte ou mixte",
-      "openHint": "sur {n, number} études à licence évaluée",
-      "mapTitle": "Études par pays",
-      "openMap": "Ouvrir la carte",
-      "byYear": "Études par année et périmètre",
-      "whoLeads": "Qui pilote la modélisation ?",
-      "whoLeadsHint": "D’après les affiliations : pilotée par l’Afrique quand le premier auteur, ou tous les auteurs, sont dans des institutions africaines.",
-      "topTools": "Outils les plus utilisés",
-      "topToolsHint": "Études par outil, les deux périmètres confondus ; filtrez par périmètre sur la page Outils.",
-      "pools": "Études par pool énergétique",
-      "poolsHint": "Une étude compte pour chaque pool qu’elle couvre.",
-      "latest": "Derniers ajouts",
-      "latestHint": "Les études entrées le plus récemment dans l’inventaire.",
-      "countriesHint": "sur les {n, number} pays africains",
-      "studiesHint": "{full, number} système complet · {light, number} ciblées",
-      "ofStudies": "sur {n, number} études",
-      "africanLedFull": "des études système complet",
-      "africanLedLight": "des études ciblées",
-      "countriesFull": "avec une étude système complet",
-      "countriesLight": "avec une étude ciblée",
-      "bothScopes": "Les outils, les licences, le pilotage et les classements ci-dessous comptent les deux périmètres.",
-      "methodNote": "Chaque score de cette page est documenté, avec sa formule et ses sources, sur la <link>page Méthodologie</link>.",
-      "scope": {
-        "title": "Périmètre du modèle",
-        "all": "Tout",
-        "full": "Système complet",
-        "light": "Ciblé"
-      },
-      "origin": {
-        "africanLed": "Pilotées par l’Afrique",
-        "mixed": "Équipes mixtes",
-        "nonAfrican": "Non africaines"
-      },
-      "byYearDesc": "Études système complet à la base, études ciblées au-dessus.",
-      "byYearDescFull": "Études système complet uniquement.",
-      "byYearDescLight": "Études ciblées uniquement.",
-      "mapDesc": "Une étude compte une fois pour chaque pays qu’elle modélise.",
-      "legendFull": "Études système complet par pays",
-      "legendLight": "Études ciblées par pays",
-      "tableTitle": "Tous les pays",
-      "tableDesc": "Triés par nombre d’études. Score d’écart 0–100 : plus il est haut, moins le pays est couvert. Préparation 0–10.",
-      "tableNote": "«  non classé » signifie que le score ne peut pas être calculé ; il n’est jamais nul.",
-      "notRanked": "non classé",
-      "gapScore": "Score d’écart",
-      "readiness": "Préparation",
-      "csv": "CSV",
-      "csvLabel": "Télécharger tous les pays en CSV",
-      "table": "Tableau",
-      "chart": "Graphique",
-      "year": "Année",
-      "total": "Total",
-      "nTools": "{n, plural, one {# outil} other {# outils}}"
-    },
-    "map": {
-      "title": "Études par pays",
-      "lede": "Le nombre d’études qui modélisent chaque pays, avec des filtres par périmètre du modèle, échelle et période. Une étude compte une fois pour chaque pays qu’elle modélise ; les études continentales contribuent donc à chaque case qu’elles couvrent.",
-      "metric": "Colorer par",
-      "metrics": {
-        "studies": "Études",
-        "full": "Système complet",
-        "light": "Ciblées",
-        "tools": "Outils distincts",
-        "gap": "Score d’écart",
-        "readiness": "Score de préparation"
-      },
-      "filtersHint": "Les filtres d’études s’appliquent au seul comptage des études.",
-      "scope": "Périmètre du modèle",
-      "scale": "Échelle de l’étude",
-      "years": "Années de publication",
-      "partial": "Le comptage filtré utilise les {n} premières des {total} études correspondantes ; resserrez les filtres pour des chiffres exacts.",
-      "toolsShort": "outils",
-      "low": "faible",
-      "high": "élevé",
-      "caption": "Survolez un pays pour ses chiffres, cliquez pour ouvrir sa page.",
-      "ranking": "15 premiers pays",
-      "rankingHint": "Pour la métrique sélectionnée.",
-      "table": "Tous les pays",
-      "region": "Région",
-      "pool": "Pool énergétique",
-      "legend": {
-        "studies": "Études par pays",
-        "filtered": "Études par pays correspondant aux filtres",
-        "full": "Études système complet par pays",
-        "light": "Études ciblées par pays",
-        "tools": "Outils distincts par pays",
-        "gap": "Score d’écart, 0–100 (plus haut : pays moins couvert)",
-        "readiness": "Score de préparation, 0–10"
-      },
-      "figCaption": "{metric}, en cinq classes fixes pour que les cartes restent comparables dans le temps. Projection azimutale équivalente de Lambert. Survolez un pays pour ses chiffres ; cliquez pour ouvrir sa page.",
-      "tableDesc": "Triés selon la métrique choisie. Score d’écart 0–100 : plus il est haut, moins le pays est couvert. Préparation 0–10.",
-      "rankingAria": "Les 15 premiers pays pour la métrique choisie"
-    },
     "gaps": {
       "title": "Ce que les modèles laissent de côté",
       "lede": "Les systèmes énergétiques africains ont des traits que beaucoup de modèles globaux n’ont pas été conçus pour saisir : économie informelle, charbon de bois et biomasse, alimentation peu fiable, urbanisation rapide. Cette page montre à quelle fréquence les études en tiennent compte.",
@@ -743,16 +486,12 @@
       "leadership": "Qui pilote ses études",
       "roundNote": "Parts arrondies : leur somme peut différer de 100 %.",
       "col": {
-        "study": "Étude",
-        "year": "Année",
-        "tools": "Outils",
-        "scale": "Échelle",
-        "lead": "Pilotage",
-        "studies": "Études",
-        "share": "Part",
         "indicator": "Indicateur",
         "value": "Valeur",
-        "source": "Source"
+        "source": "Source",
+        "study": "Étude",
+        "year": "Année",
+        "lead": "Pilotage"
       },
       "toolsShown": "Outils employés dans au moins deux études du pays.",
       "toolsAll": "Nombre d’études du pays qui emploient chaque outil.",
@@ -1052,8 +791,8 @@
       "studyIdHint": "À la fin de l’adresse de l’étude."
     },
     "you": "À propos de vous",
-    "youHint": "Facultatif. Avec une adresse e-mail, le curateur peut vous répondre. Connectez-vous pour suivre vos contributions.",
-    "signedAs": "Connecté en tant que {email}.",
+    "youHint": "Facultatif. Avec une adresse e-mail, le curateur peut vous répondre.",
+    "signedAs": "Votre proposition est rattachée au compte {email}. Suivez-la dans",
     "consent": "En soumettant, vous acceptez que la proposition (pas vos coordonnées) soit publiée dans l’inventaire sous CC BY 4.0 après vérification.",
     "submit": "Soumettre la proposition",
     "thanksText": "Merci. Un curateur va vérifier votre proposition ; elle apparaîtra dans l’observatoire une fois approuvée.",
@@ -1108,7 +847,9 @@
     "failed": "Votre proposition n’est pas partie. Ce que vous avez saisi est toujours là : réessayez dans un instant.",
     "noStudy": "Aucune étude ne porte ce numéro.",
     "studyNumber": "étude {id}",
-    "refused": "Votre proposition a été refusée ({reason}). Ce que vous avez saisi est toujours là."
+    "refused": "Votre proposition a été refusée ({reason}). Ce que vous avez saisi est toujours là.",
+    "youSignIn": "Connectez-vous pour suivre vos contributions",
+    "account": "Mon compte"
   },
   "contact": {
     "title": "Contact",
@@ -1161,17 +902,17 @@
     }
   },
   "auth": {
-    "signInTitle": "Bon retour",
-    "signUpTitle": "Créer votre compte",
-    "why": "Un compte permet de suivre vos contributions. Les curateurs se connectent ici aussi.",
+    "signInTitle": "Se connecter",
+    "signUpTitle": "Créer un compte",
+    "why": "Un compte sert à suivre vos contributions. Vous pouvez consulter l’observatoire et proposer une étude sans compte.",
     "email": "E-mail",
     "password": "Mot de passe",
     "name": "Nom",
     "organisation": "Organisation",
     "passwordHint": "Au moins 8 caractères",
-    "magicTitle": "Ou recevez un lien de connexion par e-mail",
+    "magicTitle": "Se connecter sans mot de passe",
     "magicButton": "M’envoyer un lien",
-    "magicSent": "Consultez votre boîte de réception pour le lien de connexion.",
+    "magicSent": "Le lien a été envoyé à {email}. Il ne sert qu’une fois.",
     "magicChecking": "Connexion en cours…",
     "magicInvalid": "Ce lien est invalide ou a expiré. Demandez-en un nouveau.",
     "magicAgain": "Envoyer un autre lien",
@@ -1185,21 +926,40 @@
     "forgotSent": "Si un compte existe pour cette adresse, un e-mail avec le lien est en route.",
     "forgotAgain": "Renvoyer le lien",
     "newPasswordTitle": "Choisir un nouveau mot de passe",
-    "newPasswordText": "Connecté en tant que {email}. Le nouveau mot de passe s’applique tout de suite et déconnecte vos autres navigateurs.",
+    "newPasswordText": "Compte {email}. Le nouveau mot de passe s’applique tout de suite et déconnecte vos autres navigateurs.",
     "newPassword": "Nouveau mot de passe",
-    "confirmPassword": "Confirmer le nouveau mot de passe",
-    "passwordMismatch": "Les deux mots de passe ne sont pas identiques.",
     "passwordSaved": "Votre mot de passe a été modifié.",
     "signInFirst": "Connectez-vous pour changer votre mot de passe.",
     "or": "ou",
     "google": "Continuer avec Google",
     "googleError": "La connexion avec Google n’a pas abouti. Réessayez, ou connectez-vous avec votre adresse e-mail.",
     "toAdmin": "Aller à l’espace de curation",
-    "forgotUnavailable": "La récupération du mot de passe par e-mail n’est pas encore disponible sur ce serveur. Écrivez-nous via la page contact.",
+    "forgotUnavailable": "Ce serveur ne peut pas encore envoyer d’e-mails : un mot de passe perdu ne peut pas être récupéré ici. Écrivez-nous depuis la page",
     "forgotLinkAgain": "Demander un nouveau lien de réinitialisation",
     "currentPassword": "Mot de passe actuel",
     "currentPasswordHint": "Nécessaire pour remplacer un mot de passe existant.",
-    "currentPasswordWrong": "Le mot de passe actuel est incorrect."
+    "currentPasswordWrong": "Le mot de passe actuel est incorrect.",
+    "optional": "facultatif",
+    "whoHint": "Votre nom et votre organisation accompagnent vos contributions.",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "errors": {
+      "email": "Indiquez une adresse e-mail complète, par exemple nom@universite.org.",
+      "password": "Indiquez votre mot de passe.",
+      "short": "Choisissez au moins 8 caractères."
+    },
+    "failed": {
+      "credentials": "Cette adresse e-mail et ce mot de passe ne correspondent à aucun compte.",
+      "disabled": "Ce compte a été désactivé. Écrivez-nous depuis la page Contact s’il s’agit d’une erreur.",
+      "exists": "Un compte existe déjà pour cette adresse e-mail. Connectez-vous avec le lien ci-dessous.",
+      "refused": "L’une des réponses a été refusée. Vérifiez l’adresse e-mail et le mot de passe.",
+      "often": "Trop d’essais en peu de temps. Réessayez dans une heure.",
+      "network": "Le serveur n’a pas répondu. Vérifiez votre connexion et réessayez."
+    },
+    "magicText": "Un lien de connexion est envoyé à l’adresse saisie plus haut.",
+    "toSignIn": "Retour à la connexion"
   },
   "admin": {
     "title": "Curation",
@@ -1227,7 +987,6 @@
       "metricsAt": "métriques d’outils rafraîchies le {d}",
       "noMetrics": "métriques d’outils jamais rafraîchies",
       "discovery": "Pipeline de découverte",
-      "lastRun": "Dernière exécution {d} : {status}, {n} nouveaux candidats sur {f} travaux récupérés.",
       "noRun": "Le pipeline de découverte n’a pas encore tourné.",
       "jobs": "Tâches récentes",
       "lastRunLabel": "Dernière exécution",
@@ -1424,7 +1183,6 @@
       "countries": "Pays les plus consultés",
       "questions": "Questions récentes à l’assistant",
       "noQuestions": "Aucune question pour l’instant.",
-      "citations": "citations",
       "failed": "Échec",
       "period": "Période",
       "nothing": "Rien d’enregistré sur cette période.",
@@ -1687,13 +1445,10 @@
       "subline": "Observatoire de la modélisation énergétique"
     },
     "beta": {
-      "tag": "Bêta",
-      "text": "Les données et les fonctions évoluent"
+      "tag": "Bêta"
     },
     "study": {
-      "no": "N°",
-      "mixedTeam": "Équipe mixte",
-      "mixedLicence": "Licence mixte"
+      "no": "N°"
     },
     "filters": {
       "title": "Filtres",
@@ -1817,6 +1572,28 @@
         "sdOneMarket": "Dynamique des systèmes, l’Afrique comme marché unique",
         "deprecated": "Outil en ligne obsolète"
       }
+    }
+  },
+  "account": {
+    "title": "Mon compte",
+    "mine": "Mes contributions",
+    "empty": "Vous n’avez encore rien proposé.",
+    "first": "Proposer une étude, une correction ou un outil",
+    "failed": "Vos contributions n’ont pas pu être chargées.",
+    "settings": "Réglages",
+    "password": "Changer le mot de passe",
+    "sent": "{kind}, envoi du {date}",
+    "note": "Réponse du curateur :",
+    "study": "Étude n° {id}",
+    "kind": {
+      "study": "Étude",
+      "correction": "Correction",
+      "tool": "Outil"
+    },
+    "state": {
+      "pending": "En attente de relecture",
+      "approved": "Acceptée le {date}",
+      "rejected": "Non retenue le {date}"
     }
   }
 }

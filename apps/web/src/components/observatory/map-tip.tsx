@@ -59,7 +59,8 @@ export function useMapTip(anchor?: (key: string) => [number, number] | undefined
     if (active) place();
   }, [active, place]);
 
-  const handlers = useMemo(() => {
+  /** `handlers` go on every shape that has a `data-key`; `onTap` is for the maps read with a finger. */
+  const { onTap, ...handlers } = useMemo(() => {
     const keyOf = (e: { currentTarget: Element }) => e.currentTarget.getAttribute("data-key") ?? "";
     const fromPointer = (e: MouseEvent<Element>) => {
       const r = wrapRef.current?.getBoundingClientRect();
@@ -98,7 +99,7 @@ export function useMapTip(anchor?: (key: string) => [number, number] | undefined
       onBlur: () => setActive(null),
     };
   }, [place, vbWidth]);
-  return { wrapRef, tipRef, active, handlers };
+  return { wrapRef, tipRef, active, handlers, onTap };
 }
 
 export function InkTip({ tipRef, code, name, lines }: { tipRef: React.RefObject<HTMLDivElement | null>; code: string; name: string; lines: string[] }) {

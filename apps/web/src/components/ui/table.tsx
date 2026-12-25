@@ -61,11 +61,6 @@ export function TD({ className, numeric, lowPriority, ...props }: React.TdHTMLAt
   );
 }
 
-/** ISO3 prefix in a country cell: `<IsoCode>NGA</IsoCode><Link …>Nigeria</Link>`. */
-export function IsoCode({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
-  return <span className={cn("inline-block w-[46px] shrink-0 text-xs font-semibold tabular-nums tracking-[0.06em] text-muted-foreground", className)} {...props} />;
-}
-
 /** Class for the country name link in a table cell: ink, 600, lapis underline on hover, 24px target. */
 export const countryLinkClass = "inline-block py-1 font-semibold no-underline decoration-link underline-offset-3 hover:underline";
 
@@ -78,7 +73,7 @@ export function Meter({ value, max, label, empty, tone = "ink", className }: { v
     <span className={cn("inline-flex items-center justify-end gap-2 tabular-nums", className)}>
       {value === null ? <span className="not-assessed text-sm">{empty}</span> : <span>{label ?? value}</span>}
       <i aria-hidden="true" className="relative inline-block h-2 w-14 shrink-0 bg-sand-200 max-md:hidden">
-        <b className={cn("absolute inset-y-0 left-0", tone === "gap" ? "bg-seq-gap-4" : "bg-mark-ink")} style={{ width: `${pct}%` }} />
+        <b className={cn("absolute inset-y-0 left-0", tone === "gap" ? "bg-[var(--seq-gap-4)]" : "bg-mark-ink")} style={{ width: `${pct}%` }} />
       </i>
     </span>
   );

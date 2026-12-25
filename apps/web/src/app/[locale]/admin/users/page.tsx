@@ -26,7 +26,7 @@ export default function UsersPage() {
     return (
       <AdminPage>
         <PageHeader title={t("title")} />
-        <Callout tone="amber">{t("adminOnly")}</Callout>
+        <Callout>{t("adminOnly")}</Callout>
       </AdminPage>
     );
   }
@@ -76,7 +76,7 @@ export default function UsersPage() {
           </TBody>
         </Table>
       )}
-      <p className="mt-4 max-w-[52em] font-display text-md leading-[1.45] text-muted-foreground">{t("hint")}</p>
+      <p className="mt-4 max-w-[52em] text-md leading-[1.45] text-muted-foreground">{t("hint")}</p>
     </AdminPage>
   );
 }

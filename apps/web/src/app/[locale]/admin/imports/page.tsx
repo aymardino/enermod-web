@@ -41,8 +41,8 @@ export default function ImportsPage() {
       {/* the outcome of the last import: a callout (rubric rule), announced politely */}
       <div role="status" aria-live="polite">
         {result && (
-          <Callout tone="brand" className="mb-12 max-w-[60em] not-italic">
-            <p className="font-display text-base text-foreground">{t("result", { kind: resultKind, rows: result.r.rows, created: result.r.created })}</p>
+          <Callout className="mb-12 max-w-[60em]">
+            <p className="text-base text-foreground">{t("result", { kind: resultKind, rows: result.r.rows, created: result.r.created })}</p>
             {result.r.mapping && (
               <p className="mt-2 font-sans text-sm not-italic text-muted-foreground [overflow-wrap:anywhere]">
                 {t("mappingUsed")}{colon} <code className="font-mono text-sm">{JSON.stringify(result.r.mapping)}</code>

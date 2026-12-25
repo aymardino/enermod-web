@@ -16,7 +16,7 @@ export const OBSERVATORY_SECTIONS = [
   { key: "recommender", href: "/observatory/recommender" },
 ] as const;
 
-export type ObservatorySectionKey = (typeof OBSERVATORY_SECTIONS)[number]["key"];
+type ObservatorySectionKey = (typeof OBSERVATORY_SECTIONS)[number]["key"];
 
 /** Whether a path belongs to an observatory section (the map also owns the country pages). */
 export function inSection(pathname: string, href: string): boolean {
@@ -25,14 +25,8 @@ export function inSection(pathname: string, href: string): boolean {
 }
 
 /** Small label above a page title. */
-export function Kicker({ children, className }: { numeral?: React.ReactNode; children: React.ReactNode; className?: string }) {
+export function Kicker({ children, className }: { children: React.ReactNode; className?: string }) {
   return <p className={cn("text-md font-medium text-muted-foreground", className)}>{children}</p>;
-}
-
-/** Label of an observatory page, from OBSERVATORY_SECTIONS and `nav.obs`. */
-export function SectionKicker({ section, className }: { section: ObservatorySectionKey; className?: string }) {
-  const t = useTranslations("nav.obs");
-  return <Kicker className={className}>{t(section)}</Kicker>;
 }
 
 /** Page head: breadcrumb, title and lede on white (no banner, no photo), then `aside` (scope
@@ -41,8 +35,6 @@ export function SectionKicker({ section, className }: { section: ObservatorySect
 export function PageHead({ section, kicker, title, lede, side, aside, children, crumbs, long, className }: {
   section?: ObservatorySectionKey;
   kicker?: React.ReactNode;
-  /** accepted for older call sites */
-  beta?: boolean | string;
   title: React.ReactNode;
   lede?: React.ReactNode;
   /** a control at the right of the title: see PageBanner */
@@ -52,8 +44,6 @@ export function PageHead({ section, kicker, title, lede, side, aside, children, 
   crumbs?: Crumb[];
   /** the title is a whole sentence: see PageBanner */
   long?: boolean;
-  /** accepted for older call sites: page heads no longer carry a photo */
-  photo?: unknown;
   className?: string;
 }) {
   const nav = useTranslations("nav");

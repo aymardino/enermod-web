@@ -287,7 +287,10 @@ export function ContributionForm({ initialKind = "study", targetStudyId, targetT
       </FormSection>
 
       <FormSection n={3} title={t("you")}>
-        <p className="mb-5 max-w-[44em] text-md text-muted-foreground">{me ? t("signedAs", { email: me.email }) : t("youHint")}</p>
+        <p className="mb-5 max-w-[44em] text-md text-muted-foreground">
+          {me ? t("signedAs", { email: me.email }) : t("youHint")}{" "}
+          <Link href={me ? "/account" : "/sign-in?next=/contribute"} className="link">{me ? t("account") : t("youSignIn")}</Link>.
+        </p>
         <div className="grid gap-x-6 gap-y-5 md:grid-cols-3">
           <Field id="cf-name" label={t("f.name")}><Input id="cf-name" value={who.name} onChange={(e) => setWho({ ...who, name: e.target.value })} autoComplete="name" /></Field>
           <Field id="cf-email" label={t("f.email")} error={errorOf("cf-email")}><Input {...link("cf-email")} type="email" value={who.email} onChange={(e) => setWho({ ...who, email: e.target.value.trim() })} autoComplete="email" /></Field>

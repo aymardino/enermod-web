@@ -37,7 +37,7 @@ export default function AdminOverviewPage() {
           href="/admin/contributions"
           label={t("overview.pending")}
           value={n(d.pending_contributions)}
-          tone={d.pending_contributions ? "coral" : undefined}
+          alert={d.pending_contributions > 0}
           hint={t("overview.pendingHint")}
         />
         <Kpi href="/admin/discovery" label={t("overview.candidates")} value={n(d.new_candidates)} hint={t("overview.candidatesHint", { n: d.relevant_candidates })} />

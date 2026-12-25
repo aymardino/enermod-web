@@ -145,7 +145,7 @@ export function AssistantPanel() {
           <header className="flex-none border-b border-rule px-[18px] pb-3 pt-[17px]">
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-                <h2 id={titleId} className="sc text-foreground">{t("title")}</h2>
+                <h2 id={titleId} className="text-lg font-bold">{t("title")}</h2>
                 <BetaTag>{ui("beta.tag")}</BetaTag>
               </div>
               <button
@@ -158,15 +158,15 @@ export function AssistantPanel() {
                 <span className="sr-only">{t("close")}</span>
               </button>
             </div>
-            <p id={captionId} className="mt-1 font-display text-md leading-[1.4] text-muted-foreground">{t("caption")}</p>
+            <p id={captionId} className="mt-1 text-md leading-[1.4] text-muted-foreground">{t("caption")}</p>
           </header>
 
           <div role="log" aria-live="polite" className="scrollbar-thin min-h-0 flex-1 space-y-4 overflow-y-auto px-[18px] py-4">
-            {unavailable && <Callout tone="amber">{t("unavailable")}</Callout>}
+            {unavailable && <Callout>{t("unavailable")}</Callout>}
             {messages.length === 0 && status.data?.available && (
               <div>
-                <p className="font-display text-base leading-[1.5] text-ink-2">{t("intro")}</p>
-                <p className="sc mt-4 text-muted-foreground">{t("examples")}</p>
+                <p className="text-base leading-[1.5] text-ink-2">{t("intro")}</p>
+                <p className="mt-4 text-md font-semibold">{t("examples")}</p>
                 <ul className="mt-1.5 border-t border-rule">
                   {examples.map((ex) => (
                     <li key={ex} className="border-b border-border">
@@ -193,13 +193,13 @@ export function AssistantPanel() {
                 </div>
               ) : (
                 <div key={i} className="pr-2">
-                  <p className={cn("whitespace-pre-wrap font-display text-base leading-[1.55]", m.ok === false ? "text-muted-foreground" : "text-foreground")}>
+                  <p className={cn("whitespace-pre-wrap text-base leading-[1.55]", m.ok === false ? "text-muted-foreground" : "text-foreground")}>
                     <span className="sr-only">{t("answer")}: </span>
                     <AnswerText text={m.content} citations={m.citations ?? []} anchor={`${uid}-${i}`} label={(n) => t("cite", { n })} />
                   </p>
                   {m.citations && m.citations.length > 0 && (
                     <div className="mt-3 border-t border-rule pt-2">
-                      <p className="sc text-muted-foreground">{t("sources")}</p>
+                      <p className="text-md font-semibold">{t("sources")}</p>
                       <ol className="mt-1">
                         {m.citations.map((c, n) => (
                           <li
@@ -224,13 +224,13 @@ export function AssistantPanel() {
                 </div>
               ),
             )}
-            {busy && <p className="font-display text-md text-muted-foreground">{t("thinking")}</p>}
+            {busy && <p className="text-md text-muted-foreground">{t("thinking")}</p>}
             <div ref={endRef} />
           </div>
 
           <form className="flex-none border-t border-rule px-[18px] pb-3.5 pt-3" onSubmit={(e) => { e.preventDefault(); void send(); }}>
             {limitReached ? (
-              <p className="font-display text-md text-muted-foreground">{t("limit")}</p>
+              <p className="text-md text-muted-foreground">{t("limit")}</p>
             ) : (
               <div className="flex items-end gap-2">
                 <textarea
@@ -251,7 +251,7 @@ export function AssistantPanel() {
                 </Button>
               </div>
             )}
-            <p className="mt-2 font-display text-md leading-[1.35] text-muted-foreground">{t("disclaimer")}</p>
+            <p className="mt-2 text-md leading-[1.35] text-muted-foreground">{t("disclaimer")}</p>
           </form>
         </section>
       )}

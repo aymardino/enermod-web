@@ -124,7 +124,7 @@ function Plate({ geo: g, name, studies }: { geo: CountryGeo; name: string; studi
   // factor from the text's size on screen to the frame's units; 0 until the map is measured
   const [k, setK] = useState(0);
   const svgRef = useTextScale(g.w, setK);
-  const { wrapRef, tipRef, active, handlers } = useMapTip(undefined, g.w);
+  const { wrapRef, tipRef, active, handlers, onTap } = useMapTip(undefined, g.w);
   const compact = k > COMPACT;
 
   const labels = useMemo(() => {
@@ -147,8 +147,8 @@ function Plate({ geo: g, name, studies }: { geo: CountryGeo; name: string; studi
           neighbours' names are links, which a picture may not hold */}
       <svg ref={svgRef} viewBox={`0 0 ${g.w} ${g.h}`} role={compact ? "img" : "group"} aria-label={t("mapAria", { name })} className="block h-auto w-full" style={{ ["--k" as string]: 1 }}>
         <g aria-hidden="true">
-          <rect width={g.w} height={g.h} fill="var(--sea)" onClick={handlers.onTap} />
-          <g fill="var(--land)" stroke="var(--background)" strokeWidth={1} strokeLinejoin="round" onClick={handlers.onTap}>
+          <rect width={g.w} height={g.h} fill="var(--sea)" onClick={onTap} />
+          <g fill="var(--land)" stroke="var(--background)" strokeWidth={1} strokeLinejoin="round" onClick={onTap}>
             {under.map((n) => (
               <path key={n.iso3} d={n.d} vectorEffect="non-scaling-stroke" />
             ))}
@@ -183,7 +183,7 @@ function Plate({ geo: g, name, studies }: { geo: CountryGeo; name: string; studi
                 onMouseEnter={handlers.onMouseEnter}
                 onMouseMove={handlers.onMouseMove}
                 onMouseLeave={handlers.onMouseLeave}
-                onClick={handlers.onTap}
+                onClick={onTap}
               />
             ))}
           </g>

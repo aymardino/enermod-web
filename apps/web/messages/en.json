@@ -4,7 +4,6 @@
     "description": "An open observatory of energy modelling studies and tools applied to African countries, kept up to date by contributions and regular literature searches. Curators check every addition."
   },
   "common": {
-    "appName": "EnerMod Africa",
     "tagline": "An open inventory of energy modelling studies on African countries, kept up to date by curators and contributors.",
     "signIn": "Sign in",
     "signUp": "Create an account",
@@ -12,7 +11,6 @@
     "account": "My contributions",
     "save": "Save",
     "saved": "Saved",
-    "cancel": "Cancel",
     "close": "Close",
     "loading": "Loading…",
     "search": "Search",
@@ -30,13 +28,11 @@
     "language": "Language",
     "reset": "Reset",
     "sending": "Sending…",
-    "viewAll": "View all",
     "studies": "Studies",
     "tools": "Tools",
     "country": "Country",
     "full": "Whole energy-system",
     "light": "Focused",
-    "beta": "Beta: data and features are evolving",
     "admin": "Curation",
     "contribute": "Contribute",
     "contact": "Contact",
@@ -87,188 +83,34 @@
       "copied": "Reference copied"
     },
     "skip": "Skip to content",
-    "utilities": "Utilities",
     "main": "Main",
     "home": "EnerMod Africa, home",
-    "partner": "An AISESA Cluster 1 activity",
     "sourceCode": "Source code",
     "sections": "Observatory sections",
-    "search": "Search the studies",
-    "searchPlaceholder": "Search studies, tools, countries",
     "breadcrumb": "Breadcrumb",
     "crumbHome": "Home",
-    "beta": "Beta",
-    "betaTitle": "The platform is in beta: data and features are still evolving.",
     "password": "Change password"
   },
   "home": {
     "title": "Who models Africa’s energy future?",
     "lede": "An open observatory of energy modelling studies on African countries and of the tools they use.",
     "ctaPrimary": "Explore the observatory",
-    "ctaSecondary": "Find the right tool",
-    "trust": "Every study individually verified · every score documented · every figure updates as the inventory grows.",
     "kpiTitle": "The inventory today",
     "kpis": {
       "studies": "Studies",
       "countries": "Countries covered",
-      "countriesHint": "of the 54 African countries",
       "tools": "Modelling tools",
-      "toolsHint": "{n} used in at least one study",
       "africanLed": "African-led",
-      "africanLedHint": "{full}% of whole energy-system studies · {light}% of focused studies",
       "open": "Open or mixed licence",
-      "byYear": "Studies by publication year"
+      "full": "Whole energy-system",
+      "light": "Focused"
     },
     "kpiNote": "Figures are computed live from the database and change as studies are added.",
-    "questionsTitle": "Built to answer questions such as",
-    "questions": {
-      "q1": "Which countries are heavily modelled, and which are barely studied at all?",
-      "q2": "Which tools dominate, and are they open, or locked behind licences?",
-      "q3": "How much of this research is led by African institutions?",
-      "q4": "Do the models capture what shapes African energy systems: informal economies, charcoal and biomass, unreliable supply, rapid urbanisation?",
-      "q5": "Which countries have the institutions and data to put models to work?"
-    },
-    "originTitle": "Where the authors are based",
-    "originLede": "Author institutions by country, counted once per study. African researchers now lead the majority of the record, but leadership thins where the stakes are highest: whole energy-system planning.",
-    "originCaption": "Two colour ramps: African institutions in green, institutions outside Africa in brown. Hover a country for its count.",
-    "mapAfrica": "African institutions",
-    "mapOutside": "Outside Africa",
-    "scopeTitle": "What is in the inventory",
-    "scopeText": "Studies are grouped by the scope of the model they use; statistics mixing the two can mislead, so every analytical page filters by scope.",
-    "fullTitle": "whole energy-system studies",
-    "fullText": "Long-term planning models: MESSAGE, OSeMOSYS, TIMES, LEAP, PLEXOS, Balmorel. All 51 fields extracted.",
-    "lightTitle": "focused studies",
-    "lightText": "Techno-economic, GIS, mini-grid, electrification and calculators: HOMER, OnSSET, RETScreen. Core fields only.",
-    "topToolsTitle": "Most used tools",
-    "allTools": "All tools and their trends",
-    "latestTitle": "Latest additions",
-    "latestText": "Studies that entered the inventory most recently, through the review, contributions or discovery.",
-    "storyTitle": "Follow the storyline",
-    "storyLede": "Six pages, one question. Start with the map and end with the methodology that makes every number auditable.",
-    "story": {
-      "map": {
-        "text": "Where is Africa being modelled? Studies per country, by scope, scale and period."
-      },
-      "gaps": {
-        "text": "Who models, and what do the models leave out? Coverage of African specificities and the gap score."
-      },
-      "readiness": {
-        "text": "Which countries have the governance, data and commitments to put models to work?"
-      },
-      "studies": {
-        "text": "The full evidence: filter the inventory down to the individual record and its source."
-      },
-      "recommender": {
-        "text": "Which tool fits your objective, scale, budget, team and data? A transparent shortlist."
-      },
-      "methodology": {
-        "title": "Methodology",
-        "text": "PRISMA flow, score formulas, data provenance: how every figure is computed."
-      }
-    },
-    "hub": {
-      "contribute": {
-        "title": "A living inventory",
-        "text": "Propose a missing study, a correction or a tool profile. Curators verify every proposal before it enters the inventory.",
-        "cta": "Contribute"
-      },
-      "discovery": {
-        "title": "A review that keeps running",
-        "text": "The hub re-runs the review’s search strategy on OpenAlex, matches results against the corpus and hands new candidates to curators, and to Krinea for screening and extraction.",
-        "cta": "How the inventory stays alive"
-      },
-      "data": {
-        "title": "Open data and API",
-        "text": "Every table is downloadable (CC BY 4.0) and every page is backed by a JSON API you can query.",
-        "cta": "Data and API"
-      }
-    },
     "partnersTitle": "AISESA Cluster 1",
     "partnersText": "EnerMod Africa carries out Activity 1 of AISESA Cluster 1 (clean energy pathways for sustainable development): mapping the energy modelling tools and analytical capacities that already exist across the continent. The initial review and the first version of the platform were produced at MINES Paris-PSL (The Transition Institute 1.5).",
-    "krineaText": "The extraction tool built for the review has grown into an open-source systematic review workbench,",
-    "ctaText": "or find the right tool for your study",
-    "figs": {
-      "studiesHint": "{from}–{to} · {full, number} whole energy-system, {light, number} focused"
-    },
-    "fig1": "Studies per country, {from}–{to}, in five classes; the second line gives the number of countries per class. A study counts once for every country it models. Lambert azimuthal equal-area projection, so areas compare truthfully.",
     "mapAria": "Map of Africa: studies per country",
-    "aside": "{top} appears in {n, number} of the {total, number} studies; {bottom}, the least modelled, in {m, number}.",
-    "horizonTitle": "Studies by publication year and model scope",
-    "fig1b": "Studies per year, whole energy-system at the base. {n1, number} studies in {y1} and {n2, number} in {y2}{partial, select, none {.} other {; {partial} counts the year to date.}}",
-    "see": "See <link>{page}</link>",
-    "seeWho": "See <link>{page}</link>, who leads the modelling",
-    "sec": {
-      "questions": "Questions",
-      "inventory": "The inventory",
-      "latest": "Latest additions",
-      "contents": "Contents",
-      "living": "A living inventory",
-      "deliveredBy": "Run by"
-    },
-    "note": {
-      "questions": "Each question is answered by one page of the observatory; the cross-reference sits under it.",
-      "inventory": "Lapis always means studies; <b>deep</b> marks whole energy-system models, <b>mid</b> marks focused ones.",
-      "latest": "Studies enter through the review, contributions or discovery; the record number never changes.",
-      "living": "Drawn as a single-line diagram: two feeders into one verified bus, two outputs."
-    },
-    "inventoryTitle": "What is in the inventory, and who leads the work",
-    "scopeHead": "Model scope",
-    "scopeFullText": "MESSAGE, OSeMOSYS, TIMES, LEAP, PLEXOS, Balmorel. All 51 fields extracted.",
-    "scopeLightText": "HOMER, OnSSET, RETScreen, GIS analyses. Core fields only.",
-    "whoLeadsDesc": "From author affiliations: African-led when the first author, or all authors, are at African institutions.",
-    "topToolsDesc": "Studies per tool, both scopes.",
-    "allToolsN": "All {n, number} tools and their trends",
-    "viewAllN": "View all {n, number}",
-    "living": {
-      "title": "How the inventory stays alive",
-      "aria": "Contributions and review re-runs feed the curated inventory, which publishes open data",
-      "feeder": "Source {n}",
-      "output": "Result {n}",
-      "f1Title": "Contributions",
-      "f1Text": "Propose a missing study, a correction or a tool profile.",
-      "f1Link": "Contribute",
-      "f2Title": "A review that keeps running",
-      "f2Text": "The search strategy re-runs on OpenAlex; new candidates go to curators, and to <krinea>Krinea</krinea> for screening.",
-      "f2Link": "How discovery works",
-      "busName": "Curated inventory",
-      "busNote": "nothing enters without a curator’s verification",
-      "records": "{n, plural, one {# record} other {# records}}",
-      "o1Title": "The observatory",
-      "o1Text": "Maps, gap and readiness scores, the study explorer and the recommender, recomputed from the bus.",
-      "o1Link": "Open the observatory",
-      "o2Title": "Open data and API",
-      "o2Text": "Every table downloads under CC BY 4.0, and every page is backed by a JSON API.",
-      "o2Link": "Data and API"
-    },
-    "open": "Open",
-    "trendTitle": "Modelling activity is accelerating",
-    "trendLede": "Studies per publication year since 2001. Whole energy-system studies form the base of each bar, focused studies sit above.",
-    "partnersPhotoAlt": "Participants of the 3rd AISESA Congress in Kampala, September 2026",
-    "partnersPhotoCredit": "3rd AISESA Congress, Kampala, September 2026",
-    "stats": {
-      "africanLedHint": "of studies led by African institutions"
-    },
-    "who": {
-      "title": "Where the authors are based",
-      "text": "Author institutions by country, counted once per study. African institutions now lead most of the record, but much of the modelling is still done from Europe, North America and Asia.",
-      "cta": "Explore the gap analysis"
-    },
-    "exploreTitle": "Explore the observatory",
-    "cards": {
-      "map": "Where Africa is modelled, country by country, by scope and period.",
-      "gaps": "What the models leave out: informal economies, biomass, unreliable supply.",
-      "readiness": "Which countries have the institutions and data to put models to work.",
-      "studies": "Search the inventory and open any study record and its source.",
-      "tools": "Which tools dominate, open or licensed, and how they are used.",
-      "recommender": "Find the tool that fits your question, your team and your data."
-    },
-    "trend": {
-      "lastYear": "studies published in {year}",
-      "growth": "times as many as in {year}"
-    },
     "ctaMethod": "Read the methodology",
     "mapLegend": "Number of studies per country",
-    "mapHint": "Click a country to open its page.",
     "entries": {
       "map": {
         "title": "Map",
@@ -301,105 +143,6 @@
     }
   },
   "observatory": {
-    "dashboard": {
-      "title": "The observatory at a glance",
-      "lede": "Headline figures of the inventory, the geography of modelling activity and the tools behind it. Every number links to the studies it is computed from.",
-      "countriesCovered": "Countries covered",
-      "toolsUsed": "{n, number} used in at least one study",
-      "africanLed": "African-led studies",
-      "africanLedHint": "{full}% whole energy-system · {light}% focused",
-      "open": "Open or mixed licence",
-      "openHint": "of {n, number} studies with an assessed licence",
-      "mapTitle": "Studies per country",
-      "openMap": "Open the map",
-      "byYear": "Studies by year and scope",
-      "whoLeads": "Who leads the modelling?",
-      "whoLeadsHint": "Based on author affiliations: African-led when the first author, or all authors, are at African institutions.",
-      "topTools": "Most used tools",
-      "topToolsHint": "Studies per tool, both scopes combined; filter by scope on the Tools page.",
-      "pools": "Studies per power pool",
-      "poolsHint": "A study counts for every pool it covers.",
-      "latest": "Latest additions",
-      "latestHint": "Studies that entered the inventory most recently.",
-      "countriesHint": "of the {n, number} African countries",
-      "studiesHint": "{full, number} whole energy-system · {light, number} focused",
-      "ofStudies": "of {n, number} studies",
-      "africanLedFull": "of whole energy-system studies",
-      "africanLedLight": "of focused studies",
-      "countriesFull": "with a whole energy-system study",
-      "countriesLight": "with a focused study",
-      "bothScopes": "Tools, licences, leadership and the rankings below count both scopes.",
-      "methodNote": "Every score on this page is documented, with its formula and sources, on the <link>Methodology page</link>.",
-      "scope": {
-        "title": "Model scope",
-        "all": "All",
-        "full": "Whole energy-system",
-        "light": "Focused"
-      },
-      "origin": {
-        "africanLed": "African-led",
-        "mixed": "Mixed teams",
-        "nonAfrican": "Non-African"
-      },
-      "byYearDesc": "Whole energy-system studies at the base, focused studies above.",
-      "byYearDescFull": "Whole energy-system studies only.",
-      "byYearDescLight": "Focused studies only.",
-      "mapDesc": "A study counts once for every country it models.",
-      "legendFull": "Whole energy-system studies per country",
-      "legendLight": "Focused studies per country",
-      "tableTitle": "All countries",
-      "tableDesc": "Sorted by studies. Gap score 0–100: higher means more under-served. Readiness 0–10.",
-      "tableNote": "“Not ranked” means the score cannot be computed; it is never zero.",
-      "notRanked": "not ranked",
-      "gapScore": "Gap score",
-      "readiness": "Readiness",
-      "csv": "CSV",
-      "csvLabel": "Download all countries as CSV",
-      "table": "Table",
-      "chart": "Chart",
-      "year": "Year",
-      "total": "Total",
-      "nTools": "{n, plural, one {# tool} other {# tools}}"
-    },
-    "map": {
-      "title": "Studies per country",
-      "lede": "The number of studies that model each country, with filters by model scope, scale and period. A study counts once for every country it models, so continental studies contribute to every cell they cover.",
-      "metric": "Colour by",
-      "metrics": {
-        "studies": "Studies",
-        "full": "Whole energy-system",
-        "light": "Focused",
-        "tools": "Distinct tools",
-        "gap": "Gap score",
-        "readiness": "Readiness score"
-      },
-      "filtersHint": "Study filters apply to the study count only.",
-      "scope": "Model scope",
-      "scale": "Study scale",
-      "years": "Publication years",
-      "partial": "The filtered count uses the first {n} of {total} matching studies; narrow the filters for exact figures.",
-      "toolsShort": "tools",
-      "low": "low",
-      "high": "high",
-      "caption": "Hover a country for its figures, click to open its page.",
-      "ranking": "Top 15 countries",
-      "rankingHint": "For the selected metric.",
-      "table": "All countries",
-      "region": "Region",
-      "pool": "Power pool",
-      "legend": {
-        "studies": "Studies per country",
-        "filtered": "Studies per country matching the filters",
-        "full": "Whole energy-system studies per country",
-        "light": "Focused studies per country",
-        "tools": "Distinct tools per country",
-        "gap": "Gap score, 0–100 (higher means more under-served)",
-        "readiness": "Readiness score, 0–10"
-      },
-      "figCaption": "{metric}, in five fixed classes so maps compare over time. Lambert azimuthal equal-area projection. Hover a country for its figures; click to open its page.",
-      "tableDesc": "Sorted by the selected metric. Gap score 0–100: higher means more under-served. Readiness 0–10.",
-      "rankingAria": "Top 15 countries for the selected metric"
-    },
     "gaps": {
       "title": "What the models leave out",
       "lede": "African energy systems have features that many global models were not built to capture: large informal economies, charcoal and biomass, unreliable supply, rapid urbanisation. This page shows how often the studies take them into account.",
@@ -743,16 +486,12 @@
       "leadership": "Who leads its studies",
       "roundNote": "Shares are rounded: they may not add up to 100%.",
       "col": {
-        "study": "Study",
-        "year": "Year",
-        "tools": "Tools",
-        "scale": "Scale",
-        "lead": "Leadership",
-        "studies": "Studies",
-        "share": "Share",
         "indicator": "Indicator",
         "value": "Value",
-        "source": "Source"
+        "source": "Source",
+        "study": "Study",
+        "year": "Year",
+        "lead": "Leadership"
       },
       "toolsShown": "Tools used in at least two of this country’s studies.",
       "toolsAll": "Number of this country’s studies that use each tool.",
@@ -1052,8 +791,8 @@
       "studyIdHint": "At the end of the study’s address."
     },
     "you": "About you",
-    "youHint": "Optional. With an e-mail address, the curator can write back to you. Sign in to follow your contributions.",
-    "signedAs": "Signed in as {email}.",
+    "youHint": "Optional. With an e-mail address, the curator can write back to you.",
+    "signedAs": "Your proposal goes with the account {email}. Follow it in",
     "consent": "By submitting you agree that the proposal (not your contact details) may be published in the inventory under CC BY 4.0 once verified.",
     "submit": "Submit the proposal",
     "thanksText": "Thank you. A curator will check your proposal; it appears in the observatory once approved.",
@@ -1108,7 +847,9 @@
     "failed": "Your proposal was not sent. What you typed is still here: try again in a moment.",
     "noStudy": "No study has this number.",
     "studyNumber": "study {id}",
-    "refused": "Your proposal was refused ({reason}). What you typed is still here."
+    "refused": "Your proposal was refused ({reason}). What you typed is still here.",
+    "youSignIn": "Sign in to follow your contributions",
+    "account": "My account"
   },
   "contact": {
     "title": "Contact",
@@ -1161,17 +902,17 @@
     }
   },
   "auth": {
-    "signInTitle": "Welcome back",
-    "signUpTitle": "Create your account",
-    "why": "An account lets you follow your contributions. Curators sign in here too.",
+    "signInTitle": "Sign in",
+    "signUpTitle": "Create an account",
+    "why": "An account lets you follow your contributions. You can browse the observatory and propose a study without one.",
     "email": "E-mail",
     "password": "Password",
     "name": "Name",
     "organisation": "Organisation",
     "passwordHint": "At least 8 characters",
-    "magicTitle": "Or get a sign-in link by e-mail",
-    "magicButton": "E-mail me a link",
-    "magicSent": "Check your inbox for the sign-in link.",
+    "magicTitle": "Sign in without a password",
+    "magicButton": "Send me a link",
+    "magicSent": "The link has been sent to {email}. It works once.",
     "magicChecking": "Signing you in…",
     "magicInvalid": "This link is invalid or has expired. Ask for a new one.",
     "magicAgain": "Send another link",
@@ -1185,21 +926,40 @@
     "forgotSent": "If an account exists for this address, an e-mail with the link is on its way.",
     "forgotAgain": "Send it again",
     "newPasswordTitle": "Choose a new password",
-    "newPasswordText": "Signed in as {email}. The new password applies at once and signs out your other browsers.",
+    "newPasswordText": "Account {email}. The new password applies at once and signs you out of your other browsers.",
     "newPassword": "New password",
-    "confirmPassword": "Confirm the new password",
-    "passwordMismatch": "The two passwords are not the same.",
     "passwordSaved": "Your password has been changed.",
     "signInFirst": "Sign in to change your password.",
     "or": "or",
     "google": "Continue with Google",
     "googleError": "Google sign-in did not go through. Try again, or sign in with your e-mail address.",
     "toAdmin": "Go to the curation area",
-    "forgotUnavailable": "Password recovery by e-mail is not available on this server yet. Write to us through the contact page.",
+    "forgotUnavailable": "This server cannot send e-mails yet, so a lost password cannot be recovered here. Write to us from the page",
     "forgotLinkAgain": "Ask for a new reset link",
     "currentPassword": "Current password",
     "currentPasswordHint": "Needed to replace an existing password.",
-    "currentPasswordWrong": "The current password is wrong."
+    "currentPasswordWrong": "The current password is wrong.",
+    "optional": "optional",
+    "whoHint": "Your name and organisation go with your contributions.",
+    "show": "Show",
+    "hide": "Hide",
+    "showPassword": "Show the password",
+    "hidePassword": "Hide the password",
+    "errors": {
+      "email": "Give a complete e-mail address, such as name@university.org.",
+      "password": "Type your password.",
+      "short": "Choose at least 8 characters."
+    },
+    "failed": {
+      "credentials": "This e-mail address and this password do not match an account.",
+      "disabled": "This account has been closed. Write to us from the Contact page if this is a mistake.",
+      "exists": "An account already exists for this e-mail address. Sign in with the link below.",
+      "refused": "One of the answers was refused. Check the e-mail address and the password.",
+      "often": "Too many tries in a short time. Try again in an hour.",
+      "network": "The server did not answer. Check your connection and try again."
+    },
+    "magicText": "We send a sign-in link to the address typed above.",
+    "toSignIn": "Back to sign-in"
   },
   "admin": {
     "title": "Curation",
@@ -1227,7 +987,6 @@
       "metricsAt": "tool metrics refreshed {d}",
       "noMetrics": "tool metrics never refreshed",
       "discovery": "Discovery pipeline",
-      "lastRun": "Last run {d}: {status}, {n} new candidates out of {f} works fetched.",
       "noRun": "The discovery pipeline has not run yet.",
       "jobs": "Recent jobs",
       "lastRunLabel": "Last run",
@@ -1424,7 +1183,6 @@
       "countries": "Most consulted countries",
       "questions": "Recent assistant questions",
       "noQuestions": "No question yet.",
-      "citations": "citations",
       "failed": "Failed",
       "period": "Period",
       "nothing": "Nothing recorded in this period.",
@@ -1687,13 +1445,10 @@
       "subline": "Energy Modelling Observatory"
     },
     "beta": {
-      "tag": "Beta",
-      "text": "Data and features are evolving"
+      "tag": "Beta"
     },
     "study": {
-      "no": "No.",
-      "mixedTeam": "Mixed team",
-      "mixedLicence": "Mixed licence"
+      "no": "No."
     },
     "filters": {
       "title": "Filters",
@@ -1817,6 +1572,28 @@
         "sdOneMarket": "System dynamics, Africa as one market",
         "deprecated": "Online tool deprecated"
       }
+    }
+  },
+  "account": {
+    "title": "My account",
+    "mine": "My contributions",
+    "empty": "You have not proposed anything yet.",
+    "first": "Propose a study, a correction or a tool",
+    "failed": "Your contributions could not be loaded.",
+    "settings": "Settings",
+    "password": "Change the password",
+    "sent": "{kind}, sent on {date}",
+    "note": "The curator’s answer:",
+    "study": "Study no. {id}",
+    "kind": {
+      "study": "Study",
+      "correction": "Correction",
+      "tool": "Tool"
+    },
+    "state": {
+      "pending": "Waiting for a curator",
+      "approved": "Accepted on {date}",
+      "rejected": "Not kept on {date}"
     }
   }
 }

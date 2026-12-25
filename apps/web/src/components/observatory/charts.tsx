@@ -408,7 +408,7 @@ export function RowBars({
           <span className="relative h-full">
             <span
               className={cn(
-                "absolute bottom-1.5 whitespace-nowrap font-display text-sm leading-none text-muted-foreground",
+                "absolute bottom-1.5 whitespace-nowrap text-sm leading-none text-muted-foreground",
                 medianRight ? "-translate-x-full pr-1.5" : "pl-1.5",
               )}
               style={{ left: medianPos }}

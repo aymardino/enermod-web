@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { EnermodWordmark } from "@/components/brand/logo";
 import { LanguageSwitch } from "@/components/marketing/language-switch";
-
-export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 /** Sign in, sign up and the magic link: a 400px column on paper, the mark (34px, with the
  *  name and no subline) linking home and the language switch above it. No box, no gradient. */

@@ -165,14 +165,14 @@ export default function DiscoveryPage() {
                         {x.match_study_id && (
                           <Tag variant="warn">
                             {t("matches")}
-                            <Link href={`/observatory/studies/${x.match_study_id}`} className="text-amber-700 underline decoration-1 underline-offset-2">
+                            <Link href={`/observatory/studies/${x.match_study_id}`} className="text-note-700 underline decoration-1 underline-offset-2">
                               #{x.match_study_id}
                             </Link>
                             <span className="font-medium">({format.number((x.match_score ?? 0) / 100, { style: "percent", maximumFractionDigits: 0 })})</span>
                           </Tag>
                         )}
                       </p>
-                      <h3 className="mt-2 font-display text-lg font-semibold leading-[1.28]">
+                      <h3 className="mt-2 text-lg font-semibold leading-[1.28]">
                         {x.doi || x.url ? (
                           <a href={x.doi ? `https://doi.org/${x.doi}` : x.url} target="_blank" rel="noreferrer" className="no-underline decoration-link decoration-1 underline-offset-[3px] hover:underline">
                             {x.title}
@@ -181,17 +181,17 @@ export default function DiscoveryPage() {
                           x.title
                         )}
                       </h3>
-                      {x.authors && <p className="mt-1 line-clamp-2 font-display text-md leading-[1.4] text-ink-2">{x.authors}</p>}
+                      {x.authors && <p className="mt-1 line-clamp-2 text-md leading-[1.4] text-ink-2">{x.authors}</p>}
                       {(x.signals_in.length > 0 || x.signals_out.length > 0) && (
                         <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-sm leading-[1.4]">
                           {x.signals_in.length > 0 && <span className="text-brand-800"><span className="font-semibold">{t("signalsIn")}</span> {x.signals_in.join(", ")}</span>}
-                          {x.signals_out.length > 0 && <span className="text-coral-700"><span className="font-semibold">{t("signalsOut")}</span> {x.signals_out.join(", ")}</span>}
+                          {x.signals_out.length > 0 && <span className="text-alert-700"><span className="font-semibold">{t("signalsOut")}</span> {x.signals_out.join(", ")}</span>}
                         </p>
                       )}
                       {x.abstract && (
                         <details className="mt-2 text-md">
                           <summary className="link inline-flex min-h-6 cursor-pointer items-center text-sm">{t("abstract")}</summary>
-                          <p className="mt-1.5 max-w-[48em] font-display text-base leading-[1.55] text-ink-2">{x.abstract}</p>
+                          <p className="mt-1.5 max-w-[48em] text-base leading-[1.55] text-ink-2">{x.abstract}</p>
                         </details>
                       )}
                       <div className="mt-3 flex flex-wrap gap-2">
@@ -242,7 +242,7 @@ export default function DiscoveryPage() {
         <aside className="min-w-0 space-y-12">
           <Block title={t("runs")}>
             {setup.data?.api_key === false && (
-              <p role="alert" className="mb-4 border-l-2 border-amber-500 py-0.5 pl-3.5 text-md leading-[1.5] text-ink-2">{t("noKey")}</p>
+              <p role="alert" className="mb-4 border-l-2 border-note-500 py-0.5 pl-3.5 text-md leading-[1.5] text-ink-2">{t("noKey")}</p>
             )}
             <ul className="border-b-2 border-t border-rule">
               {runs.data?.length === 0 && <li className="not-assessed py-3 text-md">{t("noRuns")}</li>}

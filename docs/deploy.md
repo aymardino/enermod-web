@@ -74,7 +74,7 @@ sentence.
 ## E-mail and sign-in providers
 
 Accounts work with a password alone. Two features need an **e-mail provider** on `enermod-api`:
-the sign-in link ("E-mail me a link") and **password recovery** ("Forgot your password?",
+the sign-in link ("Send me a link") and **password recovery** ("Forgot your password?",
 which mails a one-time link to the new-password page). Set the variables in the Render
 dashboard (`enermod-api` → Environment); the API restarts by itself.
 
@@ -89,7 +89,7 @@ Gmail: the account needs 2-step verification, then https://myaccount.google.com/
 must be that Gmail address (Gmail rewrites any other sender). The links in the messages use the
 address the site was opened on (the web proxy passes the `Host` it was reached on); set
 `BASE_URL` on `enermod-api` to pin them to one address, which is required once the site has a
-custom domain (step 6). Test it from `/sign-in`: the section "Or get a sign-in link by e-mail"
+custom domain (step 6). Test it from `/sign-in`: the section "Sign in without a password"
 appears only once the provider is complete (`/api/auth/providers` answers `"email": true`); if
 it is missing, `EMAIL_PROVIDER` is not `smtp` or `resend`, or one of `SMTP_HOST`, `SMTP_USER`,
 `SMTP_PASSWORD` (or `RESEND_API_KEY`) is empty. Once it shows, a failed send answers "The

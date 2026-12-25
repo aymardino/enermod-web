@@ -10,7 +10,6 @@ import { api, type Overview } from "@/lib/api";
 /** Today's headline figures, beside the reading pages: a ruled list and a link to the observatory. */
 export function LiveFigures() {
   const t = useTranslations("home");
-  const td = useTranslations("observatory.dashboard");
   const f = useFormatter();
   const id = useId();
   const { data } = useQuery<Overview>({ queryKey: ["overview"], queryFn: () => api.get("/stats/overview") });
@@ -18,8 +17,8 @@ export function LiveFigures() {
   const pct = (v: number) => f.number(v / 100, { style: "percent", maximumFractionDigits: 0 });
   const rows: [string, string][] = [
     [t("kpis.studies"), f.number(data.n_studies)],
-    [td("scope.full"), f.number(data.n_full)],
-    [td("scope.light"), f.number(data.n_light)],
+    [t("kpis.full"), f.number(data.n_full)],
+    [t("kpis.light"), f.number(data.n_light)],
     [t("kpis.countries"), `${f.number(data.countries_covered)}/${f.number(data.n_countries)}`],
     [t("kpis.tools"), f.number(data.n_tools)],
     [t("kpis.africanLed"), pct(data.origin.african_led_pct)],

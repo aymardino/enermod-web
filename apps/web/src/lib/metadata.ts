@@ -22,9 +22,14 @@ export function pageMetadata({ locale, path, title, description }: { locale: str
   };
 }
 
-/** Title of an address that leads nowhere (an unknown page, study, tool or country), without the
- *  canonical address it would inherit from the home page. */
+/** No canonical address: a page would otherwise inherit the home page's. */
+const NO_ADDRESS = { canonical: null, languages: {} };
+
+/** Title of a page meant for one person (account, sign-in, curation), kept out of search engines. */
+export const privateMetadata = (title: string): Metadata => ({ title, robots: { index: false, follow: false }, alternates: NO_ADDRESS });
+
+/** Title of an address that leads nowhere (an unknown page, study, tool or country). */
 export async function notFoundMetadata(locale: string): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "notFound" });
-  return { title: t("title").replace(/\.$/, ""), description: t("lede"), alternates: { canonical: null, languages: {} } };
+  return { title: t("title").replace(/\.$/, ""), description: t("lede"), alternates: NO_ADDRESS };
 }

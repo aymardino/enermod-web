@@ -63,9 +63,6 @@ function anchorOf(iso3: string): [number, number] | undefined {
   return i ? [i.x, i.y] : undefined;
 }
 
-/** Mark geometry, for consumers that draw the plate mark from data. */
-export const MAP_MARK = G.mark;
-
 /* ── text at fixed CSS pixels: font-size = N px × --k, with a paper halo ─────────────── */
 const HALO: CSSProperties = {
   paintOrder: "stroke",
@@ -153,8 +150,6 @@ export type AfricaMapProps = {
   degrees?: boolean;
   /** Africa alone: the plate is cropped to the 54 countries, without the land around them. */
   africaOnly?: boolean;
-  /** Caption under the legend: <figure> + "Fig. n" lead. */
-  fig?: number | string;
   caption?: ReactNode;
   ariaLabel?: string;
 };
@@ -184,7 +179,6 @@ export function AfricaMap({
   calloutIso3,
   degrees = false,
   africaOnly = false,
-  fig,
   caption,
   ariaLabel,
 }: AfricaMapProps) {
@@ -365,7 +359,7 @@ export function AfricaMap({
 
   const coAt = top ? anchorOf(top.iso3) : undefined;
 
-  const Root = caption !== undefined || fig !== undefined ? "figure" : "div";
+  const Root = caption !== undefined ? "figure" : "div";
   return (
     <Root className={cn("min-w-0", className)}>
       <div ref={wrapRef} className="relative">
@@ -510,7 +504,7 @@ export function AfricaMap({
           </LegendKeys>
         </MapLegend>
       )}
-      {(caption !== undefined || fig !== undefined) && <Caption fig={fig}>{caption}</Caption>}
+      {caption !== undefined && <Caption>{caption}</Caption>}
     </Root>
   );
 }

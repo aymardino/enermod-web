@@ -43,10 +43,9 @@
   --brand-400: #63ac7a; --brand-500: #2f8a4f; --brand-600: #1d7040; --brand-700: #17603a;
   --brand-800: #14512c; --brand-900: #0f3f22; --brand-950: #0b2e1b;
 
-  /* notes and errors. Legacy names kept by the components: "amber" is a neutral grey-green
-     (notes, pending), "coral" a wine red (errors). No orange or yellow anywhere. */
-  --coral-100: #f3dadd; --coral-500: #b23a48; --coral-700: #7f1d2b;
-  --amber-100: #e9eeea; --amber-500: #7c8881; --amber-700: #3f4d45;
+  /* notes and pending states in a neutral grey-green, errors in a wine red. No orange or yellow anywhere. */
+  --alert-100: #f3dadd; --alert-500: #b23a48; --alert-700: #7f1d2b;
+  --note-100: #e9eeea; --note-500: #7c8881; --note-700: #3f4d45;
   --sand-50: #f8f9f8;   --sand-100: #f3f5f3;  --sand-200: #e4e7e4;
 
   /* data: semantic */
@@ -55,8 +54,6 @@
   --africa: #1d7040;              /* African-led, African institutions */
   --outside: #2e5e8c;             /* non-African, institutions outside Africa: blue */
   --mixed: #8a9a91;               /* mixed teams: neutral grey */
-  --gap-low: #e3d3df;  --gap-mid: #a97ba1;  --gap-high: #55264f;      /* = seq-gap-1/3/5 */
-  --ready-low: #c2dfc8; --ready-mid: #63ac7a; --ready-high: #14512c;  /* = seq-ready-1/3/5 */
 
   /* data: five-class sequential ramps, light to dark */
   --seq-count-1: #c2dfc8; --seq-count-2: #96c9a3; --seq-count-3: #63ac7a; --seq-count-4: #2f8a4f; --seq-count-5: #14512c;
@@ -64,14 +61,6 @@
   --seq-ready-1: #c2dfc8; --seq-ready-2: #96c9a3; --seq-ready-3: #63ac7a; --seq-ready-4: #2f8a4f; --seq-ready-5: #14512c;
   --seq-africa-1: #c2dfc8; --seq-africa-2: #96c9a3; --seq-africa-3: #63ac7a; --seq-africa-4: #2f8a4f; --seq-africa-5: #14512c;
   --seq-outside-1: #c5d6e7; --seq-outside-2: #9db9d5; --seq-outside-3: #6c94bc; --seq-outside-4: #3f6f9e; --seq-outside-5: #1b4975;
-
-  /* data: generic categorical series, fixed order, never cycled */
-  --series-1: #2e5e8c;  /* blue */
-  --series-2: #1d7040;  /* green */
-  --series-3: #7f4d79;  /* plum */
-  --series-4: #2f7f86;  /* teal */
-  --series-5: #586459;  /* slate */
-  --series-6: #96c9a3;  /* light green */
 
   --radius: 2px;
 }
@@ -104,29 +93,13 @@
   --color-brand-300: var(--brand-300); --color-brand-400: var(--brand-400); --color-brand-500: var(--brand-500);
   --color-brand-600: var(--brand-600); --color-brand-700: var(--brand-700); --color-brand-800: var(--brand-800);
   --color-brand-900: var(--brand-900); --color-brand-950: var(--brand-950);
-  --color-coral-100: var(--coral-100); --color-coral-500: var(--coral-500); --color-coral-700: var(--coral-700);
-  --color-amber-100: var(--amber-100); --color-amber-500: var(--amber-500); --color-amber-700: var(--amber-700);
+  --color-alert-100: var(--alert-100); --color-alert-500: var(--alert-500); --color-alert-700: var(--alert-700);
+  --color-note-100: var(--note-100); --color-note-500: var(--note-500); --color-note-700: var(--note-700);
   --color-sand-50: var(--sand-50); --color-sand-100: var(--sand-100); --color-sand-200: var(--sand-200);
   --color-full: var(--full); --color-light: var(--light);
   --color-africa: var(--africa); --color-outside: var(--outside); --color-mixed: var(--mixed);
   --color-land: var(--land); --color-sea: var(--sea); --color-hero: var(--hero);
-  --color-series-1: var(--series-1); --color-series-2: var(--series-2); --color-series-3: var(--series-3);
-  --color-series-4: var(--series-4); --color-series-5: var(--series-5); --color-series-6: var(--series-6);
-  /* sequential classes as utilities too (bg-seq-count-3, fill-seq-gap-5 …); prefer var(--seq-*) in SVG */
-  --color-seq-count-1: var(--seq-count-1); --color-seq-count-2: var(--seq-count-2); --color-seq-count-3: var(--seq-count-3);
-  --color-seq-count-4: var(--seq-count-4); --color-seq-count-5: var(--seq-count-5);
-  --color-seq-gap-1: var(--seq-gap-1); --color-seq-gap-2: var(--seq-gap-2); --color-seq-gap-3: var(--seq-gap-3);
-  --color-seq-gap-4: var(--seq-gap-4); --color-seq-gap-5: var(--seq-gap-5);
-  --color-seq-ready-1: var(--seq-ready-1); --color-seq-ready-2: var(--seq-ready-2); --color-seq-ready-3: var(--seq-ready-3);
-  --color-seq-ready-4: var(--seq-ready-4); --color-seq-ready-5: var(--seq-ready-5);
-  --color-seq-africa-1: var(--seq-africa-1); --color-seq-africa-2: var(--seq-africa-2); --color-seq-africa-3: var(--seq-africa-3);
-  --color-seq-africa-4: var(--seq-africa-4); --color-seq-africa-5: var(--seq-africa-5);
-  --color-seq-outside-1: var(--seq-outside-1); --color-seq-outside-2: var(--seq-outside-2); --color-seq-outside-3: var(--seq-outside-3);
-  --color-seq-outside-4: var(--seq-outside-4); --color-seq-outside-5: var(--seq-outside-5);
-
   --font-sans: "Libre Franklin Variable", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Libre Franklin Variable", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Libre Franklin Variable", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius: 2px;
@@ -156,7 +129,7 @@
   html { scroll-behavior: smooth; }
   html, body { overflow-x: clip; }
   body { @apply bg-background text-foreground font-sans antialiased; font-size: var(--text-base); line-height: 1.55; font-kerning: normal; }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; }
+  h1, h2, h3 { font-weight: 700; letter-spacing: -0.015em; }
   ::selection { background: var(--brand-200); color: var(--brand-950); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   /* interactive elements change colour in 150 ms, nothing else animates by default (§11) */
@@ -172,19 +145,13 @@
 }
 
 @layer utilities {
-  .font-display { font-family: var(--font-display); }
   .tabular { font-variant-numeric: tabular-nums; }
   .text-balance { text-wrap: balance; }
   .scrollbar-thin { scrollbar-width: thin; }
-  .no-scrollbar { scrollbar-width: none; }
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  /* compact uppercase label */
-  .sc { font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-  /* field label: muted small caps, 7px above its control */
+  /* the name of a field, above it */
   .field-label { display: block; font-family: var(--font-sans); font-size: var(--text-md); font-weight: 600; line-height: 1.3; color: var(--foreground); }
   .link { color: var(--link); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .link:hover { text-decoration-color: var(--link); }
-  .kicker { display: flex; align-items: center; gap: 8px; color: var(--rubric); }
   .neatline { height: 0; border-top: 1px solid var(--border); }
   /* The home hero on its pale green ground: the map reads the ground as its sea, and the land
      around Africa is drawn a step darker so it still stands apart. Text keeps the page's inks. */
@@ -207,9 +174,8 @@
   .plate { position: relative; border-top: 2px solid var(--foreground); background: var(--card);
            color: var(--card-foreground); padding: 16px 0 0; }
 
-  /* Captions: muted, led by a bold "Figure n" */
+  /* the note under a figure */
   .cap { font-size: var(--text-sm); line-height: 1.45; color: var(--muted-foreground); }
-  .cap > b:first-child { margin-right: 6px; font-weight: 600; color: var(--foreground); }
 
   /* KPI strip (§7.4): one ruled strip, cells aligned through subgrid. Column counts come from
      --kpi-cols / --kpi-cols-md / --kpi-cols-sm (set by <KpiStrip>); hairlines sit in the gaps. */
@@ -292,45 +258,7 @@
   .em-sheet[data-state="closed"] { animation: em-fade-out 100ms ease-in; }
   .em-tip[data-state="delayed-open"], .em-tip[data-state="instant-open"] { animation: em-fade-in 80ms ease-out; }
 
-  /* Single-line diagram (§7.18): feeders above a 4px ink bus, outputs below; vertical on phones */
-  .sld { position: relative; display: grid; grid-template-columns: repeat(var(--sld-cols, 4), minmax(0, 1fr)); gap: 0 32px; }
-  .sld-feed, .sld-out { position: relative; min-width: 0; grid-column: var(--sld-col, auto); }
-  .sld-feed { grid-row: 1; padding-bottom: 44px; }
-  .sld-bus { grid-row: 2; grid-column: 1 / -1; position: relative; height: 3px; background: var(--primary); }
-  .sld-bus::before, .sld-bus::after { content: ""; position: absolute; top: -6px; width: 3px; height: 16px; background: var(--primary); }
-  .sld-bus::before { left: 0; }
-  .sld-bus::after { right: 0; }
-  .sld-buslab { grid-row: 3; grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; margin-top: 10px;
-                font-size: var(--text-sm); line-height: 1.45; color: var(--muted-foreground); }
-  .sld-buslab b { font-weight: 600; color: var(--foreground); }
-  .sld-out { grid-row: 4; padding-top: 44px; }
-  .sld-feed::after { content: ""; position: absolute; left: 5px; bottom: 0; width: 1.5px; height: 33px; background: var(--brand-600); }
-  .sld-feed::before { content: ""; position: absolute; left: 0; bottom: 33px; width: 12px; height: 12px; border: 1.5px solid var(--brand-600);
-                      border-radius: 50%; background: var(--background); }
-  .sld-out::before { content: ""; position: absolute; left: 5px; top: 0; width: 1.5px; height: 33px; background: var(--brand-600); }
-  .sld-out::after { content: ""; position: absolute; left: 1.5px; top: 31px; width: 9px; height: 9px; background: var(--brand-600); }
-  .sld-node { display: block; padding-left: 24px; }
-  .sld-feed .sld-node { padding-bottom: 4px; }
-  .sld-node .sc { display: block; margin-bottom: 6px; color: var(--rubric); }
-  .sld-title { font-size: var(--text-lg); font-weight: 650; line-height: 1.25; }
-  .sld-desc { margin-top: 6px; font-size: var(--text-md); line-height: 1.5; color: var(--ink-2); }
-  .sld-link { margin-top: 10px; font-size: var(--text-md); }
-  @media (max-width: 767.98px) {
-    .sld { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 28px; }
-    .sld-feed, .sld-out { grid-column: 1; grid-row: auto; padding: 16px 0 18px; }
-    .sld-buslab { grid-row: auto; }
-    .sld-bus { position: absolute; left: 0; top: 6px; bottom: 6px; width: 4px; height: auto; grid-row: auto; grid-column: auto; }
-    .sld-bus::before, .sld-bus::after { left: -6px; width: 16px; height: 3px; top: -3px; }
-    .sld-bus::after { top: auto; bottom: -3px; }
-    .sld-feed::after, .sld-out::before { left: -24px; top: 25px; bottom: auto; width: 24px; height: 1.5px; }
-    .sld-feed::before { left: -2px; bottom: auto; top: 19.5px; }
-    .sld-out::after { left: -1px; top: 21.5px; }
-    .sld-node { padding-left: 18px; }
-    .sld-buslab { flex-direction: column; gap: 2px; margin: 6px 0; padding: 10px 0 10px 18px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  }
-
-  /* Vertical single-line diagram (process steps, the recommender questions): a 3px feeder down
-     the left, open circles for stages, a filled square for the last one */
+  /* process steps (curation pages): a 3px line down the left, open circles, a filled square for the last one */
   .sld-steps { position: relative; margin-left: 6px; }
   .sld-steps > li { position: relative; padding: 0 0 28px 34px; min-width: 0; }
   .sld-steps > li:last-child { padding-bottom: 0; }
@@ -338,7 +266,6 @@
                             border: 2px solid var(--brand-600); border-radius: 50%; background: var(--background); }
   .sld-steps > li:last-child::before { border-radius: 0; background: var(--brand-600); }
   .sld-steps > li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 10px; bottom: -6px; width: 3px; background: var(--brand-600); }
-  .sld-steps .sc { display: block; color: var(--rubric); }
 
   /* PRISMA 2020 flow diagram (methodology): the standard box-and-arrow template. The figure is a
      size container: from 900px of its own width the boxes sit on the template grid, below that

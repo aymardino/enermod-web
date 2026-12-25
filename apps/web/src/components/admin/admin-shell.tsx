@@ -69,9 +69,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     return (
       <main id="main" className="mx-auto w-full max-w-[480px] px-4 pb-20 pt-16">
         <EnermodMark className="size-[34px]" />
-        <h1 className="mt-6 font-display text-3xl font-bold leading-[1.1] tracking-[-0.018em]">{t("noAccessTitle")}</h1>
+        <h1 className="mt-6 text-3xl font-bold leading-[1.1] tracking-[-0.018em]">{t("noAccessTitle")}</h1>
         <div className="mt-5 border-t-2 border-rule pt-4">
-          <p className="font-display text-lg leading-[1.5] text-ink-2">{t("noAccessText", { email: me.email })}</p>
+          <p className="text-lg leading-[1.5] text-ink-2">{t("noAccessText", { email: me.email })}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button variant="outline" asChild>
               <Link href="/">{t("backHome")}</Link>

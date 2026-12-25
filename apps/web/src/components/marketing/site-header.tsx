@@ -83,7 +83,7 @@ export function SiteHeader({ variant = "site" }: { variant?: "site" | "observato
                 <AssistantButton className="min-h-9 max-sm:hidden" />
                 <LanguageSwitch />
                 {me ? (
-                  <Link href={curator ? "/admin" : "/contribute"} className="max-w-[11em] truncate font-medium text-foreground no-underline hover:underline hover:underline-offset-4 max-md:hidden xl:max-2xl:max-w-[6em]">
+                  <Link href={curator ? "/admin" : "/account"} className="max-w-[11em] truncate font-medium text-foreground no-underline hover:underline hover:underline-offset-4 max-md:hidden xl:max-2xl:max-w-[6em]">
                     {curator ? t("admin") : me.name || c("account")}
                   </Link>
                 ) : (
@@ -189,12 +189,9 @@ function MobileMenu() {
           <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-md">
             <LanguageSwitch />
             {me ? (
-              <span className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
-                <Link href="/contribute" onClick={close} className="link inline-flex min-h-7 max-w-full items-center">
-                  <span className="min-w-0 truncate">{me.name || c("account")}</span>
-                </Link>
-                <Link href="/account/password" onClick={close} className="inline-flex min-h-7 items-center text-muted-foreground no-underline hover:text-foreground">{t("password")}</Link>
-              </span>
+              <Link href="/account" onClick={close} className="link inline-flex min-h-7 max-w-full items-center">
+                <span className="min-w-0 truncate">{me.name || c("account")}</span>
+              </Link>
             ) : (
               <Link href="/sign-in" onClick={close} className="link inline-flex min-h-7 items-center">{c("signIn")}</Link>
             )}

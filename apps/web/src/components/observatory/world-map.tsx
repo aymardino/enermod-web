@@ -39,7 +39,6 @@ export function WorldOriginMap({
   selected,
   onSelect,
   zoom = false,
-  fig,
   caption,
   ariaLabel,
 }: {
@@ -54,7 +53,6 @@ export function WorldOriginMap({
   selected?: string | null;
   onSelect?: (iso3: string) => void;
   zoom?: boolean;
-  fig?: number | string;
   caption?: ReactNode;
   ariaLabel?: string;
 }) {
@@ -132,7 +130,7 @@ export function WorldOriginMap({
   const pickedDot = selected ? dots.find((d) => d.row.iso3 === selected) : undefined;
   const btn = "flex size-9 max-md:size-11 items-center justify-center border border-input bg-background text-foreground hover:bg-muted disabled:opacity-40 [&_svg]:size-[18px]";
 
-  const Root = caption !== undefined || fig !== undefined ? "figure" : "div";
+  const Root = caption !== undefined ? "figure" : "div";
   return (
     <Root className={cn("min-w-0", className)}>
       <div ref={wrapRef} className="relative">
@@ -245,7 +243,7 @@ export function WorldOriginMap({
           <LegendKey kind="zero" label={labels.none ?? t("worldNone")} />
         </MapLegend>
       )}
-      {(caption !== undefined || fig !== undefined) && <Caption fig={fig}>{caption}</Caption>}
+      {caption !== undefined && <Caption>{caption}</Caption>}
     </Root>
   );
 }

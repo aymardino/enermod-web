@@ -5,9 +5,6 @@ import { cn } from "@/lib/utils";
 
 export type Crumb = { label: React.ReactNode; href?: string };
 
-/** Kept for call sites that still pass a photo: page heads no longer show one. */
-export type BannerImage = { src: string; alt?: string; credit?: string; creditHref?: string; position?: string };
-
 const WRAP = "mx-auto w-full max-w-[1800px] px-6 lg:px-12 max-md:px-4";
 
 /** Page head on white: breadcrumb, small label, large title, lede, optional extra content. The rule
@@ -21,11 +18,6 @@ export function PageBanner({ crumbs, eyebrow, title, lede, side, children, inset
   /** a control at the right of the title, under it when there is no room */
   side?: React.ReactNode;
   children?: React.ReactNode;
-  /** accepted for older call sites, not drawn */
-  image?: BannerImage;
-  photo?: unknown;
-  bleed?: boolean;
-  wide?: boolean;
   inset?: boolean;
   /** for titles of a whole sentence (a publication): one size down, on a wider line */
   long?: boolean;

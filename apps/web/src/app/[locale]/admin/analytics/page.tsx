@@ -96,7 +96,7 @@ export default function AnalyticsPage() {
                 <TBody className="[&>tr:last-child>td]:border-b-2 [&>tr:last-child>td]:border-rule">
                   {d.chat.recent.map((q, i) => (
                     <TR key={i}>
-                      <TD className="min-w-[16em] whitespace-normal font-display text-base leading-[1.4]">{q.question}</TD>
+                      <TD className="min-w-[16em] whitespace-normal text-base leading-[1.4]">{q.question}</TD>
                       <TD>
                         <StatusTag status={q.ok ? "ok" : "failed"}>{q.ok ? t("nCitations", { n: q.n_citations }) : t("failed")}</StatusTag>
                       </TD>

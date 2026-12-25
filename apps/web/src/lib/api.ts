@@ -103,6 +103,8 @@ export type Facets = {
   open_source: { value: string; n: number }[]; level: { value: string; n: number }[]; study_category: { value: string; n: number }[]; sector: { value: string; n: number }[];
   aisesa_theme: { value: string; n: number }[]; tools: { value: string; n: number }[]; countries: { value: string; name: string; n: number }[];
   pools: { value: string; name: string }[]; tech: string[]; features: string[];
+  /** studies in the inventory, those left by the filters in force, and how many of these have each feature, technology or policy mark (absent on older API builds) */
+  inventory?: number; total?: number; yes?: Record<string, number>;
 };
 export type ToolMetrics = { stars: number | null; forks: number | null; open_issues: number | null; contributors: number | null; last_commit_at: string | null; repo_license: string; language: string; archived: boolean; fetched_at: string; repo_url: string };
 export type ToolRow = {

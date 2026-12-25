@@ -2,11 +2,10 @@
 
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
-import { api, type CountrySummary, type Origin, type Overview } from "@/lib/api";
+import { api, type CountrySummary, type Overview } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { Key } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/misc";
 import { AfricaMap } from "@/components/observatory/africa-map";
+import { LeadBars } from "@/components/observatory/lead-bars";
 import { AFRICA_COUNTRIES, countryInfo } from "@/data/africa-countries";
 
 /* The live parts of the home page: every figure comes from the API and updates with the
@@ -30,42 +29,6 @@ export function HomeLede({ className }: { className?: string }) {
   );
 }
 
-const PARTS = [
-  { key: "african_led", kind: "africa", tone: "bg-africa text-white" },
-  { key: "mixed", kind: "mixed", tone: "bg-mixed text-foreground" },
-  { key: "non_african", kind: "outside", tone: "bg-outside text-white" },
-] as const;
-
-/** One bar of who leads the studies, its three shares written in it. */
-function LeadBar({ origin, label }: { origin: Origin | undefined; label: string }) {
-  const t = useTranslations("home.answer");
-  const f = useFormatter();
-  const pct = (v: number) => f.number(v / 100, { style: "percent", maximumFractionDigits: 0 });
-  return (
-    <div className="grid grid-cols-[158px_minmax(0,1fr)] items-center gap-x-[18px] gap-y-1 max-sm:grid-cols-1">
-      <p className="text-md font-semibold leading-[1.25]">
-        {label}
-        <span className="block font-normal text-muted-foreground max-sm:ml-2 max-sm:inline">{origin ? t("nStudies", { n: origin.assessed }) : "\u00a0"}</span>
-      </p>
-      {origin ? (
-        <p className="flex h-10 gap-[2px]">
-          {PARTS.map((p) => {
-            const v = origin[`${p.key}_pct`];
-            return v > 0 ? (
-              <span key={p.key} className={cn("flex min-w-0 items-center overflow-hidden pl-2.5 text-md font-semibold tabular-nums", p.tone)} style={{ flex: `${v} 1 0%` }}>
-                <span className="sr-only">{t(p.key)}: </span>
-                {v >= 6 && pct(v)}
-              </span>
-            ) : null;
-          })}
-        </p>
-      ) : (
-        <Skeleton className="h-10 bg-land" />
-      )}
-    </div>
-  );
-}
-
 /** The answer to the title's question: one sentence, then who leads the studies as two bars, for
  *  every study and for those that model the whole energy system. The two shares differ a lot, so
  *  they are always shown together. */
@@ -80,15 +43,10 @@ export function HomeAnswer({ className }: { className?: string }) {
       <p className="min-h-[2.5em] text-pretty text-xl font-bold leading-[1.25] tracking-[-0.01em] max-sm:min-h-[3.75em]">
         {d ? t(d.origin_full ? "sentence" : "sentenceAll", { all: pct(d.origin.african_led_pct), full: pct(d.african_led_full_pct) }) : <span className="sr-only">{t("loading")}</span>}
       </p>
-      <div className="mt-4 space-y-2.5">
-        <LeadBar origin={d?.origin} label={t("all")} />
-        {(!d || d.origin_full) && <LeadBar origin={d?.origin_full} label={t("full")} />}
-      </div>
-      <ul className="mt-3.5 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-ink-2">
-        {PARTS.map((p) => (
-          <li key={p.key} className="inline-flex items-center gap-2"><Key kind={p.kind} size="lg" />{t(p.key)}</li>
-        ))}
-      </ul>
+      <LeadBars
+        className="mt-4"
+        rows={[{ label: t("all"), origin: d?.origin }, ...(!d || d.origin_full ? [{ label: t("full"), origin: d?.origin_full }] : [])]}
+      />
     </div>
   );
 }

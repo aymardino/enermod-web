@@ -79,7 +79,8 @@ export function WorldOriginMap({
     () =>
       rows.flatMap((r) => {
         const at = !drawn.has(r.iso3) && SMALL_STATES[r.iso3] ? project(SMALL_STATES[r.iso3]) : null;
-        return at ? [{ row: r, x: at[0], y: at[1] }] : [];
+        // rounded: the last digits differ between the server and the browser
+        return at ? [{ row: r, x: Math.round(at[0] * 100) / 100, y: Math.round(at[1] * 100) / 100 }] : [];
       }),
     [rows, drawn, project],
   );
@@ -129,7 +130,7 @@ export function WorldOriginMap({
   const hovered = activeTip && shown(tipRow) ? features.find((f) => f.properties.iso3 === activeTip.key) : undefined;
   const picked = selected ? features.find((f) => f.properties.iso3 === selected) : undefined;
   const pickedDot = selected ? dots.find((d) => d.row.iso3 === selected) : undefined;
-  const btn = "flex size-9 items-center justify-center border border-input bg-background text-foreground hover:bg-muted disabled:opacity-40 [&_svg]:size-[18px]";
+  const btn = "flex size-9 max-md:size-11 items-center justify-center border border-input bg-background text-foreground hover:bg-muted disabled:opacity-40 [&_svg]:size-[18px]";
 
   const Root = caption !== undefined || fig !== undefined ? "figure" : "div";
   return (
@@ -201,7 +202,7 @@ export function WorldOriginMap({
           <path d={outline} fill="none" stroke="var(--input)" strokeWidth={0.8} pointerEvents="none" />
         </svg>
         {zoom && (
-          <div className="absolute right-2 top-2 flex flex-col gap-px">
+          <div className="absolute right-2 top-2 flex flex-col gap-px max-md:static max-md:mt-2 max-md:flex-row max-md:justify-end">
             <button type="button" className={btn} aria-label={t("zoomIn")} title={t("zoomIn")} disabled={view.k >= MAX_ZOOM} onClick={() => setView((v) => clamp({ ...v, k: v.k * 1.6 }))}>
               <Plus aria-hidden="true" />
             </button>

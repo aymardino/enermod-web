@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "geo": "node scripts/build-geo.mjs",
-    "geo:countries": "node scripts/build-country-geo.mjs"
+    "geo:countries": "node scripts/build-country-geo.mjs",
+    "regions": "node scripts/build-region-names.mjs"
   },
   "dependencies": {
     "@fontsource-variable/libre-franklin": "5.3.1",

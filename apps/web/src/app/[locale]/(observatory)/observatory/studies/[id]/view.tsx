@@ -135,7 +135,7 @@ export default function StudyView({ id }: { id: string }) {
             {s.tool_profiles.length === 0 && <p className="text-muted-foreground">{t("noTool")}</p>}
           </SideBlock>
           <SideBlock title={t("who")}>
-            <p suppressHydrationWarning>{t("team", { kind: s.local_ownership || "other" })}{origin.length > 0 && t("teamFrom", { list: origin.join(", ") })}</p>
+            <p>{t("team", { kind: s.local_ownership || "other" })}{origin.length > 0 && t("teamFrom", { list: origin.join(", ") })}</p>
             {str("authors_affiliation") && <p lang={english} className="text-muted-foreground">{str("authors_affiliation").replace(/\s*[,;]\s*(?=[A-Z])/g, ", ")}</p>}
           </SideBlock>
           <p className="border-t border-rule pt-3.5 text-md text-muted-foreground">{t("provenance")} <Link href="/methodology" className="link">{t("methodLink")}</Link></p>

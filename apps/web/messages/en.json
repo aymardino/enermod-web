@@ -296,11 +296,7 @@
       "sentenceAll": "{all} of the studies are African-led.",
       "loading": "Loading who leads the studies",
       "all": "All studies",
-      "full": "Whole system",
-      "nStudies": "{n, number} studies",
-      "african_led": "African-led",
-      "mixed": "Mixed teams",
-      "non_african": "Non-African"
+      "full": "Whole system"
     }
   },
   "observatory": {
@@ -887,17 +883,16 @@
       "ranking": "Ranking",
       "rankNote": "Rank within the selection. Tied countries share a rank.",
       "noMatch": "No country matches.",
-      "pick": "Click a country, on the map or in the list, to see its figures.",
+      "pick": "Choose a country, on the map or in the ranking, to see its figures.",
       "open": "Open the country page",
-      "rankOf": "Rank {rank, number} of {n, number}",
       "notRanked": "Not ranked",
       "outOf10": "{value} out of 10",
-      "wdi": "WDI {year}",
       "fig": {
         "studies": "Studies",
         "tools": "Distinct tools",
         "readiness": "Readiness",
-        "electrification": "Electrification"
+        "electrification": "Electrification",
+        "electrificationIn": "Electrification ({year})"
       },
       "byYear": "Studies per publication year",
       "byYearDesc": "Whole energy-system studies at the base of each bar, focused studies above.",
@@ -905,7 +900,9 @@
       "topToolsDesc": "Number of studies that use each tool.",
       "allTools": "All tools",
       "csv": "Country table (CSV)",
-      "mapAria": "Map of Africa: {indicator}"
+      "mapAria": "Map of Africa: {indicator}",
+      "description": "Map of Africa: energy modelling studies, readiness score and electrification rate of every country.",
+      "rankShort": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} of {n, number}"
     },
     "authors": {
       "title": "Where the authors work",
@@ -919,15 +916,16 @@
       "legendAfrica": "Studies, institutions in Africa",
       "legendOutside": "Studies, institutions outside Africa",
       "none": "No author in the inventory",
-      "selected": "{n, plural, one {# study has} other {# studies have}} at least one author affiliated with an institution in this country.",
+      "selected": "{n, plural, one {<b># study</b> has} other {<b># studies</b> have}} at least one author affiliated with an institution in this country.",
       "rank": "Rank {rank, number} of {n, number} countries{group, select, africa { in Africa} outside { outside Africa} other {}}.",
-      "pick": "Click a country, on the map or in the list, to see its count.",
-      "noAuthor": "No study of the inventory has an author affiliated in this country.",
+      "pick": "Choose a country, on the map or in the ranking, to see its count.",
       "leads": "Who leads the studies",
       "leadsDesc": "From the authors’ affiliations: African-led when the first author, or all authors, are at African institutions.",
       "roundNote": "Shares are rounded: they may not add up to 100%.",
       "assessed": "{n, number} studies with known affiliations.",
-      "mapAria": "World map of the countries where the authors work"
+      "mapAria": "World map of the countries where the authors work",
+      "gap": "African teams lead {light} of the focused studies, which are the most numerous, but {full} of those that model the whole energy system. The overall share, {all}, is therefore higher than the one shown first in the <gaps>gap analysis</gaps>, which starts with whole-system studies.",
+      "focused": "Focused studies"
     }
   },
   "recommender": {
@@ -1755,6 +1753,12 @@
       "axisYear": "Publication year",
       "axisStudies": "Number of studies",
       "axisShare": "Share of assessed studies"
+    },
+    "lead": {
+      "nStudies": "{n, number} studies",
+      "african_led": "African-led",
+      "mixed": "Mixed teams",
+      "non_african": "Non-African"
     }
   },
   "notFound": {

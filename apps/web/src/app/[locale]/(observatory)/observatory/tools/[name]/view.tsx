@@ -104,7 +104,7 @@ export default function ToolView({ name }: { name: string }) {
               <Fact name={t("cooking")}>{label("yesno", d.clean_cooking_capable)}</Fact>
               <Fact name={t("financing")}>{d.financing_modelling ? label("financing", d.financing_modelling) : none}</Fact>
               {typical && <Fact name={t("typicalResults")}><span lang={english}>{capitalize(typical)}</span></Fact>}
-              {origins.length > 0 && <Fact name={t("origin")}><span suppressHydrationWarning>{origins.join(", ")}</span></Fact>}
+              {origins.length > 0 && <Fact name={t("origin")}>{origins.join(", ")}</Fact>}
             </Facts>
           </Block>
           {(d.strengths || d.weaknesses) && (

@@ -296,11 +296,7 @@
       "sentenceAll": "{all} des études sont pilotées par l’Afrique.",
       "loading": "Chargement de la réponse",
       "all": "Toutes les études",
-      "full": "Système complet",
-      "nStudies": "{n, number} études",
-      "african_led": "Pilotées par l’Afrique",
-      "mixed": "Équipes mixtes",
-      "non_african": "Non africaines"
+      "full": "Système complet"
     }
   },
   "observatory": {
@@ -887,17 +883,16 @@
       "ranking": "Classement",
       "rankNote": "Rang dans la sélection. Les ex æquo partagent le même rang.",
       "noMatch": "Aucun pays ne correspond.",
-      "pick": "Cliquez sur un pays, sur la carte ou dans la liste, pour voir ses chiffres.",
+      "pick": "Choisissez un pays, sur la carte ou dans le classement, pour voir ses chiffres.",
       "open": "Ouvrir la fiche pays",
-      "rankOf": "{rank, selectordinal, one {#er} other {#e}} rang sur {n, number}",
       "notRanked": "Non classé",
       "outOf10": "{value} sur 10",
-      "wdi": "WDI {year}",
       "fig": {
         "studies": "Études",
         "tools": "Outils distincts",
         "readiness": "Préparation",
-        "electrification": "Électrification"
+        "electrification": "Électrification",
+        "electrificationIn": "Électrification ({year})"
       },
       "byYear": "Études par année de publication",
       "byYearDesc": "Études du système énergétique complet à la base de chaque barre, études ciblées au-dessus.",
@@ -905,7 +900,9 @@
       "topToolsDesc": "Nombre d’études qui emploient chaque outil.",
       "allTools": "Tous les outils",
       "csv": "Tableau des pays (CSV)",
-      "mapAria": "Carte de l’Afrique : {indicator}"
+      "mapAria": "Carte de l’Afrique : {indicator}",
+      "description": "Carte de l’Afrique : études de modélisation énergétique, score de préparation et taux d’électrification de chaque pays.",
+      "rankShort": "{rank, selectordinal, one {#er} other {#e}} sur {n, number}"
     },
     "authors": {
       "title": "Où travaillent les auteurs",
@@ -919,15 +916,16 @@
       "legendAfrica": "Études, institutions en Afrique",
       "legendOutside": "Études, institutions hors d’Afrique",
       "none": "Aucun auteur dans l’inventaire",
-      "selected": "{n, plural, one {# étude compte} other {# études comptent}} au moins un auteur affilié à une institution de ce pays.",
+      "selected": "{n, plural, one {<b># étude</b> compte} other {<b># études</b> comptent}} au moins un auteur affilié à une institution de ce pays.",
       "rank": "{rank, selectordinal, one {#er} other {#e}} rang sur {n, number} pays{group, select, africa { d’Afrique} outside { hors d’Afrique} other {}}.",
-      "pick": "Cliquez sur un pays, sur la carte ou dans la liste, pour voir son décompte.",
-      "noAuthor": "Aucune étude de l’inventaire n’a d’auteur affilié dans ce pays.",
+      "pick": "Choisissez un pays, sur la carte ou dans le classement, pour voir son décompte.",
       "leads": "Qui pilote les études",
       "leadsDesc": "D’après les affiliations des auteurs : pilotée par l’Afrique quand le premier auteur, ou tous les auteurs, sont dans des institutions africaines.",
       "roundNote": "Parts arrondies : leur somme peut différer de 100 %.",
       "assessed": "{n, number} études dont les affiliations sont connues.",
-      "mapAria": "Carte du monde des pays où travaillent les auteurs"
+      "mapAria": "Carte du monde des pays où travaillent les auteurs",
+      "gap": "Les équipes africaines pilotent {light} des études ciblées, les plus nombreuses, mais {full} de celles qui modélisent tout le système énergétique. La part globale, {all}, est donc plus élevée que celle affichée d’abord dans l’<gaps>Analyse des lacunes</gaps>, qui commence par les études du système complet.",
+      "focused": "Études ciblées"
     }
   },
   "recommender": {
@@ -1755,6 +1753,12 @@
       "axisYear": "Année de publication",
       "axisStudies": "Nombre d’études",
       "axisShare": "Part des études évaluées"
+    },
+    "lead": {
+      "nStudies": "{n, number} études",
+      "african_led": "Pilotées par l’Afrique",
+      "mixed": "Équipes mixtes",
+      "non_african": "Non africaines"
     }
   },
   "notFound": {

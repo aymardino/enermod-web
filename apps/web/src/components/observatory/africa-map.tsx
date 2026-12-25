@@ -135,6 +135,9 @@ export type AfricaMapProps = {
   zeroLabel?: string;
   /** Called on click instead of following `href` (or for countries without `href`). */
   onSelect?: (iso3: string) => void;
+  /** The same countries can be picked in a list next to the map: the plate is then a picture for the
+   *  keyboard and screen readers, instead of 54 more Tab stops. */
+  listed?: boolean;
   /** Country kept outlined in ink (the one whose figures are shown next to the map). */
   selected?: string | null;
   /** Countries drawn as plain land, without a class colour (outside the chosen power pool). */
@@ -172,6 +175,7 @@ export function AfricaMap({
   emptyLabel,
   zeroLabel,
   onSelect,
+  listed = false,
   selected,
   muted,
   formatValue,
@@ -293,7 +297,7 @@ export function AfricaMap({
     const at = anchorOf(key);
     return at ? [at[0] - vb[0], at[1] - vb[1]] : undefined;
   }, vb[2]);
-  const interactive = Boolean(onSelect) || data.some((d) => d.href);
+  const interactive = !listed && (Boolean(onSelect) || data.some((d) => d.href));
 
   const wrap = (iso3: string, shape: ReactNode) => {
     const d = byIso.get(iso3);
@@ -313,7 +317,7 @@ export function AfricaMap({
         </Link>
       );
     }
-    if (onSelect && d) {
+    if (onSelect && d && !listed) {
       return (
         <g
           key={iso3}
@@ -332,7 +336,16 @@ export function AfricaMap({
       );
     }
     return (
-      <g key={iso3} data-key={iso3} aria-hidden onMouseEnter={h.onMouseEnter} onMouseMove={h.onMouseMove} onMouseLeave={h.onMouseLeave}>
+      <g
+        key={iso3}
+        data-key={iso3}
+        aria-hidden
+        className={onSelect && d ? "cursor-pointer" : undefined}
+        onClick={onSelect && d ? () => onSelect(iso3) : undefined}
+        onMouseEnter={h.onMouseEnter}
+        onMouseMove={h.onMouseMove}
+        onMouseLeave={h.onMouseLeave}
+      >
         {shape}
       </g>
     );
@@ -398,7 +411,8 @@ export function AfricaMap({
                 ),
               )}
             </g>
-            <g aria-hidden pointerEvents="none">
+            {/* a phone's plate is too narrow for the names: the legend says what the dots are */}
+            <g aria-hidden pointerEvents="none" className="max-sm:hidden">
               {G.islands.map((i) => {
                 // names near the east or west edge are set flush to that side so they stay inside the frame
                 const above = i.pos === "n" || i.pos === "s";

@@ -345,7 +345,7 @@ export type RowBarDatum = {
   detail?: string;
 };
 
-/** Horizontal ink bars in HTML: rows 34px, a 9px ink bar with a 2px rounded end and no track,
+/** Horizontal ink bars in HTML: rows of 34px or more (a long name wraps, it is never cut), a 9px ink bar with a 2px rounded end and no track,
  *  the value right-aligned, the list opened by a 1px ink rule, hairlines between rows. One series,
  *  so no legend: the block title names it. */
 export function RowBars({
@@ -396,6 +396,9 @@ export function RowBars({
     labelWidth === "wide"
       ? "grid-cols-[minmax(0,13em)_minmax(0,1fr)_minmax(34px,auto)] max-md:grid-cols-[minmax(0,10em)_minmax(0,1fr)_minmax(34px,auto)]"
       : "grid-cols-[minmax(0,9.5em)_minmax(0,1fr)_minmax(34px,auto)]";
+  // a narrow plot keeps every graduation but writes only the figures that have 44px of room
+  const [axisRef, axisWidth] = useWidth<HTMLSpanElement>();
+  const every = axisWidth > 0 ? Math.ceil(44 / (axisWidth / Math.max(1, ticks.length - 1))) : 1;
   const medianPos = median !== undefined ? pct(median) : undefined;
   const medianRight = median !== undefined && median / m > 0.7;
   return (
@@ -420,17 +423,15 @@ export function RowBars({
       )}
       <ol className={cn("border-t", scale ? "border-border" : "border-rule")} aria-label={ariaLabel}>
         {rows.map((r, i) => (
-          <li key={`${r.label}-${i}`} className={cn("grid h-[34px] items-center gap-3 border-b border-border text-md", grid)} title={r.detail}>
+          <li key={`${r.label}-${i}`} className={cn("grid min-h-[34px] items-center gap-3 border-b border-border text-md", grid)} title={r.detail}>
             {r.href ? (
-              <Link href={r.href} title={r.label} className="block truncate py-[7px] decoration-link underline-offset-[3px] hover:text-link hover:underline">
+              <Link href={r.href} className="block py-[5px] leading-[1.3] decoration-link underline-offset-[3px] hover:text-link hover:underline">
                 {r.label}
               </Link>
             ) : (
-              <span className="truncate" title={r.label}>
-                {r.label}
-              </span>
+              <span className="py-[5px] leading-[1.3]">{r.label}</span>
             )}
-            <span aria-hidden className={cn("relative h-full", scale && "border-r border-border")} style={gridStyle}>
+            <span aria-hidden className={cn("relative self-stretch", scale && "border-r border-border")} style={gridStyle}>
               {r.value > 0 && <i className="absolute left-0 top-1/2 h-[11px] min-w-px -translate-y-1/2 bg-mark-ink" style={{ width: pct(r.value) }} />}
               {medianPos && <i className="absolute inset-y-0 w-px bg-[repeating-linear-gradient(to_bottom,var(--foreground)_0_4px,transparent_4px_7px)]" style={{ left: medianPos }} />}
             </span>
@@ -444,11 +445,11 @@ export function RowBars({
       {scale && (
         <div aria-hidden className={cn("grid gap-3 text-md", grid)}>
           <span />
-          <span className="relative block h-[44px] border-t border-foreground">
-            {ticks.map((v) => (
+          <span ref={axisRef} className="relative block h-[44px] border-t border-foreground">
+            {ticks.map((v, i) => (
               <span key={v} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: pct(v) }}>
                 <i className="block h-[5px] w-px bg-foreground" />
-                <span className="mt-[3px] whitespace-nowrap text-xs leading-none tabular-nums text-muted-foreground">{unit === "%" ? num.pct(v) : num.axis(v)}</span>
+                {i % every === 0 && <span className="mt-[3px] whitespace-nowrap text-xs leading-none tabular-nums text-muted-foreground">{unit === "%" ? num.pct(v) : num.axis(v)}</span>}
               </span>
             ))}
             <span className="absolute inset-x-0 bottom-0 text-center text-xs font-medium leading-none text-ink-2">

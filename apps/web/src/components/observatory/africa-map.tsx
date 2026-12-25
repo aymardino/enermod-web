@@ -47,6 +47,8 @@ const G = geoJson as unknown as GeoAfrica;
 const [VW, VH] = G.viewBox;
 const [X0, Y0, X1, Y1] = G.frame;
 const ISLAND_R = 4.2;
+/** The plate cropped to the 54 countries: no strip of Europe and Arabia cut off at the frame. */
+const AFRICA_VIEW = [X0 - 1, 92, X1 - X0 + 2, 448];
 
 /** ISO3 → ISO2, power pool and names, from the shared country list. */
 const BY_ISO3: Record<string, { iso2: string; pool: string; en: string; fr: string }> = Object.fromEntries(
@@ -146,6 +148,8 @@ export type AfricaMapProps = {
   calloutIso3?: string;
   /** Degree labels around the frame (hidden below 768px regardless). Default true. */
   degrees?: boolean;
+  /** Africa alone: the plate is cropped to the 54 countries, without the land around them. */
+  africaOnly?: boolean;
   /** Caption under the legend: <figure> + "Fig. n" lead. */
   fig?: number | string;
   caption?: ReactNode;
@@ -175,6 +179,7 @@ export function AfricaMap({
   callout,
   calloutIso3,
   degrees = false,
+  africaOnly = false,
   fig,
   caption,
   ariaLabel,
@@ -247,7 +252,7 @@ export function AfricaMap({
   // no longer fit the side margins and only the top and bottom ones stay
   const [density, setDensity] = useState<0 | 1 | 2>(0);
   // without degree labels the plate is cropped to its frame
-  const vb = degrees ? [0, 0, VW, VH] : [X0 - 1, Y0 - 1, X1 - X0 + 2, Y1 - Y0 + 2];
+  const vb = degrees ? [0, 0, VW, VH] : africaOnly ? AFRICA_VIEW : [X0 - 1, Y0 - 1, X1 - X0 + 2, Y1 - Y0 + 2];
   const placeRef = useRef<() => void>(() => {});
   const svgRef = useTextScale(vb[2], (k) => {
     setDensity(k > 1.3 ? 2 : k > 1.2 ? 1 : 0);
@@ -367,8 +372,12 @@ export function AfricaMap({
             </pattern>
           </defs>
           <g clipPath={`url(#${clipId})`}>
-            <rect x={X0} y={Y0} width={X1 - X0} height={Y1 - Y0} fill="var(--sea)" />
-            <path d={G.context} fill="var(--land)" stroke="var(--sea)" strokeWidth={0.6} aria-hidden />
+            {!africaOnly && (
+              <>
+                <rect x={X0} y={Y0} width={X1 - X0} height={Y1 - Y0} fill="var(--sea)" />
+                <path d={G.context} fill="var(--land)" stroke="var(--sea)" strokeWidth={0.6} aria-hidden />
+              </>
+            )}
             <g>
               {G.countries.map((c) =>
                 wrap(

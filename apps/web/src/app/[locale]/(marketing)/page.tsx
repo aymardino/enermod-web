@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -5,11 +6,14 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { PartnerLogos } from "@/components/brand/logo";
-import { HomeFigures, HomeMap } from "@/components/observatory/home-live";
+import { HomeAnswer, HomeLede, HomeMap } from "@/components/observatory/home-live";
 import { AISESA_URL, DOI, REPO_URL, SITE_URL, TTI_URL, localePath } from "@/lib/site";
 import { PHOTOS, photoAlt, type Photo, type PhotoId } from "@/data/photos";
 
 const WRAP = "mx-auto w-full max-w-[1800px] px-6 lg:px-12 max-md:px-4";
+
+/** Browser bar on phones: the pale green of the hero. */
+export const viewport: Viewport = { themeColor: "#eef5f0" };
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -85,14 +89,14 @@ function Home() {
   const t = useTranslations("home");
   return (
     <>
-      {/* Hero: the question, three figures, the way in, and the map */}
+      {/* Hero: the question, its answer in two bars, the way in, and the map */}
       <section className="on-hero bg-hero text-foreground">
-        <div className={cn(WRAP, "grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center gap-x-16 gap-y-10 pb-16 pt-12 max-lg:grid-cols-1 max-md:pb-12 max-md:pt-8")}>
+        <div className={cn(WRAP, "grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-start gap-x-16 gap-y-10 pb-14 pt-9 max-lg:grid-cols-1 max-md:pb-12 max-md:pt-7")}>
           <div className="min-w-0">
-            <h1 className="max-w-[15em] text-balance text-[42px] font-bold leading-[1.08] tracking-[-0.02em] md:text-[62px]">{t("title")}</h1>
-            <p className="mt-6 max-w-[34em] text-[20px] leading-[1.5] text-ink-2 md:text-[22px]">{t("lede")}</p>
-            <HomeFigures className="mt-10" />
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <h1 className="max-w-[15em] text-balance text-[40px] font-bold leading-[1.08] tracking-[-0.02em] md:text-[60px]">{t("title")}</h1>
+            <HomeLede className="mt-4 min-h-[3em] max-w-[34em] text-[20px] leading-[1.5] text-ink-2 md:text-[21px]" />
+            <HomeAnswer className="mt-6" />
+            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link
                 href="/observatory"
                 className="inline-flex h-[52px] items-center gap-2.5 rounded-sm bg-primary px-6 text-[19px] font-semibold text-primary-foreground no-underline hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -117,7 +121,7 @@ function Home() {
               <Link href={e.href} className="group block no-underline">
                 <span className="flex items-center justify-between gap-3 text-[27px] font-bold leading-tight text-foreground group-hover:text-primary">
                   {t(`entries.${e.key}.title`)}
-                  <ArrowRight aria-hidden="true" className="size-[22px] shrink-0 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight aria-hidden="true" className="size-[22px] shrink-0" />
                 </span>
                 <span className="mt-2.5 block text-[18.5px] leading-[1.5] text-ink-2">{t(`entries.${e.key}.text`)}</span>
               </Link>

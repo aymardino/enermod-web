@@ -93,6 +93,7 @@ def overview(corpus: Corpus) -> dict:
         "n_countries": len(corpus.countries), "countries_covered": covered,
         "n_tools": len(corpus.tools), "n_tools_used": len({t for d in studies for t in d["tools"]}),
         "origin": shares,
+        "origin_full": origin_shares(full),
         "african_led_full_pct": origin_shares(full)["african_led_pct"],
         "african_led_light_pct": origin_shares(light)["african_led_pct"],
         "open_pct": open_cov["pct"], "open_assessed": open_cov["assessed"],
@@ -222,6 +223,10 @@ def study_card(d: dict) -> dict:
             "source": d["source"], "grey_literature": d["grey_literature"]}
 
 
+# Studies listed on a tool page; the full list is /studies?tool=<name>.
+TOOL_PAGE_STUDIES = 10
+
+
 def tool_detail(corpus: Corpus, name: str) -> dict | None:
     t = corpus.tool(name)
     if not t:
@@ -238,7 +243,8 @@ def tool_detail(corpus: Corpus, name: str) -> dict | None:
         "levels": dict(Counter(d["level"] for d in ts)),
         "origin": origin_shares(ts),
         "co_used": [{"tool": x, "studies": n} for x, n in co_used.most_common(8)],
-        "studies": [study_card(d) for d in sorted(ts, key=lambda d: (-(d["year"] or 0), d["study_id"]))[:300]],
+        # the latest ones only: `n_studies` is the count, and the studies list filters on the tool
+        "studies": [study_card(d) for d in sorted(ts, key=lambda d: (-(d["year"] or 0), d["study_id"]))[:TOOL_PAGE_STUDIES]],
     }
 
 

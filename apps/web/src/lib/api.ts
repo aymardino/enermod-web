@@ -59,7 +59,10 @@ export type YearRow = { year: number; studies: number; full: number; light: numb
 export type OriginMapRow = { iso2: string; iso3: string; n: number; name: string; group: "africa" | "outside" };
 export type Overview = {
   n_studies: number; n_full: number; n_light: number; year_min: number; year_max: number; n_countries: number; countries_covered: number;
-  n_tools: number; n_tools_used: number; origin: Origin; african_led_full_pct: number; african_led_light_pct: number; open_pct: number;
+  n_tools: number; n_tools_used: number; origin: Origin;
+  /** the same split for whole energy-system studies only (absent on older API builds) */
+  origin_full?: Origin;
+  african_led_full_pct: number; african_led_light_pct: number; open_pct: number;
   open_assessed: number; grey: number; by_year: YearRow[]; origin_map: OriginMapRow[]; top_tools: { tool: string; studies: number }[];
   latest: { study_id: number; title: string; year: number | null; tools: string[]; source: string }[];
   pools: { code: string; name: string; studies: number }[]; regions: string[];

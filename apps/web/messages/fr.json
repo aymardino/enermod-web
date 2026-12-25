@@ -130,10 +130,7 @@
         "text": "Les outils de modélisation recensés et la fréquence d’usage de chacun."
       }
     },
-    "ledeFigures": "Un observatoire ouvert de {studies, number} études de modélisation énergétique sur {countries, number} pays africains, et des {tools, number} outils recensés.",
     "answer": {
-      "sentence": "{all} des études sont pilotées par l’Afrique, mais seulement {full} quand le modèle couvre tout le système énergétique.",
-      "sentenceAll": "{all} des études sont pilotées par l’Afrique.",
       "loading": "Chargement de la réponse",
       "all": "Toutes les études",
       "full": "Système complet"

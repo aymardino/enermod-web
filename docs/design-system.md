@@ -93,8 +93,8 @@ selection; ties share a rank.
 - **Header**: one white bar: logo, the observatory's sections (Map, Authors, Studies, Tools,
   Readiness, Gap analysis, Recommender), EN / FR, sign in. On the home page the bar takes the
   hero's pale green. Below 1280px the sections move into the Menu sheet.
-- **Home**: pale green hero with the title, three live figures, one button to the observatory and
-  the map of Africa; then four entries (Map, Authors, Studies, Tools) on the same pale green under
+- **Home**: pale green hero with the title, one sentence on what the observatory is, one button
+  to it and the map of Africa, and no result (shares, totals): results are in the observatory; then four entries (Map, Authors, Studies, Tools) on the same pale green under
   a hairline, and the partners on white.
 - **Observatory** (`/observatory`): a side column (indicator, legend, power pool, search,
   ranking), the map, the figures of the picked country with a link to its page; below, studies

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 /** Tags are never interactive, so they have no border (a faint tint); chips, which are
  *  interactive, live in observatory/filters.tsx and always do. */
 const tagVariants = cva(
-  "inline-flex h-[22px] max-w-full items-center gap-1.5 whitespace-nowrap rounded-sm px-[7px] text-xs font-medium leading-none [&_svg]:size-3 [&_svg]:shrink-0",
+  "inline-flex h-[22px] max-w-full items-center gap-1.5 whitespace-nowrap rounded-sm px-[7px] text-sm font-medium leading-none [&_svg]:size-3 [&_svg]:shrink-0",
   {
     variants: {
       variant: {

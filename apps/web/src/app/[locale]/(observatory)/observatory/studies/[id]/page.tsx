@@ -18,7 +18,7 @@ const TECH = ["solar", "wind", "hydro", "biomass", "nuclear", "geothermal", "fos
 const FEATURES = ["informal_economy", "biomass_charcoal", "clean_cooking", "power_reliability", "urbanization"];
 
 function Row({ k, v }: { k: string; v: React.ReactNode }) {
-  return <div className="grid gap-1 border-b border-border/60 py-2 sm:grid-cols-[200px_1fr]"><dt className="text-sm text-muted-foreground">{k}</dt><dd className="text-sm">{v}</dd></div>;
+  return <div className="grid gap-1 border-b border-border/60 py-2 sm:grid-cols-[200px_1fr]"><dt className="text-md text-muted-foreground">{k}</dt><dd className="text-md">{v}</dd></div>;
 }
 
 export default function StudyPage() {
@@ -45,11 +45,11 @@ export default function StudyPage() {
         lede={[s.authors, s.year, s.model_name].filter(Boolean).join(" · ")}
       >
         <div className="mt-5 flex flex-wrap gap-2">
-          <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("level", s.level)}</span>
-          {s.scale && <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("scale", s.scale)}</span>}
-          {s.open_source && <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("open_source", s.open_source)}</span>}
-          {s.grey_literature === "yes" && <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("grey", "yes")}</span>}
-          <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("source", s.source)}</span>
+          <span className="border border-rule px-2 py-0.5 text-sm font-medium text-ink-2">{label("level", s.level)}</span>
+          {s.scale && <span className="border border-rule px-2 py-0.5 text-sm font-medium text-ink-2">{label("scale", s.scale)}</span>}
+          {s.open_source && <span className="border border-rule px-2 py-0.5 text-sm font-medium text-ink-2">{label("open_source", s.open_source)}</span>}
+          {s.grey_literature === "yes" && <span className="border border-rule px-2 py-0.5 text-sm font-medium text-ink-2">{label("grey", "yes")}</span>}
+          <span className="border border-rule px-2 py-0.5 text-sm font-medium text-ink-2">{label("source", s.source)}</span>
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
           {s.link && <Button size="lg" asChild><a href={s.link} target="_blank" rel="noreferrer">{t("openSource")}<ExternalLink aria-hidden="true" /></a></Button>}
@@ -61,8 +61,8 @@ export default function StudyPage() {
           <section><h2 className="font-display text-xl font-semibold">{t("objective")}</h2><p className="mt-2 leading-relaxed">{show("study_objective")}</p></section>
           <section><h2 className="font-display text-xl font-semibold">{t("keyResult")}</h2><p className="mt-2 leading-relaxed">{show("key_result")}</p></section>
           <div className="grid gap-6 md:grid-cols-2">
-            <section><h3 className="font-semibold">{t("strengths")}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{show("strengths")}</p></section>
-            <section><h3 className="font-semibold">{t("weaknesses")}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{show("weaknesses")}</p></section>
+            <section><h3 className="font-semibold">{t("strengths")}</h3><p className="mt-2 text-md leading-relaxed text-muted-foreground">{show("strengths")}</p></section>
+            <section><h3 className="font-semibold">{t("weaknesses")}</h3><p className="mt-2 text-md leading-relaxed text-muted-foreground">{show("weaknesses")}</p></section>
           </div>
           <section>
             <h2 className="font-display text-xl font-semibold">{t("record")}</h2>
@@ -87,20 +87,20 @@ export default function StudyPage() {
         </div>
         <aside className="space-y-4">
           <div className="border-t-2 border-foreground pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("tools")}</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("tools")}</p>
             <ul className="mt-2 space-y-1.5">
-              {s.tool_profiles.map((tp) => <li key={tp.tool_name}><Link href={`/observatory/tools/${encodeURIComponent(tp.tool_name)}`} className="font-medium hover:text-primary">{tp.tool_name}</Link><span className="block text-xs text-muted-foreground">{label("license", tp.license)} · {label("type", tp.type)}</span></li>)}
-              {s.tool_profiles.length === 0 && <li className="text-sm text-muted-foreground">{t("noTool")}</li>}
+              {s.tool_profiles.map((tp) => <li key={tp.tool_name}><Link href={`/observatory/tools/${encodeURIComponent(tp.tool_name)}`} className="font-medium hover:text-primary">{tp.tool_name}</Link><span className="block text-sm text-muted-foreground">{label("license", tp.license)} · {label("type", tp.type)}</span></li>)}
+              {s.tool_profiles.length === 0 && <li className="text-md text-muted-foreground">{t("noTool")}</li>}
             </ul>
           </div>
           <div className="border-t-2 border-foreground pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("countries")} ({s.countries.length})</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("countries")} ({s.countries.length})</p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
-              {s.countries.map((iso, i) => <li key={iso}><Link href={`/observatory/countries/${iso}`} className="rounded-md border border-border px-2 py-0.5 text-xs hover:border-brand-400" title={s.country_names[i]}>{s.country_names[i] ?? iso}</Link></li>)}
+              {s.countries.map((iso, i) => <li key={iso}><Link href={`/observatory/countries/${iso}`} className="rounded-md border border-border px-2 py-0.5 text-sm hover:border-brand-400" title={s.country_names[i]}>{s.country_names[i] ?? iso}</Link></li>)}
             </ul>
-            {s.pools.length > 0 && <p className="mt-3 text-xs text-muted-foreground">{t("pools")}: {s.pools.join(", ")}</p>}
+            {s.pools.length > 0 && <p className="mt-3 text-sm text-muted-foreground">{t("pools")}: {s.pools.join(", ")}</p>}
           </div>
-          <div className="border-t-2 border-foreground pt-4 text-xs text-muted-foreground">
+          <div className="border-t-2 border-foreground pt-4 text-sm text-muted-foreground">
             <p>{t("provenance")}</p>
             <p className="mt-2"><Link href="/methodology" className="text-primary underline">{t("methodLink")}</Link></p>
           </div>

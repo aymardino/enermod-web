@@ -33,7 +33,7 @@ function sources(text: string): { label: string; url: string }[] {
 }
 
 function Fact({ k, v }: { k: string; v: React.ReactNode }) {
-  return <div className="min-w-0 rounded-lg border border-border bg-card px-3 py-2"><p className="text-[14px] uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-0.5 text-sm font-medium [overflow-wrap:anywhere]">{v}</p></div>;
+  return <div className="min-w-0 rounded-lg border border-border bg-card px-3 py-2"><p className="text-xs uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-0.5 text-md font-medium [overflow-wrap:anywhere]">{v}</p></div>;
 }
 
 export default function ToolPage() {
@@ -59,9 +59,9 @@ export default function ToolPage() {
         lede={<>{d.full_name}{d.origin_institution ? ` · ${d.origin_institution}` : ""}</>}
       >
         <div className="mt-5 flex flex-wrap gap-2">
-          <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("license", d.license)}</span>
-          <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("type", d.type)}</span>
-          {d.free_for_developing === "yes" && d.license !== "open_source" && <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{t("freeLic")}</span>}
+          <span className="border border-rule px-2 py-0.5 text-sm font-medium text-ink-2">{label("license", d.license)}</span>
+          <span className="border border-rule px-2 py-0.5 text-sm font-medium text-ink-2">{label("type", d.type)}</span>
+          {d.free_for_developing === "yes" && d.license !== "open_source" && <span className="border border-rule px-2 py-0.5 text-sm font-medium text-ink-2">{t("freeLic")}</span>}
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
           {d.website_url && <Button size="lg" asChild><a href={d.website_url} target="_blank" rel="noreferrer">{t("website")}<ExternalLink aria-hidden="true" /></a></Button>}
@@ -78,8 +78,8 @@ export default function ToolPage() {
       <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-8">
           <section className="grid gap-6 md:grid-cols-2">
-            <div><h2 className="font-display text-xl font-semibold">{t("strengths")}</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d.strengths || t("notRecorded")}</p></div>
-            <div><h2 className="font-display text-xl font-semibold">{t("weaknesses")}</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d.weaknesses || t("notRecorded")}</p></div>
+            <div><h2 className="font-display text-xl font-semibold">{t("strengths")}</h2><p className="mt-2 text-md leading-relaxed text-muted-foreground">{d.strengths || t("notRecorded")}</p></div>
+            <div><h2 className="font-display text-xl font-semibold">{t("weaknesses")}</h2><p className="mt-2 text-md leading-relaxed text-muted-foreground">{d.weaknesses || t("notRecorded")}</p></div>
           </section>
           <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <Fact k={t("bestFor")} v={list("bestfor", d.best_for)} />
@@ -95,17 +95,17 @@ export default function ToolPage() {
           <Section title={t("usageTitle")} lede={t("usageLede")} className="mt-0">
             <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
               <div className="border-t-2 border-foreground pt-4">
-                <p className="text-sm font-semibold">{t("byYear")}</p>
+                <p className="text-md font-semibold">{t("byYear")}</p>
                 <YearBars rows={d.by_year} stacked height={200} labels={{ studies: c("studies"), full: c("full"), light: c("light") }} />
               </div>
               <div className="border-t-2 border-foreground pt-3">
-                <p className="px-1 text-sm font-semibold">{t("whereUsed")}</p>
+                <p className="px-1 text-md font-semibold">{t("whereUsed")}</p>
                 <AfricaMap data={d.countries.map((x) => ({ iso3: x.iso3, value: x.studies, label: x.name, href: `/observatory/countries/${x.iso2}` }))} legend={{ low: "0", high: String(d.countries[0]?.studies ?? 1) }} />
               </div>
             </div>
             <div className="mt-6 grid gap-6 md:grid-cols-2">
-              <div><p className="text-sm font-semibold">{t("whoUses")}</p><div className="mt-2"><OriginBar origin={d.origin} labels={{ african_led: label("origin", "african_led"), mixed: label("origin", "mixed"), non_african: label("origin", "non_african") }} /></div></div>
-              <div><p className="text-sm font-semibold">{t("coUsed")}</p>{d.co_used.length ? <RowBars className="mt-2" rows={d.co_used.map((x) => ({ label: x.tool, value: x.studies, href: `/observatory/tools/${encodeURIComponent(x.tool)}` }))} /> : <p className="mt-2 text-sm text-muted-foreground">{t("noCoUsed")}</p>}{d.often_linked && <p className="mt-2 text-xs text-muted-foreground">{t("oftenLinked")}: {d.often_linked}</p>}</div>
+              <div><p className="text-md font-semibold">{t("whoUses")}</p><div className="mt-2"><OriginBar origin={d.origin} labels={{ african_led: label("origin", "african_led"), mixed: label("origin", "mixed"), non_african: label("origin", "non_african") }} /></div></div>
+              <div><p className="text-md font-semibold">{t("coUsed")}</p>{d.co_used.length ? <RowBars className="mt-2" rows={d.co_used.map((x) => ({ label: x.tool, value: x.studies, href: `/observatory/tools/${encodeURIComponent(x.tool)}` }))} /> : <p className="mt-2 text-md text-muted-foreground">{t("noCoUsed")}</p>}{d.often_linked && <p className="mt-2 text-sm text-muted-foreground">{t("oftenLinked")}: {d.often_linked}</p>}</div>
             </div>
           </Section>
           <Section title={t("studiesTitle", { n: d.n_studies })} className="mt-0">
@@ -115,24 +115,24 @@ export default function ToolPage() {
         </div>
         <aside className="space-y-4">
           <div className="border-t-2 border-foreground pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("trackerTitle")}</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("trackerTitle")}</p>
             {m ? (
               <>
-                <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
-                  <div className="rounded-md bg-muted px-2 py-1.5"><Star className="inline size-3" /> {m.stars?.toLocaleString()} <span className="text-xs text-muted-foreground">{t("stars")}</span></div>
-                  <div className="rounded-md bg-muted px-2 py-1.5"><GitBranch className="inline size-3" /> {m.forks?.toLocaleString()} <span className="text-xs text-muted-foreground">{t("forks")}</span></div>
-                  <div className="rounded-md bg-muted px-2 py-1.5">{m.open_issues} <span className="text-xs text-muted-foreground">{t("issues")}</span></div>
-                  <div className="rounded-md bg-muted px-2 py-1.5">{m.contributors ?? "–"} <span className="text-xs text-muted-foreground">{t("contributors")}</span></div>
+                <div className="mt-2 grid grid-cols-2 gap-2 text-md">
+                  <div className="rounded-md bg-muted px-2 py-1.5"><Star className="inline size-3" /> {m.stars?.toLocaleString()} <span className="text-sm text-muted-foreground">{t("stars")}</span></div>
+                  <div className="rounded-md bg-muted px-2 py-1.5"><GitBranch className="inline size-3" /> {m.forks?.toLocaleString()} <span className="text-sm text-muted-foreground">{t("forks")}</span></div>
+                  <div className="rounded-md bg-muted px-2 py-1.5">{m.open_issues} <span className="text-sm text-muted-foreground">{t("issues")}</span></div>
+                  <div className="rounded-md bg-muted px-2 py-1.5">{m.contributors ?? "–"} <span className="text-sm text-muted-foreground">{t("contributors")}</span></div>
                 </div>
-                <p className="mt-2 text-xs text-muted-foreground">{t("lastCommit")}: {formatDate(m.last_commit_at, locale)} · {m.repo_license || "–"} · {m.language || "–"}{m.archived ? ` · ${t("archived")}` : ""}</p>
-                <p className="mt-1 text-[14px] text-muted-foreground">{t("fetched")}: {formatDate(m.fetched_at, locale)}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{t("lastCommit")}: {formatDate(m.last_commit_at, locale)} · {m.repo_license || "–"} · {m.language || "–"}{m.archived ? ` · ${t("archived")}` : ""}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{t("fetched")}: {formatDate(m.fetched_at, locale)}</p>
               </>
-            ) : <p className="mt-2 text-sm text-muted-foreground">{d.repo_url ? t("noMetricsYet") : t("noRepo")}</p>}
+            ) : <p className="mt-2 text-md text-muted-foreground">{d.repo_url ? t("noMetricsYet") : t("noRepo")}</p>}
           </div>
           <div className="border-t-2 border-foreground pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("sources")}</p>
-            {src.length ? <ul className="mt-2 space-y-1 text-sm">{src.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="text-primary hover:underline">{s.label}</a></li>)}</ul> : <p className="mt-2 text-sm text-muted-foreground">{t("sourcesInventory", { n: d.n_studies })}</p>}
-            {d.info_date && <p className="mt-2 text-xs text-muted-foreground">{t("checked")}: {d.info_date}</p>}
+            <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("sources")}</p>
+            {src.length ? <ul className="mt-2 space-y-1 text-md">{src.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="text-primary hover:underline">{s.label}</a></li>)}</ul> : <p className="mt-2 text-md text-muted-foreground">{t("sourcesInventory", { n: d.n_studies })}</p>}
+            {d.info_date && <p className="mt-2 text-sm text-muted-foreground">{t("checked")}: {d.info_date}</p>}
           </div>
         </aside>
       </div>

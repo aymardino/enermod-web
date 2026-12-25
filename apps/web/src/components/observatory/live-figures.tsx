@@ -29,21 +29,21 @@ export function LiveFigures() {
     <section aria-labelledby="live-figures-title" className="border-t-2 border-rule pt-3">
       <div className="flex items-baseline justify-between gap-3 pb-2">
         <h2 id="live-figures-title" className="sc">{t("kpiTitle")}</h2>
-        <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
+        <span className="inline-flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground">
           <span aria-hidden="true" className="size-1.5 bg-rubric" />
           {t("live")}
         </span>
       </div>
-      <dl className="border-t border-rule text-[16px]">
+      <dl className="border-t border-rule text-sm">
         {rows.map(([k, v]) => (
           <div key={k} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 border-b border-border py-[7px]">
             <dt className="text-muted-foreground">{k}</dt>
-            <dd className="text-[17px] font-semibold tabular-nums">{v}</dd>
+            <dd className="text-md font-semibold tabular-nums">{v}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-[15.5px] leading-[1.5] text-muted-foreground">{t("kpiNote")}</p>
-      <p className="mt-2.5 text-sm">
+      <p className="mt-3 text-sm leading-[1.5] text-muted-foreground">{t("kpiNote")}</p>
+      <p className="mt-2.5 text-md">
         <Link href="/observatory" className="link inline-flex min-h-6 items-center gap-1.5 font-medium">
           {t("ctaPrimary")}
           <ArrowRight aria-hidden="true" strokeWidth={1.5} className="size-4" />

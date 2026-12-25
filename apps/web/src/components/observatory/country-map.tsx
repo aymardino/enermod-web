@@ -42,8 +42,8 @@ const SHORT: Record<string, { en: string; fr: string }> = {
 
 const HALO: CSSProperties = { paintOrder: "stroke", strokeLinejoin: "round", strokeWidth: "calc(3px * var(--k))" };
 const T_NEIGHBOUR: CSSProperties = { ...HALO, stroke: "var(--land)", fontFamily: "var(--font-sans)", fontSize: "calc(14px * var(--k))", fontWeight: 600, fill: "var(--ink-2)" };
-const T_COUNT: CSSProperties = { ...HALO, stroke: "var(--land)", fontFamily: "var(--font-sans)", fontSize: "calc(13px * var(--k))", fill: "var(--muted-foreground)" };
-const T_CITY: CSSProperties = { ...HALO, stroke: "var(--brand-100)", fontFamily: "var(--font-sans)", fontSize: "calc(13.5px * var(--k))", fontWeight: 500, fill: "var(--foreground)" };
+const T_COUNT: CSSProperties = { ...HALO, stroke: "var(--land)", fontFamily: "var(--font-sans)", fontSize: "calc(14px * var(--k))", fill: "var(--muted-foreground)" };
+const T_CITY: CSSProperties = { ...HALO, stroke: "var(--brand-100)", fontFamily: "var(--font-sans)", fontSize: "calc(14px * var(--k))", fontWeight: 500, fill: "var(--foreground)" };
 
 /** The map of one country: its first-level divisions in one flat green, the neighbours in grey
  *  with their name and their number of studies (a link to their page), lakes and a few cities.
@@ -94,7 +94,7 @@ export function CountryMap({ iso2, name, countries, className }: {
 
   if (geo.isLoading) return <Skeleton className={cn("aspect-[640/560] w-full", className)} />;
   const g = geo.data;
-  if (!g) return <p className={cn("border-t border-border pt-3 text-[16.5px] text-muted-foreground", className)}>{t("mapMissing")}</p>;
+  if (!g) return <p className={cn("border-t border-border pt-3 text-md text-muted-foreground", className)}>{t("mapMissing")}</p>;
 
   const under = g.neighbours.filter((n) => !n.over);
   const over = g.neighbours.filter((n) => n.over);
@@ -225,7 +225,7 @@ export function CountryMap({ iso2, name, countries, className }: {
         {t("mapCaption", { name, n: g.regions.length })} {over.map((n) => t("mapOver", { name: regionNames(n.iso3) })).join(" ")}{over.length ? " " : ""}
         {t("mapSource", { source: g.source, license: g.license })}
       </figcaption>
-      <details className="mt-2 text-[16px] leading-[1.5] text-ink-2">
+      <details className="mt-2 text-sm leading-[1.5] text-ink-2">
         <summary className="cursor-pointer text-foreground underline decoration-link decoration-1 underline-offset-4 hover:text-link">
           {t("mapDivisions", { n: g.regions.length })}
         </summary>

@@ -15,7 +15,7 @@ const TooltipContent = React.forwardRef<React.ElementRef<typeof TooltipPrimitive
       <TooltipPrimitive.Content
         ref={ref}
         sideOffset={sideOffset}
-        className={cn("em-tip z-50 max-w-xs rounded-sm bg-foreground px-[9px] py-[5px] text-[15.5px] leading-[1.4] text-card", className)}
+        className={cn("em-tip z-50 max-w-xs rounded-sm bg-foreground px-[9px] py-[5px] text-sm leading-[1.4] text-card", className)}
         {...props}
       />
     </TooltipPrimitive.Portal>
@@ -25,7 +25,7 @@ TooltipContent.displayName = "TooltipContent";
 
 /** First line of an ink tooltip: 11px 600, tracking 0.06em, muted on ink. */
 function TooltipCode({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
-  return <span className={cn("block text-[14px] font-semibold tracking-[0.06em] text-on-ink-muted", className)} {...props} />;
+  return <span className={cn("block text-xs font-semibold tracking-[0.06em] text-on-ink-muted", className)} {...props} />;
 }
 
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, TooltipCode };

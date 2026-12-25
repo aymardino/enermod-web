@@ -69,9 +69,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     return (
       <main id="main" className="mx-auto w-full max-w-[480px] px-4 pb-20 pt-16">
         <EnermodMark className="size-[34px]" />
-        <h1 className="mt-6 font-display text-[34px] font-bold leading-[1.1] tracking-[-0.018em]">{t("noAccessTitle")}</h1>
+        <h1 className="mt-6 font-display text-3xl font-bold leading-[1.1] tracking-[-0.018em]">{t("noAccessTitle")}</h1>
         <div className="mt-5 border-t-2 border-rule pt-4">
-          <p className="font-display text-[19px] leading-[1.5] text-ink-2">{t("noAccessText", { email: me.email })}</p>
+          <p className="font-display text-lg leading-[1.5] text-ink-2">{t("noAccessText", { email: me.email })}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button variant="outline" asChild>
               <Link href="/">{t("backHome")}</Link>
@@ -93,7 +93,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <a
         href="#main"
-        className="fixed left-4 top-2 z-[60] -translate-y-[calc(100%+1rem)] rounded-sm bg-primary px-3 py-2 text-sm font-medium text-primary-foreground no-underline focus:translate-y-0"
+        className="fixed left-4 top-2 z-[60] -translate-y-[calc(100%+1rem)] rounded-sm bg-primary px-3 py-2 text-md font-medium text-primary-foreground no-underline focus:translate-y-0"
       >
         {nav("skip")}
       </a>
@@ -107,7 +107,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             </Link>
             <Tag variant="solid">{t("title")}</Tag>
           </div>
-          <div className="flex flex-none items-center gap-1.5 text-[15.5px] text-muted-foreground sm:gap-2.5">
+          <div className="flex flex-none items-center gap-1.5 text-sm text-muted-foreground sm:gap-2.5">
             <span className="hidden max-w-[26em] truncate lg:inline" title={me.email}>
               <span className="sr-only">{t("signedInAs", { email: me.email, role })}</span>
               <span aria-hidden="true">
@@ -139,7 +139,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                     href={i.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex shrink-0 items-baseline whitespace-nowrap border-b-2 pb-[11px] pt-[13px] text-sm font-medium no-underline",
+                      "flex shrink-0 items-baseline whitespace-nowrap border-b-2 pb-[11px] pt-[13px] text-md font-medium no-underline",
                       active ? "border-foreground text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
                     )}
                   >

@@ -110,7 +110,7 @@ function Studies() {
   return (
     <div className="mx-auto w-full max-w-[1800px] px-6 lg:px-12 pb-[72px] max-md:px-4">
       <PageHead section="studies" title={t("title")} lede={t("lede")}>
-        <a href={api.url("/export/studies.csv")} onClick={() => track("download", "studies.csv")} className="link mt-6 inline-flex items-center gap-2 text-[17px]"><Download aria-hidden="true" className="size-4" />{t("download")}</a>
+        <a href={api.url("/export/studies.csv")} onClick={() => track("download", "studies.csv")} className="link mt-6 inline-flex items-center gap-2 text-md"><Download aria-hidden="true" className="size-4" />{t("download")}</a>
       </PageHead>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
         <FilterPanel title={t("filters")} onReset={reset} activeCount={active} sticky className="lg:self-start">
@@ -128,11 +128,11 @@ function Studies() {
           <div>
             <p className="field-label mb-2">{t("policy")}</p>
             <div className="flex flex-col">
-              <Toggle className="min-h-[30px] text-[16.5px]" label={t("sdg7")} checked={flags.sdg7} onChange={(v) => setFlags({ ...flags, sdg7: v })} />
-              <Toggle className="min-h-[30px] text-[16.5px]" label={t("sdg13")} checked={flags.sdg13} onChange={(v) => setFlags({ ...flags, sdg13: v })} />
-              <Toggle className="min-h-[30px] text-[16.5px]" label={t("ndc")} checked={flags.ndc} onChange={(v) => setFlags({ ...flags, ndc: v })} />
-              <Toggle className="min-h-[30px] text-[16.5px]" label={t("local")} checked={flags.local} onChange={(v) => setFlags({ ...flags, local: v })} />
-              <Toggle className="min-h-[30px] text-[16.5px]" label={t("grey")} checked={flags.grey} onChange={(v) => setFlags({ ...flags, grey: v })} />
+              <Toggle className="min-h-[30px] text-md" label={t("sdg7")} checked={flags.sdg7} onChange={(v) => setFlags({ ...flags, sdg7: v })} />
+              <Toggle className="min-h-[30px] text-md" label={t("sdg13")} checked={flags.sdg13} onChange={(v) => setFlags({ ...flags, sdg13: v })} />
+              <Toggle className="min-h-[30px] text-md" label={t("ndc")} checked={flags.ndc} onChange={(v) => setFlags({ ...flags, ndc: v })} />
+              <Toggle className="min-h-[30px] text-md" label={t("local")} checked={flags.local} onChange={(v) => setFlags({ ...flags, local: v })} />
+              <Toggle className="min-h-[30px] text-md" label={t("grey")} checked={flags.grey} onChange={(v) => setFlags({ ...flags, grey: v })} />
             </div>
           </div>
         </FilterPanel>
@@ -144,7 +144,7 @@ function Studies() {
             </select>
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-            <p className="text-[16.5px] text-muted-foreground" aria-live="polite">{data.data ? t("showing", { n: data.data.total }) : c("loading")}</p>
+            <p className="text-md text-muted-foreground" aria-live="polite">{data.data ? t("showing", { n: data.data.total }) : c("loading")}</p>
             {data.data && data.data.pages > 1 && <Pagination compact page={page} pages={data.data.pages} onChange={setPage} />}
           </div>
           <div className="mt-4">
@@ -175,7 +175,7 @@ function StudyTable({ rows }: { rows: StudyRow[] }) {
   const label = useLabel();
   const locale = useLocale();
   return (
-    <Table className="text-[17px]">
+    <Table className="text-md">
       <THead>
         <TR>
           <TH>{col("study")}</TH>
@@ -195,10 +195,10 @@ function StudyTable({ rows }: { rows: StudyRow[] }) {
                 <Link href={`/observatory/studies/${s.study_id}`} className="font-semibold leading-[1.35] text-foreground no-underline hover:text-link hover:underline">
                   {s.title}
                 </Link>
-                {s.authors && <span className="mt-0.5 block text-[15.5px] text-muted-foreground">{s.authors}</span>}
+                {s.authors && <span className="mt-0.5 block text-sm text-muted-foreground">{s.authors}</span>}
               </TD>
               <TD numeric className="py-3 align-top">{s.year ?? "–"}</TD>
-              <TD lowPriority className="max-w-[220px] whitespace-normal py-3 align-top text-[16px]">
+              <TD lowPriority className="max-w-[220px] whitespace-normal py-3 align-top text-sm">
                 {countries.length === 0
                   ? "–"
                   : countries.length > 3
@@ -210,7 +210,7 @@ function StudyTable({ rows }: { rows: StudyRow[] }) {
                         </span>
                       ))}
               </TD>
-              <TD lowPriority className="max-w-[240px] whitespace-normal py-3 align-top text-[16px]">
+              <TD lowPriority className="max-w-[240px] whitespace-normal py-3 align-top text-sm">
                 {s.tools.length
                   ? s.tools.map((x, i) => (
                       <span key={x}>
@@ -220,7 +220,7 @@ function StudyTable({ rows }: { rows: StudyRow[] }) {
                     ))
                   : "–"}
               </TD>
-              <TD lowPriority className="py-3 align-top text-[16px]">
+              <TD lowPriority className="py-3 align-top text-sm">
                 {lead ? (
                   <span className="inline-flex items-center gap-2 whitespace-nowrap">
                     <Key kind={lead.kind} />

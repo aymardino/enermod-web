@@ -150,15 +150,15 @@ export function StudyCard({ s, compact = false, className }: { s: StudyCardT; co
     return (
       <article className={cn("@container min-w-0 border-b border-border pb-4 pt-[15px]", className)}>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 @min-[620px]:grid-cols-[96px_minmax(0,1fr)_minmax(0,190px)]">
-          <p className="text-xs leading-[1.5] tabular-nums tracking-[0.03em] text-muted-foreground">
+          <p className="text-sm leading-[1.5] tabular-nums tracking-[0.03em] text-muted-foreground">
             <span className="mr-2 inline @min-[620px]:mr-0 @min-[620px]:block">{number}</span>
             {meta}
           </p>
           <div className="min-w-0">
-            <h3 className="font-display text-[19.5px] font-semibold leading-[1.28] tracking-[-0.003em]">
+            <h3 className="font-display text-lg font-semibold leading-[1.28] tracking-[-0.003em]">
               <Link href={href} className="no-underline decoration-link decoration-1 underline-offset-4 hover:underline">{s.title}</Link>
             </h3>
-            {s.authors && <p className="mt-[3px] font-display text-[17px] text-ink-2">{s.authors}</p>}
+            {s.authors && <p className="mt-[3px] font-display text-md text-ink-2">{s.authors}</p>}
             {tags.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1">
                 {tags.map((x) => <Tag key={x.text} variant="plain">{x.key && <Key kind={x.key} />}{x.text}</Tag>)}
@@ -166,7 +166,7 @@ export function StudyCard({ s, compact = false, className }: { s: StudyCardT; co
             )}
           </div>
           {hasRight && (
-            <div className="min-w-0 text-[15.5px] leading-[1.6] text-muted-foreground">
+            <div className="min-w-0 text-sm leading-[1.6] text-muted-foreground">
               {s.tools.length > 0 && <p><span>{t("tools")}</span> <span className="text-foreground"><ToolLinks tools={s.tools} /></span></p>}
               {countries.length > 0 && <p className="text-foreground"><CountryLinks countries={countries} many={t("nCountries", { n: countries.length })} /></p>}
             </div>
@@ -180,27 +180,27 @@ export function StudyCard({ s, compact = false, className }: { s: StudyCardT; co
   const source = s.link ? s.link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : "";
   return (
     <article className={cn("study-entry flex min-w-0 flex-col", className)}>
-      <div className="flex items-center justify-between gap-2.5 text-xs">
+      <div className="flex items-center justify-between gap-2.5 text-sm">
         {number}
         {meta && <span className="tabular-nums tracking-[0.04em] text-muted-foreground">{meta}</span>}
       </div>
-      <h3 className="mt-2.5 font-display text-[22px] font-semibold leading-[1.24] tracking-[-0.005em]">
+      <h3 className="mt-2.5 font-display text-lg font-semibold leading-[1.24]">
         <Link href={href} className="no-underline decoration-link decoration-1 underline-offset-4 hover:underline">{s.title}</Link>
       </h3>
-      {byline && <p className="mt-[7px] font-display text-[17px] text-ink-2">{byline}</p>}
+      {byline && <p className="mt-[7px] font-display text-md text-ink-2">{byline}</p>}
       {tags.length > 0 && (
         <div className="mt-3.5 flex flex-wrap gap-1.5">
           {tags.map((x) => <Tag key={x.text}>{x.key && <Key kind={x.key} />}{x.text}</Tag>)}
         </div>
       )}
       {(s.tools.length > 0 || countries.length > 0) && (
-        <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-[5px] border-t border-border pt-3 text-[15.5px]">
+        <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-[5px] border-t border-border pt-3 text-sm">
           {s.tools.length > 0 && <><dt className="text-muted-foreground">{t("tools")}</dt><dd><ToolLinks tools={s.tools} /></dd></>}
           {countries.length > 0 && <><dt className="text-muted-foreground">{t("countries")}</dt><dd><CountryLinks countries={countries} many={t("nCountries", { n: countries.length })} /></dd></>}
         </dl>
       )}
       {s.link && (
-        <p className="mt-auto min-w-0 pt-4 text-[15.5px]">
+        <p className="mt-auto min-w-0 pt-4 text-sm">
           <a href={s.link} target="_blank" rel="noreferrer" className="inline-flex max-w-full items-center gap-1.5 font-medium no-underline hover:text-link">
             <ExternalLink className="size-[13px] shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span className="truncate">{t("source")} · {source}</span>

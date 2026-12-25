@@ -78,14 +78,14 @@ export default function AuthorsPage() {
     <div className={WRAP}>
       <div className="grid grid-cols-[330px_minmax(0,1fr)] gap-x-12 gap-y-8 pt-9 max-lg:grid-cols-1 max-md:pt-6">
         <aside className="min-w-0">
-          <h1 className="text-balance text-[36px] font-bold leading-[1.12] tracking-[-0.02em]">{t("title")}</h1>
-          <p className="mt-2.5 text-[18px] leading-[1.45] text-ink-2">{t("lede")}</p>
+          <h1 className="text-balance text-3xl font-bold leading-[1.12] tracking-[-0.02em]">{t("title")}</h1>
+          <p className="mt-2.5 text-base leading-[1.45] text-ink-2">{t("lede")}</p>
 
           <fieldset className="mt-7 border-t-2 border-foreground pt-3.5">
-            <legend className="float-left mb-2 w-full text-[16px] font-bold">{t("show")}</legend>
+            <legend className="float-left mb-2 w-full text-sm font-bold">{t("show")}</legend>
             <div className="clear-both space-y-1">
               {GROUPS.map((g) => (
-                <label key={g} className="flex cursor-pointer items-center gap-2.5 py-1 text-[17.5px]">
+                <label key={g} className="flex cursor-pointer items-center gap-2.5 py-1 text-base">
                   <input type="radio" name="group" value={g} checked={group === g} onChange={() => chooseGroup(g)} className="size-[18px] accent-primary" />
                   {t(`groups.${g}`)}
                 </label>
@@ -116,7 +116,7 @@ export default function AuthorsPage() {
           ) : (
             <Skeleton className="mt-2 h-[420px] w-full" />
           )}
-          <p className="mt-2.5 text-[15.5px] leading-[1.45] text-muted-foreground">{ta("rankNote")}</p>
+          <p className="mt-2.5 text-sm leading-[1.45] text-muted-foreground">{ta("rankNote")}</p>
         </aside>
 
         <div className="min-w-0">
@@ -139,16 +139,16 @@ export default function AuthorsPage() {
             <section aria-live="polite" className="min-w-0 border-t-2 border-foreground pt-4">
               {picked ? (
                 <>
-                  <p className="text-[15.5px] text-muted-foreground">{t(`groups.${picked.group}`)}</p>
-                  <h2 className="mt-1 text-[30px] font-bold leading-[1.15] tracking-[-0.015em]">{picked.name}</h2>
-                  <p className="mt-3 text-[40px] font-bold leading-none tracking-[-0.02em] tabular-nums">{tc("nStudies", { n: picked.n })}</p>
-                  <p className="mt-3 max-w-[32em] text-[17.5px] leading-[1.5] text-ink-2">{t("selected", { n: picked.n })}</p>
+                  <p className="text-sm text-muted-foreground">{t(`groups.${picked.group}`)}</p>
+                  <h2 className="mt-1 text-2xl font-bold leading-[1.15] tracking-[-0.015em]">{picked.name}</h2>
+                  <p className="mt-3 text-3xl font-bold leading-none tracking-[-0.02em] tabular-nums">{tc("nStudies", { n: picked.n })}</p>
+                  <p className="mt-3 max-w-[32em] text-base leading-[1.5] text-ink-2">{t("selected", { n: picked.n })}</p>
                   {pickedRank?.rank != null && (
-                    <p className="mt-1.5 text-[17.5px] leading-[1.5] text-ink-2">{t("rank", { rank: pickedRank.rank, n: ranked.length, group })}</p>
+                    <p className="mt-1.5 text-base leading-[1.5] text-ink-2">{t("rank", { rank: pickedRank.rank, n: ranked.length, group })}</p>
                   )}
                 </>
               ) : (
-                <p className="text-[17.5px] leading-[1.5] text-ink-2">{t("pick")}</p>
+                <p className="text-base leading-[1.5] text-ink-2">{t("pick")}</p>
               )}
             </section>
 
@@ -156,7 +156,7 @@ export default function AuthorsPage() {
               {d ? (
                 <>
                   <OriginBar origin={d.origin} labels={{ african_led: td("origin.africanLed"), mixed: td("origin.mixed"), non_african: td("origin.nonAfrican") }} />
-                  <p className="mt-3 text-[15.5px] leading-[1.45] text-muted-foreground">
+                  <p className="mt-3 text-sm leading-[1.45] text-muted-foreground">
                     {t("assessed", { n: d.origin.assessed })} {t("roundNote")}
                   </p>
                 </>

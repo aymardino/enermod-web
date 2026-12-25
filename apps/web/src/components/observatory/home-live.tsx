@@ -43,7 +43,7 @@ function LeadBar({ origin, label }: { origin: Origin | undefined; label: string 
   const pct = (v: number) => f.number(v / 100, { style: "percent", maximumFractionDigits: 0 });
   return (
     <div className="grid grid-cols-[158px_minmax(0,1fr)] items-center gap-x-[18px] gap-y-1 max-sm:grid-cols-1">
-      <p className="text-[17px] font-semibold leading-[1.25]">
+      <p className="text-md font-semibold leading-[1.25]">
         {label}
         <span className="block font-normal text-muted-foreground max-sm:ml-2 max-sm:inline">{origin ? t("nStudies", { n: origin.assessed }) : "\u00a0"}</span>
       </p>
@@ -52,7 +52,7 @@ function LeadBar({ origin, label }: { origin: Origin | undefined; label: string 
           {PARTS.map((p) => {
             const v = origin[`${p.key}_pct`];
             return v > 0 ? (
-              <span key={p.key} className={cn("flex min-w-0 items-center overflow-hidden pl-2.5 text-[17px] font-semibold tabular-nums", p.tone)} style={{ flex: `${v} 1 0%` }}>
+              <span key={p.key} className={cn("flex min-w-0 items-center overflow-hidden pl-2.5 text-md font-semibold tabular-nums", p.tone)} style={{ flex: `${v} 1 0%` }}>
                 <span className="sr-only">{t(p.key)}: </span>
                 {v >= 6 && pct(v)}
               </span>
@@ -77,14 +77,14 @@ export function HomeAnswer({ className }: { className?: string }) {
   return (
     <div className={cn("max-w-[660px] border-t-2 border-foreground pt-4", className)}>
       {/* the height is kept while the figures load, so nothing below moves */}
-      <p className="min-h-[2.5em] text-pretty text-[23px] font-bold leading-[1.25] tracking-[-0.01em] max-sm:min-h-[3.75em] md:text-[25px]">
+      <p className="min-h-[2.5em] text-pretty text-xl font-bold leading-[1.25] tracking-[-0.01em] max-sm:min-h-[3.75em]">
         {d ? t(d.origin_full ? "sentence" : "sentenceAll", { all: pct(d.origin.african_led_pct), full: pct(d.african_led_full_pct) }) : <span className="sr-only">{t("loading")}</span>}
       </p>
       <div className="mt-4 space-y-2.5">
         <LeadBar origin={d?.origin} label={t("all")} />
         {(!d || d.origin_full) && <LeadBar origin={d?.origin_full} label={t("full")} />}
       </div>
-      <ul className="mt-3.5 flex flex-wrap gap-x-6 gap-y-1.5 text-[16px] text-ink-2">
+      <ul className="mt-3.5 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-ink-2">
         {PARTS.map((p) => (
           <li key={p.key} className="inline-flex items-center gap-2"><Key kind={p.kind} size="lg" />{t(p.key)}</li>
         ))}

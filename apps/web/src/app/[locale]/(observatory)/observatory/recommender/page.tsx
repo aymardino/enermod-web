@@ -25,7 +25,7 @@ function Pick({ label: l, value, onChange, options, render, placeholder }: { lab
   return (
     <div className="space-y-1.5">
       <Label>{l}</Label>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="flex h-10 w-full rounded-md border border-input bg-card px-3 text-sm">
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="flex h-10 w-full rounded-md border border-input bg-card px-3 text-md">
         <option value="">{placeholder}</option>
         {options.map((o) => <option key={o} value={o}>{render(o)}</option>)}
       </select>
@@ -74,20 +74,20 @@ export default function RecommenderPage() {
             <Pick label={`3. ${r("q.budget")}`} value={a.budget} onChange={(v) => setA({ ...a, budget: v })} options={opts.data.budgets} render={(v) => r(`budget.${v}`)} placeholder={c("choose")} />
             <Pick label={`6. ${r("q.data")}`} value={a.data} onChange={(v) => setA({ ...a, data: v })} options={opts.data.data} render={(v) => r(`data.${v}`)} placeholder={c("choose")} />
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">{r("q.allowedHint")}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{r("q.allowedHint")}</p>
           <fieldset className="mt-5">
-            <legend className="text-sm font-medium">7. {r("q.extras")}</legend>
+            <legend className="text-md font-medium">7. {r("q.extras")}</legend>
             <div className="mt-2 flex flex-wrap gap-2">
               {opts.data.extras.map((e) => {
                 const on = a.extras.includes(e);
-                return <button key={e} type="button" aria-pressed={on} onClick={() => setA({ ...a, extras: on ? a.extras.filter((x) => x !== e) : [...a.extras, e] })} className={`rounded-full border px-3 py-1.5 text-sm ${on ? "border-brand-600 bg-brand-600 text-white" : "border-border hover:border-brand-400"}`}>{r(`extras.${e}`)}</button>;
+                return <button key={e} type="button" aria-pressed={on} onClick={() => setA({ ...a, extras: on ? a.extras.filter((x) => x !== e) : [...a.extras, e] })} className={`rounded-full border px-3 py-1.5 text-md ${on ? "border-brand-600 bg-brand-600 text-white" : "border-border hover:border-brand-400"}`}>{r(`extras.${e}`)}</button>;
               })}
             </div>
           </fieldset>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button type="submit" size="lg" disabled={run.isPending}>{run.isPending ? c("loading") : t("run")}</Button>
             <Button type="button" variant="ghost" onClick={() => { setA(EMPTY); run.reset(); }}>{c("reset")}</Button>
-            <p className="text-xs text-muted-foreground">{t("weightsHint")} <Link href="/methodology" className="underline">{t("methodLink")}</Link></p>
+            <p className="text-sm text-muted-foreground">{t("weightsHint")} <Link href="/methodology" className="underline">{t("methodLink")}</Link></p>
           </div>
         </form>
       )}
@@ -110,7 +110,7 @@ export default function RecommenderPage() {
                     <TD className="text-muted-foreground">{label("programming", x.programming_required)}</TD>
                     <TD className="text-muted-foreground">{list("horizon", x.time_horizon)}</TD><TD className="text-muted-foreground">{list("toolscale", x.scale)}</TD>
                     <TD className="text-muted-foreground">{label("data_intensity", x.data_intensity)}</TD><TD className="tabular text-right">{x.n_studies}</TD>
-                    <TD className="text-xs text-muted-foreground">{Object.entries(x.breakdown).map(([k, v]) => `${r(`breakdown.${k}`)} ${v > 0 ? "+" : ""}${v}`).join(" · ")}</TD>
+                    <TD className="text-sm text-muted-foreground">{Object.entries(x.breakdown).map(([k, v]) => `${r(`breakdown.${k}`)} ${v > 0 ? "+" : ""}${v}`).join(" · ")}</TD>
                   </TR>
                 ))}
               </TBody>
@@ -135,20 +135,20 @@ function TopCard({ x, rank }: { x: Recommendation; rank: number }) {
   const list = useListLabel();
   return (
     <div className={`rounded-2xl border p-5 ${rank === 0 ? "border-brand-500 bg-brand-50 dark:bg-brand-950" : "border-border bg-card"}`}>
-      <div className="flex items-center justify-between"><Badge variant={rank === 0 ? "brand" : "secondary"}>{rank === 0 ? t("best") : `#${rank + 1}`}</Badge><span className="font-display text-2xl font-semibold tabular">{x.score}</span></div>
+      <div className="flex items-center justify-between"><Badge variant={rank === 0 ? "brand" : "secondary"}>{rank === 0 ? t("best") : `#${rank + 1}`}</Badge><span className="font-display text-xl font-semibold tabular">{x.score}</span></div>
       <h3 className="mt-3 font-display text-xl font-semibold"><Link href={`/observatory/tools/${encodeURIComponent(x.tool_name)}`} className="hover:text-primary">{x.tool_name}</Link></h3>
-      <p className="text-sm text-muted-foreground">{x.full_name}</p>
-      <dl className="mt-3 space-y-1 text-sm">
-        <div className="flex justify-between gap-2"><dt className="text-muted-foreground">{t("licence")}</dt><dd className="text-right">{label("license", x.license)}{x.proprietary_dependency && x.proprietary_dependency.toLowerCase() !== "none" ? <span className="block text-xs text-muted-foreground">{t("requires")} {x.proprietary_dependency}</span> : null}</dd></div>
+      <p className="text-md text-muted-foreground">{x.full_name}</p>
+      <dl className="mt-3 space-y-1 text-md">
+        <div className="flex justify-between gap-2"><dt className="text-muted-foreground">{t("licence")}</dt><dd className="text-right">{label("license", x.license)}{x.proprietary_dependency && x.proprietary_dependency.toLowerCase() !== "none" ? <span className="block text-sm text-muted-foreground">{t("requires")} {x.proprietary_dependency}</span> : null}</dd></div>
         <div className="flex justify-between gap-2"><dt className="text-muted-foreground">{t("programming")}</dt><dd>{label("programming", x.programming_required)}</dd></div>
         <div className="flex justify-between gap-2"><dt className="text-muted-foreground">{t("learning")}</dt><dd>{label("learning", x.learning_curve)}</dd></div>
         <div className="flex justify-between gap-2"><dt className="text-muted-foreground">{t("horizon")}</dt><dd className="text-right">{list("horizon", x.time_horizon)}</dd></div>
         <div className="flex justify-between gap-2"><dt className="text-muted-foreground">{t("africaStudies")}</dt><dd className="tabular">{x.n_studies}</dd></div>
       </dl>
-      <p className="mt-3 text-xs text-muted-foreground"><b>{t("bestFor")}:</b> {list("bestfor", x.best_for)}</p>
+      <p className="mt-3 text-sm text-muted-foreground"><b>{t("bestFor")}:</b> {list("bestfor", x.best_for)}</p>
       <ul className="mt-3 flex flex-wrap gap-1">{Object.entries(x.breakdown).map(([k, v]) => <li key={k}><Badge variant={v >= 0 ? "outline" : "secondary"}>{r(`breakdown.${k}`)} {v > 0 ? "+" : ""}{v}</Badge></li>)}</ul>
-      {(x.strengths || x.weaknesses) && <details className="mt-3 text-sm"><summary className="cursor-pointer text-primary">{t("prosCons")}</summary><p className="mt-2 text-muted-foreground"><b>{t("strengths")}.</b> {x.strengths || "–"}</p><p className="mt-1 text-muted-foreground"><b>{t("weaknesses")}.</b> {x.weaknesses || "–"}</p></details>}
-      {x.info_source && <p className="mt-3 text-xs text-muted-foreground"><ExternalLink className="inline size-3" /> {t("sources")}: {x.info_source.slice(0, 120)}{x.info_source.length > 120 ? "…" : ""}{x.info_date ? ` (${t("checked")} ${x.info_date})` : ""}</p>}
+      {(x.strengths || x.weaknesses) && <details className="mt-3 text-md"><summary className="cursor-pointer text-primary">{t("prosCons")}</summary><p className="mt-2 text-muted-foreground"><b>{t("strengths")}.</b> {x.strengths || "–"}</p><p className="mt-1 text-muted-foreground"><b>{t("weaknesses")}.</b> {x.weaknesses || "–"}</p></details>}
+      {x.info_source && <p className="mt-3 text-sm text-muted-foreground"><ExternalLink className="inline size-3" /> {t("sources")}: {x.info_source.slice(0, 120)}{x.info_source.length > 120 ? "…" : ""}{x.info_date ? ` (${t("checked")} ${x.info_date})` : ""}</p>}
     </div>
   );
 }

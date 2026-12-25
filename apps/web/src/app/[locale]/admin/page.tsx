@@ -59,18 +59,18 @@ export default function AdminOverviewPage() {
           }
         >
           {run ? (
-            <dl className="grid grid-cols-[minmax(0,10em)_minmax(0,1fr)] border-t border-rule text-[16.5px] max-sm:grid-cols-[minmax(0,8.5em)_minmax(0,1fr)]">
-              <dt className="border-b border-border py-2.5 pr-3 text-[15.5px] text-muted-foreground">{t("overview.lastRunLabel")}</dt>
+            <dl className="grid grid-cols-[minmax(0,10em)_minmax(0,1fr)] border-t border-rule text-md max-sm:grid-cols-[minmax(0,8.5em)_minmax(0,1fr)]">
+              <dt className="border-b border-border py-2.5 pr-3 text-sm text-muted-foreground">{t("overview.lastRunLabel")}</dt>
               <dd className="border-b border-border py-2.5 tabular-nums">{formatDate(run.started_at, locale)}</dd>
-              <dt className="border-b border-border py-2.5 pr-3 text-[15.5px] text-muted-foreground">{t("jobs.status")}</dt>
+              <dt className="border-b border-border py-2.5 pr-3 text-sm text-muted-foreground">{t("jobs.status")}</dt>
               <dd className="border-b border-border py-2 tabular-nums">
                 <JobStatus status={run.status} />
               </dd>
-              <dt className="border-b-2 border-rule py-2.5 pr-3 text-[15.5px] text-muted-foreground">{t("jobs.result")}</dt>
+              <dt className="border-b-2 border-rule py-2.5 pr-3 text-sm text-muted-foreground">{t("jobs.result")}</dt>
               <dd className="border-b-2 border-rule py-2.5 tabular-nums">{t("overview.runResult", { n: run.n_new, f: run.n_fetched })}</dd>
             </dl>
           ) : (
-            <p className="not-assessed text-[17px]">{t("overview.noRun")}</p>
+            <p className="not-assessed text-md">{t("overview.noRun")}</p>
           )}
         </Block>
 
@@ -87,7 +87,7 @@ export default function AdminOverviewPage() {
             <TBody className="[&>tr:last-child>td]:border-b-2 [&>tr:last-child>td]:border-rule">
               {d.jobs.length === 0 && (
                 <TR>
-                  <TD colSpan={4} className="not-assessed text-[17px]">
+                  <TD colSpan={4} className="not-assessed text-md">
                     {t("jobs.empty")}
                   </TD>
                 </TR>
@@ -100,8 +100,8 @@ export default function AdminOverviewPage() {
                     <TD>
                       <JobStatus status={j.status} />
                     </TD>
-                    <TD className="text-[15.5px] tabular-nums text-muted-foreground">{formatDate(j.created_at, locale)}</TD>
-                    <TD lowPriority className={j.error ? "max-w-[300px] truncate text-[15.5px] text-destructive" : "max-w-[300px] truncate text-[15.5px] text-muted-foreground"} title={result}>
+                    <TD className="text-sm tabular-nums text-muted-foreground">{formatDate(j.created_at, locale)}</TD>
+                    <TD lowPriority className={j.error ? "max-w-[300px] truncate text-sm text-destructive" : "max-w-[300px] truncate text-sm text-muted-foreground"} title={result}>
                       {result}
                     </TD>
                   </TR>

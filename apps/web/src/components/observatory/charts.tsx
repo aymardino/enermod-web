@@ -22,7 +22,7 @@ export const TOOLTIP_STYLE: CSSProperties = {
   border: "1px solid var(--rule)",
   borderRadius: 2,
   color: "var(--foreground)",
-  fontSize: 15.5,
+  fontSize: 16,
   boxShadow: "var(--shadow-pop)",
   padding: "6px 9px",
 };
@@ -30,7 +30,7 @@ export const CURSOR = { fill: "var(--muted)" };
 /** Axis lines and tick marks: ink, so the two axes read as axes. */
 export const AXIS_LINE = { stroke: "var(--foreground)", strokeWidth: 1 } as const;
 /** Axis titles ("Publication year", "Number of studies"). */
-export const AXIS_TITLE: CSSProperties = { fontSize: 14.5, fontWeight: 500, fill: "var(--ink-2)", fontFamily: "var(--font-sans)" };
+export const AXIS_TITLE: CSSProperties = { fontSize: 14, fontWeight: 500, fill: "var(--ink-2)", fontFamily: "var(--font-sans)" };
 /** First tooltip line: the year, or "NGA · WAPP". */
 const TIP_HEAD: CSSProperties = { fontSize: 14, fontWeight: 600, letterSpacing: "0.06em", color: "var(--muted-foreground)", lineHeight: 1.4 };
 const DIRECT_LABEL: CSSProperties = { fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600, fill: "var(--foreground)", fontVariantNumeric: "tabular-nums" };
@@ -131,7 +131,7 @@ export function YearLegend({
 }) {
   const t = useTranslations("ui.chart");
   return (
-    <div className={cn("flex flex-wrap gap-x-[18px] gap-y-1.5 text-[15.5px] leading-tight text-foreground", className)}>
+    <div className={cn("flex flex-wrap gap-x-[18px] gap-y-1.5 text-sm leading-tight text-foreground", className)}>
       {stacked && (
         <>
           <span className="inline-flex items-center gap-[7px]"><Key kind="full" size="lg" />{labels.full}</span>
@@ -406,7 +406,7 @@ export function RowBars({
           <span className="relative h-full">
             <span
               className={cn(
-                "absolute bottom-1.5 whitespace-nowrap font-display text-[15.5px] leading-none text-muted-foreground",
+                "absolute bottom-1.5 whitespace-nowrap font-display text-sm leading-none text-muted-foreground",
                 medianRight ? "-translate-x-full pr-1.5" : "pl-1.5",
               )}
               style={{ left: medianPos }}
@@ -420,7 +420,7 @@ export function RowBars({
       )}
       <ol className={cn("border-t", scale ? "border-border" : "border-rule")} aria-label={ariaLabel}>
         {rows.map((r, i) => (
-          <li key={`${r.label}-${i}`} className={cn("grid h-[34px] items-center gap-3 border-b border-border text-sm", grid)} title={r.detail}>
+          <li key={`${r.label}-${i}`} className={cn("grid h-[34px] items-center gap-3 border-b border-border text-md", grid)} title={r.detail}>
             {r.href ? (
               <Link href={r.href} title={r.label} className="block truncate py-[7px] decoration-link underline-offset-[3px] hover:text-link hover:underline">
                 {r.label}
@@ -434,7 +434,7 @@ export function RowBars({
               {r.value > 0 && <i className="absolute left-0 top-1/2 h-[11px] min-w-px -translate-y-1/2 bg-mark-ink" style={{ width: pct(r.value) }} />}
               {medianPos && <i className="absolute inset-y-0 w-px bg-[repeating-linear-gradient(to_bottom,var(--foreground)_0_4px,transparent_4px_7px)]" style={{ left: medianPos }} />}
             </span>
-            <span className="text-right text-[15.5px] tabular-nums text-muted-foreground">
+            <span className="text-right text-sm tabular-nums text-muted-foreground">
               {valueText(r)}
               {r.detail && <span className="sr-only">, {r.detail}</span>}
             </span>
@@ -442,16 +442,16 @@ export function RowBars({
         ))}
       </ol>
       {scale && (
-        <div aria-hidden className={cn("grid gap-3 text-sm", grid)}>
+        <div aria-hidden className={cn("grid gap-3 text-md", grid)}>
           <span />
           <span className="relative block h-[44px] border-t border-foreground">
             {ticks.map((v) => (
               <span key={v} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: pct(v) }}>
                 <i className="block h-[5px] w-px bg-foreground" />
-                <span className="mt-[3px] whitespace-nowrap text-[14px] leading-none tabular-nums text-muted-foreground">{unit === "%" ? num.pct(v) : num.axis(v)}</span>
+                <span className="mt-[3px] whitespace-nowrap text-xs leading-none tabular-nums text-muted-foreground">{unit === "%" ? num.pct(v) : num.axis(v)}</span>
               </span>
             ))}
-            <span className="absolute inset-x-0 bottom-0 text-center text-[14.5px] font-medium leading-none text-ink-2">
+            <span className="absolute inset-x-0 bottom-0 text-center text-xs font-medium leading-none text-ink-2">
               {axisTitle ?? (unit === "%" ? t("axisShare") : t("axisStudies"))}
             </span>
           </span>
@@ -672,7 +672,7 @@ export function ReadinessScatter({
   const sy = (v: number) => pad.t + (1 - Math.max(0, Math.min(100, v)) / 100) * (panelHeight - pad.t - pad.b);
   const label: CSSProperties = {
     fontFamily: "var(--font-sans)",
-    fontSize: 13.5,
+    fontSize: 14,
     fontWeight: 600,
     letterSpacing: "0.06em",
     fill: "var(--muted-foreground)",
@@ -681,7 +681,7 @@ export function ReadinessScatter({
     strokeWidth: 2.5,
     strokeLinejoin: "round",
   };
-  const tick: CSSProperties = { ...AXIS_TICK, fontSize: 13.5 };
+  const tick: CSSProperties = { ...AXIS_TICK, fontSize: 14 };
 
   return (
     <div ref={ref} className={cn("w-full min-w-0", className)} role="group" aria-label={ariaLabel ?? t("scatter")}>
@@ -700,8 +700,8 @@ export function ReadinessScatter({
             return (
               <figure key={region} className="relative min-w-0">
                 <figcaption className="flex items-baseline justify-between gap-2 border-t border-rule pb-1 pt-1.5">
-                  <span className="truncate text-[14.5px] font-semibold uppercase tracking-[0.09em]">{regionLabel(region)}</span>
-                  <span className="text-[15px] tabular-nums text-muted-foreground">{num.n(mine.length)}</span>
+                  <span className="truncate text-xs font-semibold uppercase tracking-[0.09em]">{regionLabel(region)}</span>
+                  <span className="text-sm tabular-nums text-muted-foreground">{num.n(mine.length)}</span>
                 </figcaption>
                 <svg
                   width={pw}
@@ -767,7 +767,7 @@ export function ReadinessScatter({
           })}
         </div>
       )}
-      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15.5px] text-muted-foreground">
+      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
         <span>{t("axes", { x: xLabel, y: yLabel })}</span>
         <span className="inline-flex items-center gap-1.5"><span aria-hidden className="size-1.5 rounded-full bg-border" />{t("otherRegions")}</span>
       </p>
@@ -879,10 +879,10 @@ export function OriginBar({
       {legend && (
         <ul className="mt-3 border-t border-border">
           {parts.map((p) => (
-            <li key={p.key} className="grid grid-cols-[12px_minmax(0,1fr)_auto] items-center gap-2.5 border-b border-border py-2 text-sm">
+            <li key={p.key} className="grid grid-cols-[12px_minmax(0,1fr)_auto] items-center gap-2.5 border-b border-border py-2 text-md">
               <Key kind={p.kind} size="lg" />
               <span>{labels[p.key]}</span>
-              <span className="text-[15.5px] tabular-nums text-muted-foreground">
+              <span className="text-sm tabular-nums text-muted-foreground">
                 <b className="font-semibold text-foreground">{num.n(p.value)}</b> · {num.pct((p.value / total) * 100)}
               </span>
             </li>

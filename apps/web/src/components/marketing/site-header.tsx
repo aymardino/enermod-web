@@ -48,7 +48,7 @@ export function SiteHeader({ variant = "site" }: { variant?: "site" | "observato
 
   const item = (active: boolean) =>
     cn(
-      "inline-flex h-full items-center whitespace-nowrap border-b-2 pt-0.5 text-[17px] no-underline",
+      "inline-flex h-full items-center whitespace-nowrap border-b-2 pt-0.5 text-md no-underline",
       active ? "border-primary font-semibold text-foreground" : "border-transparent font-medium text-ink-2 hover:text-foreground",
     );
 
@@ -56,7 +56,7 @@ export function SiteHeader({ variant = "site" }: { variant?: "site" | "observato
     <>
       <a
         href="#main"
-        className="fixed left-4 top-2 z-[60] -translate-y-[calc(100%+1rem)] rounded-sm bg-primary px-3 py-2 text-sm font-medium text-primary-foreground no-underline focus:translate-y-0"
+        className="fixed left-4 top-2 z-[60] -translate-y-[calc(100%+1rem)] rounded-sm bg-primary px-3 py-2 text-md font-medium text-primary-foreground no-underline focus:translate-y-0"
       >
         {t("skip")}
       </a>
@@ -78,7 +78,7 @@ export function SiteHeader({ variant = "site" }: { variant?: "site" | "observato
                   );
                 })}
               </nav>
-              <div className="flex items-center gap-4 text-[17px] text-ink-2 max-sm:gap-3">
+              <div className="flex items-center gap-4 text-md text-ink-2 max-sm:gap-3">
                 <span aria-hidden="true" className="hidden h-5 w-px bg-border xl:block" />
                 <AssistantButton className="min-h-9 max-sm:hidden" />
                 <LanguageSwitch />
@@ -143,7 +143,7 @@ function MobileMenu() {
       <SheetContent side="top" aria-describedby={undefined}>
         <div className="mx-auto w-full max-w-[1800px] px-4 pb-10 pt-4 md:px-8">
           <SheetHeader title={t("menu")} />
-          <AssistantButton className="link min-h-[52px] text-[19px] sm:hidden" onOpen={close} />
+          <AssistantButton className="link min-h-[52px] text-lg sm:hidden" onOpen={close} />
           <nav aria-label={t("main")}>
             <ol>
               {NAV.map((n) => {
@@ -154,7 +154,7 @@ function MobileMenu() {
                       href={n.href}
                       onClick={close}
                       aria-current={current}
-                      className="flex min-h-[52px] items-center text-[19px] font-medium text-foreground no-underline hover:bg-sand-100"
+                      className="flex min-h-[52px] items-center text-lg font-medium text-foreground no-underline hover:bg-sand-100"
                     >
                       <span className={cn("border-b-2 py-0.5", current ? "border-primary" : "border-transparent")}>{t(n.key)}</span>
                     </Link>
@@ -169,7 +169,7 @@ function MobileMenu() {
                                 onClick={close}
                                 aria-current={active ? "page" : undefined}
                                 className={cn(
-                                  "flex min-h-11 items-center py-2.5 text-[17.5px] font-medium no-underline hover:bg-sand-100 hover:text-foreground",
+                                  "flex min-h-11 items-center py-2.5 text-base font-medium no-underline hover:bg-sand-100 hover:text-foreground",
                                   active ? "text-foreground" : "text-muted-foreground",
                                 )}
                               >
@@ -186,7 +186,7 @@ function MobileMenu() {
             </ol>
           </nav>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-[17px]">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-md">
             <LanguageSwitch />
             {me ? (
               <span className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
@@ -199,7 +199,7 @@ function MobileMenu() {
               <Link href="/sign-in" onClick={close} className="link inline-flex min-h-7 items-center">{c("signIn")}</Link>
             )}
           </div>
-          <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border pt-3 text-[17px] text-muted-foreground">
+          <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border pt-3 text-md text-muted-foreground">
             {isCurator(me) && (
               <li>
                 <Button variant="outline" size="sm" asChild>

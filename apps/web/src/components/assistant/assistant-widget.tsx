@@ -34,7 +34,7 @@ function AnswerText({ text, citations, anchor, label }: { text: string; citation
     const i = citations.findIndex((c) => c.type === kind && c.id.toLowerCase() === ref);
     if (i >= 0) {
       parts.push(
-        <sup key={m.index} className="font-sans text-[14px] font-semibold not-italic">
+        <sup key={m.index} className="font-sans text-xs font-semibold not-italic">
           {prevSup && <span aria-hidden="true" className="text-muted-foreground">,</span>}
           <a href={`#${anchor}-${i + 1}`} aria-label={label(i + 1)} className="px-px text-rubric no-underline hover:underline">{i + 1}</a>
         </sup>,
@@ -158,14 +158,14 @@ export function AssistantPanel() {
                 <span className="sr-only">{t("close")}</span>
               </button>
             </div>
-            <p id={captionId} className="mt-1 font-display text-[16.5px] leading-[1.4] text-muted-foreground">{t("caption")}</p>
+            <p id={captionId} className="mt-1 font-display text-md leading-[1.4] text-muted-foreground">{t("caption")}</p>
           </header>
 
           <div role="log" aria-live="polite" className="scrollbar-thin min-h-0 flex-1 space-y-4 overflow-y-auto px-[18px] py-4">
             {unavailable && <Callout tone="amber">{t("unavailable")}</Callout>}
             {messages.length === 0 && status.data?.available && (
               <div>
-                <p className="font-display text-[18px] leading-[1.5] text-ink-2">{t("intro")}</p>
+                <p className="font-display text-base leading-[1.5] text-ink-2">{t("intro")}</p>
                 <p className="sc mt-4 text-muted-foreground">{t("examples")}</p>
                 <ul className="mt-1.5 border-t border-rule">
                   {examples.map((ex) => (
@@ -173,7 +173,7 @@ export function AssistantPanel() {
                       <button
                         type="button"
                         onClick={() => send(ex)}
-                        className="group grid w-full grid-cols-[minmax(0,1fr)_16px] items-center gap-x-3 py-2.5 text-left text-[16.5px] leading-[1.45] text-foreground hover:bg-sand-100"
+                        className="group grid w-full grid-cols-[minmax(0,1fr)_16px] items-center gap-x-3 py-2.5 text-left text-md leading-[1.45] text-foreground hover:bg-sand-100"
                       >
                         <span>{ex}</span>
                         <ArrowRight className="size-4 text-muted-foreground group-hover:text-foreground" strokeWidth={1.5} aria-hidden="true" />
@@ -186,14 +186,14 @@ export function AssistantPanel() {
             {messages.map((m, i) =>
               m.role === "user" ? (
                 <div key={i} className="flex justify-end pl-10">
-                  <p className="whitespace-pre-wrap rounded-sm bg-muted px-3 py-2 text-[16.5px] leading-[1.5] text-foreground">
+                  <p className="whitespace-pre-wrap rounded-sm bg-muted px-3 py-2 text-md leading-[1.5] text-foreground">
                     <span className="sr-only">{t("you")}: </span>
                     {m.content}
                   </p>
                 </div>
               ) : (
                 <div key={i} className="pr-2">
-                  <p className={cn("whitespace-pre-wrap font-display text-[18px] leading-[1.55]", m.ok === false ? "text-muted-foreground" : "text-foreground")}>
+                  <p className={cn("whitespace-pre-wrap font-display text-base leading-[1.55]", m.ok === false ? "text-muted-foreground" : "text-foreground")}>
                     <span className="sr-only">{t("answer")}: </span>
                     <AnswerText text={m.content} citations={m.citations ?? []} anchor={`${uid}-${i}`} label={(n) => t("cite", { n })} />
                   </p>
@@ -205,7 +205,7 @@ export function AssistantPanel() {
                           <li
                             key={`${c.type}-${c.id}`}
                             id={`${uid}-${i}-${n + 1}`}
-                            className="grid scroll-mt-2 grid-cols-[22px_minmax(0,1fr)] items-baseline border-b border-border py-1.5 text-[15.5px] leading-[1.45] last:border-b-0"
+                            className="grid scroll-mt-2 grid-cols-[22px_minmax(0,1fr)] items-baseline border-b border-border py-1.5 text-sm leading-[1.45] last:border-b-0"
                           >
                             <span className="font-semibold tabular-nums text-rubric">{n + 1}</span>
                             <Link href={c.href} className="link min-w-0" onClick={closeAssistant}>
@@ -224,13 +224,13 @@ export function AssistantPanel() {
                 </div>
               ),
             )}
-            {busy && <p className="font-display text-[17px] text-muted-foreground">{t("thinking")}</p>}
+            {busy && <p className="font-display text-md text-muted-foreground">{t("thinking")}</p>}
             <div ref={endRef} />
           </div>
 
           <form className="flex-none border-t border-rule px-[18px] pb-3.5 pt-3" onSubmit={(e) => { e.preventDefault(); void send(); }}>
             {limitReached ? (
-              <p className="font-display text-[16.5px] text-muted-foreground">{t("limit")}</p>
+              <p className="font-display text-md text-muted-foreground">{t("limit")}</p>
             ) : (
               <div className="flex items-end gap-2">
                 <textarea
@@ -244,14 +244,14 @@ export function AssistantPanel() {
                   placeholder={t("placeholder")}
                   aria-label={t("placeholder")}
                   disabled={busy || unavailable}
-                  className="block min-h-[38px] w-full min-w-0 flex-1 resize-none rounded-sm border border-input bg-card px-3 py-2 text-[17px] leading-[1.45] text-foreground placeholder:text-muted-foreground focus-visible:border-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                  className="block min-h-[38px] w-full min-w-0 flex-1 resize-none rounded-sm border border-input bg-card px-3 py-2 text-md leading-[1.45] text-foreground placeholder:text-muted-foreground focus-visible:border-foreground disabled:cursor-not-allowed disabled:opacity-50"
                 />
                 <Button type="submit" size="icon" disabled={busy || !input.trim()} aria-label={t("send")}>
                   <Send strokeWidth={1.75} aria-hidden="true" />
                 </Button>
               </div>
             )}
-            <p className="mt-2 font-display text-[16.5px] leading-[1.35] text-muted-foreground">{t("disclaimer")}</p>
+            <p className="mt-2 font-display text-md leading-[1.35] text-muted-foreground">{t("disclaimer")}</p>
           </form>
         </section>
       )}

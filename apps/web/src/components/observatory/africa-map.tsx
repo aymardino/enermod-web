@@ -77,20 +77,20 @@ const T_ISO: CSSProperties = {
   ...HALO,
   stroke: "var(--sea)",
   fontFamily: "var(--font-sans)",
-  fontSize: "calc(13px * var(--k))",
+  fontSize: "calc(14px * var(--k))",
   fontWeight: 500,
   fill: "var(--ink-2)",
 };
-const T_CALLOUT: CSSProperties = { ...HALO, fontFamily: "var(--font-sans)", fontSize: "calc(14.5px * var(--k))", fontWeight: 600, fill: "var(--foreground)" };
+const T_CALLOUT: CSSProperties = { ...HALO, fontFamily: "var(--font-sans)", fontSize: "calc(14px * var(--k))", fontWeight: 600, fill: "var(--foreground)" };
 const T_CALLOUT_NOTE: CSSProperties = {
   ...HALO,
   fontFamily: "var(--font-sans)",
-  fontSize: "calc(14.5px * var(--k))",
+  fontSize: "calc(14px * var(--k))",
   fill: "var(--muted-foreground)",
 };
 const T_DEGREE: CSSProperties = {
   fontFamily: "var(--font-sans)",
-  fontSize: "calc(12.5px * var(--k))",
+  fontSize: "calc(14px * var(--k))",
   fontWeight: 500,
   fill: "var(--muted-foreground)",
   fontVariantNumeric: "tabular-nums",

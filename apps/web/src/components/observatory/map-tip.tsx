@@ -98,9 +98,9 @@ export function InkTip({ tipRef, code, name, lines }: { tipRef: React.RefObject<
     <div
       ref={tipRef}
       role="presentation"
-      className="pointer-events-none absolute z-10 w-max max-w-[240px] rounded-sm bg-foreground px-[9px] py-[5px] text-[15.5px] leading-[1.4] text-card"
+      className="pointer-events-none absolute z-10 w-max max-w-[240px] rounded-sm bg-foreground px-[9px] py-[5px] text-sm leading-[1.4] text-card"
     >
-      <span className="block text-[14px] font-semibold tracking-[0.06em] text-on-ink-muted">{code}</span>
+      <span className="block text-xs font-semibold tracking-[0.06em] text-on-ink-muted">{code}</span>
       <span className="block font-semibold">{name}</span>
       {lines.map((l, i) => (
         <span key={i} className="block tabular-nums">

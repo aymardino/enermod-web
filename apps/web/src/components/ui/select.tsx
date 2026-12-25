@@ -14,7 +14,7 @@ const SelectTrigger = React.forwardRef<React.ElementRef<typeof SelectPrimitive.T
     <SelectPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex h-[38px] w-full min-w-0 items-center justify-between gap-2 whitespace-nowrap rounded-sm border border-input bg-card px-3 text-left text-[17px] text-foreground data-[placeholder]:text-muted-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:truncate",
+        "flex h-[38px] w-full min-w-0 items-center justify-between gap-2 whitespace-nowrap rounded-sm border border-input bg-card px-3 text-left text-md text-foreground data-[placeholder]:text-muted-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:truncate",
         className,
       )}
       {...props}
@@ -51,7 +51,7 @@ const SelectItem = React.forwardRef<React.ElementRef<typeof SelectPrimitive.Item
     <SelectPrimitive.Item
       ref={ref}
       className={cn(
-        "relative flex w-full cursor-default select-none items-center rounded-none py-1.5 pl-2.5 pr-8 text-sm outline-none data-[highlighted]:bg-muted data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "relative flex w-full cursor-default select-none items-center rounded-none py-1.5 pl-2.5 pr-8 text-md outline-none data-[highlighted]:bg-muted data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         className,
       )}
       {...props}
@@ -69,7 +69,7 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttribu
   <span className={cn("relative inline-flex w-full min-w-0", className)}>
     <select
       ref={ref}
-      className="h-[38px] w-full min-w-0 appearance-none truncate rounded-sm border border-input bg-card pl-3 pr-9 text-[17px] text-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
+      className="h-[38px] w-full min-w-0 appearance-none truncate rounded-sm border border-input bg-card pl-3 pr-9 text-md text-foreground focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
       {...props}
     >
       {children}

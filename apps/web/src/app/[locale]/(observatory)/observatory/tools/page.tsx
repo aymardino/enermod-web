@@ -45,7 +45,7 @@ export default function ToolsPage() {
   return (
     <div className="mx-auto w-full max-w-[1800px] px-6 lg:px-12 pb-[72px] max-md:px-4">
       <PageHead section="tools" title={t("title")} lede={t("lede")}>
-        <a href={api.url("/export/tools.csv")} onClick={() => track("download", "tools.csv")} className="link mt-6 inline-flex items-center gap-2 text-[17px]"><Download aria-hidden="true" className="size-4" />{t("download")}</a>
+        <a href={api.url("/export/tools.csv")} onClick={() => track("download", "tools.csv")} className="link mt-6 inline-flex items-center gap-2 text-md"><Download aria-hidden="true" className="size-4" />{t("download")}</a>
       </PageHead>
       {data && (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -53,12 +53,12 @@ export default function ToolsPage() {
           <Kpi label={t("openTools")} value={open} hint={t("openToolsHint")} />
           <Kpi label={t("tracked")} value={tracked} hint={t("trackedHint")} />
           <div className="border-t-2 border-foreground pt-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("popular")}</p>
-            {popular.length ? <ul className="mt-1 text-sm">{popular.map((x) => <li key={x.tool_name} className="flex justify-between"><Link href={`/observatory/tools/${encodeURIComponent(x.tool_name)}`} className="hover:text-primary">{x.tool_name}</Link><span className="tabular text-muted-foreground">{x.views_30d}</span></li>)}</ul> : <p className="mt-1 text-sm text-muted-foreground">{t("popularEmpty")}</p>}
+            <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">{t("popular")}</p>
+            {popular.length ? <ul className="mt-1 text-md">{popular.map((x) => <li key={x.tool_name} className="flex justify-between"><Link href={`/observatory/tools/${encodeURIComponent(x.tool_name)}`} className="hover:text-primary">{x.tool_name}</Link><span className="tabular text-muted-foreground">{x.views_30d}</span></li>)}</ul> : <p className="mt-1 text-md text-muted-foreground">{t("popularEmpty")}</p>}
           </div>
         </div>
       )}
-      <p className="mt-6 text-[16.5px] leading-[1.5] text-muted-foreground">{t("trackerNote")}</p>
+      <p className="mt-6 text-md leading-[1.5] text-muted-foreground">{t("trackerNote")}</p>
       <div className="mt-6 grid gap-4 border-t-2 border-foreground pt-4 lg:grid-cols-[1fr_auto]">
         <div className="grid gap-4 sm:grid-cols-2">
           <ChipGroup label={t("licence")} value={lics} onChange={setLics} options={licences.map((x) => ({ value: x, label: label("license", x) }))} />
@@ -66,7 +66,7 @@ export default function ToolsPage() {
         </div>
         <div className="space-y-2">
           <Input placeholder={c("search")} value={q} onChange={(e) => setQ(e.target.value)} className="w-56" />
-          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-9 w-56 rounded-md border border-input bg-card px-3 text-sm">
+          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-9 w-56 rounded-md border border-input bg-card px-3 text-md">
             <option value="n_studies">{t("sort.studies")}</option><option value="recent">{t("sort.recent")}</option><option value="views">{t("sort.views")}</option><option value="stars">{t("sort.stars")}</option><option value="name">{t("sort.name")}</option>
           </select>
         </div>
@@ -78,20 +78,20 @@ export default function ToolsPage() {
             <TBody>
               {rows.map((x) => (
                 <TR key={x.tool_name}>
-                  <TD><Link href={`/observatory/tools/${encodeURIComponent(x.tool_name)}`} className="font-medium hover:text-primary">{x.tool_name}</Link>{x.full_name && <span className="block max-w-[260px] truncate text-xs text-muted-foreground" title={x.full_name}>{x.full_name}</span>}</TD>
+                  <TD><Link href={`/observatory/tools/${encodeURIComponent(x.tool_name)}`} className="font-medium hover:text-primary">{x.tool_name}</Link>{x.full_name && <span className="block max-w-[260px] truncate text-sm text-muted-foreground" title={x.full_name}>{x.full_name}</span>}</TD>
                   <TD className="text-muted-foreground">{label("type", x.type)}</TD>
-                  <TD><Badge variant={x.license === "open_source" ? "brand" : x.license === "internal" ? "secondary" : "outline"}>{label("license", x.license)}</Badge>{x.free_for_developing === "yes" && x.license !== "open_source" && <span className="ml-1 text-[13px] text-muted-foreground">{t("freeLic")}</span>}</TD>
+                  <TD><Badge variant={x.license === "open_source" ? "brand" : x.license === "internal" ? "secondary" : "outline"}>{label("license", x.license)}</Badge>{x.free_for_developing === "yes" && x.license !== "open_source" && <span className="ml-1 text-xs text-muted-foreground">{t("freeLic")}</span>}</TD>
                   <TD className="text-muted-foreground">{label("programming", x.programming_required)}</TD>
                   <TD className="tabular text-right font-medium">{x.n_studies}</TD>
-                  <TD><Sparkline values={x.sparkline} /><span className="block text-[13px] text-muted-foreground">{x.span[0]}–{x.span[1]}</span></TD>
-                  <TD>{x.metrics ? <span className="inline-flex items-center gap-2 text-xs text-muted-foreground" title={x.metrics.fetched_at}><Star className="size-3" />{x.metrics.stars?.toLocaleString()}<GitBranch className="size-3" />{x.metrics.forks?.toLocaleString()}</span> : x.repo_url ? <a href={x.repo_url} target="_blank" rel="noreferrer" className="text-xs text-primary hover:underline">{t("repoLink")}</a> : <span className="text-xs text-muted-foreground">–</span>}</TD>
+                  <TD><Sparkline values={x.sparkline} /><span className="block text-xs text-muted-foreground">{x.span[0]}–{x.span[1]}</span></TD>
+                  <TD>{x.metrics ? <span className="inline-flex items-center gap-2 text-sm text-muted-foreground" title={x.metrics.fetched_at}><Star className="size-3" />{x.metrics.stars?.toLocaleString()}<GitBranch className="size-3" />{x.metrics.forks?.toLocaleString()}</span> : x.repo_url ? <a href={x.repo_url} target="_blank" rel="noreferrer" className="text-sm text-primary hover:underline">{t("repoLink")}</a> : <span className="text-sm text-muted-foreground">–</span>}</TD>
                 </TR>
               ))}
             </TBody>
           </Table>
         )}
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">{t("caption")}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{t("caption")}</p>
     </div>
   );
 }

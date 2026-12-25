@@ -1538,6 +1538,19 @@
         "none": "no data",
         "unknown": "data not assessed"
       }
+    },
+    "scopeHelp": {
+      "title": "What do these scopes mean?",
+      "anchor": "model-scope",
+      "more": "Definition in the methodology",
+      "full": {
+        "name": "Whole system",
+        "text": "Planning, most often long-term, of the whole energy system or of an entire sector such as electricity. Common tools: LEAP, OSeMOSYS, TIMES."
+      },
+      "light": {
+        "name": "Focused studies",
+        "text": "A delimited question: sizing a site or a mini-grid, studying electricity access, analysing a territory. Common tools: HOMER, RETScreen, PVsyst."
+      }
     }
   },
   "notFound": {

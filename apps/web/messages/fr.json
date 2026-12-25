@@ -1538,6 +1538,19 @@
         "none": "pas de données",
         "unknown": "données non évaluées"
       }
+    },
+    "scopeHelp": {
+      "title": "Que veulent dire ces périmètres ?",
+      "anchor": "perimetre-du-modele",
+      "more": "Définition dans la méthodologie",
+      "full": {
+        "name": "Système complet",
+        "text": "Planification, le plus souvent à long terme, de tout le système énergétique ou d’un secteur entier comme l’électricité. Outils courants : LEAP, OSeMOSYS, TIMES."
+      },
+      "light": {
+        "name": "Études ciblées",
+        "text": "Une question délimitée : dimensionner un site ou un mini-réseau, étudier l’accès à l’électricité, analyser un territoire. Outils courants : HOMER, RETScreen, PVsyst."
+      }
     }
   },
   "notFound": {

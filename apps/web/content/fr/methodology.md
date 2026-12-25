@@ -47,8 +47,8 @@ Le pipeline de découverte de l'observatoire relance les mêmes quatre blocs sur
 
 Les études sont regroupées selon le **périmètre du modèle** qu'elles utilisent. C'est une propriété de l'étude, pas de la façon dont elle a été traitée.
 
-- **Système énergétique complet** : modèles représentant un système énergétique entier et ses arbitrages internes (MESSAGE, OSeMOSYS, TIMES, LEAP, PLEXOS, Balmorel). Les 51 champs sont extraits.
-- **Ciblé** : modèles traitant une question délimitée, comme le dimensionnement d'un site, l'accès à l'électricité, l'analyse spatiale ou la comptabilité de scénarios (HOMER, OnSSET, RETScreen, analyses SIG, calculateurs). Environ 34 champs de base s'appliquent ; les champs propres à l'optimisation à l'échelle du système restent vides.
+- **Système énergétique complet** : modèles représentant un système énergétique entier, ou un secteur entier comme l'électricité, et ses arbitrages internes, le plus souvent pour la planification à long terme (MESSAGE, OSeMOSYS, TIMES, LEAP, PLEXOS, Balmorel). Les 51 champs sont extraits.
+- **Ciblé** : modèles traitant une question délimitée, comme le dimensionnement d'un site ou d'un mini-réseau, l'accès à l'électricité, l'analyse spatiale ou la comptabilité de scénarios (HOMER, OnSSET, RETScreen, analyses SIG, calculateurs). Environ 34 champs de base s'appliquent ; les champs propres à l'optimisation à l'échelle du système restent vides.
 
 Mélanger les périmètres dans les statistiques peut induire en erreur : un classement d'outils sur les deux groupes dilue MESSAGE ou OSeMOSYS avec HOMER. Les pages analytiques permettent de filtrer par périmètre.
 

@@ -19,6 +19,7 @@ import { Pagination } from "@/components/ui/pagination";
 import { NativeSelect } from "@/components/ui/select";
 import { ActiveFilters, CheckList, FilterColumn, FilterGroup, FilterSheet, YearRange } from "@/components/observatory/filters";
 import { Block, PageHead } from "@/components/observatory/page-head";
+import { ScopeHelp } from "@/components/observatory/scope-help";
 import { StudyTable } from "@/components/observatory/study-table";
 import { AFRICA_COUNTRIES, countryInfo } from "@/data/africa-countries";
 
@@ -120,6 +121,7 @@ export default function StudiesView() {
       {GROUPS.map(({ key, facet, ...g }) => (
         <FilterGroup key={key} folded={!("folded" in g)} label={t(`group.${key}`)} active={params.getAll(key).length}>
           <CheckList label={t(`group.${key}`)} {...many(key)} options={f[facet].map((o) => ({ value: o.value, label: label(LABELS[key] ?? key, o.value), n: o.n }))} />
+          {key === "level" && <ScopeHelp className="mt-1.5" />}
         </FilterGroup>
       ))}
       <FilterGroup folded label={t("group.feature")} active={params.getAll("feature").length}>

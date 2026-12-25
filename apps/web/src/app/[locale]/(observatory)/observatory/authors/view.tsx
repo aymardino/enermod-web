@@ -16,6 +16,7 @@ import { BREAKS, RAMPS, classCounts, classLabels } from "@/components/observator
 import { LegendKey, StepLegend } from "@/components/observatory/map-legend";
 import { Block } from "@/components/observatory/page-head";
 import { RankList, rankRows, revealPicked, SideField } from "@/components/observatory/rank-list";
+import { ScopeHelp } from "@/components/observatory/scope-help";
 import { WorldOriginMap, type OriginGroup } from "@/components/observatory/world-map";
 
 const GROUPS: OriginGroup[] = ["all", "africa", "outside"];
@@ -178,6 +179,7 @@ export default function AuthorsView() {
               })}
             </p>
           )}
+          <ScopeHelp className="mt-3 max-w-[46em]" />
           {d && <p className="mt-3 text-sm text-muted-foreground">{t("assessed", { n: d.origin.assessed })} {t("roundNote")}</p>}
         </Block>
       </div>

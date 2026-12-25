@@ -97,6 +97,17 @@ def test_facets_count_the_studies_each_choice_would_give(client):
     assert f["yes"]["sdg7"] == _total(client, country="KE", tool="LEAP", sdg7=True)
 
 
+def test_map_filters_agree_with_the_country_figures(client):
+    """The map counts the studies per country from the facets; without a scale it must show the published counts."""
+    countries = client.get("/countries").json()
+    for params, field in (({}, "n_studies"), ({"level": "full"}, "n_full"), ({"level": "light"}, "n_light")):
+        f = client.get("/studies/facets", params=params).json()
+        assert {c["value"]: c["n"] for c in f["countries"]} == {c["iso_code"]: c[field] for c in countries}
+    f = client.get("/studies/facets", params={"level": "full", "scale": "national"}).json()
+    assert sum(y["studies"] for y in f["by_year"]) == f["total"] == _total(client, level="full", scale="national") > 0
+    assert all(y["light"] == 0 for y in f["by_year"])
+
+
 def test_export_takes_the_filters_of_the_list(client):
     r = client.get("/export/studies.csv", params={"country": "TG"})
     rows = list(csv.DictReader(io.StringIO(r.text)))

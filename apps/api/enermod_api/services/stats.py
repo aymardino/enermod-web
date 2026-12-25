@@ -308,6 +308,7 @@ def facets(corpus: Corpus, filters: StudyFilters | None = None) -> dict:
         "tools": [{"value": t["tool"], "n": tools_now[t["tool"]]} for t in top_tools(everything, 200)],
         "countries": [{"value": c["iso_code"], "name": c["country_name"], "n": countries_now[c["iso_code"]]} for c in corpus.countries],
         "pools": [{"value": p["pool_code"], "name": p["pool_name"]} for p in corpus.pools],
+        "by_year": by_year(kept),
         "tech": TECH_FIELDS, "features": FEATURE_FIELDS,
         "yes": yes({**{f: f for f in (*FEATURE_FIELDS, "clean_cooking", *TECH_FIELDS)}, **FLAGS}),
     }

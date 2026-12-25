@@ -22,10 +22,10 @@ import { Block, PageHead } from "@/components/observatory/page-head";
 import { StudyTable } from "@/components/observatory/study-table";
 import { AFRICA_COUNTRIES, countryInfo } from "@/data/africa-countries";
 
-/** The groups closed until asked for, in their order, with the field of the API that counts them. */
-const FOLDED = [
-  { key: "level", facet: "level" }, { key: "category", facet: "study_category" }, { key: "scale", facet: "scale" },
-  { key: "open_source", facet: "open_source" }, { key: "approach", facet: "approach" }, { key: "method", facet: "method" },
+/** Two short groups, always open, then those closed until asked for, with the field of the API that counts them. */
+const GROUPS = [
+  { key: "level", facet: "level", folded: false }, { key: "scale", facet: "scale", folded: false },
+  { key: "category", facet: "study_category" }, { key: "open_source", facet: "open_source" }, { key: "approach", facet: "approach" }, { key: "method", facet: "method" },
 ] as const;
 /** The words of the label file for each group of values. */
 const LABELS: Partial<Record<StudyList, string>> = { level: "level", category: "category", scale: "scale", open_source: "open_source", approach: "approach", method: "method", feature: "feature", tech: "tech" };
@@ -117,8 +117,8 @@ export default function StudiesView() {
           label={t("group.year")}
         />
       </FilterGroup>
-      {FOLDED.map(({ key, facet }) => (
-        <FilterGroup key={key} folded label={t(`group.${key}`)} active={params.getAll(key).length}>
+      {GROUPS.map(({ key, facet, ...g }) => (
+        <FilterGroup key={key} folded={!("folded" in g)} label={t(`group.${key}`)} active={params.getAll(key).length}>
           <CheckList label={t(`group.${key}`)} {...many(key)} options={f[facet].map((o) => ({ value: o.value, label: label(LABELS[key] ?? key, o.value), n: o.n }))} />
         </FilterGroup>
       ))}

@@ -1,4 +1,4 @@
-import { AFRICA_COUNTRIES } from "@/components/observatory/study-card";
+import { AFRICA_COUNTRIES } from "@/data/africa-countries";
 
 const cache = new Map<string, Intl.DisplayNames | null>();
 

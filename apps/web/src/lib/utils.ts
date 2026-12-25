@@ -15,7 +15,7 @@ export function cn(...inputs: ClassValue[]) {
 export function formatDate(iso: string | null | undefined, locale = "en"): string {
   if (!iso) return "";
   const d = new Date(iso.endsWith("Z") || iso.includes("+") ? iso : iso + "Z");
-  return d.toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" });
+  return d.toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 export function formatDuration(seconds: number): string {

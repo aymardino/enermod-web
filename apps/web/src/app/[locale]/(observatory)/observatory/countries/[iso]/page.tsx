@@ -19,7 +19,7 @@ import { CoverageBars, OriginBar, RowBars, YearBars } from "@/components/observa
 import { CountryMap } from "@/components/observatory/country-map";
 import { Block } from "@/components/observatory/page-head";
 import { NativeSelect } from "@/components/ui/select";
-import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
+import { AFRICA_COUNTRIES, countryInfo } from "@/data/africa-countries";
 import { WorldOriginMap, type OriginRow } from "@/components/observatory/world-map";
 
 const WRAP = "mx-auto w-full max-w-[1800px] px-6 pb-[72px] lg:px-12 max-md:px-4";

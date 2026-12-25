@@ -17,7 +17,7 @@ import { Block } from "@/components/observatory/page-head";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/select";
 import { RankList, rankRows, SideField } from "@/components/observatory/rank-list";
-import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
+import { AFRICA_COUNTRIES, countryInfo } from "@/data/africa-countries";
 
 type Indicator = "studies" | "readiness" | "electrification";
 const INDICATORS: Indicator[] = ["studies", "readiness", "electrification"];

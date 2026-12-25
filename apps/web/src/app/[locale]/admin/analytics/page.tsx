@@ -14,7 +14,7 @@ import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { Kpi, KpiStrip } from "@/components/observatory/kpi";
 import { Block } from "@/components/observatory/page-head";
 import { Columns, RowBars } from "@/components/observatory/charts";
-import { countryInfo } from "@/components/observatory/study-card";
+import { countryInfo } from "@/data/africa-countries";
 
 export default function AnalyticsPage() {
   const t = useTranslations("admin.analytics");

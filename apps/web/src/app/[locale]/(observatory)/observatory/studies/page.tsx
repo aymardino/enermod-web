@@ -5,18 +5,16 @@ import { useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { Download, Search as SearchIcon } from "lucide-react";
-import { api, qs, type Facets, type StudyCard as StudyRow, type StudyPage } from "@/lib/api";
-import { Link } from "@/i18n/navigation";
+import { api, qs, type Facets, type StudyPage } from "@/lib/api";
 import { useLabel } from "@/lib/labels";
 import { track } from "@/lib/track";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Key, type KeyKind } from "@/components/ui/badge";
-import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { Pagination } from "@/components/ui/pagination";
 import { ChipGroup, FilterPanel, Toggle, YearRange } from "@/components/observatory/filters";
-import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
+import { AFRICA_COUNTRIES, countryInfo } from "@/data/africa-countries";
+import { StudyTable } from "@/components/observatory/study-table";
 import { NativeSelect } from "@/components/ui/select";
 import { PageHead } from "@/components/observatory/page-head";
 
@@ -157,82 +155,5 @@ function Studies() {
         </div>
       </div>
     </div>
-  );
-}
-
-const LEAD: Record<string, { kind: KeyKind; label: "african_led" | "mixed" | "non_african" }> = {
-  yes: { kind: "africa", label: "african_led" },
-  partial: { kind: "mixed", label: "mixed" },
-  no: { kind: "outside", label: "non_african" },
-};
-
-/** One row per study, as on the country pages: title and authors, year, countries, tools, who leads.
- *  Below 768px only the study and its year remain; a study of more than three countries shows their number. */
-function StudyTable({ rows }: { rows: StudyRow[] }) {
-  const t = useTranslations("observatory.studies");
-  const col = useTranslations("observatory.country.col");
-  const label = useLabel();
-  const locale = useLocale();
-  return (
-    <Table className="text-md">
-      <THead>
-        <TR>
-          <TH>{col("study")}</TH>
-          <TH numeric>{col("year")}</TH>
-          <TH lowPriority>{t("countries")}</TH>
-          <TH lowPriority>{t("tools")}</TH>
-          <TH lowPriority>{col("lead")}</TH>
-        </TR>
-      </THead>
-      <TBody>
-        {rows.map((s) => {
-          const lead = LEAD[s.local_ownership ?? ""];
-          const countries = (s.countries ?? []).map((x) => countryInfo(x, locale));
-          return (
-            <TR key={s.study_id}>
-              <TD className="min-w-[280px] max-w-[600px] whitespace-normal py-3 align-top">
-                <Link href={`/observatory/studies/${s.study_id}`} className="font-semibold leading-[1.35] text-foreground no-underline hover:text-link hover:underline">
-                  {s.title}
-                </Link>
-                {s.authors && <span className="mt-0.5 block text-sm text-muted-foreground">{s.authors}</span>}
-              </TD>
-              <TD numeric className="py-3 align-top">{s.year ?? "–"}</TD>
-              <TD lowPriority className="max-w-[220px] whitespace-normal py-3 align-top text-sm">
-                {countries.length === 0
-                  ? "–"
-                  : countries.length > 3
-                    ? <span title={countries.map((x) => x.name).join(", ")}>{t("nCountries", { n: countries.length })}</span>
-                    : countries.map((x, i) => (
-                        <span key={x.iso2}>
-                          {i > 0 && ", "}
-                          <Link href={`/observatory/countries/${x.iso2}`} className="link">{x.name}</Link>
-                        </span>
-                      ))}
-              </TD>
-              <TD lowPriority className="max-w-[240px] whitespace-normal py-3 align-top text-sm">
-                {s.tools.length
-                  ? s.tools.map((x, i) => (
-                      <span key={x}>
-                        {i > 0 && ", "}
-                        <Link href={`/observatory/tools/${encodeURIComponent(x)}`} className="link">{x}</Link>
-                      </span>
-                    ))
-                  : "–"}
-              </TD>
-              <TD lowPriority className="py-3 align-top text-sm">
-                {lead ? (
-                  <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                    <Key kind={lead.kind} />
-                    {label("origin", lead.label)}
-                  </span>
-                ) : (
-                  <span className="text-muted-foreground">–</span>
-                )}
-              </TD>
-            </TR>
-          );
-        })}
-      </TBody>
-    </Table>
   );
 }

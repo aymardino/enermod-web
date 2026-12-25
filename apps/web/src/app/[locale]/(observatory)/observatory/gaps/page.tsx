@@ -15,7 +15,7 @@ import { Columns, CoverageBars, OriginBar } from "@/components/observatory/chart
 import { ChipGroup, LevelFilter } from "@/components/observatory/filters";
 import { Caption, Kpi, KpiStrip } from "@/components/observatory/kpi";
 import { Block, PageHead } from "@/components/observatory/page-head";
-import { countryInfo } from "@/components/observatory/study-card";
+import { countryInfo } from "@/data/africa-countries";
 
 /** Page container of the observatory: 1248px, 1400px from 2xl, 32px gutters (16px on phones). */
 const WRAP = "mx-auto w-full max-w-[1800px] px-6 lg:px-12 pb-[72px] max-md:px-4";

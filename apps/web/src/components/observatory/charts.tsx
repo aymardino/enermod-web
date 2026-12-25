@@ -6,7 +6,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import type { YearRow } from "@/lib/api";
 import { Link } from "@/i18n/navigation";
 import { Key } from "@/components/ui/badge";
-import { AFRICA_COUNTRIES } from "@/components/observatory/study-card";
+import { AFRICA_COUNTRIES } from "@/data/africa-countries";
 import { cn } from "@/lib/utils";
 
 /* ── shared chart styling ──────────────────────────────────────────────────────────── */

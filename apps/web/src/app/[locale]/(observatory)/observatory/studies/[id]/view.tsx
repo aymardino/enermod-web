@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/misc";
 import { Fact, Facts, SideBlock } from "@/components/observatory/facts";
 import { Block, PageHead } from "@/components/observatory/page-head";
-import { countryInfo } from "@/components/observatory/study-card";
+import { countryInfo } from "@/data/africa-countries";
 
 const TECH = ["solar", "wind", "hydro", "biomass", "nuclear", "geothermal", "fossil", "h2", "coal"];
 const FEATURES = ["informal_economy", "biomass_charcoal", "clean_cooking", "power_reliability", "urbanization"];

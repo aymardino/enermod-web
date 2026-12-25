@@ -8,7 +8,7 @@ import type { CountrySummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/misc";
 import { InkTip, useMapTip, useTextScale } from "@/components/observatory/map-tip";
-import { AFRICA_COUNTRIES } from "@/components/observatory/study-card";
+import { AFRICA_COUNTRIES } from "@/data/africa-countries";
 
 /** One file of public/geo/countries (scripts/build-country-geo.mjs): paths already projected to
  *  the frame, with the source and the licence of the country's divisions. */

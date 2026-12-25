@@ -11,7 +11,7 @@ import { OriginBar } from "@/components/observatory/charts";
 import { Block } from "@/components/observatory/page-head";
 import { Input } from "@/components/ui/input";
 import { RankList, rankRows, SideField } from "@/components/observatory/rank-list";
-import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
+import { AFRICA_COUNTRIES, countryInfo } from "@/data/africa-countries";
 import { WorldOriginMap, type OriginGroup, type OriginRow } from "@/components/observatory/world-map";
 
 const GROUPS: OriginGroup[] = ["all", "africa", "outside"];

@@ -36,7 +36,7 @@ export function TH({ className, numeric, lowPriority, sort, ...props }: React.Th
       scope="col"
       aria-sort={sort}
       className={cn(
-        "whitespace-nowrap border-b border-t-2 border-rule px-3 pb-2 pt-2.5 text-left align-bottom text-xs font-semibold uppercase leading-[1.3] tracking-[0.09em] text-muted-foreground first:pl-0 last:pr-0",
+        "whitespace-nowrap border-b border-t-2 border-rule px-3 pb-2 pt-2.5 text-left align-bottom text-sm font-semibold leading-[1.3] text-muted-foreground first:pl-0 last:pr-0",
         numeric && "text-right",
         lowPriority && "max-md:hidden",
         className,

@@ -10,7 +10,7 @@ export function Facts({ children, className }: { children: ReactNode; className?
 
 export function Fact({ name, children, note }: { name: ReactNode; children: ReactNode; note?: ReactNode }) {
   return (
-    <div className="grid gap-x-6 gap-y-0.5 border-b border-border py-2.5 text-md sm:grid-cols-[210px_minmax(0,1fr)]">
+    <div className="grid gap-x-6 gap-y-0.5 border-b border-border py-2.5 text-md sm:grid-cols-[250px_minmax(0,1fr)]">
       <dt className="text-muted-foreground">{name}</dt>
       <dd className="min-w-0 [overflow-wrap:anywhere]">
         {children}

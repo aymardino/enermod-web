@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { Key } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/misc";
 import { AfricaMap } from "@/components/observatory/africa-map";
-import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
+import { AFRICA_COUNTRIES, countryInfo } from "@/data/africa-countries";
 
 /* The live parts of the home page: every figure comes from the API and updates with the
    inventory. The page itself (server) sets the static copy around them. */

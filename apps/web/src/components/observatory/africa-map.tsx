@@ -6,7 +6,7 @@ import geoJson from "@/data/geo-africa.json";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { Caption } from "@/components/observatory/kpi";
-import { AFRICA_COUNTRIES } from "@/components/observatory/study-card";
+import { AFRICA_COUNTRIES } from "@/data/africa-countries";
 import {
   BREAKS,
   METRIC_RAMP,

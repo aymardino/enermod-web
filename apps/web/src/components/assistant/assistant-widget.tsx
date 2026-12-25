@@ -3,12 +3,13 @@
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, MessageSquare, Send, X } from "lucide-react";
+import { ArrowRight, Send, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { api, ApiError, type ChatAnswer, type Citation } from "@/lib/api";
 import { BetaTag } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/observatory/kpi";
+import { closeAssistant, useAssistant } from "@/components/assistant/assistant-store";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
@@ -46,21 +47,28 @@ function AnswerText({ text, citations, anchor, label }: { text: string; citation
   return <>{parts}</>;
 }
 
-/** "Ask the observatory": an ink trigger fixed bottom-right (icon only under 400px), and a
- *  plate panel (380×560; a full-screen sheet on phones) with the small-caps title, the Beta tag and
- *  the close X; questions right-aligned on tint, answers in with rubric citation numbers
- *  pointing to a ruled source list; a textarea composer with an ink send button; the disclaimer. */
-export function AssistantWidget({ context }: { context?: string }) {
+/** Back to the button that opened the panel, or to whichever one is on screen. */
+function focusTrigger() {
+  requestAnimationFrame(() => {
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-assistant-trigger]"));
+    buttons.find((b) => b.offsetParent !== null)?.focus();
+  });
+}
+
+/** "Ask the observatory": a plate panel at the bottom right (380×560; a full-screen sheet on
+ *  phones), opened from the header or the menu, so nothing floats over the page while it is
+ *  closed. Questions right-aligned on tint, answers with rubric citation numbers pointing to a
+ *  ruled source list; a textarea composer with an ink send button; the disclaimer. */
+export function AssistantPanel() {
   const t = useTranslations("assistant");
   const ui = useTranslations("ui");
   const locale = useLocale();
-  const [open, setOpen] = useState(false);
+  const { open, context } = useAssistant();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const status = useQuery<{ available: boolean; provider: string | null }>({ queryKey: ["chat-status"], queryFn: () => api.get("/chat/status"), staleTime: 300_000 });
   const endRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
@@ -82,8 +90,8 @@ export function AssistantWidget({ context }: { context?: string }) {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented) return;
-      setOpen(false);
-      requestAnimationFrame(() => triggerRef.current?.focus());
+      closeAssistant();
+      focusTrigger();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -97,8 +105,8 @@ export function AssistantWidget({ context }: { context?: string }) {
 
   /** Close from the X and give focus back to the trigger. */
   function dismiss() {
-    setOpen(false);
-    requestAnimationFrame(() => triggerRef.current?.focus());
+    closeAssistant();
+    focusTrigger();
   }
 
   async function send(text?: string) {
@@ -110,7 +118,7 @@ export function AssistantWidget({ context }: { context?: string }) {
     setBusy(true);
     track("chat", q.slice(0, 80));
     try {
-      const r = await api.post<ChatAnswer>("/chat", { messages: history.map((m) => ({ role: m.role, content: m.content })), locale, context: context ?? "" });
+      const r = await api.post<ChatAnswer>("/chat", { messages: history.map((m) => ({ role: m.role, content: m.content })), locale, context });
       setMessages([...history, { role: "assistant", content: r.answer, citations: r.citations, ok: r.ok }]);
     } catch (e) {
       const msg = e instanceof ApiError && e.status === 429 ? t("rateLimited") : e instanceof ApiError && e.status === 503 ? t("unavailable") : t("failed");
@@ -126,19 +134,6 @@ export function AssistantWidget({ context }: { context?: string }) {
 
   return (
     <>
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-haspopup="dialog"
-        className={cn(
-          "fixed bottom-5 right-5 z-40 inline-flex h-[42px] items-center gap-2.5 rounded-sm bg-primary pl-3 pr-4 text-sm font-medium text-primary-foreground shadow-pop hover:bg-brand-800 max-[400px]:w-[42px] max-[400px]:justify-center max-[400px]:px-0",
-          open && "hidden",
-        )}
-      >
-        <MessageSquare className="size-[18px] shrink-0" strokeWidth={1.5} aria-hidden="true" />
-        <span className="max-[400px]:sr-only">{t("open")}</span>
-      </button>
       {open && (
         <section
           role="dialog"
@@ -213,7 +208,7 @@ export function AssistantWidget({ context }: { context?: string }) {
                             className="grid scroll-mt-2 grid-cols-[22px_minmax(0,1fr)] items-baseline border-b border-border py-1.5 text-[15.5px] leading-[1.45] last:border-b-0"
                           >
                             <span className="font-semibold tabular-nums text-rubric">{n + 1}</span>
-                            <Link href={c.href} className="link min-w-0" onClick={() => setOpen(false)}>
+                            <Link href={c.href} className="link min-w-0" onClick={closeAssistant}>
                               {c.type === "study" && (
                                 <Fragment>
                                   <span aria-hidden="true">{ui("study.no")}</span> <span className="tabular-nums">{c.id}</span> ·{" "}

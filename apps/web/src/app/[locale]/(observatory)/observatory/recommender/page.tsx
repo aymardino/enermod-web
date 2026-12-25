@@ -15,7 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/misc";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { Callout, Section } from "@/components/observatory/kpi";
-import { AssistantWidget } from "@/components/assistant/assistant-widget";
+import { useAssistantContext } from "@/components/assistant/assistant-store";
 import { PageHead } from "@/components/observatory/page-head";
 
 type Answers = { objective: string; scale: string; budget: string; capacity: string; horizon: string; data: string; extras: string[] };
@@ -55,6 +55,7 @@ export default function RecommenderPage() {
     const answered = Object.entries(a).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") || "none" : v || "any"}`).join("; ");
     return `User answers: ${answered}\nRanking (tool, score): ${res.results.map((x) => `${x.tool_name} (${x.score})`).join(", ")}\nScoring weights: ${res.weights}`;
   }, [res, a]);
+  useAssistantContext(context);
   const setObjective = (v: string) => {
     const al = opts.data?.allowed[v];
     setA({ ...a, objective: v, scale: al && !al[0].includes(a.scale) ? "" : a.scale, horizon: al && !al[1].includes(a.horizon) ? "" : a.horizon });
@@ -123,7 +124,6 @@ export default function RecommenderPage() {
           <Button variant="outline" asChild><Link href="/observatory/tools">{t("browseTools")}</Link></Button>
         </Section>
       )}
-      <AssistantWidget context={context} />
     </div>
   );
 }

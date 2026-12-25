@@ -50,7 +50,7 @@
   },
   "nav": {
     "observatory": "Observatoire",
-    "research": "Hub de recherche",
+    "research": "Recherche",
     "methodology": "Méthodologie",
     "about": "À propos",
     "contribute": "Contribuer",
@@ -63,11 +63,11 @@
       "dashboard": "Vue d’ensemble",
       "map": "Carte",
       "gaps": "Analyse des lacunes",
-      "readiness": "Préparation",
+      "readiness": "Préparation des pays",
       "studies": "Études",
       "tools": "Outils",
       "countries": "Pays",
-      "recommender": "Recommandeur",
+      "recommender": "Choisir un outil",
       "authors": "Auteurs"
     },
     "footer": {
@@ -105,7 +105,7 @@
   },
   "home": {
     "title": "Qui modélise l’avenir énergétique de l’Afrique ?",
-    "lede": "Un observatoire ouvert des études de modélisation énergétique sur les pays africains, des outils qu’elles utilisent et des institutions qui les mènent. Il a démarré par une revue systématique et il est tenu à jour par des curateurs et des contributeurs.",
+    "lede": "Un observatoire ouvert des études de modélisation énergétique sur les pays africains et des outils qu’elles utilisent.",
     "ctaPrimary": "Explorer l’observatoire",
     "ctaSecondary": "Trouver le bon outil",
     "trust": "Chaque étude vérifiée individuellement · chaque score documenté · chaque chiffre mis à jour avec l’inventaire.",
@@ -270,11 +270,6 @@
       "growth": "fois plus qu’en {year}"
     },
     "ctaMethod": "Lire la méthodologie",
-    "figures": {
-      "studies": "études",
-      "countries": "pays",
-      "tools": "outils"
-    },
     "mapLegend": "Nombre d’études par pays",
     "mapHint": "Cliquez sur un pays pour ouvrir sa fiche.",
     "entries": {
@@ -294,6 +289,18 @@
         "title": "Outils",
         "text": "Les outils de modélisation recensés et la fréquence d’usage de chacun."
       }
+    },
+    "ledeFigures": "Un observatoire ouvert de {studies, number} études de modélisation énergétique sur {countries, number} pays africains, et des {tools, number} outils recensés.",
+    "answer": {
+      "sentence": "{all} des études sont pilotées par l’Afrique, mais seulement {full} quand le modèle couvre tout le système énergétique.",
+      "sentenceAll": "{all} des études sont pilotées par l’Afrique.",
+      "loading": "Chargement de la réponse",
+      "all": "Toutes les études",
+      "full": "Système complet",
+      "nStudies": "{n, number} études",
+      "african_led": "Pilotées par l’Afrique",
+      "mixed": "Équipes mixtes",
+      "non_african": "Non africaines"
     }
   },
   "observatory": {
@@ -932,7 +939,6 @@
     }
   },
   "assistant": {
-    "open": "Interroger l’observatoire",
     "title": "Interroger l’observatoire",
     "caption": "Les réponses viennent du seul inventaire, avec les fiches citées.",
     "close": "Fermer",
@@ -952,7 +958,8 @@
     "examples": "Essayez une question",
     "you": "Vous",
     "answer": "Réponse",
-    "cite": "Source {n}"
+    "cite": "Source {n}",
+    "short": "Assistant"
   },
   "contribute": {
     "title": "Contribuer à l’inventaire",

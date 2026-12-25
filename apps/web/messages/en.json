@@ -50,7 +50,7 @@
   },
   "nav": {
     "observatory": "Observatory",
-    "research": "Research hub",
+    "research": "Research",
     "methodology": "Methodology",
     "about": "About",
     "contribute": "Contribute",
@@ -63,11 +63,11 @@
       "dashboard": "Overview",
       "map": "Map",
       "gaps": "Gap analysis",
-      "readiness": "Readiness",
+      "readiness": "Country readiness",
       "studies": "Studies",
       "tools": "Tools",
       "countries": "Countries",
-      "recommender": "Recommender",
+      "recommender": "Choose a tool",
       "authors": "Authors"
     },
     "footer": {
@@ -105,7 +105,7 @@
   },
   "home": {
     "title": "Who models Africa’s energy future?",
-    "lede": "An open observatory of energy modelling studies on African countries, the tools they use and the institutions that lead them. It started with a systematic review and is kept up to date by curators and contributors.",
+    "lede": "An open observatory of energy modelling studies on African countries and of the tools they use.",
     "ctaPrimary": "Explore the observatory",
     "ctaSecondary": "Find the right tool",
     "trust": "Every study individually verified · every score documented · every figure updates as the inventory grows.",
@@ -270,11 +270,6 @@
       "growth": "times as many as in {year}"
     },
     "ctaMethod": "Read the methodology",
-    "figures": {
-      "studies": "studies",
-      "countries": "countries",
-      "tools": "tools"
-    },
     "mapLegend": "Number of studies per country",
     "mapHint": "Click a country to open its page.",
     "entries": {
@@ -294,6 +289,18 @@
         "title": "Tools",
         "text": "The modelling tools on record and how often each one is used."
       }
+    },
+    "ledeFigures": "An open observatory of {studies, number} energy modelling studies on {countries, number} African countries, and of the {tools, number} tools on record.",
+    "answer": {
+      "sentence": "{all} of the studies are African-led, but only {full} when the model covers the whole energy system.",
+      "sentenceAll": "{all} of the studies are African-led.",
+      "loading": "Loading who leads the studies",
+      "all": "All studies",
+      "full": "Whole system",
+      "nStudies": "{n, number} studies",
+      "african_led": "African-led",
+      "mixed": "Mixed teams",
+      "non_african": "Non-African"
     }
   },
   "observatory": {
@@ -932,7 +939,6 @@
     }
   },
   "assistant": {
-    "open": "Ask the observatory",
     "title": "Ask the observatory",
     "caption": "Answers come from the inventory only, with the records cited.",
     "close": "Close",
@@ -952,7 +958,8 @@
     "examples": "Try a question",
     "you": "You",
     "answer": "Answer",
-    "cite": "Source {n}"
+    "cite": "Source {n}",
+    "short": "Assistant"
   },
   "contribute": {
     "title": "Contribute to the inventory",

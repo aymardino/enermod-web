@@ -1,6 +1,6 @@
 import type { Viewport } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 import { PartnerLogos } from "@/components/brand/logo";
 import { HomeAnswer, HomeLede, HomeMap } from "@/components/observatory/home-live";
 import { AISESA_URL, DOI, REPO_URL, SITE_URL, TTI_URL, localePath } from "@/lib/site";
-import { PHOTOS, photoAlt, type Photo, type PhotoId } from "@/data/photos";
 
 const WRAP = "mx-auto w-full max-w-[1800px] px-6 lg:px-12 max-md:px-4";
 
@@ -44,36 +43,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   );
 }
 
-/** A credited photo: the picture cropped to 3:2, then the place, the author, the licence and the source. */
-function FieldPhoto({ id, sizes, priority = false }: { id: PhotoId; sizes: string; priority?: boolean }) {
-  const locale = useLocale();
-  const p: Photo = PHOTOS[id];
+/** The presentation of this mapping at the 3rd AISESA Congress (photo by AISESA). */
+function CongressPhoto() {
+  const t = useTranslations("home.photo");
   return (
     <figure className="min-w-0">
       <div className="relative aspect-[3/2] overflow-hidden bg-muted">
-        <Image src={p.src} alt={photoAlt(id, locale)} fill sizes={sizes} priority={priority} className="object-cover" style={{ objectPosition: p.position }} />
+        <Image src="/images/aisesa-congress-talk.jpg" alt={t("alt")} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[center_30%]" />
       </div>
-      <figcaption className="mt-2.5 text-sm leading-[1.45] text-ink-2">
-        {photoAlt(id, locale)}
-        <span className="block text-xs text-muted-foreground">
-          {locale === "fr" ? "Photo : " : "Photo: "}
-          {p.creator}
-          {p.licenseUrl ? (
-            <>
-              {", "}
-              <a href={p.licenseUrl} target="_blank" rel="noreferrer" className="text-muted-foreground underline decoration-1 underline-offset-2 hover:text-foreground">{p.license}</a>
-            </>
-          ) : (
-            `, ${p.license}`
-          )}
-          {p.source && (
-            <>
-              {", "}
-              <a href={p.source} target="_blank" rel="noreferrer" className="text-muted-foreground underline decoration-1 underline-offset-2 hover:text-foreground">Wikimedia Commons</a>
-            </>
-          )}
-        </span>
-      </figcaption>
+      <figcaption className="mt-2.5 text-sm leading-[1.45] text-ink-2">{t("caption")}</figcaption>
     </figure>
   );
 }
@@ -138,7 +116,7 @@ function Home() {
             <p className="mt-3 max-w-[40em] text-base leading-[1.6] text-ink-2">{t("partnersText")}</p>
             <PartnerLogos height={52} className="mt-8 gap-x-10" />
           </div>
-          <FieldPhoto id="aisesa-congress-talk" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <CongressPhoto />
         </div>
       </section>
     </>

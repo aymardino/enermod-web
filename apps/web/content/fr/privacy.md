@@ -9,7 +9,7 @@
 
 ## Ce que nous ne faisons pas
 
-Pas de publicité, pas d'outil d'analyse tiers, pas de cookie de suivi. Le seul cookie est celui de session des utilisateurs connectés.
+Pas de publicité, pas d'outil d'analyse tiers, pas de cookie de suivi. Les seuls cookies servent au fonctionnement du site : l'un retient la langue le temps de votre visite, un autre garde ouverte la session des utilisateurs connectés, et un dernier protège la connexion avec Google pendant dix minutes au plus.
 
 ## Vos droits
 

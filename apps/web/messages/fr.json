@@ -79,10 +79,8 @@
       "krinea": "Krinea, l’atelier de revue",
       "privacy": "Confidentialité",
       "legalNotice": "Mentions légales",
-      "institutions": "Une activité du Cluster 1 d’AISESA. La revue initiale et la première version de la plateforme ont été réalisées au Centre de Mathématiques Appliquées de MINES Paris-PSL (The Transition Institute 1.5).",
       "copyright": "© {year} EnerMod Africa · AISESA",
-      "licence": "Données CC BY 4.0 · Code GPL-3.0 · Diagramme PRISMA 2020 CC BY 4.0",
-      "colophon": "Cartes Natural Earth 1:110m, projection azimutale équivalente de Lambert.",
+      "licence": "Données CC BY 4.0 · Code GPL-3.0",
       "cite": "Citer EnerMod Africa",
       "citation": "Plakoo, K. A. et Maïzi, N. (2026). EnerMod Africa: the African Energy Modelling Observatory [logiciel et données]. Zenodo.",
       "copy": "Copier la référence",
@@ -189,7 +187,6 @@
     "partnersText": "EnerMod Africa réalise l’Activité 1 du Cluster 1 d’AISESA (trajectoires d’énergie propre pour le développement durable) : cartographier les outils de modélisation énergétique et les capacités d’analyse qui existent déjà sur le continent. La revue initiale et la première version de la plateforme ont été réalisées à MINES Paris-PSL (The Transition Institute 1.5).",
     "krineaText": "L’outil d’extraction construit pour la revue est devenu un atelier open source de revue systématique,",
     "ctaText": "ou trouver le bon outil pour votre étude",
-    "live": "calculé en direct",
     "figs": {
       "studiesHint": "{from}–{to} · {full, number} système complet, {light, number} ciblées"
     },
@@ -297,6 +294,10 @@
       "loading": "Chargement de la réponse",
       "all": "Toutes les études",
       "full": "Système complet"
+    },
+    "photo": {
+      "alt": "Un intervenant au pupitre montre une diapositive intitulée « Mapping energy modelling tools and analytical capacities across African countries », devant un public assis.",
+      "caption": "Présentation de cette cartographie au 3e Congrès AISESA, Kampala, septembre 2026. Photo : AISESA."
     }
   },
   "observatory": {
@@ -1126,14 +1127,12 @@
       "text": "Bugs, demandes de fonctionnalités et questions sur l’API ou les exports de données passent par le suivi de tickets public.",
       "cta": "Ouvrir un ticket sur GitHub"
     },
-    "email": "Pour tout autre sujet, écrivez à",
     "emailSoon": "Une adresse de contact sera publiée ici une fois la boîte institutionnelle en place. D’ici là, utilisez le formulaire de contribution ou GitHub.",
-    "response": "Nous répondons sous dix jours ouvrés.",
-    "byEmail": "Par e-mail"
+    "response": "Nous répondons sous dix jours ouvrés."
   },
   "pages": {
     "about": {
-      "title": "À propos d’EnerMod Africa",
+      "title": "À propos de l’observatoire",
       "description": "EnerMod Africa est une activité du Cluster 1 d’AISESA. L’observatoire est parti d’une revue systématique menée à MINES Paris-PSL ; il est désormais tenu à jour par des curateurs et des contributeurs."
     },
     "methodology": {
@@ -1141,7 +1140,7 @@
       "description": "Comment les études ont été sélectionnées et extraites, comment les données vides sont traitées, d’où vient chaque indicateur, et comment exactement chaque score est calculé."
     },
     "research": {
-      "title": "Hub de recherche",
+      "title": "Publications et données ouvertes",
       "description": "Publications, données ouvertes et API, et les mécanismes qui gardent l’inventaire vivant : contributions, découverte, sondage et suivi des outils."
     },
     "privacy": {
@@ -1775,7 +1774,8 @@
     "toc": "Sur cette page",
     "headline": {
       "methodology": "Comment chaque chiffre est calculé",
-      "research": "Publications, données ouvertes et inventaire vivant"
+      "research": "Publications, données ouvertes et inventaire vivant",
+      "about": "À propos d’EnerMod Africa"
     },
     "prisma": {
       "aria": "Diagramme de flux PRISMA 2020 de la revue systématique",
@@ -1817,12 +1817,6 @@
         "sdOneMarket": "Dynamique des systèmes, l’Afrique comme marché unique",
         "deprecated": "Outil en ligne obsolète"
       }
-    },
-    "photo": {
-      "credit": "Photo : AISESA, 3e Congrès AISESA, Kampala, septembre 2026",
-      "talkAlt": "Présentation de la cartographie des outils de modélisation énergétique au 3e Congrès AISESA à Kampala",
-      "groupAlt": "Participants du 3e Congrès AISESA à Kampala"
-    },
-    "photoCredits": "Crédits photographiques"
+    }
   }
 }

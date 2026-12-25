@@ -20,9 +20,9 @@ All inventory data is open (CC BY 4.0):
 The initial review covers the literature up to its search date, 5 May 2026. Four mechanisms keep the inventory up to date:
 
 1. **Contributions.** Anyone can [propose a study, a correction or a tool](/contribute). Proposals are checked for duplicates (DOI, title) and wait in a curation queue; nothing is published without a curator's verification.
-2. **Discovery.** The hub re-runs the review's OpenAlex search strategy (the same four Boolean blocks) at a configurable cadence, from the last run date or from 2000 for a full sweep that catches forgotten studies. Works already in the corpus are recognised by DOI or title; the rest become candidates that curators screen. Relevant candidates are exported as RIS and run through Krinea for full-text screening and 51-field extraction, then imported back as pending contributions.
+2. **Discovery.** The observatory re-runs the review's OpenAlex search strategy (the same four Boolean blocks) at a configurable cadence, from the last run date or from 2000 for a full sweep that catches forgotten studies. Works already in the corpus are recognised by DOI or title; the rest become candidates that curators screen. Relevant candidates are exported as RIS and run through Krinea for full-text screening and 51-field extraction, then imported back as pending contributions.
 3. **Survey.** The validation survey sent to modelling teams (Cluster 1 members first) is connected through a CSV feed; each response becomes a pending contribution with its submitter's details.
-4. **Tool tracker.** For open tools with a known repository, the hub records a monthly snapshot of stars, forks, open issues, contributors and last commit, next to each tool's use in the African literature.
+4. **Tool tracker.** For open tools with a known repository, the observatory records a monthly snapshot of stars, forks, open issues, contributors and the last code change, next to each tool's use in the African literature.
 
 A usage layer records which pages, tools, countries and studies visitors consult, how often the recommender and the assistant are used, without storing any personal data.
 

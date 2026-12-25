@@ -12,9 +12,9 @@ La mission visait à établir qui modélise les systèmes énergétiques des pay
 2. un **outil d'extraction assisté par IA** qui convertit chaque document en un enregistrement structuré de 51 champs, chaque enregistrement étant vérifié à la main contre le texte source. Cet outil est devenu [Krinea](https://krinea.org), un atelier open source de revue systématique ;
 3. **cet observatoire**, grâce auquel planificateurs, chercheurs et bailleurs explorent la couverture géographique, les lacunes thématiques, la préparation institutionnelle et les outils les mieux adaptés à leur contexte.
 
-## Ce que le hub ajoute
+## Ce que cette version ajoute
 
-La première version de l'observatoire était une application Streamlit alimentée par un classeur maître. Cette version en fait un hub de recherche qui reste vivant après la mission :
+La première version de l'observatoire était une application Streamlit alimentée par un classeur maître. Cette version en fait un outil de recherche qui reste vivant après la mission :
 
 - chaque chiffre est servi par une API depuis une base relationnelle (PostgreSQL sur Supabase, ou SQLite) ; le site, les exports de données et l'assistant lisent la même source de vérité ;
 - **chacun peut contribuer** : proposer une étude manquante, une correction ou un profil d'outil. Un curateur vérifie chaque proposition avant son entrée dans l'inventaire ;

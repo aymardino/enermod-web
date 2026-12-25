@@ -1,18 +1,18 @@
 "use client";
 
+import { useId } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { api, type Overview } from "@/lib/api";
 
-/** The live headline figures quoted beside the reading pages: a ruled list under a 2px rule
- *, small-caps title with the rubric "computed live" mark, values in the visitor's
- *  number format, and a text link to the observatory. */
+/** Today's headline figures, beside the reading pages: a ruled list and a link to the observatory. */
 export function LiveFigures() {
   const t = useTranslations("home");
   const td = useTranslations("observatory.dashboard");
   const f = useFormatter();
+  const id = useId();
   const { data } = useQuery<Overview>({ queryKey: ["overview"], queryFn: () => api.get("/stats/overview") });
   if (!data) return null;
   const pct = (v: number) => f.number(v / 100, { style: "percent", maximumFractionDigits: 0 });
@@ -26,25 +26,19 @@ export function LiveFigures() {
     [t("kpis.open"), pct(data.open_pct)],
   ];
   return (
-    <section aria-labelledby="live-figures-title" className="border-t-2 border-rule pt-3">
-      <div className="flex items-baseline justify-between gap-3 pb-2">
-        <h2 id="live-figures-title" className="sc">{t("kpiTitle")}</h2>
-        <span className="inline-flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground">
-          <span aria-hidden="true" className="size-1.5 bg-rubric" />
-          {t("live")}
-        </span>
-      </div>
-      <dl className="border-t border-rule text-sm">
+    <section aria-labelledby={id} className="border-t border-border pt-4">
+      <h2 id={id} className="text-xl font-bold leading-[1.25] xl:text-md">{t("kpiTitle")}</h2>
+      <dl className="mt-2">
         {rows.map(([k, v]) => (
-          <div key={k} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 border-b border-border py-[7px]">
-            <dt className="text-muted-foreground">{k}</dt>
-            <dd className="text-md font-semibold tabular-nums">{v}</dd>
+          <div key={k} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 border-b border-border py-2 text-md">
+            <dt className="text-ink-2">{k}</dt>
+            <dd className="font-semibold tabular-nums">{v}</dd>
           </div>
         ))}
       </dl>
       <p className="mt-3 text-sm leading-[1.5] text-muted-foreground">{t("kpiNote")}</p>
-      <p className="mt-2.5 text-md">
-        <Link href="/observatory" className="link inline-flex min-h-6 items-center gap-1.5 font-medium">
+      <p className="mt-2 text-md">
+        <Link href="/observatory" className="link inline-flex min-h-8 items-center gap-1.5 font-medium">
           {t("ctaPrimary")}
           <ArrowRight aria-hidden="true" strokeWidth={1.5} className="size-4" />
         </Link>

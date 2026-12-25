@@ -45,8 +45,8 @@ BEST_FOR = {
 SCALE_TOKENS = {"facility": ["facility", "community"], "subnational": ["subnational"], "national": ["national"],
                 "regional": ["regional"], "continental": ["continental", "global"]}
 PAID_DEPENDENCIES = ("gams", "matlab", "arcgis", "vensim", "stella", "powersim", "anylogic")
-WEIGHTS_NOTE = ("objective match +30 (+10 tool type); scale fit +12; licence budget -25 to +15; capacity and "
-                "support -20 to +23; time horizon +10; data fit -8 to +10; African track record +5 to +10; "
+WEIGHTS_NOTE = ("objective match +30 (+10 tool type); scale fit +12; licence budget -35 to +15; capacity and "
+                "support -20 to +28; time horizon +10; data fit -8 to +10; African track record 0, +5 or +10; "
                 "optional requirements -15 to +10 each; the open-source requirement filters the ranking; "
                 "in-house models (licence: internal) are never ranked.")
 

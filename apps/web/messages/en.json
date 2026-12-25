@@ -79,10 +79,8 @@
       "krinea": "Krinea, the review workbench",
       "privacy": "Privacy",
       "legalNotice": "Legal notice",
-      "institutions": "An AISESA Cluster 1 activity. The initial review and the first version of the platform were produced at the Centre de Mathématiques Appliquées of MINES Paris-PSL (The Transition Institute 1.5).",
       "copyright": "© {year} EnerMod Africa · AISESA",
-      "licence": "Data CC BY 4.0 · Code GPL-3.0 · PRISMA 2020 diagram CC BY 4.0",
-      "colophon": "Maps from Natural Earth 1:110m, Lambert azimuthal equal-area projection.",
+      "licence": "Data CC BY 4.0 · Code GPL-3.0",
       "cite": "Cite EnerMod Africa",
       "citation": "Plakoo, K. A., & Maïzi, N. (2026). EnerMod Africa: the African Energy Modelling Observatory [Software and data]. Zenodo.",
       "copy": "Copy the reference",
@@ -189,7 +187,6 @@
     "partnersText": "EnerMod Africa carries out Activity 1 of AISESA Cluster 1 (clean energy pathways for sustainable development): mapping the energy modelling tools and analytical capacities that already exist across the continent. The initial review and the first version of the platform were produced at MINES Paris-PSL (The Transition Institute 1.5).",
     "krineaText": "The extraction tool built for the review has grown into an open-source systematic review workbench,",
     "ctaText": "or find the right tool for your study",
-    "live": "computed live",
     "figs": {
       "studiesHint": "{from}–{to} · {full, number} whole energy-system, {light, number} focused"
     },
@@ -297,6 +294,10 @@
       "loading": "Loading who leads the studies",
       "all": "All studies",
       "full": "Whole system"
+    },
+    "photo": {
+      "alt": "A speaker at a lectern points to a slide titled “Mapping energy modelling tools and analytical capacities across African countries”, before a seated audience.",
+      "caption": "Presentation of this mapping at the 3rd AISESA Congress, Kampala, September 2026. Photo: AISESA."
     }
   },
   "observatory": {
@@ -1126,14 +1127,12 @@
       "text": "Bugs, feature requests and questions about the API or the data exports live in the public issue tracker.",
       "cta": "Open an issue on GitHub"
     },
-    "email": "For anything else, write to",
     "emailSoon": "A contact address will be published here once the institutional mailbox is set up. Until then, use the contribution form or GitHub.",
-    "response": "We answer within ten working days.",
-    "byEmail": "By e-mail"
+    "response": "We answer within ten working days."
   },
   "pages": {
     "about": {
-      "title": "About EnerMod Africa",
+      "title": "About the observatory",
       "description": "EnerMod Africa is an AISESA Cluster 1 activity. It began with a systematic review carried out at MINES Paris-PSL and is now kept up to date by curators and contributors."
     },
     "methodology": {
@@ -1141,7 +1140,7 @@
       "description": "How studies were selected and extracted, how empty data is treated, where every indicator comes from, and exactly how each score is computed."
     },
     "research": {
-      "title": "Research hub",
+      "title": "Publications and open data",
       "description": "Publications, open data and API, and the mechanisms that keep the inventory alive: contributions, discovery, survey and tool tracker."
     },
     "privacy": {
@@ -1775,7 +1774,8 @@
     "toc": "On this page",
     "headline": {
       "methodology": "How every figure is computed",
-      "research": "Publications, open data and a living inventory"
+      "research": "Publications, open data and a living inventory",
+      "about": "About EnerMod Africa"
     },
     "prisma": {
       "aria": "PRISMA 2020 flow diagram of the systematic review",
@@ -1817,12 +1817,6 @@
         "sdOneMarket": "System dynamics, Africa as one market",
         "deprecated": "Online tool deprecated"
       }
-    },
-    "photo": {
-      "credit": "Photo: AISESA, 3rd AISESA Congress, Kampala, September 2026",
-      "talkAlt": "Presentation of the mapping of energy modelling tools at the 3rd AISESA Congress in Kampala",
-      "groupAlt": "Participants of the 3rd AISESA Congress in Kampala"
-    },
-    "photoCredits": "Photo credits"
+    }
   }
 }

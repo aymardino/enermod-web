@@ -9,7 +9,7 @@
 
 ## What we do not do
 
-No advertising, no third-party analytics, no tracking cookies. The only cookie is the session cookie of signed-in users.
+No advertising, no third-party analytics, no tracking cookies. The only cookies make the site work: one remembers the language for the length of your visit, another keeps signed-in users connected, and the last one protects the sign-in with Google for ten minutes at most.
 
 ## Your rights
 

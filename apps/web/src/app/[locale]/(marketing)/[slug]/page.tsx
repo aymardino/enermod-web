@@ -1,4 +1,3 @@
-import { PhotoCredits } from "@/components/marketing/photo-credits";
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
@@ -8,25 +7,25 @@ import { routing } from "@/i18n/routing";
 import { Markdown, ProseLayout, extractHeadings, splitIntro } from "@/components/marketing/prose";
 import { LiveFigures } from "@/components/observatory/live-figures";
 import { PrismaDiagram, splitPrisma } from "@/components/marketing/prisma-diagram";
+import { notFoundMetadata, pageMetadata } from "@/lib/metadata";
 
-/** Markdown pages, one file per language under content/<locale>/<slug>.md. */
-const SLUGS = ["about", "methodology", "research", "privacy", "legal"] as const;
-type Slug = (typeof SLUGS)[number];
-
-/** Rubric kicker of each page: the masthead numeral and name, or the footer group for the legal pages. */
-const KICKER: Record<Slug, { key: string; numeral?: string }> = {
-  research: { key: "research", numeral: "ii" },
-  methodology: { key: "methodology", numeral: "iii" },
-  about: { key: "about", numeral: "iv" },
-  privacy: { key: "footer.data" },
-  legal: { key: "footer.data" },
-};
+/** Markdown pages, one file per language under content/<locale>/<slug>.md, with the name each one
+ *  has in the menus. */
+const PAGES = {
+  about: "about",
+  methodology: "methodology",
+  research: "research",
+  privacy: "footer.privacy",
+  legal: "footer.legalNotice",
+} as const;
+type Slug = keyof typeof PAGES;
+const isPage = (slug: string): slug is Slug => Object.hasOwn(PAGES, slug);
 
 // Unknown slugs are rendered too, so that they get the site's own 404 page (see notFound below).
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => SLUGS.map((slug) => ({ locale, slug })));
+  return routing.locales.flatMap((locale) => Object.keys(PAGES).map((slug) => ({ locale, slug })));
 }
 
 function read(locale: string, slug: Slug): string | null {
@@ -40,15 +39,14 @@ function read(locale: string, slug: Slug): string | null {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
-  if (!SLUGS.includes(slug as Slug)) return {};
+  if (!isPage(slug)) return notFoundMetadata(locale);
   const t = await getTranslations({ locale, namespace: "pages" });
-  return { title: t(`${slug}.title`), description: t(`${slug}.description`), alternates: { languages: { en: `/${slug}`, fr: `/fr/${slug}` } } };
+  return pageMetadata({ locale, path: `/${slug}`, title: t(`${slug}.title`), description: t(`${slug}.description`) });
 }
 
 export default async function ContentPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
-  const { locale, slug: raw } = await params;
-  if (!SLUGS.includes(raw as Slug)) notFound();
-  const slug = raw as Slug;
+  const { locale, slug } = await params;
+  if (!isPage(slug)) notFound();
   setRequestLocale(locale);
   const own = read(locale, slug);
   const source = own ?? read("en", slug);
@@ -71,20 +69,17 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
 
   return (
     <ProseLayout
-      kicker={nav(KICKER[slug].key)}
-      numeral={KICKER[slug].numeral}
+      crumb={nav(PAGES[slug])}
       title={headline}
       lede={lede}
       meta={meta}
       toc={extractHeadings(body, lang)}
       tocLabel={r("toc")}
       aside={live ? <LiveFigures /> : undefined}
-      photo={slug === "about" ? "aisesa-congress-talk" : slug === "research" ? "aisesa-congress-group" : slug === "methodology" ? "inga-dam" : undefined}
       figure={prisma ? <PrismaDiagram d={prisma} /> : undefined}
       after={prisma && after.trim() ? <Markdown source={after} locale={lang} /> : undefined}
     >
       <Markdown source={before} locale={lang} />
-      {slug === "legal" && <PhotoCredits title={r("photoCredits")} locale={locale} />}
     </ProseLayout>
   );
 }

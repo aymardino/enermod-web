@@ -26,7 +26,7 @@ log = logging.getLogger("enermod.auth")
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 OAUTH_COOKIE = "enermod_oauth"        # the nonce that ties a Google round trip to this browser
-DEFAULT_NEXT = "/contribute"
+DEFAULT_NEXT = "/account"
 PASSWORD_PAGE = "/account/password?reset=1"
 FRESH_SESSION = dt.timedelta(minutes=15)   # a session this young may change the password without the old one
 # one-time links are mailed: a handful per client and per address an hour, no more

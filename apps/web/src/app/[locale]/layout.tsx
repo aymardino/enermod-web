@@ -3,12 +3,13 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { latin, latinExt } from "@/lib/fonts";
 import { Providers } from "@/lib/providers";
 import { SITE_URL, localePath } from "@/lib/site";
 import "../globals.css";
 
-/** Browser chrome in the paper tone on phones. */
-export const viewport: Viewport = { themeColor: "#f4efe4" };
+/** Browser bar on phones: white like the header; the home page sets the green of its hero. */
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -40,7 +41,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   return (
-    <html lang={locale} className="h-full" suppressHydrationWarning>
+    <html lang={locale} className={`${latin.variable} ${latinExt.variable} h-full`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           <Providers>{children}</Providers>

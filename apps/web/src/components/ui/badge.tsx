@@ -6,35 +6,26 @@ import { cn } from "@/lib/utils";
 /** Tags are never interactive, so they have no border (a faint tint); chips, which are
  *  interactive, live in observatory/filters.tsx and always do. */
 const tagVariants = cva(
-  "inline-flex h-[22px] max-w-full items-center gap-1.5 whitespace-nowrap rounded-sm px-[7px] text-xs font-medium leading-none [&_svg]:size-3 [&_svg]:shrink-0",
+  "inline-flex h-[22px] max-w-full items-center gap-1.5 whitespace-nowrap rounded-sm px-[7px] text-sm font-medium leading-none [&_svg]:size-3 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "bg-muted text-foreground", // tint
         plain: "bg-transparent px-0 text-foreground", // ledger rows
         solid: "bg-foreground text-card", // tool names, families, approved
-        warn: "bg-amber-100 font-semibold text-amber-700", // Beta, pending (with an icon)
-        danger: "bg-coral-100 text-destructive", // rejected, failed
-        // legacy names, kept so existing call sites compile until the pages migrate
-        outline: "bg-muted text-foreground", // = default
-        secondary: "bg-muted text-foreground", // = default
-        brand: "bg-foreground text-card", // = solid
+        warn: "bg-note-100 font-semibold text-note-700", // Beta, pending (with an icon)
+        danger: "bg-alert-100 text-destructive", // rejected, failed
       },
     },
     defaultVariants: { variant: "default" },
   },
 );
 
-export type TagVariant = NonNullable<VariantProps<typeof tagVariants>["variant"]>;
-export interface TagProps extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof tagVariants> {}
+interface TagProps extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof tagVariants> {}
 
 export function Tag({ className, variant, ...props }: TagProps) {
   return <span className={cn(tagVariants({ variant }), className)} {...props} />;
 }
-
-/** Legacy alias: `Badge` is `Tag`. New code imports `Tag`. */
-export const Badge = Tag;
-export type BadgeProps = TagProps;
 
 export type KeyKind = "full" | "light" | "africa" | "outside" | "mixed" | "ink" | "nodata" | "partial";
 
@@ -51,8 +42,7 @@ export function Key({ kind, size = "sm", className }: { kind: KeyKind; size?: "s
         kind === "light" && "bg-[linear-gradient(to_top,var(--light)_50%,transparent_50%)] shadow-[inset_0_0_0_1.25px_var(--light)]",
         kind === "africa" && "bg-africa",
         kind === "outside" && "bg-outside",
-        kind === "mixed" && size === "sm" && "bg-[linear-gradient(135deg,var(--africa)_50%,var(--outside)_50%)]",
-        kind === "mixed" && size === "lg" && "fill-mixed",
+        kind === "mixed" && "bg-mixed",
         kind === "ink" && "bg-mark-ink",
         kind === "nodata" && "hatch-nodata shadow-[inset_0_0_0_1px_var(--coast)]",
         kind === "partial" && "bg-[repeating-linear-gradient(45deg,var(--light)_0_1.3px,var(--background)_1.3px_3.4px)] shadow-[inset_0_0_0_1px_var(--light)]",
@@ -81,5 +71,3 @@ export function StatusTag({ status, children, className }: { status: string; chi
 export function BetaTag({ children, className }: { children: React.ReactNode; className?: string }) {
   return <Tag variant="warn" className={className}><TriangleAlert aria-hidden="true" strokeWidth={1.75} />{children}</Tag>;
 }
-
-export { tagVariants };

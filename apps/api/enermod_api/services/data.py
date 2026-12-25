@@ -83,6 +83,7 @@ class Corpus:
     by_id: dict[int, dict] = field(default_factory=dict)
     tools_by_name: dict[str, dict] = field(default_factory=dict)
     countries_by_iso: dict[str, dict] = field(default_factory=dict)
+    search_names: list[str] = field(default_factory=list)
     version: tuple = ()
     built_at: float = 0.0
 
@@ -113,6 +114,8 @@ def invalidate() -> None:
 
 
 def build_corpus(db: Session) -> Corpus:
+    from enermod_api.services import search
+
     studies_rows = db.scalars(select(models.Study).where(models.Study.status == "published")
                               .order_by(models.Study.study_id)).all()
     country_rows = db.scalars(select(models.Country).order_by(models.Country.country_name)).all()
@@ -152,6 +155,7 @@ def build_corpus(db: Session) -> Corpus:
         d["year"] = int(d["year"]) if d.get("year") is not None else None
         d["created_at"] = d["created_at"].isoformat() if d.get("created_at") else None
         d["updated_at"] = d["updated_at"].isoformat() if d.get("updated_at") else None
+        d["search_text"] = search.search_text(d)
         studies.append(d)
 
     tools = []
@@ -169,6 +173,7 @@ def build_corpus(db: Session) -> Corpus:
     corpus.by_id = {d["study_id"]: d for d in studies}
     corpus.tools_by_name = {t["tool_name"]: t for t in tools}
     corpus.countries_by_iso = {c["iso_code"]: c for c in countries}
+    corpus.search_names = [*names.values(), *search.COUNTRY_NAMES_FR.values(), *corpus.tools_by_name]
     corpus.built_at = time.time()
     return corpus
 

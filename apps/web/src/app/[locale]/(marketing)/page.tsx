@@ -1,15 +1,19 @@
+import type { Viewport } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { PartnerLogos } from "@/components/brand/logo";
-import { HomeFigures, HomeMap } from "@/components/observatory/home-live";
+import { HomeAnswer, HomeLede, HomeMap } from "@/components/observatory/home-live";
+import { WithData } from "@/lib/server-data";
 import { AISESA_URL, DOI, REPO_URL, SITE_URL, TTI_URL, localePath } from "@/lib/site";
-import { PHOTOS, photoAlt, type Photo, type PhotoId } from "@/data/photos";
 
 const WRAP = "mx-auto w-full max-w-[1800px] px-6 lg:px-12 max-md:px-4";
+
+/** Browser bar on phones: the pale green of the hero. */
+export const viewport: Viewport = { themeColor: "#eef5f0" };
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -35,41 +39,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Home />
+      <WithData queries={[{ key: ["overview"], path: "/stats/overview" }, { key: ["countries"], path: "/countries" }]}>
+        <Home />
+      </WithData>
     </>
   );
 }
 
-/** A credited photo: the picture cropped to 3:2, then the place, the author, the licence and the source. */
-function FieldPhoto({ id, sizes, priority = false }: { id: PhotoId; sizes: string; priority?: boolean }) {
-  const locale = useLocale();
-  const p: Photo = PHOTOS[id];
+/** The presentation of this mapping at the 3rd AISESA Congress (photo by AISESA). */
+function CongressPhoto() {
+  const t = useTranslations("home.photo");
   return (
     <figure className="min-w-0">
       <div className="relative aspect-[3/2] overflow-hidden bg-muted">
-        <Image src={p.src} alt={photoAlt(id, locale)} fill sizes={sizes} priority={priority} className="object-cover" style={{ objectPosition: p.position }} />
+        <Image src="/images/aisesa-congress-talk.jpg" alt={t("alt")} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[center_30%]" />
       </div>
-      <figcaption className="mt-2.5 text-[16px] leading-[1.45] text-ink-2">
-        {photoAlt(id, locale)}
-        <span className="block text-[14.5px] text-muted-foreground">
-          {locale === "fr" ? "Photo : " : "Photo: "}
-          {p.creator}
-          {p.licenseUrl ? (
-            <>
-              {", "}
-              <a href={p.licenseUrl} target="_blank" rel="noreferrer" className="text-muted-foreground underline decoration-1 underline-offset-2 hover:text-foreground">{p.license}</a>
-            </>
-          ) : (
-            `, ${p.license}`
-          )}
-          {p.source && (
-            <>
-              {", "}
-              <a href={p.source} target="_blank" rel="noreferrer" className="text-muted-foreground underline decoration-1 underline-offset-2 hover:text-foreground">Wikimedia Commons</a>
-            </>
-          )}
-        </span>
-      </figcaption>
+      <figcaption className="mt-2.5 text-sm leading-[1.45] text-ink-2">{t("caption")}</figcaption>
     </figure>
   );
 }
@@ -85,22 +70,22 @@ function Home() {
   const t = useTranslations("home");
   return (
     <>
-      {/* Hero: the question, three figures, the way in, and the map */}
+      {/* Hero: the question, its answer in two bars, the way in, and the map */}
       <section className="on-hero bg-hero text-foreground">
-        <div className={cn(WRAP, "grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center gap-x-16 gap-y-10 pb-16 pt-12 max-lg:grid-cols-1 max-md:pb-12 max-md:pt-8")}>
+        <div className={cn(WRAP, "grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-start gap-x-16 gap-y-10 pb-14 pt-9 max-lg:grid-cols-1 max-md:pb-12 max-md:pt-7")}>
           <div className="min-w-0">
-            <h1 className="max-w-[15em] text-balance text-[42px] font-bold leading-[1.08] tracking-[-0.02em] md:text-[62px]">{t("title")}</h1>
-            <p className="mt-6 max-w-[34em] text-[20px] leading-[1.5] text-ink-2 md:text-[22px]">{t("lede")}</p>
-            <HomeFigures className="mt-10" />
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <h1 className="max-w-[15em] text-balance text-3xl font-bold tracking-[-0.02em] md:text-5xl">{t("title")}</h1>
+            <HomeLede className="mt-4 min-h-[3em] max-w-[34em] text-lg text-ink-2" />
+            <HomeAnswer className="mt-6" />
+            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link
                 href="/observatory"
-                className="inline-flex h-[52px] items-center gap-2.5 rounded-sm bg-primary px-6 text-[19px] font-semibold text-primary-foreground no-underline hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="inline-flex h-[52px] items-center gap-2.5 rounded-sm bg-primary px-6 text-lg font-semibold text-primary-foreground no-underline hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {t("ctaPrimary")}
                 <ArrowRight aria-hidden="true" className="size-5" />
               </Link>
-              <Link href="/methodology" className="text-[19px] text-foreground underline decoration-ink-2/60 decoration-1 underline-offset-[5px] hover:decoration-foreground hover:decoration-2">
+              <Link href="/methodology" className="text-lg text-foreground underline decoration-ink-2/60 decoration-1 underline-offset-[5px] hover:decoration-foreground hover:decoration-2">
                 {t("ctaMethod")}
               </Link>
             </div>
@@ -115,11 +100,11 @@ function Home() {
           {ENTRIES.map((e) => (
             <li key={e.key} className="border-t-2 border-foreground pt-4">
               <Link href={e.href} className="group block no-underline">
-                <span className="flex items-center justify-between gap-3 text-[27px] font-bold leading-tight text-foreground group-hover:text-primary">
+                <span className="flex items-center justify-between gap-3 text-2xl font-bold leading-tight text-foreground group-hover:text-primary">
                   {t(`entries.${e.key}.title`)}
-                  <ArrowRight aria-hidden="true" className="size-[22px] shrink-0 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight aria-hidden="true" className="size-[22px] shrink-0" />
                 </span>
-                <span className="mt-2.5 block text-[18.5px] leading-[1.5] text-ink-2">{t(`entries.${e.key}.text`)}</span>
+                <span className="mt-2.5 block text-base leading-[1.5] text-ink-2">{t(`entries.${e.key}.text`)}</span>
               </Link>
             </li>
           ))}
@@ -130,11 +115,11 @@ function Home() {
       <section className="border-t border-border py-16 max-md:py-10">
         <div className={cn(WRAP, "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-16 gap-y-10 max-lg:grid-cols-1")}>
           <div className="min-w-0">
-            <h2 className="text-[27px] font-bold leading-[1.25]">{t("partnersTitle")}</h2>
-            <p className="mt-3 max-w-[40em] text-[18.5px] leading-[1.6] text-ink-2">{t("partnersText")}</p>
+            <h2 className="text-2xl font-bold leading-[1.25]">{t("partnersTitle")}</h2>
+            <p className="mt-3 max-w-[40em] text-base leading-[1.6] text-ink-2">{t("partnersText")}</p>
             <PartnerLogos height={52} className="mt-8 gap-x-10" />
           </div>
-          <FieldPhoto id="aisesa-congress-talk" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <CongressPhoto />
         </div>
       </section>
     </>

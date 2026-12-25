@@ -12,9 +12,9 @@ The mission set out to establish who models the energy systems of African countr
 2. an **AI-assisted extraction tool** that converts each document into a structured record of 51 fields, with every record verified by hand against the source text. That tool has since grown into [Krinea](https://krinea.org), an open-source systematic review workbench;
 3. **this observatory**, through which planners, researchers and funders explore geographic coverage, thematic gaps, institutional readiness and the tools best suited to their context.
 
-## What the hub adds
+## What this version adds
 
-The first version of the observatory was a Streamlit application fed by a master workbook. This version turns it into a research hub that stays alive after the mission:
+The first version of the observatory was a Streamlit application fed by a master workbook. This version turns it into a research tool that stays alive after the mission:
 
 - every figure is served by an API from a relational database (PostgreSQL on Supabase, or SQLite), so the site, the data exports and the assistant read the same source of truth;
 - **anyone can contribute**: propose a missing study, a correction or a tool profile. A curator verifies each proposal before it enters the inventory;

@@ -4,15 +4,14 @@
  *  The Africa plate does not use this at runtime: its geometry is precomputed by
  *  scripts/build-geo.mjs into src/data/geo-africa.json (docs/design-system.md). */
 import { feature, merge } from "topojson-client";
-import type { Feature, FeatureCollection, Geometry } from "geojson";
+import type { Feature, Geometry } from "geojson";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import world from "world-atlas/countries-110m.json";
 import iso from "@/data/iso.json";
 
-export type CountryFeature = Feature<Geometry, { iso3: string; name: string }>;
+type CountryFeature = Feature<Geometry, { iso3: string; name: string }>;
 
 const numericToIso3 = iso.numericToIso3 as Record<string, string>;
-export const ISO3_NAMES = iso.names as Record<string, string>;
 
 /** Natural Earth 110m has three features without an ISO numeric id. They are folded into their
  *  ISO3 (and merged with it, so no border is drawn): Somaliland into Somalia closes the hole in the
@@ -58,17 +57,3 @@ export function worldFeatures(): CountryFeature[] {
   cache = features;
   return features;
 }
-
-/** The 54 countries of the inventory plus Western Sahara (drawn, hatched: not in the inventory). */
-export const AFRICA_ISO3 = new Set([
-  "DZA", "AGO", "BEN", "BWA", "BFA", "BDI", "CPV", "CMR", "CAF", "TCD", "COM", "COD", "COG", "DJI", "EGY", "GNQ", "ERI", "SWZ", "ETH", "GAB",
-  "GMB", "GHA", "GIN", "GNB", "CIV", "KEN", "LSO", "LBR", "LBY", "MDG", "MWI", "MLI", "MRT", "MUS", "MAR", "MOZ", "NAM", "NER", "NGA", "RWA",
-  "STP", "SEN", "SYC", "SLE", "SOM", "ZAF", "SSD", "SDN", "TZA", "TGO", "TUN", "UGA", "ZMB", "ZWE", "ESH",
-]);
-
-export function africaFeatures(): CountryFeature[] {
-  return worldFeatures().filter((f) => AFRICA_ISO3.has(f.properties.iso3));
-}
-
-/** Kept for callers that only need the collection type. */
-export type CountryCollection = FeatureCollection<Geometry, { iso3: string; name: string }>;

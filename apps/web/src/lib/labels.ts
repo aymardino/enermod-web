@@ -16,8 +16,15 @@ export function useLabel() {
   };
 }
 
+/** Labels of a list of codes ("facility,community") as words: "Facility, community". */
 export function useListLabel() {
   const label = useLabel();
-  return (group: string, value: string | null | undefined): string =>
-    String(value ?? "").split(/[;,]/).map((x) => x.trim()).filter(Boolean).map((x) => label(group, x)).join(" · ") || label(group, "");
+  return (group: string, value: string | null | undefined): string => {
+    const words = String(value ?? "").split(/[;,]/).map((x) => x.trim()).filter(Boolean).map((x) => label(group, x));
+    return words.length ? capitalize(words.map((w, i) => (i ? lowerFirst(w) : w)).join(", ")) : label(group, "");
+  };
 }
+
+export const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** Lower-cases the first letter of a word that follows another one; names (Windows, macOS, SDG 7) stay as they are. */
+export const lowerFirst = (s: string) => (/^[A-ZÀ-Þ][a-zà-ÿ’ ]/.test(s) && !/^(Windows|Linux|Web|Excel|Agenda|Freemium)/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);

@@ -4,9 +4,9 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { api, type CountrySummary, type Overview } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { Skeleton } from "@/components/ui/misc";
 import { AfricaMap } from "@/components/observatory/africa-map";
-import { AFRICA_COUNTRIES, countryInfo } from "@/components/observatory/study-card";
+import { LeadBars } from "@/components/observatory/lead-bars";
+import { AFRICA_COUNTRIES, countryInfo } from "@/data/africa-countries";
 
 /* The live parts of the home page: every figure comes from the API and updates with the
    inventory. The page itself (server) sets the static copy around them. */
@@ -18,27 +18,36 @@ function useCountries() {
   return useQuery<CountrySummary[]>({ queryKey: ["countries"], queryFn: () => api.get("/countries") }).data;
 }
 
-/** The three figures of the hero: studies, countries covered, tools. */
-export function HomeFigures({ className }: { className?: string }) {
-  const t = useTranslations("home.figures");
+/** The introduction, with the size of the inventory in the sentence. */
+export function HomeLede({ className }: { className?: string }) {
+  const t = useTranslations("home");
+  const d = useOverview();
+  return (
+    <p className={className}>
+      {d ? t("ledeFigures", { studies: d.n_studies, countries: d.countries_covered, tools: d.n_tools }) : t("lede")}
+    </p>
+  );
+}
+
+/** The answer to the title's question: one sentence, then who leads the studies as two bars, for
+ *  every study and for those that model the whole energy system. The two shares differ a lot, so
+ *  they are always shown together. */
+export function HomeAnswer({ className }: { className?: string }) {
+  const t = useTranslations("home.answer");
   const f = useFormatter();
   const d = useOverview();
-  const cells: [string, number | undefined][] = [
-    [t("studies"), d?.n_studies],
-    [t("countries"), d?.countries_covered],
-    [t("tools"), d?.n_tools],
-  ];
+  const pct = (v: number) => f.number(v / 100, { style: "percent", maximumFractionDigits: 0 });
   return (
-    <dl className={cn("grid max-w-[560px] grid-cols-3 border-y border-rule", className)}>
-      {cells.map(([label, value], i) => (
-        <div key={label} className={cn("flex flex-col-reverse py-5", i > 0 && "border-l border-rule pl-6 max-md:pl-4")}>
-          <dt className="mt-1.5 text-[17px] text-muted-foreground">{label}</dt>
-          <dd className="text-[44px] font-bold leading-none tracking-[-0.02em] tabular-nums max-md:text-[36px]">
-            {value === undefined ? <span className="text-muted-foreground">–</span> : f.number(value)}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div className={cn("max-w-[660px] border-t-2 border-foreground pt-4", className)}>
+      {/* the height is kept while the figures load, so nothing below moves */}
+      <p className="min-h-[2.5em] text-pretty text-xl font-bold leading-[1.25] tracking-[-0.01em] max-sm:min-h-[3.75em]">
+        {d ? t(d.origin_full ? "sentence" : "sentenceAll", { all: pct(d.origin.african_led_pct), full: pct(d.african_led_full_pct) }) : <span className="sr-only">{t("loading")}</span>}
+      </p>
+      <LeadBars
+        className="mt-4"
+        rows={[{ label: t("all"), origin: d?.origin }, ...(!d || d.origin_full ? [{ label: t("full"), origin: d?.origin_full }] : [])]}
+      />
+    </div>
   );
 }
 
@@ -49,11 +58,13 @@ export function HomeMap({ className }: { className?: string }) {
   const locale = useLocale();
   const countries = useCountries();
   if (!countries) {
-    return <Skeleton className={cn("aspect-[520/590] w-full", className)} aria-busy="true" />;
+    // same height as the map and its legend, so the page does not move when they arrive
+    return <div className={cn("aspect-[520/590] w-full", className)} aria-busy="true" />;
   }
   return (
     <div className={cn("on-hero min-w-0", className)}>
       <AfricaMap
+        
         metric="studies"
         ramp="count"
         data={countries.map((x) => ({

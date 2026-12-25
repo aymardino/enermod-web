@@ -1,14 +1,14 @@
-import { PageBanner } from "@/components/marketing/page-banner";
-import type { PhotoId } from "@/data/photos";
+import * as React from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Link } from "@/i18n/navigation";
+import { PageBanner } from "@/components/marketing/page-banner";
 import { PrismaDiagram, parsePrisma } from "@/components/marketing/prisma-diagram";
 import { cn } from "@/lib/utils";
 
-/* ── Reading pages (about, methodology, research, privacy, legal), ──────────────────────
-   A 176px margin column with the sticky "On this page" contents (italic rubric numbers, generated
-   from the h2s), then the 680px article: rubric kicker, 48px h1, lede, numbered h2s. */
+/* ── Reading pages (about, methodology, research, privacy, legal) ─────────────────────────────
+   Page head, then the article on a 720px measure, with the links to its sections in the margin and
+   the live figures on the other side when there is room. */
 
 export type TocItem = { id: string; text: string };
 
@@ -43,7 +43,7 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-/** The h2s of a Markdown source, for the margin contents (fenced code is skipped). */
+/** The h2s of a Markdown source, for the links to the sections (fenced code is skipped). */
 export function extractHeadings(source: string, locale: string): TocItem[] {
   const out: TocItem[] = [];
   let fence: string | null = null;
@@ -76,7 +76,7 @@ export function splitIntro(source: string): { intro: string; body: string } {
   return { intro: lines.slice(0, i).join("\n").trim(), body: lines.slice(i).join("\n") };
 }
 
-/* ── remark plugin: heading anchors and the typographic pass ───────────────────────────────── */
+/* ── remark plugin: heading anchors, table cells named after their column, typographic pass ── */
 
 type MdNode = {
   type: string;
@@ -94,9 +94,29 @@ function plainText(n: MdNode): string {
   return (n.children ?? []).map(plainText).join("");
 }
 
+const setProps = (n: MdNode, props: Record<string, unknown>) => {
+  n.data = { ...n.data, hProperties: { ...n.data?.hProperties, ...props } };
+};
+
+/** From three columns on, a table does not fit a phone: globals.css turns each row into a short list
+ *  there (`.stack`), whose cells carry the name of their column. The roles keep it a table for
+ *  screen readers, which a changed `display` would undo. */
+function labelTable(table: MdNode, locale: string) {
+  const [head, ...rows] = table.children ?? [];
+  const names = (head?.children ?? []).map((c) => typeset(`${plainText(c)}${locale === "fr" ? " :" : ":"}`, locale));
+  setProps(table, { role: "table", className: names.length > 2 ? "stack" : undefined });
+  if (head) setProps(head, { role: "row" });
+  head?.children?.forEach((c) => setProps(c, { role: "columnheader" }));
+  for (const row of rows) {
+    setProps(row, { role: "row" });
+    row.children?.forEach((c, i) => setProps(c, { role: "cell", "data-label": names[i] }));
+  }
+}
+
 function remarkReading({ locale }: { locale: string }) {
   const walk = (node: MdNode) => {
     if (SKIP.has(node.type)) return;
+    if (node.type === "table") labelTable(node, locale);
     if (node.type === "heading" && node.children?.length) {
       const last = node.children[node.children.length - 1];
       let id: string | undefined;
@@ -107,9 +127,7 @@ function remarkReading({ locale }: { locale: string }) {
           last.value = last.value.replace(EXPLICIT_ID, "");
         }
       }
-      if (node.depth === 2 || node.depth === 3) {
-        node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id: id ?? slugify(plainText(node).trim()) } };
-      }
+      if (node.depth === 2 || node.depth === 3) setProps(node, { id: id ?? slugify(plainText(node).trim()) });
     }
     if (node.type === "text" && typeof node.value === "string") node.value = typeset(node.value, locale);
     node.children?.forEach(walk);
@@ -118,6 +136,25 @@ function remarkReading({ locale }: { locale: string }) {
 }
 
 /* ── Markdown ──────────────────────────────────────────────────────────────────────────────── */
+
+/** A formula, from a fenced block of language `formula`: what it gives on the first line, then one
+ *  term a line, its operator apart so that the terms line up. Long terms wrap, nothing scrolls. */
+function Formula({ source, locale }: { source: string; locale: string }) {
+  const [name, ...terms] = source.trim().split("\n").map((l) => typeset(l.trim(), locale));
+  return (
+    <p className="formula">
+      <span>{name}</span>
+      {terms.map((line) => {
+        const [, op = "", term] = line.match(/^(?:([+−×÷])\s+)?(.*)$/) ?? [];
+        return (
+          <span key={line} className="formula-term">
+            <span className="formula-op">{op}</span> {term}
+          </span>
+        );
+      })}
+    </p>
+  );
+}
 
 export function Markdown({ source, locale }: { source: string; locale: string }) {
   const components: Components = {
@@ -131,13 +168,14 @@ export function Markdown({ source, locale }: { source: string; locale: string })
       const code = node?.children[0];
       if (code && code.type === "element" && code.tagName === "code") {
         const cls = code.properties?.className;
-        if (Array.isArray(cls) && cls.includes("language-prisma")) {
-          const text = code.children.map((c) => (c.type === "text" ? c.value : "")).join("");
-          return <PrismaDiagram d={parsePrisma(text)} />;
-        }
+        const text = code.children.map((c) => (c.type === "text" ? c.value : "")).join("");
+        if (Array.isArray(cls) && cls.includes("language-prisma")) return <PrismaDiagram d={parsePrisma(text)} />;
+        if (Array.isArray(cls) && cls.includes("language-formula")) return <Formula source={text} locale={locale} />;
       }
       return <pre>{children}</pre>;
     },
+    thead: ({ children }) => <thead role="rowgroup">{children}</thead>,
+    tbody: ({ children }) => <tbody role="rowgroup">{children}</tbody>,
     // eslint-disable-next-line @next/next/no-img-element
     img: ({ src, alt }) => <img src={typeof src === "string" ? src : ""} alt={alt ?? ""} loading="lazy" />,
   };
@@ -150,92 +188,95 @@ export function Markdown({ source, locale }: { source: string; locale: string })
 
 /* ── Layout ───────────────────────────────────────────────────────────────────────────────── */
 
-/** Margin contents: small caps "On this page", italic rubric numbers matching the numbered h2s,
- *  13.5px links with 24px targets. Where the browser supports scroll-target groups, the section
- *  in view is marked (ink, 600) without any script. */
-function Contents({ items, label }: { items: TocItem[]; label: string }) {
+/** The links to the page's sections. In the margin from 1024px (they follow the reading); below
+ *  that, in a closed list above the article of the longer pages. */
+function Contents({ items, label, folded = false }: { items: TocItem[]; label: string; folded?: boolean }) {
+  const list = (
+    <ol className={folded ? "pb-3" : "mt-2"}>
+      {items.map((h) => (
+        <li key={h.id}>
+          <a
+            href={`#${h.id}`}
+            className={cn(
+              "block text-md leading-[1.35] text-ink-2 no-underline hover:text-link hover:underline hover:underline-offset-3",
+              folded ? "py-2" : "py-1.5",
+            )}
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+  if (!folded) {
+    return (
+      <nav aria-label={label} className="border-t border-border pt-4">
+        <p className="text-md font-bold">{label}</p>
+        {list}
+      </nav>
+    );
+  }
   return (
-    <nav aria-label={label} className="border-l border-border pl-4">
-      <p className="sc text-muted-foreground">{label}</p>
-      <ol className="mt-2.5">
-        {items.map((h) => (
-          <li key={h.id} className="py-[3px]">
-            <a
-              href={`#${h.id}`}
-              className="inline-block min-h-6 py-[3px] text-[16px] leading-[1.35] text-ink-2 no-underline hover:text-link hover:underline hover:underline-offset-3"
-            >
-              {h.text}
-            </a>
-          </li>
-        ))}
-      </ol>
+    <nav aria-label={label} className="lg:hidden">
+      <details className="border-t border-border">
+        <summary className="cursor-pointer py-3 text-md font-semibold">{label}</summary>
+        {list}
+      </details>
     </nav>
   );
 }
 
-/** Shared reading layout for the Markdown pages. The contents sit in the 220px margin from
- *  1024px. `aside` (the live figures) takes the spare width right of the 760px measure from 1280px
- *  (sticky), and follows the article below that. With `figure`, the article is cut in two around a
- *  figure that spans the measure and the rail (the PRISMA diagram); `after` is the second part. */
-export function ProseLayout({ kicker, title, lede, meta, toc, tocLabel, aside, photo, figure, after, children }: {
-  kicker: React.ReactNode;
-  numeral?: string;
+/** Shared layout of the Markdown pages: the section links in a 220px margin, the article, and
+ *  `aside` (the live figures) on the right from 1280px, after the article below that. With `figure`,
+ *  the article is cut in two around a figure that spans the measure and the right column (the PRISMA
+ *  diagram); `after` is the second part. The three columns open on the same thin rule. */
+export function ProseLayout({ crumb, title, lede, meta, toc, tocLabel, aside, figure, after, children }: {
+  crumb: React.ReactNode;
   title: React.ReactNode;
   lede?: React.ReactNode;
   meta?: React.ReactNode;
   toc: TocItem[];
   tocLabel: string;
   aside?: React.ReactNode;
-  photo?: PhotoId;
   figure?: React.ReactNode;
   after?: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const hasToc = toc.length > 0;
-  const rail = hasToc && !!aside;
   const split = !!figure;
-  const prose = "prose-enermod [&_blockquote_em]:not-italic [&_h2]:scroll-mt-28 [&_h3]:scroll-mt-28";
-  const card = aside && <div className={cn("mt-14 max-w-[380px] border-t-2 border-foreground pt-5", rail && "xl:hidden")}>{aside}</div>;
+  const prose = "prose-enermod max-w-[720px]";
   return (
     <>
-    <PageBanner crumbs={[{ label: kicker }]} title={title} lede={lede} photo={photo}>
-      {meta && <div className="mt-3 text-[16.5px] leading-[1.45] text-white/70">{meta}</div>}
-    </PageBanner>
-    <div className="mx-auto w-full max-w-[1800px] px-6 lg:px-12 pb-[72px] pt-12 max-md:px-4 max-md:pb-14 max-md:pt-9">
-      <div
-        className={cn(
-          "grid grid-cols-[minmax(0,1fr)] gap-x-12",
-          hasToc && (split ? "lg:grid-cols-[220px_minmax(0,760px)_minmax(0,1fr)]" : "lg:grid-cols-[220px_minmax(0,760px)]"),
-          rail && "xl:grid-cols-[220px_minmax(0,760px)_320px] xl:justify-between",
-        )}
-      >
-        {hasToc && (
-          <aside className={cn("max-lg:hidden", split && "lg:col-start-1 lg:row-span-3 lg:row-start-1")}>
-            <div className="sticky top-24">
-              <Contents items={toc} label={tocLabel} />
-            </div>
-          </aside>
-        )}
-        <article className={cn("min-w-0 max-w-[720px]", split && hasToc && "lg:col-start-2 lg:row-start-1")}>
-          <div className={prose}>{children}</div>
-          {!split && card}
-        </article>
-        {rail && (
-          <aside className={cn("min-w-0 max-xl:hidden", split && "xl:col-start-3 xl:row-start-1")}>
-            <div className="sticky top-28 border-t-2 border-foreground pt-5">{aside}</div>
-          </aside>
-        )}
-        {split && (
-          <>
-            <div className={cn("mt-10 min-w-0", hasToc && "lg:col-span-2 lg:col-start-2 lg:row-start-2")}>{figure}</div>
-            <div className={cn("mt-10 min-w-0 max-w-[720px]", hasToc && "lg:col-start-2 lg:row-start-3")}>
-              {after && <div className={prose}>{after}</div>}
-              {card}
-            </div>
-          </>
-        )}
+      <PageBanner crumbs={[{ label: crumb }]} title={title} lede={lede}>
+        {meta && <div className="mt-3 text-md leading-[1.45] text-muted-foreground">{meta}</div>}
+      </PageBanner>
+      <div className="mx-auto w-full max-w-[1800px] px-6 pb-[72px] pt-10 lg:px-12 max-md:px-4 max-md:pb-14 max-md:pt-7">
+        {toc.length > 4 && <Contents items={toc} label={tocLabel} folded />}
+        <div
+          className={cn(
+            "grid grid-cols-[minmax(0,1fr)] gap-x-12",
+            split ? "lg:grid-cols-[220px_minmax(0,760px)_minmax(0,1fr)]" : "lg:grid-cols-[220px_minmax(0,760px)]",
+            aside && "xl:grid-cols-[220px_minmax(0,760px)_320px] xl:justify-between",
+          )}
+        >
+          <div className={cn("max-lg:hidden lg:col-start-1 lg:row-start-1", split && "lg:row-span-3")}>
+            <div className="sticky top-24"><Contents items={toc} label={tocLabel} /></div>
+          </div>
+          <article className="contents">
+            <div className={cn(prose, "lg:col-start-2 lg:row-start-1")}>{children}</div>
+            {split && (
+              <>
+                <div className="mt-10 min-w-0 lg:col-span-2 lg:col-start-2 lg:row-start-2">{figure}</div>
+                {after && <div className={cn(prose, "mt-10 lg:col-start-2 lg:row-start-3")}>{after}</div>}
+              </>
+            )}
+          </article>
+          {aside && (
+            <aside className="mt-11 min-w-0 max-w-[720px] lg:col-start-2 xl:col-start-3 xl:row-start-1 xl:mt-0">
+              <div className="xl:sticky xl:top-24">{aside}</div>
+            </aside>
+          )}
+        </div>
       </div>
-    </div>
     </>
   );
 }

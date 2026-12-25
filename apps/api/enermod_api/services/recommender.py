@@ -45,8 +45,8 @@ BEST_FOR = {
 SCALE_TOKENS = {"facility": ["facility", "community"], "subnational": ["subnational"], "national": ["national"],
                 "regional": ["regional"], "continental": ["continental", "global"]}
 PAID_DEPENDENCIES = ("gams", "matlab", "arcgis", "vensim", "stella", "powersim", "anylogic")
-WEIGHTS_NOTE = ("objective match +30 (+10 tool type); scale fit +12; licence budget -25 to +15; capacity and "
-                "support -20 to +23; time horizon +10; data fit -8 to +10; African track record +5 to +10; "
+WEIGHTS_NOTE = ("objective match +30 (+10 tool type); scale fit +12; licence budget -35 to +15; capacity and "
+                "support -20 to +28; time horizon +10; data fit -8 to +10; African track record 0, +5 or +10; "
                 "optional requirements -15 to +10 each; the open-source requirement filters the ranking; "
                 "in-house models (licence: internal) are never ranked.")
 
@@ -163,6 +163,29 @@ def score_tool(tool: dict, objective=None, scale=None, budget=None, capacity=Non
     return sum(b.values()), b
 
 
+def max_points(objective=None, scale=None, budget=None, capacity=None, horizon=None, data=None, extras=()) -> dict[str, int]:
+    """The most a tool can earn on each criterion for these answers: the scale a score is read on.
+    Same keys and order as the breakdown of `score_tool`, unanswered criteria left out."""
+    m: dict[str, int] = {}
+    if objective in BEST_FOR:
+        m["objective"] = 30 + (10 if BEST_FOR[objective][1] else 0)
+    if scale in SCALE_TOKENS:
+        m["scale"] = 12
+    if budget in ("none", "limited"):
+        m["budget"] = {"none": 15, "limited": 10}[budget]
+    if capacity in CAPACITIES:
+        m["capacity"] = {"limited": 28, "intermediate": 16, "advanced": 15}[capacity]
+    if horizon in HORIZONS:
+        m["horizon"] = 10
+    if data in DATA:
+        m["data"] = {"good": 5, "moderate": 5, "limited": 10}[data]
+    ex = set(extras or ())
+    if ex & {"clean_cooking", "financing", "non_windows", "helpdesk"}:
+        m["requirements"] = (10 if "clean_cooking" in ex else 0) + (10 if "financing" in ex else 0) + (8 if "helpdesk" in ex else 0)
+    m["track_record"] = 10
+    return m
+
+
 def recommend(corpus: Corpus, answers: dict, limit: int = 8) -> dict:
     extras = set(answers.get("extras") or [])
     rankable = [t for t in corpus.tools if s(t.get("license")) != "internal"]
@@ -175,5 +198,8 @@ def recommend(corpus: Corpus, answers: dict, limit: int = 8) -> dict:
                                       answers.get("capacity"), answers.get("horizon"), answers.get("data"), extras)
         scored.append({**t, "score": total, "breakdown": breakdown})
     scored.sort(key=lambda r: (-r["score"], -(r.get("n_studies") or 0), r["tool_name"]))
+    top = max_points(answers.get("objective"), answers.get("scale"), answers.get("budget"), answers.get("capacity"),
+                     answers.get("horizon"), answers.get("data"), extras)
     return {"results": scored[:limit], "n_ranked": len(rankable), "n_internal": n_internal,
+            "max_score": sum(top.values()), "max_breakdown": top,
             "open_only": "open_source" in extras, "weights": WEIGHTS_NOTE}

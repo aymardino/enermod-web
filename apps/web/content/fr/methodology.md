@@ -41,7 +41,7 @@ included.databases: 1025
 included.other: 28
 ```
 
-Le pipeline de découverte de ce hub relance les mêmes quatre blocs sur OpenAlex (voir [Recherche](/research)) ; aucune nouvelle correspondance n'entre dans l'inventaire sans vérification par un curateur.
+Le pipeline de découverte de l'observatoire relance les mêmes quatre blocs sur OpenAlex (voir [Recherche](/research)) ; aucune nouvelle correspondance n'entre dans l'inventaire sans vérification par un curateur.
 
 ## Périmètre du modèle
 
@@ -56,8 +56,10 @@ Mélanger les périmètres dans les statistiques peut induire en erreur : un cla
 
 Une cellule vide signifie **non évalué**, jamais **non**. Les pourcentages de couverture sont calculés uniquement sur les études où une dimension a été effectivement évaluée :
 
-```
-couverture (%) = études marquées « oui » / études où le champ est renseigné × 100
+```formula
+couverture (%) =
+100 × études marquées « oui »
+÷ études où le champ est renseigné
 ```
 
 La même règle s'applique aux pays : un pays non couvert par une source est exclu du classement correspondant, jamais ramené à la pire valeur.
@@ -66,12 +68,12 @@ La même règle s'applique aux pays : un pays non couvert par une source est exc
 
 | Indicateur | Source | Calcul |
 | --- | --- | --- |
-| Gouvernance énergétique | Banque mondiale / ESMAP, Regulatory Indicators for Sustainable Energy (RISE) 2023 | Moyenne de trois indicateurs de gouvernance (planification de l'électrification, énergies renouvelables, efficacité énergétique), classée selon les zones RISE : ≥ 66,67 `forte`, 33,33 à 66,66 `modérée`, < 33,33 `faible`. 39 pays sur 54 couverts. |
-| Disponibilité des données | Ember, African Electricity Data Transparency, janvier 2022 | Score de transparence de 0 à 5 sur les données nationales de production électrique : 3 à 5 `bonne`, 1 à 2 `limitée`, 0 `aucune`. Les 54 pays. |
+| Gouvernance énergétique | Banque mondiale / ESMAP, Regulatory Indicators for Sustainable Energy (RISE) 2023 | Moyenne de trois indicateurs de gouvernance (planification de l'électrification, énergies renouvelables, efficacité énergétique), classée selon les zones RISE : forte à partir de 66,67, modérée de 33,33 à 66,66, faible en dessous de 33,33. 39 pays sur 54 couverts. |
+| Disponibilité des données | Ember, African Electricity Data Transparency, janvier 2022 | Score de transparence de 0 à 5 sur les données nationales de production électrique : bonne de 3 à 5, limitée de 1 à 2, aucune à 0. Les 54 pays. |
 | Taux d'électrification | Banque mondiale WDI, EG.ELC.ACCS.ZS, édition 2024 | Part de la population ayant accès à l'électricité, année la plus récente. |
 | CDN et stratégie long terme | Registre des CDN et portail LT-LEDS de la CCNUCC | Soumise oui/non. |
 
-**Mise en garde sur la gouvernance.** RISE mesure l'existence d'un cadre réglementaire formel, pas sa mise en œuvre, ni directement la capacité de modélisation d'un pays. Aucun jeu de données public ne mesure cette capacité ; RISE est le meilleur proxy disponible. Une mesure fondée sur le corpus, la part d'études d'échelle nationale menées par des institutions africaines, en est le complément naturel et figure sur chaque page pays.
+**Mise en garde sur la gouvernance.** RISE mesure l'existence d'un cadre réglementaire formel, pas sa mise en œuvre, ni directement la capacité de modélisation d'un pays. Aucun jeu de données public ne mesure cette capacité ; RISE en est la meilleure approximation disponible. Une mesure fondée sur le corpus la complète : la part des études du pays menées par des institutions africaines, indiquée sur chaque page pays, à l'onglet Auteurs.
 
 ## Score d'écart (0 à 100)
 
@@ -80,12 +82,16 @@ Mesure, par pays, du déficit de modélisation. Plus le score est élevé, plus 
 | Composante | Poids | Mesure |
 | --- | --- | --- |
 | Couverture des spécificités africaines | 35 | Moyenne, sur quatre dimensions (économie informelle, biomasse et charbon de bois, fiabilité de l'alimentation, urbanisation), de la part des études évaluées du pays qui la couvrent |
-| Disponibilité des données | 30 | `bonne` = 2, `limitée` = 1, `aucune` = 0 |
-| Gouvernance énergétique | 20 | `forte` = 2, `modérée` = 1, `faible` = 0 ; les pays non couverts par RISE reçoivent la valeur neutre 1 |
+| Disponibilité des données | 30 | Bonne = 2, limitée = 1, aucune = 0 |
+| Gouvernance énergétique | 20 | Forte = 2, modérée = 1, faible = 0 ; les pays non couverts par RISE reçoivent la valeur neutre 1 |
 | Densité de modèles | 15 | Nombre d'outils distincts appliqués, plafonné à 10 |
 
-```
-écart = (1 − feat) × 35 + (1 − dat/2) × 30 + (1 − gov/2) × 20 + (1 − min(n, 10)/10) × 15
+```formula
+écart =
+35 × (1 − couverture)
++ 30 × (1 − données / 2)
++ 20 × (1 − gouvernance / 2)
++ 15 × (1 − min(outils, 10) / 10)
 ```
 
 Une première version notait chaque dimension de façon binaire (traitée quelque part ou non) et saturait vite ; la version en parts ci-dessus l'a remplacée.
@@ -96,31 +102,36 @@ Les conditions dans lesquelles la modélisation peut se traduire en politiques. 
 
 | Composante | Points | Source |
 | --- | --- | --- |
-| Gouvernance énergétique | `forte` 3, `modérée` 1,5, `faible` 0 | RISE 2023 |
-| Disponibilité des données | `bonne` 3, `limitée` 1,5, `aucune` 0 | Ember 2022 |
-| Taux d'électrification | taux / 100 × 2 (max 2) | WDI 2024 |
+| Gouvernance énergétique | Forte 3, modérée 1,5, faible 0 | RISE 2023 |
+| Disponibilité des données | Bonne 3, limitée 1,5, aucune 0 | Ember 2022 |
+| Taux d'électrification | 2 × taux / 100 (2 au plus) | WDI 2024 |
 | CDN soumise | 1 | CCNUCC |
 | Stratégie long terme soumise | 1 | CCNUCC |
 
-```
-préparation = gov + dat + min(élec/100 × 2, 2) + cdn + lts
+```formula
+préparation =
+gouvernance
++ données
++ min(2 × taux d'électrification / 100, 2)
++ CDN
++ stratégie long terme
 ```
 
-Les pays sans couverture RISE (15 sur 54, surtout de petits États insulaires) ne reçoivent aucun score plutôt que d'être notés comme non prêts, d'où 39 pays classés.
+RISE ne couvre pas 15 pays sur 54 : Botswana, Cap-Vert, Comores, Djibouti, Eswatini, Gabon, Gambie, Guinée-Bissau, Guinée équatoriale, Lesotho, Libye, Maurice, Namibie, Sao Tomé-et-Principe et Seychelles. Ils ne reçoivent aucun score plutôt que d'être notés comme non prêts, d'où 39 pays classés.
 
 ## Notation du recommandeur
 
-Le recommandeur note chaque outil publiquement disponible selon vos réponses. Les modèles internes (licence `internal`) sont listés mais jamais classés, puisqu'ils ne peuvent pas être obtenus.
+Le recommandeur note chaque outil publiquement disponible selon vos réponses. Les modèles réservés à l'institution qui les a créés (licence interne) sont listés mais jamais classés, puisqu'ils ne peuvent pas être obtenus.
 
 | Signal | Points |
 | --- | --- |
-| Adéquation à l'objectif : jetons `best_for` (+30), type d'outil (+10) | jusqu'à +40 |
+| Adéquation à l'objectif : usages recommandés de l'outil (+30), type d'outil (+10) | jusqu'à +40 |
 | Adéquation d'échelle | +12 (+6 quand l'échelle de l'outil « varie ») |
-| Budget : licence, accès gratuit pour les institutions africaines, dépendances payantes (GAMS, MATLAB, ArcGIS…) | −25 à +15 |
-| Capacité de l'équipe et support : programmation requise, formation, assistance, communauté, documentation | −20 à +23 |
+| Budget : licence, accès gratuit pour les institutions africaines, dépendances payantes (GAMS, MATLAB, ArcGIS…) | −35 à +15 |
+| Capacité de l'équipe et support : programmation requise, formation, assistance, communauté, documentation | −20 à +28 |
 | Horizon temporel | +10 (+5 pour un outil long terme sur une question moyen terme) |
 | Disponibilité des données face à l'intensité en données | −8 à +10 |
-| Expérience africaine : ≥ 10 études +10, ≥ 5 études +5 | +5 à +10 |
+| Expérience africaine : ≥ 10 études +10, ≥ 5 études +5 | 0, +5 ou +10 |
 | Exigences optionnelles (cuisson propre, analyse financière, macOS/Linux, assistance) | −15 à +10 chacune |
 
 L'exigence open source agit comme un filtre et non comme une pénalité : qui a besoin du code ne voit jamais un outil propriétaire classé premier. Le score est une heuristique transparente pour présélectionner des candidats, pas un substitut au jugement d'expert ; la décomposition est affichée pour chaque recommandation.
@@ -132,7 +143,7 @@ L'assistant répond à partir d'un contexte assemblé à la volée depuis l'inve
 ## Limites
 
 - Les poids ci-dessus traduisent un jugement éditorial ; ils sont délibérés mais non calibrés empiriquement et peuvent être révisés.
-- La gouvernance énergétique est un proxy de la préparation institutionnelle, pas une mesure directe de la capacité de modélisation.
+- La gouvernance énergétique approche la préparation institutionnelle ; ce n'est pas une mesure directe de la capacité de modélisation.
 - Le score Ember date de janvier 2022 et peut sous-estimer les progrès récents.
 - Les scores ne valent que ce que vaut l'extraction sous-jacente ; les études ciblées apportent moins de champs par construction.
 - L'inventaire est un document vivant : les chiffres évoluent au fil des contributions et de la découverte.

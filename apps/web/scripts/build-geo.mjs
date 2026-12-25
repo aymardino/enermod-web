@@ -40,7 +40,7 @@ const AFRICA = new Set(
 // pos = where the label sits relative to the dot (n above, s below, e right, w left).
 const ISLANDS = [
   { iso3: "CPV", ll: [-23.6, 15.1], pos: "n" },
-  { iso3: "STP", ll: [6.6, 0.3], pos: "s" },
+  { iso3: "STP", ll: [6.6, 0.3], pos: "w" },
   { iso3: "COM", ll: [43.3, -11.7], pos: "e" },
   { iso3: "MUS", ll: [57.55, -20.25], pos: "s" },
   { iso3: "SYC", ll: [55.45, -4.6], pos: "n" },

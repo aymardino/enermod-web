@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CONTROL, NativeSelect } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 /** The page numbers to show: the first and the last page, the current page and its neighbours, and "gap" where
@@ -24,7 +25,7 @@ export function pageItems(page: number, pages: number): (number | "gap")[] {
   return out;
 }
 
-const NUM = "inline-flex h-9 min-w-9 items-center justify-center rounded-sm px-2 text-[16px] tabular-nums no-underline";
+const NUM = "inline-flex h-11 min-w-11 items-center justify-center rounded-sm px-2 text-sm tabular-nums no-underline";
 
 /** Page navigation under a list: Previous, the page numbers (current page filled), Next; then a field to go
  *  straight to a page and, when `pageSizes` is given, how many rows a page shows. Below 640px the numbers give
@@ -51,16 +52,16 @@ export function Pagination({ page, pages, onChange, pageSize, pageSizes, onPageS
     if (draft !== null && draft.trim() !== "" && !Number.isNaN(Number(draft))) go(Number(draft));
     setDraft(null);
   };
-  const arrow = "inline-flex h-9 items-center gap-1.5 rounded-sm border border-input px-3 text-[16px] font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  const arrow = "inline-flex h-11 items-center gap-1.5 rounded-sm border border-input px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
   const position = (
-    <span className="text-[16px] text-muted-foreground">
+    <span className="text-sm text-muted-foreground">
       {c("page")} <span className="tabular-nums text-foreground">{page}</span> {c("of")} <span className="tabular-nums">{pages}</span>
     </span>
   );
 
   if (compact) {
     return (
-      <nav aria-label={c("pagination")} className={cn("flex items-center gap-2", className)}>
+      <nav aria-label={c("paginationTop")} className={cn("flex items-center gap-2", className)}>
         <button type="button" className={cn(arrow, "px-2")} disabled={page <= 1} onClick={() => go(page - 1)} aria-label={c("previous")}>
           <ChevronLeft aria-hidden="true" className="size-4" />
         </button>
@@ -104,7 +105,7 @@ export function Pagination({ page, pages, onChange, pageSize, pageSizes, onPageS
           <ChevronRight aria-hidden="true" className="size-4" />
         </button>
       </div>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[16px] text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
         {pages > 1 && (
           <form
             noValidate
@@ -124,7 +125,7 @@ export function Pagination({ page, pages, onChange, pageSize, pageSizes, onPageS
               value={draft ?? String(page)}
               onChange={(e) => setDraft(e.target.value)}
               onBlur={commit}
-              className="h-9 w-[4.5em] rounded-sm border border-input bg-card px-2 text-center text-[16px] tabular-nums text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className={cn(CONTROL, "w-[4.5em] px-2 text-center tabular-nums")}
             />
             <span>
               {c("of")} <span className="tabular-nums">{pages}</span>
@@ -134,17 +135,13 @@ export function Pagination({ page, pages, onChange, pageSize, pageSizes, onPageS
         {pageSizes && onPageSize && pageSize !== undefined && (
           <label className="flex items-center gap-2">
             {c("perPage")}
-            <select
-              value={pageSize}
-              onChange={(e) => onPageSize(Number(e.target.value))}
-              className="h-9 rounded-sm border border-input bg-card px-2 text-[16px] tabular-nums text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
+            <NativeSelect value={pageSize} onChange={(e) => onPageSize(Number(e.target.value))} className="w-[5.5em]">
               {pageSizes.map((s) => (
                 <option key={s} value={s}>
                   {s}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </label>
         )}
       </div>

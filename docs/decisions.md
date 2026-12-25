@@ -309,6 +309,18 @@ changes. The hosted database is corrected at start-up by `apply_pool_fixes`
 (`services/corrections.py`), only where the old name is still stored; `data/enermod.db` carries
 the new name. The label is not part of the export files.
 
+## D-21 · 2026-12-25 · decided · Design review applied to every page
+
+**Decision.** Ten text sizes instead of thirty-five, maps first on phones, study search on the
+server, an account page for contributors, one page per tool and per study without repeated totals,
+and pages that hold their figures in the first HTML. Details in `docs/design-system.md`.
+
+**Why.** A full review of the live site found pages too long on phones, figures arriving late and
+moving the page, and promises (follow a contribution, contact) that no page kept.
+
+**Consequences.** After signing in, contributors land on `/account`. Undo by reverting the pull
+request; the database is not changed.
+
 ## Proposed (waiting for the owner)
 
 - **P-01** Scopus re-query through an institutional API key, as a second discovery arm.

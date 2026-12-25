@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { EnermodWordmark } from "@/components/brand/logo";
 import { LanguageSwitch } from "@/components/marketing/language-switch";
-
-export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 /** Sign in, sign up and the magic link: a 400px column on paper, the mark (34px, with the
  *  name and no subline) linking home and the language switch above it. No box, no gradient. */
@@ -17,7 +14,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <Link href="/" aria-label={t("home")} className="inline-flex min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             <EnermodWordmark size={34} compact />
           </Link>
-          <LanguageSwitch className="-mr-1 text-[15.5px]" />
+          <LanguageSwitch className="-mr-1 text-sm" />
         </div>
         <div className="mt-8">{children}</div>
       </div>

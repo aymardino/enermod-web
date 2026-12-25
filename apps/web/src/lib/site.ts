@@ -9,6 +9,6 @@ export const TTI_URL = "https://the-transition-institute.minesparis.psl.eu/";
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 /** Public routes (path without locale prefix), for the sitemap. */
 export const PUBLIC_ROUTES = ["", "/about", "/methodology", "/research", "/contribute", "/contact", "/privacy", "/legal",
-  "/observatory", "/observatory/map", "/observatory/gaps", "/observatory/readiness", "/observatory/studies",
+  "/observatory", "/observatory/readiness", "/observatory/gaps", "/observatory/authors", "/observatory/studies",
   "/observatory/tools", "/observatory/recommender"] as const;
 export const localePath = (locale: string, path: string) => (locale === "en" ? path || "/" : `/${locale}${path}`);

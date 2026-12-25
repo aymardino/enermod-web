@@ -59,7 +59,10 @@ export type YearRow = { year: number; studies: number; full: number; light: numb
 export type OriginMapRow = { iso2: string; iso3: string; n: number; name: string; group: "africa" | "outside" };
 export type Overview = {
   n_studies: number; n_full: number; n_light: number; year_min: number; year_max: number; n_countries: number; countries_covered: number;
-  n_tools: number; n_tools_used: number; origin: Origin; african_led_full_pct: number; african_led_light_pct: number; open_pct: number;
+  n_tools: number; n_tools_used: number; origin: Origin;
+  /** the same split for whole energy-system studies only (absent on older API builds) */
+  origin_full?: Origin;
+  african_led_full_pct: number; african_led_light_pct: number; open_pct: number;
   open_assessed: number; grey: number; by_year: YearRow[]; origin_map: OriginMapRow[]; top_tools: { tool: string; studies: number }[];
   latest: { study_id: number; title: string; year: number | null; tools: string[]; source: string }[];
   pools: { code: string; name: string; studies: number }[]; regions: string[];
@@ -100,6 +103,8 @@ export type Facets = {
   open_source: { value: string; n: number }[]; level: { value: string; n: number }[]; study_category: { value: string; n: number }[]; sector: { value: string; n: number }[];
   aisesa_theme: { value: string; n: number }[]; tools: { value: string; n: number }[]; countries: { value: string; name: string; n: number }[];
   pools: { value: string; name: string }[]; tech: string[]; features: string[];
+  /** studies in the inventory, those left by the filters in force, and how many of these have each feature, technology or policy mark (absent on older API builds) */
+  inventory?: number; total?: number; yes?: Record<string, number>;
 };
 export type ToolMetrics = { stars: number | null; forks: number | null; open_issues: number | null; contributors: number | null; last_commit_at: string | null; repo_license: string; language: string; archived: boolean; fetched_at: string; repo_url: string };
 export type ToolRow = {
@@ -114,8 +119,12 @@ export type ToolDetail = ToolRow & Record<string, unknown> & {
   origin: Origin; co_used: { tool: string; studies: number }[]; studies: StudyCard[]; metrics_history: { fetched_at: string; stars: number | null; forks: number | null }[];
 };
 export type RecommendOptions = { objectives: string[]; scales: string[]; horizons: string[]; budgets: string[]; capacities: string[]; data: string[]; extras: string[]; allowed: Record<string, [string[], string[]]>; weights: string };
-export type Recommendation = ToolRow & { score: number; breakdown: Record<string, number>; strengths: string; weaknesses: string; info_source: string; info_date: string; proprietary_dependency: string };
-export type RecommendResult = { results: Recommendation[]; n_ranked: number; n_internal: number; open_only: boolean; weights: string };
+export type Recommendation = ToolRow & {
+  score: number; breakdown: Record<string, number>; strengths: string; weaknesses: string; proprietary_dependency: string; os: string;
+  training_available: string; helpdesk: string; community: string; clean_cooking_capable: string; financing_modelling: string;
+};
+/** `max_breakdown`: the most a tool can earn on each answered criterion; `max_score`: their sum. */
+export type RecommendResult = { results: Recommendation[]; n_ranked: number; n_internal: number; open_only: boolean; weights: string; max_score: number; max_breakdown: Record<string, number> };
 export type Citation = { type: "study" | "tool" | "country"; id: string; label: string; href: string };
 export type ChatAnswer = { answer: string; citations: Citation[]; ok: boolean; provider: string; model: string };
 export type Contribution = {

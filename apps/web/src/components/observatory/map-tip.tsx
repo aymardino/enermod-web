@@ -59,7 +59,8 @@ export function useMapTip(anchor?: (key: string) => [number, number] | undefined
     if (active) place();
   }, [active, place]);
 
-  const handlers = useMemo(() => {
+  /** `handlers` go on every shape that has a `data-key`; `onTap` is for the maps read with a finger. */
+  const { onTap, ...handlers } = useMemo(() => {
     const keyOf = (e: { currentTarget: Element }) => e.currentTarget.getAttribute("data-key") ?? "";
     const fromPointer = (e: MouseEvent<Element>) => {
       const r = wrapRef.current?.getBoundingClientRect();
@@ -76,6 +77,14 @@ export function useMapTip(anchor?: (key: string) => [number, number] | undefined
         place();
       },
       onMouseLeave: () => setActive((a) => (a && !a.focus ? null : a)),
+      /** a finger does not leave a shape: what it touched stays named until the next tap, and a tap on
+       *  something without a `data-key` closes the name */
+      onTap: (e: MouseEvent<Element>) => {
+        if (!window.matchMedia("(hover: none)").matches) return;
+        const key = keyOf(e);
+        fromPointer(e);
+        setActive(key ? { key, ...pos.current, focus: true } : null);
+      },
       /** keyboard focus: hang the tooltip from the country's centroid */
       onFocus: (e: FocusEvent<Element>) => {
         const key = keyOf(e);
@@ -90,7 +99,7 @@ export function useMapTip(anchor?: (key: string) => [number, number] | undefined
       onBlur: () => setActive(null),
     };
   }, [place, vbWidth]);
-  return { wrapRef, tipRef, active, handlers };
+  return { wrapRef, tipRef, active, handlers, onTap };
 }
 
 export function InkTip({ tipRef, code, name, lines }: { tipRef: React.RefObject<HTMLDivElement | null>; code: string; name: string; lines: string[] }) {
@@ -98,9 +107,9 @@ export function InkTip({ tipRef, code, name, lines }: { tipRef: React.RefObject<
     <div
       ref={tipRef}
       role="presentation"
-      className="pointer-events-none absolute z-10 w-max max-w-[240px] rounded-sm bg-foreground px-[9px] py-[5px] text-[15.5px] leading-[1.4] text-card"
+      className="pointer-events-none absolute z-10 w-max max-w-[240px] rounded-sm bg-foreground px-[9px] py-[5px] text-sm leading-[1.4] text-card"
     >
-      <span className="block text-[14px] font-semibold tracking-[0.06em] text-on-ink-muted">{code}</span>
+      <span className="block text-xs font-semibold tracking-[0.06em] text-on-ink-muted">{code}</span>
       <span className="block font-semibold">{name}</span>
       {lines.map((l, i) => (
         <span key={i} className="block tabular-nums">

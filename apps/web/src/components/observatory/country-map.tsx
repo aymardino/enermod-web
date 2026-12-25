@@ -1,29 +1,30 @@
 "use client";
 
-import { useId, useMemo, type CSSProperties } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { Fragment, useId, useMemo, useState, type CSSProperties } from "react";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@/i18n/navigation";
 import type { CountrySummary } from "@/lib/api";
+import { LINE, placeLabels, type LabelGeo } from "@/lib/map-labels";
+import { regionName } from "@/lib/region-names";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/misc";
 import { InkTip, useMapTip, useTextScale } from "@/components/observatory/map-tip";
-import { AFRICA_COUNTRIES } from "@/components/observatory/study-card";
+import { AFRICA_COUNTRIES } from "@/data/africa-countries";
+import MAPS from "@/data/country-maps.json";
+import { LAND_BORDERS } from "@/data/land-borders";
 
 /** One file of public/geo/countries (scripts/build-country-geo.mjs): paths already projected to
- *  the frame, with the source and the licence of the country's divisions. */
-type CountryGeo = {
-  iso3: string;
-  w: number;
-  h: number;
-  source: string;
-  license: string;
+ *  the frame, with the names of the divisions, the neighbours, the lakes and a few cities. */
+interface CountryGeo extends LabelGeo {
   regions: { n: string; d: string }[];
   neighbours: { iso3: string; d: string; at: [number, number] | null; over?: boolean }[];
   lakes: string[];
   cities: { en: string; fr: string; x: number; y: number }[];
-};
+}
+type MapSource = { n: number; source: string; license: string; over?: string[] };
 
+const SOURCES = MAPS as Record<string, MapSource>;
 /** ISO3 → ISO2 of the 54 countries of the inventory. */
 const ISO2: Record<string, string> = Object.fromEntries(Object.entries(AFRICA_COUNTRIES).map(([iso2, c]) => [c.iso3, iso2]));
 /** ISO3 → ISO2 of the other countries that can border the frame (for their localised names). */
@@ -39,16 +40,21 @@ const SHORT: Record<string, { en: string; fr: string }> = {
   GNQ: { en: "Eq. Guinea", fr: "Guinée équat." },
   STP: { en: "Sao Tome", fr: "Sao Tomé" },
 };
+function mapName(iso3: string, locale: string): string {
+  return SHORT[iso3]?.[locale === "fr" ? "fr" : "en"] ?? regionName(ISO2[iso3] ?? OUTSIDE[iso3] ?? iso3, locale, iso3);
+}
 
-const HALO: CSSProperties = { paintOrder: "stroke", strokeLinejoin: "round", strokeWidth: "calc(3px * var(--k))" };
-const T_NEIGHBOUR: CSSProperties = { ...HALO, stroke: "var(--land)", fontFamily: "var(--font-sans)", fontSize: "calc(14px * var(--k))", fontWeight: 600, fill: "var(--ink-2)" };
-const T_COUNT: CSSProperties = { ...HALO, stroke: "var(--land)", fontFamily: "var(--font-sans)", fontSize: "calc(13px * var(--k))", fill: "var(--muted-foreground)" };
-const T_CITY: CSSProperties = { ...HALO, stroke: "var(--brand-100)", fontFamily: "var(--font-sans)", fontSize: "calc(13.5px * var(--k))", fontWeight: 500, fill: "var(--foreground)" };
+/** Size of the names on screen, whatever the width of the map. */
+const TEXT = 14;
+/** Above this factor (a map under 460px wide, on a phone) names lose their number of studies, which
+ *  the sentence under the map then gives. */
+const COMPACT = 1.4;
+const T: CSSProperties = { fontFamily: "var(--font-sans)", fontSize: `calc(${TEXT}px * var(--k))`, paintOrder: "stroke", strokeLinejoin: "round", strokeWidth: "calc(3px * var(--k))" };
 
 /** The map of one country: its first-level divisions in one flat green, the neighbours in grey
  *  with their name and their number of studies (a link to their page), lakes and a few cities.
- *  Hovering a division names it. The divisions carry no figure: the inventory has no data below
- *  the country. */
+ *  Pointing at a division, or tapping it, names it. The divisions carry no figure: the inventory has
+ *  no data below the country. What is written under the map does not wait for it. */
 export function CountryMap({ iso2, name, countries, className }: {
   iso2: string;
   /** localised name of the country */
@@ -58,10 +64,10 @@ export function CountryMap({ iso2, name, countries, className }: {
   className?: string;
 }) {
   const t = useTranslations("observatory.country");
-  const tc = useTranslations("ui.chart");
   const locale = useLocale();
+  const f = useFormatter();
   const code = iso2.toUpperCase();
-  const geo = useQuery<CountryGeo>({
+  const { data: geo, isError } = useQuery<CountryGeo>({
     queryKey: ["country-geo", code],
     queryFn: async () => {
       const res = await fetch(`/geo/countries/${code}.json`);
@@ -71,48 +77,78 @@ export function CountryMap({ iso2, name, countries, className }: {
     staleTime: Infinity,
     retry: false,
   });
+  const source = SOURCES[code];
+  const studies = useMemo(() => new Map((countries ?? []).map((c) => [c.iso_code, c.n_studies])), [countries]);
+  const borders = (LAND_BORDERS[code] ?? [])
+    .map((x) => ({ iso2: x, name: regionName(x, locale), n: studies.get(x) }))
+    .sort((a, b) => (b.n ?? 0) - (a.n ?? 0) || a.name.localeCompare(b.name, locale));
+
+  return (
+    <figure className={cn("min-w-0", className)}>
+      {geo ? <Plate key={code} geo={geo} name={name} studies={studies} /> : isError ? <p className="border-t border-border pt-3 text-md text-muted-foreground">{t("mapMissing")}</p> : <Skeleton className="aspect-[640/560] w-full" />}
+      {source && !isError && (
+        <>
+          <figcaption className="mt-3 text-sm leading-[1.5] text-ink-2">
+            {t("mapCaption", { n: source.n })}
+            {borders.length > 0 && <span className="max-[489px]:hidden"> {t("mapCounts")}</span>}
+            {source.over?.map((x) => ` ${t("mapOver", { name: mapName(x, locale) })}`)}
+            <span className="mt-1.5 block text-xs text-muted-foreground">{t("mapSource", { source: source.source, license: source.license })}</span>
+          </figcaption>
+          {borders.length > 0 && (
+            <p className="mt-3 text-md leading-[1.7] min-[490px]:hidden">
+              {t("mapBorders", { n: borders.length })}{" "}
+              {borders.map((x, i) => (
+                <Fragment key={x.iso2}>
+                  {i > 0 && ", "}
+                  <Link href={`/observatory/countries/${x.iso2}`} className="link">{x.name}</Link>
+                  {x.n !== undefined && ` ${f.number(x.n)}`}
+                </Fragment>
+              ))}
+            </p>
+          )}
+          <details className="mt-3 text-sm leading-[1.5] text-ink-2">
+            <summary className="cursor-pointer py-0.5 text-foreground underline decoration-link decoration-1 underline-offset-4 hover:text-link">{t("mapDivisions", { n: source.n })}</summary>
+            <p className="mt-2">{geo?.regions.map((r) => r.n).join(" · ")}</p>
+          </details>
+        </>
+      )}
+    </figure>
+  );
+}
+
+function Plate({ geo: g, name, studies }: { geo: CountryGeo; name: string; studies: Map<string, number> }) {
+  const t = useTranslations("observatory.country");
+  const tc = useTranslations("ui.chart");
+  const locale = useLocale();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const svgRef = useTextScale(640);
-  const { wrapRef, tipRef, active, handlers } = useMapTip(undefined, 640);
+  // factor from the text's size on screen to the frame's units; 0 until the map is measured
+  const [k, setK] = useState(0);
+  const svgRef = useTextScale(g.w, setK);
+  const { wrapRef, tipRef, active, handlers, onTap } = useMapTip(undefined, g.w);
+  const compact = k > COMPACT;
 
-  const regionNames = useMemo(() => {
-    const dn = typeof Intl !== "undefined" && "DisplayNames" in Intl ? new Intl.DisplayNames([locale], { type: "region" }) : null;
-    return (iso3: string): string => {
-      const short = SHORT[iso3];
-      if (short) return locale === "fr" ? short.fr : short.en;
-      const own = ISO2[iso3];
-      if (own) return locale === "fr" ? AFRICA_COUNTRIES[own].fr : AFRICA_COUNTRIES[own].en;
-      const other = OUTSIDE[iso3];
-      try {
-        return (other && dn?.of(other)) || iso3;
-      } catch {
-        return iso3;
-      }
-    };
-  }, [locale]);
-  const studiesOf = useMemo(() => new Map((countries ?? []).map((c) => [c.iso3, c.n_studies])), [countries]);
-
-  if (geo.isLoading) return <Skeleton className={cn("aspect-[640/560] w-full", className)} />;
-  const g = geo.data;
-  if (!g) return <p className={cn("border-t border-border pt-3 text-[16.5px] text-muted-foreground", className)}>{t("mapMissing")}</p>;
+  const labels = useMemo(() => {
+    if (!k) return null;
+    const names = g.neighbours.map((n) => {
+      const count = studies.get(ISO2[n.iso3]);
+      return [mapName(n.iso3, locale), ...(compact || count === undefined ? [] : [tc("nStudies", { n: count })])];
+    });
+    const cities = g.cities.map((c) => (locale === "fr" ? c.fr : c.en));
+    return { names, cities, placed: placeLabels(g, { em: TEXT * k, cities, neighbours: names, maxCities: compact ? 3 : cities.length }) };
+  }, [g, k, compact, studies, locale, tc]);
 
   const under = g.neighbours.filter((n) => !n.over);
   const over = g.neighbours.filter((n) => n.over);
   const outline = g.regions.map((r) => r.d).join("");
 
   return (
-    <figure className={cn("min-w-0", className)}>
-      <div ref={wrapRef} className="relative">
-        <svg
-          ref={svgRef}
-          viewBox={`0 0 ${g.w} ${g.h}`}
-          role="img"
-          aria-label={t("mapAria", { name })}
-          className="block h-auto w-full"
-          style={{ ["--k" as string]: 1 }}
-        >
-          <rect width={g.w} height={g.h} fill="var(--sea)" />
-          <g fill="var(--land)" stroke="var(--background)" strokeWidth={1} vectorEffect="non-scaling-stroke" strokeLinejoin="round">
+    <div ref={wrapRef} className="relative">
+      {/* on a phone the map is a picture (the links are in the sentence under it); elsewhere the
+          neighbours' names are links, which a picture may not hold */}
+      <svg ref={svgRef} viewBox={`0 0 ${g.w} ${g.h}`} role={compact ? "img" : "group"} aria-label={t("mapAria", { name })} className="block h-auto w-full" style={{ ["--k" as string]: 1 }}>
+        <g aria-hidden="true">
+          <rect width={g.w} height={g.h} fill="var(--sea)" onClick={onTap} />
+          <g fill="var(--land)" stroke="var(--background)" strokeWidth={1} strokeLinejoin="round" onClick={onTap}>
             {under.map((n) => (
               <path key={n.iso3} d={n.d} vectorEffect="non-scaling-stroke" />
             ))}
@@ -135,15 +171,7 @@ export function CountryMap({ iso2, name, countries, className }: {
           )}
 
           {/* the country: a dark line under the divisions draws its outline */}
-          <path
-            d={outline}
-            fill="none"
-            stroke="var(--coast)"
-            strokeWidth={3}
-            strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
-            mask={over.length ? `url(#${uid}-out)` : undefined}
-          />
+          <path d={outline} fill="none" stroke="var(--coast)" strokeWidth={3} strokeLinejoin="round" vectorEffect="non-scaling-stroke" mask={over.length ? `url(#${uid}-out)` : undefined} />
           <g stroke="var(--background)" strokeWidth={0.9} strokeLinejoin="round">
             {g.regions.map((r, i) => (
               <path
@@ -155,6 +183,7 @@ export function CountryMap({ iso2, name, countries, className }: {
                 onMouseEnter={handlers.onMouseEnter}
                 onMouseMove={handlers.onMouseMove}
                 onMouseLeave={handlers.onMouseLeave}
+                onClick={onTap}
               />
             ))}
           </g>
@@ -179,58 +208,36 @@ export function CountryMap({ iso2, name, countries, className }: {
               <path key={i} d={d} vectorEffect="non-scaling-stroke" />
             ))}
           </g>
+        </g>
 
-          {g.neighbours.map((n) => {
-            if (!n.at) return null;
-            const own = ISO2[n.iso3];
-            const count = studiesOf.get(n.iso3);
-            const text = (
-              <>
-                <text x={n.at[0]} y={n.at[1]} textAnchor="middle" style={T_NEIGHBOUR}>
-                  {regionNames(n.iso3)}
-                </text>
-                {own && count !== undefined && (
-                  <text x={n.at[0]} y={n.at[1]} dy="1.25em" textAnchor="middle" style={T_COUNT}>
-                    {tc("nStudies", { n: count })}
-                  </text>
-                )}
-              </>
-            );
-            return own ? (
-              <Link key={n.iso3} href={`/observatory/countries/${own}`} className="[&:hover_text]:fill-link [&:hover_text:first-child]:underline">
-                {text}
-              </Link>
-            ) : (
-              <g key={n.iso3}>{text}</g>
-            );
-          })}
+        {labels?.placed.neighbours.map(({ index, x, y }) => {
+          const n = g.neighbours[index], own = ISO2[n.iso3];
+          const [first, count] = labels.names[index];
+          const text = (
+            <>
+              <text x={x} y={y} textAnchor="middle" style={{ ...T, stroke: "var(--land)", fontWeight: 600 }} className="fill-ink-2">{first}</text>
+              {count && <text x={x} y={y} dy={`${LINE}em`} textAnchor="middle" style={{ ...T, stroke: "var(--land)" }} className="fill-muted-foreground">{count}</text>}
+            </>
+          );
+          return own && !compact ? (
+            <Link key={n.iso3} href={`/observatory/countries/${own}`} className="hover:[&_text]:fill-link hover:[&_text:first-child]:underline focus-visible:[&_text]:fill-link focus-visible:[&_text:first-child]:underline">
+              {text}
+            </Link>
+          ) : (
+            <g key={n.iso3} pointerEvents="none">{text}</g>
+          );
+        })}
 
-          <g pointerEvents="none">
-            {g.cities.map((c) => {
-              const left = c.x > g.w - 120;
-              return (
-                <g key={c.en}>
-                  <circle cx={c.x} cy={c.y} r={3.2} fill="var(--foreground)" stroke="var(--background)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
-                  <text x={c.x + (left ? -7 : 7)} y={c.y} dy="0.34em" textAnchor={left ? "end" : "start"} style={T_CITY}>
-                    {locale === "fr" ? c.fr : c.en}
-                  </text>
-                </g>
-              );
-            })}
-          </g>
-        </svg>
-        {active && g.regions[Number(active.key)] && <InkTip tipRef={tipRef} code={g.iso3} name={g.regions[Number(active.key)].n} lines={[]} />}
-      </div>
-      <figcaption className="cap mt-3">
-        {t("mapCaption", { name, n: g.regions.length })} {over.map((n) => t("mapOver", { name: regionNames(n.iso3) })).join(" ")}{over.length ? " " : ""}
-        {t("mapSource", { source: g.source, license: g.license })}
-      </figcaption>
-      <details className="mt-2 text-[16px] leading-[1.5] text-ink-2">
-        <summary className="cursor-pointer text-foreground underline decoration-link decoration-1 underline-offset-4 hover:text-link">
-          {t("mapDivisions", { n: g.regions.length })}
-        </summary>
-        <p className="mt-2">{g.regions.map((r) => r.n).join(" · ")}</p>
-      </details>
-    </figure>
+        <g pointerEvents="none">
+          {labels?.placed.cities.map(({ index, x, y, anchor }) => (
+            <g key={index}>
+              <circle cx={g.cities[index].x} cy={g.cities[index].y} r={3.2 * k} fill="var(--foreground)" stroke="var(--background)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
+              <text x={x} y={y} textAnchor={anchor} style={{ ...T, stroke: "var(--brand-100)", fontWeight: 500 }} className="fill-foreground">{labels.cities[index]}</text>
+            </g>
+          ))}
+        </g>
+      </svg>
+      {active && g.regions[Number(active.key)] && <InkTip tipRef={tipRef} code={name} name={g.regions[Number(active.key)].n} lines={[]} />}
+    </div>
   );
 }

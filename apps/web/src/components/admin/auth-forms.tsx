@@ -3,39 +3,77 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { Link, useRouter } from "@/i18n/navigation";
 import { api, ApiError, type User } from "@/lib/api";
 import { useMe } from "@/lib/auth";
+import { PROVIDERS } from "@/lib/auth-providers";
 import { safeNext } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { FieldHint, Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-/** Heading of the auth column: h1 32px, the reason in serif, closed by a 2px rule. */
+/** Heading of the auth column: the action, the reason for it, a 2px rule. */
 export function AuthHead({ title, children }: { title: React.ReactNode; children?: React.ReactNode }) {
   return (
     <header className="border-b-2 border-rule pb-5">
-      <h1 className="text-balance font-display text-[34px] font-bold leading-[1.1] tracking-[-0.018em]">{title}</h1>
-      {children && <div className="mt-2.5 font-display text-[18.5px] leading-[1.5] text-ink-2">{children}</div>}
+      <h1 className="text-balance text-3xl font-bold leading-[1.1] tracking-[-0.018em]">{title}</h1>
+      {children && <div className="mt-2.5 text-base leading-[1.5] text-ink-2">{children}</div>}
     </header>
   );
 }
 
-/** A sentence in a note block: ochre rule for a problem, green rule for a confirmation. */
-function Note({ tone = "ok", children }: { tone?: "ok" | "warn"; children: React.ReactNode }) {
+/** What just happened, where it happened. */
+export function Note({ children }: { children: React.ReactNode }) {
+  return <div role="status" className="text-md leading-[1.5]">{children}</div>;
+}
+
+/** What went wrong and what to do about it, next to the button that was pressed. */
+export function Failure({ children }: { children: React.ReactNode }) {
+  return <p role="alert" className="text-md font-semibold leading-[1.45] text-destructive">{children}</p>;
+}
+
+const EMAIL = /^\S+@\S+\.\S+$/;
+const REASONS: Record<number, string> = { 401: "credentials", 403: "disabled", 409: "exists", 422: "refused", 429: "often" };
+
+/** The server's refusal in the visitor's language (it answers in English). */
+function useReason() {
+  const t = useTranslations("auth.failed");
+  return (err: unknown) => t((err instanceof ApiError && REASONS[err.status]) || "network");
+}
+
+/** A labelled control; under it its help, or what to correct. */
+function Field({ id, label, optional, hint, error, children, ...props }: { id: string; label: string; optional?: boolean; hint?: string; error?: string } & React.ComponentProps<typeof Input>) {
+  const t = useTranslations("auth");
   return (
-    <div role="status" className={`border-l-2 py-0.5 pl-3.5 font-display text-[17px] leading-[1.45] text-ink-2 ${tone === "warn" ? "border-amber-500" : "border-rubric"}`}>
-      {children}
+    <div>
+      <Label htmlFor={id}>{label}{optional && <span className="font-normal text-muted-foreground"> ({t("optional")})</span>}</Label>
+      <div className="relative">
+        <Input id={id} aria-required={!optional || undefined} aria-invalid={!!error || undefined} aria-describedby={error || hint ? `${id}-note` : undefined} {...props} />
+        {children}
+      </div>
+      {(error || hint) && <FieldHint error={!!error} id={`${id}-note`}>{error ?? hint}</FieldHint>}
     </div>
+  );
+}
+
+/** A password, with a button that shows what was typed: there is no second field to catch a slip. */
+function PasswordField(props: Omit<React.ComponentProps<typeof Field>, "type" | "children">) {
+  const t = useTranslations("auth");
+  const [shown, setShown] = useState(false);
+  return (
+    <Field {...props} type={shown ? "text" : "password"} className="pr-[92px]">
+      <button type="button" aria-label={t(shown ? "hidePassword" : "showPassword")} onClick={() => setShown(!shown)} className="link absolute inset-y-0 right-0 px-3 text-sm focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring">
+        {t(shown ? "hide" : "show")}
+      </button>
+    </Field>
   );
 }
 
 /** Which ways of signing in this server offers (e-mail links need a mail provider, Google a client id). */
 function useProviders() {
   return useQuery<{ email: boolean; password: boolean; google: boolean }>({
-    queryKey: ["auth-providers"],
-    queryFn: () => api.get("/auth/providers"),
+    queryKey: PROVIDERS.key,
+    queryFn: () => api.get(PROVIDERS.path),
     staleTime: 600_000,
   });
 }
@@ -69,46 +107,63 @@ function GoogleButton({ next }: { next: string }) {
 
 export function AuthForm({ mode, next: rawNext, error }: { mode: "sign-in" | "sign-up"; next?: string; error?: string }) {
   const next = safeNext(rawNext);
+  const signUp = mode === "sign-up";
   const t = useTranslations("auth");
   const c = useTranslations("common");
   const locale = useLocale();
   const router = useRouter();
   const qc = useQueryClient();
   const providers = useProviders();
+  const reason = useReason();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [org, setOrg] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"" | "form" | "link">("");
+  const [tried, setTried] = useState<"" | "form" | "link">("");
+  const [failure, setFailure] = useState<{ at: "form" | "link"; text: string } | null>(null);
   const [magicSent, setMagicSent] = useState<string | null>(null);
+
+  const emailError = EMAIL.test(email.trim()) ? undefined : t("errors.email");
+  const passwordError = signUp ? (password.length < 8 ? t("errors.short") : undefined) : password ? undefined : t("errors.password");
+
+  /** Notes what was asked and puts the cursor on the first answer to correct; true when all is well. */
+  function ready(at: "form" | "link") {
+    setTried(at);
+    setFailure(null);
+    const wrong = emailError ? "email" : at === "form" && passwordError ? "password" : null;
+    if (wrong) document.getElementById(wrong)?.focus();
+    return !wrong;
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
+    if (!ready("form")) return;
+    setBusy("form");
     try {
-      const user = mode === "sign-up"
-        ? await api.post<User>("/auth/register", { email, password, name, organisation: org, locale })
-        : await api.post<User>("/auth/login", { email, password });
+      const user = signUp
+        ? await api.post<User>("/auth/register", { email: email.trim(), password, name, organisation: org, locale })
+        : await api.post<User>("/auth/login", { email: email.trim(), password });
       // the answer is the session: seeded here, so the next page never sees a stale "visitor"
       qc.setQueryData(["me"], user);
       router.push(next);
     } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : c("error"));
+      setFailure({ at: "form", text: reason(err) });
     } finally {
-      setBusy(false);
+      setBusy("");
     }
   }
 
   async function magic() {
-    if (!email) return;
-    setBusy(true);
+    if (!ready("link")) return;
+    setBusy("link");
     try {
-      const r = await api.post<{ ok: boolean; dev_link?: string }>("/auth/magic-link", { email, locale });
+      const r = await api.post<{ ok: boolean; dev_link?: string }>("/auth/magic-link", { email: email.trim(), locale });
       setMagicSent(r.dev_link ?? "");
     } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : c("error"));
+      setFailure({ at: "link", text: reason(err) });
     } finally {
-      setBusy(false);
+      setBusy("");
     }
   }
 
@@ -117,70 +172,68 @@ export function AuthForm({ mode, next: rawNext, error }: { mode: "sign-in" | "si
 
   return (
     <div>
-      <AuthHead title={mode === "sign-in" ? t("signInTitle") : t("signUpTitle")}>{t("why")}</AuthHead>
-      {error === "google" && <div className="mt-6"><Note tone="warn">{t("googleError")}</Note></div>}
+      <AuthHead title={t(signUp ? "signUpTitle" : "signInTitle")}>{t("why")}</AuthHead>
+      {error === "google" && <div className="mt-6"><Failure>{t("googleError")}</Failure></div>}
 
       {google && (
         <div className="mt-6">
           <GoogleButton next={next} />
-          <p aria-hidden="true" className="mt-5 flex items-center gap-3 text-[15.5px] uppercase tracking-[0.08em] text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+          <p aria-hidden="true" className="mt-5 flex items-center gap-3 text-sm text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
             {t("or")}
           </p>
         </div>
       )}
 
-      <form onSubmit={submit} className={google ? "mt-5 space-y-5" : "mt-6 space-y-5"}>
-        {mode === "sign-up" && (
-          <>
-            <div><Label htmlFor="name">{t("name")}</Label><Input id="name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></div>
-            <div><Label htmlFor="org">{t("organisation")}</Label><Input id="org" value={org} onChange={(e) => setOrg(e.target.value)} autoComplete="organization" /></div>
-          </>
-        )}
-        <div><Label htmlFor="email">{t("email")}</Label><Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></div>
+      <form noValidate onSubmit={submit} className={google ? "mt-5 space-y-5" : "mt-6 space-y-5"}>
+        <Field id="email" label={t("email")} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" error={tried ? emailError : undefined} />
         <div>
-          <div className="flex items-baseline justify-between gap-4">
-            <Label htmlFor="password">{t("password")}</Label>
-            {mode === "sign-in" && emailLinks && (
-              <Link href="/forgot-password" className="link mb-[9px] inline-flex min-h-6 items-center text-[15.5px]">{t("forgot")}</Link>
-            )}
-          </div>
-          <Input
+          <PasswordField
             id="password"
-            type="password"
-            required
-            minLength={8}
+            label={t("password")}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            autoComplete={mode === "sign-up" ? "new-password" : "current-password"}
-            aria-describedby={mode === "sign-up" ? "password-hint" : undefined}
+            autoComplete={signUp ? "new-password" : "current-password"}
+            hint={signUp ? t("passwordHint") : undefined}
+            error={tried === "form" ? passwordError : undefined}
           />
-          {mode === "sign-up" && <FieldHint id="password-hint">{t("passwordHint")}</FieldHint>}
+          {!signUp && emailLinks && <p className="mt-1.5 text-sm"><Link href="/forgot-password" className="link inline-flex min-h-7 items-center">{t("forgot")}</Link></p>}
         </div>
-        <Button type="submit" size="lg" className="w-full" disabled={busy}>{mode === "sign-in" ? c("signIn") : c("signUp")}</Button>
+        {signUp && (
+          <>
+            <Field id="name" label={t("name")} optional value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+            <Field id="org" label={t("organisation")} optional hint={t("whoHint")} value={org} onChange={(e) => setOrg(e.target.value)} autoComplete="organization" />
+          </>
+        )}
+        {failure?.at === "form" && <Failure>{failure.text}</Failure>}
+        <Button type="submit" size="lg" className="w-full" disabled={!!busy}>{busy === "form" ? c("sending") : c(signUp ? "signUp" : "signIn")}</Button>
       </form>
 
       {emailLinks && (
         <section aria-labelledby="magic-title" className="mt-8 border-t border-border pt-5">
-          <h2 id="magic-title" className="field-label">{t("magicTitle")}</h2>
+          <h2 id="magic-title" className="text-lg font-bold leading-[1.3]">{t("magicTitle")}</h2>
           {magicSent === null ? (
-            <Button type="button" variant="outline" className="mt-3 w-full" disabled={busy || !email} onClick={magic}>{t("magicButton")}</Button>
+            <>
+              <p className="mt-1.5 text-md text-ink-2">{t("magicText")}</p>
+              {failure?.at === "link" && <div className="mt-3"><Failure>{failure.text}</Failure></div>}
+              <Button type="button" variant="outline" className="mt-3 w-full" disabled={!!busy} onClick={magic}>{busy === "link" ? c("sending") : t("magicButton")}</Button>
+            </>
           ) : (
-            <div className="mt-3">
+            <div className="mt-1.5">
               <Note>
                 <p>
-                  {t("magicSent")}
-                  {magicSent && <> <a className="link not-italic" href={magicSent}>(dev link)</a></>}
+                  {t("magicSent", { email: email.trim() })}
+                  {magicSent && <> <a className="link" href={magicSent}>(dev link)</a></>}
                 </p>
-                <button type="button" className="link mt-1.5 inline-flex min-h-6 items-center font-sans text-[16px] not-italic" onClick={() => setMagicSent(null)}>{t("magicAgain")}</button>
+                <button type="button" className="link mt-1.5 inline-flex min-h-7 items-center text-sm" onClick={() => setMagicSent(null)}>{t("magicAgain")}</button>
               </Note>
             </div>
           )}
         </section>
       )}
 
-      <p className="mt-8 border-t border-border pt-5 text-[16.5px] text-muted-foreground">
-        {mode === "sign-in" ? t("noAccount") : t("haveAccount")}{" "}
-        <Link href={mode === "sign-in" ? "/sign-up" : "/sign-in"} className="link inline-flex min-h-6 items-center font-medium">{mode === "sign-in" ? c("signUp") : c("signIn")}</Link>
+      <p className="mt-8 border-t border-border pt-5 text-md text-muted-foreground">
+        {t(signUp ? "haveAccount" : "noAccount")}{" "}
+        <Link href={signUp ? "/sign-in" : "/sign-up"} className="link inline-flex min-h-7 items-center font-medium">{c(signUp ? "signIn" : "signUp")}</Link>
       </p>
     </div>
   );
@@ -194,18 +247,28 @@ export function ForgotPasswordForm() {
   const c = useTranslations("common");
   const locale = useLocale();
   const providers = useProviders();
+  const reason = useReason();
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
+  const [tried, setTried] = useState(false);
+  const [failure, setFailure] = useState("");
   const [sent, setSent] = useState<string | null>(null);
+  const emailError = EMAIL.test(email.trim()) ? undefined : t("errors.email");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    setTried(true);
+    setFailure("");
+    if (emailError) {
+      document.getElementById("email")?.focus();
+      return;
+    }
     setBusy(true);
     try {
-      const r = await api.post<{ ok: boolean; dev_link?: string }>("/auth/password/forgot", { email, locale });
+      const r = await api.post<{ ok: boolean; dev_link?: string }>("/auth/password/forgot", { email: email.trim(), locale });
       setSent(r.dev_link ?? "");
     } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : c("error"));
+      setFailure(reason(err));
     } finally {
       setBusy(false);
     }
@@ -214,26 +277,27 @@ export function ForgotPasswordForm() {
   return (
     <div>
       <AuthHead title={t("forgotTitle")}>{t("forgotText")}</AuthHead>
-      {providers.data?.email === false ? (
-        <div className="mt-6"><Note tone="warn">{t("forgotUnavailable")}</Note></div>
-      ) : sent === null ? (
-        <form onSubmit={submit} className="mt-6 space-y-5">
-          <div><Label htmlFor="email">{t("email")}</Label><Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></div>
-          <Button type="submit" size="lg" className="w-full" disabled={busy}>{t("forgotButton")}</Button>
-        </form>
-      ) : (
-        <div className="mt-6">
+      <div className="mt-6">
+        {providers.data?.email === false ? (
+          <Note>{t("forgotUnavailable")} <Link href="/contact" className="link">{c("contact")}</Link></Note>
+        ) : sent === null ? (
+          <form noValidate onSubmit={submit} className="space-y-5">
+            <Field id="email" label={t("email")} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" error={tried ? emailError : undefined} />
+            {failure && <Failure>{failure}</Failure>}
+            <Button type="submit" size="lg" className="w-full" disabled={busy}>{busy ? c("sending") : t("forgotButton")}</Button>
+          </form>
+        ) : (
           <Note>
             <p>
               {t("forgotSent")}
-              {sent && <> <a className="link not-italic" href={sent}>(dev link)</a></>}
+              {sent && <> <a className="link" href={sent}>(dev link)</a></>}
             </p>
-            <button type="button" className="link mt-1.5 inline-flex min-h-6 items-center font-sans text-[16px] not-italic" onClick={() => setSent(null)}>{t("forgotAgain")}</button>
+            <button type="button" className="link mt-1.5 inline-flex min-h-7 items-center text-sm" onClick={() => setSent(null)}>{t("forgotAgain")}</button>
           </Note>
-        </div>
-      )}
-      <p className="mt-8 border-t border-border pt-5 text-[16.5px] text-muted-foreground">
-        <Link href="/sign-in" className="link inline-flex min-h-6 items-center font-medium">{c("signIn")}</Link>
+        )}
+      </div>
+      <p className="mt-8 border-t border-border pt-5 text-md">
+        <Link href="/sign-in" className="link inline-flex min-h-7 items-center font-medium">{t("toSignIn")}</Link>
       </p>
     </div>
   );
@@ -246,13 +310,16 @@ export function NewPasswordForm({ reset = false }: { reset?: boolean }) {
   const c = useTranslations("common");
   const router = useRouter();
   const qc = useQueryClient();
+  const reason = useReason();
   const { data: me, isLoading, isError, refetch } = useMe();
   const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
   const [current, setCurrent] = useState("");
   // the recovery link opens a fresh session, so the old password is not asked unless the API insists
   const [askCurrent, setAskCurrent] = useState(!reset);
   const [busy, setBusy] = useState(false);
+  const [tried, setTried] = useState(false);
+  const [refused, setRefused] = useState("");
+  const [failure, setFailure] = useState("");
   const [done, setDone] = useState(false);
   const redirected = useRef(false);
 
@@ -263,10 +330,17 @@ export function NewPasswordForm({ reset = false }: { reset?: boolean }) {
     }
   }, [isLoading, me, router]);
 
+  const needCurrent = askCurrent && !!me?.has_password;
+  const currentError = !needCurrent ? undefined : !current ? t("errors.password") : refused === current ? t("currentPasswordWrong") : undefined;
+  const newError = password.length < 8 ? t("errors.short") : undefined;
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (password !== confirm) {
-      toast.error(t("passwordMismatch"));
+    setTried(true);
+    setFailure("");
+    const wrong = currentError ? "current-password" : newError ? "new-password" : null;
+    if (wrong) {
+      document.getElementById(wrong)?.focus();
       return;
     }
     setBusy(true);
@@ -277,17 +351,16 @@ export function NewPasswordForm({ reset = false }: { reset?: boolean }) {
     } catch (err) {
       if (err instanceof ApiError && err.status === 403 && err.message === "current_password_required") {
         setAskCurrent(true);
-        toast.error(current ? t("currentPasswordWrong") : t("currentPasswordHint"));
+        setRefused(current);
       } else {
-        toast.error(err instanceof ApiError ? err.message : c("error"));
+        setFailure(reason(err));
       }
     } finally {
       setBusy(false);
     }
   }
 
-  const needCurrent = askCurrent && !!me?.has_password;
-  const mismatch = confirm.length > 0 && password !== confirm;
+  const curator = me && (me.role === "curator" || me.role === "admin");
   return (
     <div>
       <AuthHead title={t("newPasswordTitle")}>
@@ -295,41 +368,25 @@ export function NewPasswordForm({ reset = false }: { reset?: boolean }) {
       </AuthHead>
       {isError && (
         <div className="mt-6">
-          <Note tone="warn">
-            <p>{c("error")}</p>
-            <button type="button" className="link mt-1.5 inline-flex min-h-6 items-center font-sans text-[16px] not-italic" onClick={() => refetch()}>{c("retry")}</button>
-          </Note>
+          <Failure>{t("failed.network")}</Failure>
+          <button type="button" className="link mt-1.5 inline-flex min-h-7 items-center text-sm" onClick={() => refetch()}>{c("retry")}</button>
         </div>
       )}
       {me && !done && (
-        <form onSubmit={submit} className="mt-6 space-y-5">
+        <form noValidate onSubmit={submit} className="mt-6 space-y-5">
           {needCurrent && (
-            <div>
-              <Label htmlFor="current-password">{t("currentPassword")}</Label>
-              <Input id="current-password" type="password" required value={current} onChange={(e) => setCurrent(e.target.value)} autoComplete="current-password" aria-describedby="current-password-hint" />
-              <FieldHint id="current-password-hint">{t("currentPasswordHint")}</FieldHint>
-            </div>
+            <PasswordField id="current-password" label={t("currentPassword")} value={current} onChange={(e) => setCurrent(e.target.value)} autoComplete="current-password" hint={t("currentPasswordHint")} error={tried ? currentError : undefined} />
           )}
-          <div>
-            <Label htmlFor="new-password">{t("newPassword")}</Label>
-            <Input id="new-password" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" aria-describedby="new-password-hint" />
-            <FieldHint id="new-password-hint">{t("passwordHint")}</FieldHint>
-          </div>
-          <div>
-            <Label htmlFor="confirm-password">{t("confirmPassword")}</Label>
-            <Input id="confirm-password" type="password" required minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" aria-invalid={mismatch || undefined} aria-describedby={mismatch ? "confirm-hint" : undefined} />
-            {mismatch && <FieldHint id="confirm-hint" error>{t("passwordMismatch")}</FieldHint>}
-          </div>
-          <Button type="submit" size="lg" className="w-full" disabled={busy || mismatch}>{c("save")}</Button>
+          <PasswordField id="new-password" label={t("newPassword")} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" hint={t("passwordHint")} error={tried ? newError : undefined} />
+          {failure && <Failure>{failure}</Failure>}
+          <Button type="submit" size="lg" className="w-full" disabled={busy}>{busy ? c("sending") : c("save")}</Button>
         </form>
       )}
       {done && (
         <div className="mt-6">
-          <Note><p>{t("passwordSaved")}</p></Note>
-          <p className="mt-5 text-[16.5px]">
-            <Link href={me && (me.role === "curator" || me.role === "admin") ? "/admin" : "/contribute"} className="link inline-flex min-h-6 items-center font-medium">
-              {me && (me.role === "curator" || me.role === "admin") ? t("toAdmin") : c("account")}
-            </Link>
+          <Note><p className="font-semibold">{t("passwordSaved")}</p></Note>
+          <p className="mt-3 text-md">
+            <Link href={curator ? "/admin" : "/contribute"} className="link inline-flex min-h-7 items-center font-medium">{curator ? t("toAdmin") : c("contribute")}</Link>
           </p>
         </div>
       )}

@@ -60,7 +60,7 @@ Sign in with an e-mail listed in `ADMIN_EMAILS` to reach the curation area at `/
 - **Assistant.** Answers only from the inventory, cites studies, tools and countries with links;
   Anthropic, Gemini or DeepSeek, whichever key is configured.
 - **Accounts.** Password, one-time e-mail link or Google sign-in; password recovery by e-mail;
-  roles contributor / curator / admin (`ADMIN_EMAILS` bootstraps the administrators).
+  a page with what became of one's contributions; roles contributor / curator / admin (`ADMIN_EMAILS` bootstraps the administrators).
 - **Usage.** Privacy-friendly events (no cookies, no IP) and a curators' dashboard.
 
 ## Tests and checks

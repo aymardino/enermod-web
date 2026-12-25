@@ -59,11 +59,11 @@ DialogContent.displayName = "DialogContent";
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => <div className={cn("flex flex-col gap-1.5 pr-8 text-left", className)} {...props} />;
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => <div className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)} {...props} />;
 const DialogTitle = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Title>, React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>>(
-  ({ className, ...props }, ref) => <DialogPrimitive.Title ref={ref} className={cn("font-display text-[22px] font-semibold leading-[1.2] tracking-[-0.005em]", className)} {...props} />,
+  ({ className, ...props }, ref) => <DialogPrimitive.Title ref={ref} className={cn("text-xl font-semibold leading-[1.2] tracking-[-0.005em]", className)} {...props} />,
 );
 DialogTitle.displayName = "DialogTitle";
 const DialogDescription = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Description>, React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>>(
-  ({ className, ...props }, ref) => <DialogPrimitive.Description ref={ref} className={cn("text-[16px] leading-[1.5] text-muted-foreground", className)} {...props} />,
+  ({ className, ...props }, ref) => <DialogPrimitive.Description ref={ref} className={cn("text-sm leading-[1.5] text-muted-foreground", className)} {...props} />,
 );
 DialogDescription.displayName = "DialogDescription";
 
@@ -97,7 +97,7 @@ SheetContent.displayName = "SheetContent";
 function SheetHeader({ title, className }: { title: React.ReactNode; className?: string }) {
   return (
     <div className={cn("flex items-center justify-between gap-4 border-b-2 border-rule pb-2.5", className)}>
-      <DialogPrimitive.Title className="font-sans text-[15.5px] font-semibold tracking-normal">{title}</DialogPrimitive.Title>
+      <DialogPrimitive.Title className="font-sans text-sm font-semibold tracking-normal">{title}</DialogPrimitive.Title>
       <CloseX className="-mr-1.5" />
     </div>
   );

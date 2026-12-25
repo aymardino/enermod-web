@@ -16,7 +16,7 @@ export const OBSERVATORY_SECTIONS = [
   { key: "recommender", href: "/observatory/recommender" },
 ] as const;
 
-export type ObservatorySectionKey = (typeof OBSERVATORY_SECTIONS)[number]["key"];
+type ObservatorySectionKey = (typeof OBSERVATORY_SECTIONS)[number]["key"];
 
 /** Whether a path belongs to an observatory section (the map also owns the country pages). */
 export function inSection(pathname: string, href: string): boolean {
@@ -25,31 +25,25 @@ export function inSection(pathname: string, href: string): boolean {
 }
 
 /** Small label above a page title. */
-export function Kicker({ children, className }: { numeral?: React.ReactNode; children: React.ReactNode; className?: string }) {
-  return <p className={cn("text-[16.5px] font-medium text-muted-foreground", className)}>{children}</p>;
-}
-
-/** Label of an observatory page, from OBSERVATORY_SECTIONS and `nav.obs`. */
-export function SectionKicker({ section, className }: { section: ObservatorySectionKey; className?: string }) {
-  const t = useTranslations("nav.obs");
-  return <Kicker className={className}>{t(section)}</Kicker>;
+export function Kicker({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <p className={cn("text-md font-medium text-muted-foreground", className)}>{children}</p>;
 }
 
 /** Page head: breadcrumb, title and lede on white (no banner, no photo), then `aside` (scope
  *  tabs, actions) at the top of the content. `section` builds the breadcrumb (Observatory › page);
  *  `crumbs` overrides it. Sits inside the page container. */
-export function PageHead({ section, kicker, title, lede, aside, children, crumbs, className }: {
+export function PageHead({ section, kicker, title, lede, side, aside, children, crumbs, long, className }: {
   section?: ObservatorySectionKey;
   kicker?: React.ReactNode;
-  /** accepted for older call sites */
-  beta?: boolean | string;
   title: React.ReactNode;
   lede?: React.ReactNode;
+  /** a control at the right of the title: see PageBanner */
+  side?: React.ReactNode;
   aside?: React.ReactNode;
   children?: React.ReactNode;
   crumbs?: Crumb[];
-  /** accepted for older call sites: page heads no longer carry a photo */
-  photo?: unknown;
+  /** the title is a whole sentence: see PageBanner */
+  long?: boolean;
   className?: string;
 }) {
   const nav = useTranslations("nav");
@@ -57,7 +51,7 @@ export function PageHead({ section, kicker, title, lede, aside, children, crumbs
   const trail: Crumb[] | undefined = crumbs ?? (s ? [{ label: nav("observatory"), href: "/observatory" }, { label: nav(`obs.${s.key}`) }] : undefined);
   return (
     <>
-      <PageBanner inset crumbs={trail} eyebrow={kicker} title={title} lede={lede} className={className}>
+      <PageBanner inset long={long} crumbs={trail} eyebrow={kicker} title={title} lede={lede} side={side} className={className}>
         {children}
       </PageBanner>
       {aside ? <div className="mt-7 min-w-0">{aside}</div> : null}
@@ -66,8 +60,8 @@ export function PageHead({ section, kicker, title, lede, aside, children, crumbs
   );
 }
 
-/** Ruled block: a 2px ink rule, the block title, a short description, actions top right.
- *  No box, no radius, no shadow. */
+/** Ruled block: a 2px ink rule, the block title with its actions at the right (under it when there is
+ *  no room), a short description. No box, no radius, no shadow. */
 export function Block({ title, description, actions, children, className, contentClassName, id, as = "section", titleAs = "h2" }: {
   title?: React.ReactNode;
   description?: React.ReactNode;
@@ -82,16 +76,14 @@ export function Block({ title, description, actions, children, className, conten
   const Comp = as;
   const Title = titleAs;
   return (
-    <Comp id={id} className={cn("min-w-0 border-t-2 border-foreground pt-4", className)}>
-      {(title || description || actions) && (
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            {title && <Title className="text-[24px] font-bold leading-[1.25]">{title}</Title>}
-            {description && <p className="mt-1 max-w-[46em] text-[16.5px] leading-[1.5] text-muted-foreground">{description}</p>}
-          </div>
-          {actions && <div className="-mt-0.5 flex shrink-0 items-center gap-1">{actions}</div>}
+    <Comp id={id} className={cn("min-w-0 border-t-2 border-foreground pt-4", id && "scroll-mt-16", className)}>
+      {(title || actions) && (
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+          {title && <Title className="min-w-0 text-xl font-bold leading-[1.25]">{title}</Title>}
+          {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
         </div>
       )}
+      {description && <p className="mt-1 max-w-[46em] text-md leading-[1.5] text-muted-foreground">{description}</p>}
       {children !== undefined && <div className={cn("mt-4 min-w-0", contentClassName)}>{children}</div>}
     </Comp>
   );

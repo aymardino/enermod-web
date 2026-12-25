@@ -138,12 +138,12 @@ def test_google_refuses_unverified_email_and_bad_next(monkeypatch):
         monkeypatch.setattr(google_oauth, "fetch_userinfo", lambda token: {"email": "x@example.org", "email_verified": False})
         r = c.get("/auth/google/callback", params={"code": "abc", "state": state}, follow_redirects=False)
         assert r.headers["location"].endswith("/sign-in?error=google") and c.get("/auth/me").status_code == 401
-        # verified: the foreign "next" falls back to the contribute page
+        # verified: the foreign "next" falls back to the account page
         r = c.get("/auth/google/start", params={"next": "https://evil.example/phish"}, follow_redirects=False)
         state = parse_qs(urlparse(r.headers["location"]).query)["state"][0]
         monkeypatch.setattr(google_oauth, "fetch_userinfo", lambda token: {"email": "x@example.org", "email_verified": True})
         r = c.get("/auth/google/callback", params={"code": "abc", "state": state}, follow_redirects=False)
-        assert r.headers["location"] == "http://localhost:3000/contribute"
+        assert r.headers["location"] == "http://localhost:3000/account"
 
 
 def test_password_forgot_is_silent_without_an_email_provider(monkeypatch):

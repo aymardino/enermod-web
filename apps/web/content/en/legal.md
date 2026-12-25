@@ -13,6 +13,8 @@ The web application, its API and its database are hosted on infrastructure locat
 - Inventory data: Creative Commons Attribution 4.0 (CC BY 4.0). Cite the observatory and the thesis.
 - Source code: GNU General Public License v3.0, available on [GitHub](https://github.com/aymardino/enermod-web).
 - The PRISMA 2020 flow diagram is reproduced under CC BY 4.0 (prisma-statement.org).
+- Country outlines come from Natural Earth, at 1:110,000,000 (public domain). Administrative divisions come from geoBoundaries, except for Djibouti, Libya and Namibia (Natural Earth); each country's page gives the source and licence of its map.
+- The photo on the home page shows the presentation of this mapping at the 3rd AISESA Congress in Kampala in September 2026. © AISESA.
 - Trademarks and logos of AISESA and MINES Paris-PSL belong to their owners.
 
 ## Liability

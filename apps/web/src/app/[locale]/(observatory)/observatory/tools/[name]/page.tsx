@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
-import { ExternalLink, Flag, GitBranch, Star } from "lucide-react";
+import { ExternalLink, GitBranch, Star } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { api, ApiError, type ToolDetail } from "@/lib/api";
 import { useLabel, useListLabel } from "@/lib/labels";
@@ -63,10 +63,10 @@ export default function ToolPage() {
           <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("type", d.type)}</span>
           {d.free_for_developing === "yes" && d.license !== "open_source" && <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{t("freeLic")}</span>}
         </div>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {d.website_url && <Button size="sm" className="bg-white text-brand-800 hover:bg-brand-50" asChild><a href={d.website_url} target="_blank" rel="noreferrer"><ExternalLink />{t("website")}</a></Button>}
-          {d.repo_url && <Button size="sm" className="bg-white text-brand-800 hover:bg-brand-50" asChild><a href={d.repo_url} target="_blank" rel="noreferrer"><GitBranch />{t("repository")}</a></Button>}
-          <Button variant="outline" size="sm" className="border-white/70 bg-transparent text-white hover:bg-white/10" asChild><Link href={`/contribute?kind=correction&tool=${encodeURIComponent(d.tool_name)}`}><Flag />{t("suggest")}</Link></Button>
+        <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+          {d.website_url && <Button size="lg" asChild><a href={d.website_url} target="_blank" rel="noreferrer">{t("website")}<ExternalLink aria-hidden="true" /></a></Button>}
+          {d.repo_url && <a href={d.repo_url} target="_blank" rel="noreferrer" className="link py-1">{t("repository")}</a>}
+          <Link href={`/contribute?kind=correction&tool=${encodeURIComponent(d.tool_name)}`} className="link py-1">{t("suggest")}</Link>
         </div>
       </PageHead>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -108,9 +108,9 @@ export default function ToolPage() {
               <div><p className="text-sm font-semibold">{t("coUsed")}</p>{d.co_used.length ? <RowBars className="mt-2" rows={d.co_used.map((x) => ({ label: x.tool, value: x.studies, href: `/observatory/tools/${encodeURIComponent(x.tool)}` }))} /> : <p className="mt-2 text-sm text-muted-foreground">{t("noCoUsed")}</p>}{d.often_linked && <p className="mt-2 text-xs text-muted-foreground">{t("oftenLinked")}: {d.often_linked}</p>}</div>
             </div>
           </Section>
-          <Section title={t("studiesTitle", { n: d.studies.length })} className="mt-0">
-            <div className="space-y-3">{d.studies.slice(0, 50).map((s) => <StudyCard key={s.study_id} s={s} />)}</div>
-            {d.studies.length > 50 && <Button variant="outline" className="mt-4" asChild><Link href={`/observatory/studies?tool=${encodeURIComponent(d.tool_name)}`}>{t("allStudies", { n: d.studies.length })}</Link></Button>}
+          <Section title={t("studiesTitle", { n: d.n_studies })} className="mt-0">
+            <div className="space-y-3">{d.studies.map((s) => <StudyCard key={s.study_id} s={s} />)}</div>
+            {d.n_studies > d.studies.length && <Link href={`/observatory/studies?tool=${encodeURIComponent(d.tool_name)}`} className="link mt-4 inline-block py-1">{t("allStudies", { n: d.n_studies })}</Link>}
           </Section>
         </div>
         <aside className="space-y-4">

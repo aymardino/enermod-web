@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
-import { ExternalLink, Flag } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { api, ApiError, type Study } from "@/lib/api";
 import { useLabel, useListLabel } from "@/lib/labels";
@@ -51,9 +51,9 @@ export default function StudyPage() {
           {s.grey_literature === "yes" && <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("grey", "yes")}</span>}
           <span className="border border-rule px-2 py-0.5 text-[15.5px] font-medium text-ink-2">{label("source", s.source)}</span>
         </div>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {s.link && <Button size="sm" className="bg-white text-brand-800 hover:bg-brand-50" asChild><a href={s.link} target="_blank" rel="noreferrer"><ExternalLink />{t("openSource")}</a></Button>}
-          <Button variant="outline" size="sm" className="border-white/70 bg-transparent text-white hover:bg-white/10" asChild><Link href={`/contribute?kind=correction&study=${s.study_id}`}><Flag />{t("suggest")}</Link></Button>
+        <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+          {s.link && <Button size="lg" asChild><a href={s.link} target="_blank" rel="noreferrer">{t("openSource")}<ExternalLink aria-hidden="true" /></a></Button>}
+          <Link href={`/contribute?kind=correction&study=${s.study_id}`} className="link py-1">{t("suggest")}</Link>
         </div>
       </PageHead>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -82,7 +82,6 @@ export default function StudyPage() {
               <Row k={t("affiliation")} v={show("authors_affiliation")} />
               <Row k={t("origin")} v={<>{label("origin", s.local_ownership === "yes" ? "african_led" : s.local_ownership === "partial" ? "mixed" : s.local_ownership === "no" ? "non_african" : "")}{str("author_origin") ? <span className="text-muted-foreground"> · {str("author_origin")}</span> : null}</>} />
               <Row k={t("users")} v={show("institutional_users")} />
-              <Row k={t("contact")} v={show("contact")} />
             </dl>
           </section>
         </div>

@@ -85,3 +85,24 @@ def test_country_page_lists_are_complete(client):
     assert counts == sorted(counts, reverse=True)
     assert {r["group"] for r in d["origin_map"]} == {"africa", "outside"}
     assert all(r["n"] <= d["n_studies"] for r in d["origin_map"])
+
+
+def test_tool_detail_lists_the_latest_studies_and_counts_them_all(client):
+    d = client.get("/tools/HOMER").json()
+    total = client.get("/studies", params={"tool": "HOMER"}).json()["total"]
+    assert d["n_studies"] == total and total > 10
+    assert len(d["studies"]) == 10
+    years = [s["year"] for s in d["studies"]]
+    assert years == sorted(years, reverse=True)
+
+
+def test_tool_name_with_a_slash(client):
+    r = client.get("/tools/PSS%2FE")
+    assert r.status_code == 200 and r.json()["tool_name"] == "PSS/E"
+    assert client.get("/tools/No such tool").status_code == 404
+
+
+def test_overview_gives_the_leadership_of_whole_system_studies(client):
+    o = client.get("/stats/overview").json()
+    assert o["origin_full"]["african_led_pct"] == o["african_led_full_pct"]
+    assert o["origin_full"]["assessed"] < o["origin"]["assessed"]

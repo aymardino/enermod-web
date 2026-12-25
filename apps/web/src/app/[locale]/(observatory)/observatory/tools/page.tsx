@@ -9,7 +9,6 @@ import { api, type ToolRow } from "@/lib/api";
 import { useLabel } from "@/lib/labels";
 import { track } from "@/lib/track";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/misc";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
@@ -46,7 +45,7 @@ export default function ToolsPage() {
   return (
     <div className="mx-auto w-full max-w-[1800px] px-6 lg:px-12 pb-[72px] max-md:px-4">
       <PageHead section="tools" title={t("title")} lede={t("lede")}>
-        <Button variant="outline" className="mt-7 border-white bg-white text-brand-800 hover:bg-brand-50" asChild><a href={api.url("/export/tools.csv")} onClick={() => track("download", "tools.csv")}><Download />{t("download")}</a></Button>
+        <a href={api.url("/export/tools.csv")} onClick={() => track("download", "tools.csv")} className="link mt-6 inline-flex items-center gap-2 text-[17px]"><Download aria-hidden="true" className="size-4" />{t("download")}</a>
       </PageHead>
       {data && (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

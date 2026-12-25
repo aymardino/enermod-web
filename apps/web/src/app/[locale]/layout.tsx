@@ -7,8 +7,8 @@ import { Providers } from "@/lib/providers";
 import { SITE_URL, localePath } from "@/lib/site";
 import "../globals.css";
 
-/** Browser chrome in the paper tone on phones. */
-export const viewport: Viewport = { themeColor: "#f4efe4" };
+/** Browser bar on phones: white like the header; the home page sets the green of its hero. */
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

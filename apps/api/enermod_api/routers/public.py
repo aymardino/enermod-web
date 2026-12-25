@@ -159,7 +159,7 @@ def tools(db: DBSession = Depends(get_db)):
     return {"items": rows, "n_tools": len(rows), "n_used": sum(1 for r in rows if r["n_studies"] > 0)}
 
 
-@router.get("/tools/{name}")
+@router.get("/tools/{name:path}")  # :path because a tool name may hold a slash (PSS/E)
 def tool(name: str, db: DBSession = Depends(get_db)):
     corpus = get_corpus(db)
     d = stats.tool_detail(corpus, name)

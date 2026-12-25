@@ -61,7 +61,7 @@ export function TD({ className, numeric, lowPriority, ...props }: React.TdHTMLAt
 
 /** ISO3 prefix in a country cell: `<IsoCode>NGA</IsoCode><Link …>Nigeria</Link>`. */
 export function IsoCode({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
-  return <span className={cn("inline-block w-[34px] shrink-0 text-[14px] font-semibold tabular-nums tracking-[0.06em] text-muted-foreground", className)} {...props} />;
+  return <span className={cn("inline-block w-[46px] shrink-0 text-[14px] font-semibold tabular-nums tracking-[0.06em] text-muted-foreground", className)} {...props} />;
 }
 
 /** Class for the country name link in a table cell: ink, 600, lapis underline on hover, 24px target. */

@@ -58,7 +58,8 @@ function Contact() {
           ) : (
             <p className="mt-4 font-display text-[19.5px] leading-[1.5] text-ink-2">{t("emailSoon")}</p>
           )}
-          <p className="mt-4 border-l-2 border-rubric py-0.5 pl-3.5 font-display text-[17px] leading-[1.45] text-ink-2">{t("response")}</p>
+          {/* a reply time is only promised once there is an address to write to */}
+          {CONTACT_EMAIL && <p className="mt-4 border-l-2 border-rubric py-0.5 pl-3.5 font-display text-[17px] leading-[1.45] text-ink-2">{t("response")}</p>}
         </aside>
       </div>
     </div>

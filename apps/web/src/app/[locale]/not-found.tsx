@@ -34,18 +34,18 @@ export default function NotFound() {
           </div>
 
           <section aria-labelledby="nf-next" className="mt-14 max-w-[860px]">
-            <h2 id="nf-next" className="sc border-t-2 border-rule pt-3 text-foreground">{t("next")}</h2>
+            <h2 id="nf-next" className="border-t-2 border-foreground pt-4 text-[20px] font-bold">{t("next")}</h2>
             <ol className="mt-1.5 grid grid-cols-2 gap-x-10 max-md:grid-cols-1">
               {OBSERVATORY_SECTIONS.map((s) => (
                 <li key={s.key} className="border-b border-border">
                   <Link
                     href={s.href}
-                    className="group grid min-h-[52px] grid-cols-[40px_minmax(0,1fr)_20px] items-center gap-x-2 no-underline hover:bg-sand-100"
+                    className="group flex min-h-[52px] items-center justify-between gap-4 no-underline hover:bg-sand-100"
                   >
-                    <span className="font-display text-[22px] font-bold leading-[1.25] tracking-[-0.005em] group-hover:underline group-hover:decoration-link group-hover:underline-offset-4">
+                    <span className="text-[18px] font-medium text-foreground group-hover:underline group-hover:underline-offset-4">
                       {o(s.key)}
                     </span>
-                    <ArrowRight className="size-4 text-muted-foreground group-hover:text-foreground" strokeWidth={1.5} aria-hidden="true" />
+                    <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground" strokeWidth={1.5} aria-hidden="true" />
                   </Link>
                 </li>
               ))}

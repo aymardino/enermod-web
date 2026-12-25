@@ -22,8 +22,8 @@ const KICKER: Record<Slug, { key: string; numeral?: string }> = {
   legal: { key: "footer.data" },
 };
 
+// Unknown slugs are rendered too, so that they get the site's own 404 page (see notFound below).
 export const dynamic = "force-static";
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => SLUGS.map((slug) => ({ locale, slug })));

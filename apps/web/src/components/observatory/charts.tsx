@@ -6,7 +6,6 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import type { YearRow } from "@/lib/api";
 import { Link } from "@/i18n/navigation";
 import { Key } from "@/components/ui/badge";
-import { AFRICA_COUNTRIES } from "@/data/africa-countries";
 import { cn } from "@/lib/utils";
 
 /* ── shared chart styling ──────────────────────────────────────────────────────────── */
@@ -445,14 +444,14 @@ export function RowBars({
       {scale && (
         <div aria-hidden className={cn("grid gap-3 text-md", grid)}>
           <span />
-          <span ref={axisRef} className="relative block h-[44px] border-t border-foreground">
+          <span ref={axisRef} className="relative block border-t border-foreground pt-[28px]">
             {ticks.map((v, i) => (
               <span key={v} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: pct(v) }}>
                 <i className="block h-[5px] w-px bg-foreground" />
                 {i % every === 0 && <span className="mt-[3px] whitespace-nowrap text-xs leading-none tabular-nums text-muted-foreground">{unit === "%" ? num.pct(v) : num.axis(v)}</span>}
               </span>
             ))}
-            <span className="absolute inset-x-0 bottom-0 text-center text-xs font-medium leading-none text-ink-2">
+            <span className="block text-balance text-center text-xs font-medium leading-[1.25] text-ink-2">
               {axisTitle ?? (unit === "%" ? t("axisShare") : t("axisStudies"))}
             </span>
           </span>
@@ -569,15 +568,71 @@ export function Columns({
   );
 }
 
+/* ── RateBars ─────────────────────────────────────────────────────────────────────────────── */
+
+/** Number of studies per discount rate, on a true scale: a rate no study uses keeps its place,
+ *  empty, so the distance between two bars is the distance between two rates. A phone writes every
+ *  fifth rate and the value of the tallest bar only. */
+export function RateBars({ rows, height = 240, axisTitle, ariaLabel, className }: {
+  rows: { rate: number; studies: number }[]; height?: number; axisTitle: string; ariaLabel?: string; className?: string;
+}) {
+  const t = useTranslations("ui.chart");
+  const num = useNumber();
+  const [ref, width] = useWidth<HTMLDivElement>();
+  const data = useMemo(() => {
+    const by = new Map(rows.map((r) => [r.rate, r.studies]));
+    const last = Math.max(5, ...rows.map((r) => r.rate));
+    return Array.from({ length: last + 1 }, (_, rate) => ({ rate, studies: by.get(rate) ?? 0 }));
+  }, [rows]);
+  const most = Math.max(0, ...data.map((d) => d.studies));
+  const { ticks, top } = axisTicks(most, 4);
+  const roomy = width > 0 && (width - 70) / data.length >= 24;
+  const shape = (p: BarShapeProps) => {
+    const { x, y, width: w, height: h } = p;
+    const d = p.payload as { studies: number } | undefined;
+    if (!d || !(h > 0)) return <g />;
+    return (
+      <g>
+        <path d={barPath(x, y, w, h, 2)} fill="var(--mark-ink)" />
+        {(roomy || d.studies === most) && <text x={x + w / 2} y={y - 6} textAnchor="middle" style={DIRECT_LABEL}>{num.n(d.studies)}</text>}
+      </g>
+    );
+  };
+  const tip = (p: TipArgs) => {
+    const d = p.payload?.[0]?.payload as { rate: number; studies: number } | undefined;
+    if (!p.active || !d) return null;
+    return (
+      <div style={TOOLTIP_STYLE}>
+        <p style={TIP_HEAD}>{num.pct(d.rate)}</p>
+        <p className="font-semibold tabular-nums">{t("nStudies", { n: d.studies })}</p>
+      </div>
+    );
+  };
+  return (
+    <div ref={ref} style={{ height }} className={cn("w-full min-w-0", className)} role="img" aria-label={ariaLabel}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 20, right: 8, bottom: 22, left: 14 }} barCategoryGap="19%" accessibilityLayer={false}>
+          <CartesianGrid vertical={false} stroke="var(--border)" />
+          <XAxis
+            dataKey="rate" ticks={data.map((d) => d.rate).filter((r) => roomy || r % 5 === 0)} interval={0} tick={AXIS_TICK} tickLine={AXIS_LINE} tickSize={5} tickMargin={5} axisLine={AXIS_LINE}
+            label={{ value: axisTitle, position: "insideBottom", offset: -16, style: AXIS_TITLE }}
+          />
+          <YAxis
+            width={44} tick={AXIS_TICK} tickLine={AXIS_LINE} tickSize={5} axisLine={AXIS_LINE} allowDecimals={false} ticks={[0, ...ticks]} interval={0} domain={[0, top]} tickFormatter={num.axis}
+            label={{ value: t("axisStudies"), angle: -90, position: "insideLeft", offset: -4, style: { ...AXIS_TITLE, textAnchor: "middle" } }}
+          />
+          <Tooltip cursor={CURSOR} content={(p) => tip(p)} isAnimationActive={false} />
+          <Bar dataKey="studies" maxBarSize={24} isAnimationActive={false} shape={shape} />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
 /* ── ReadinessScatter: small multiples by region ──────────────────────────────────────────── */
 
 const REGION_ORDER = ["north", "west", "central", "east", "southern"];
-const NAME_TO_ISO3: Record<string, string> = Object.fromEntries(
-  Object.values(AFRICA_COUNTRIES).flatMap((c) => [[c.en.toLowerCase(), c.iso3], [c.fr.toLowerCase(), c.iso3]]),
-);
-const ISO3_POOL: Record<string, string> = Object.fromEntries(Object.values(AFRICA_COUNTRIES).map((c) => [c.iso3, c.pool]));
-
-type ScatterRow = { name: string; region: string; readiness: number; gap: number; studies: number; iso3?: string };
+type ScatterRow = { name: string; region: string; readiness: number; gap: number; studies: number; iso3: string };
 
 type Placed = { x: number; y: number; text: string; anchor: "start" | "end" | "middle"; dy: string };
 /** Greedy direct labelling for a small scatter: points that coincide share one label
@@ -600,7 +655,8 @@ function placeLabels(
   const out: Placed[] = [];
   for (const g of groups) {
     const text = g.texts.join(" · ");
-    const w = text.length * 7.4, h = 11;
+    // three capitals of the 14px label take about 31px, the dot between two codes 11px
+    const w = g.texts.length * 31 + (g.texts.length - 1) * 11, h = 12;
     // cost: labels already placed weigh most, then other dots, then leaving the plot
     const cost = (a: Box) =>
       taken.filter((q) => a.l < q.r && a.r > q.l && a.t < q.b && a.b > q.t).length * 3 +
@@ -628,150 +684,135 @@ function placeLabels(
   return out;
 }
 
-/** Readiness (x, 0–10) against gap (y, 0–100), one small multiple per region with shared axes
- *. Other regions are 3px context dots, the panel's countries 4px ink dots with a paper
- *  ring; the three highest-gap countries of each panel carry their ISO3. No region colours. */
-export function ReadinessScatter({
-  rows,
-  regionLabel,
-  xLabel,
-  yLabel,
-  panelHeight = 170,
-  columns,
-  className,
-  ariaLabel,
-}: {
+/** Readiness (across, 0–10) against gap (up, 0–100), one small chart per region on the same scales,
+ *  the other regions as pale dots. The line under each chart names the countries with the third
+ *  highest gap of the region or a higher one; from 200px of width their dots carry their code. */
+export function ReadinessScatter({ rows, regionLabel, xLabel, yLabel, panelHeight = 230, className, ariaLabel }: {
   rows: ScatterRow[];
-  /** @deprecated each panel is `panelHeight` tall; accepted and ignored */
-  height?: number;
   regionLabel: (r: string) => string;
   xLabel: string;
   yLabel: string;
   panelHeight?: number;
-  /** panels per row; by default 3 from 640px, 2 below */
-  columns?: number;
   className?: string;
   ariaLabel?: string;
 }) {
   const t = useTranslations("ui.chart");
+  const m = useTranslations("ui.map");
   const num = useNumber();
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<{ region: string; i: number } | null>(null);
-  const pts = useMemo(
-    () => rows.map((r) => ({ ...r, iso3: r.iso3 ?? NAME_TO_ISO3[r.name.toLowerCase()] ?? r.name.slice(0, 3).toUpperCase() })),
-    [rows],
-  );
   const regions = useMemo(() => {
-    const present = Array.from(new Set(pts.map((r) => r.region)));
+    const present = Array.from(new Set(rows.map((r) => r.region)));
     return [...REGION_ORDER.filter((r) => present.includes(r)), ...present.filter((r) => !REGION_ORDER.includes(r))];
-  }, [pts]);
-  const cols = columns ?? (width >= 640 ? 3 : 2);
+  }, [rows]);
+  // five charts in a row can be read against each other; three, then two when the room is missing
+  const cols = width >= 1100 ? 5 : width >= 640 ? 3 : 2;
   const gapX = 20;
   const pw = width > 0 ? Math.floor((width - gapX * (cols - 1)) / cols) : 0;
-  const pad = { l: 28, r: 10, t: 10, b: 20 };
+  const pad = { l: 34, r: 10, t: 28, b: 40 };
   const sx = (v: number) => pad.l + (Math.max(0, Math.min(10, v)) / 10) * (pw - pad.l - pad.r);
   const sy = (v: number) => pad.t + (1 - Math.max(0, Math.min(100, v)) / 100) * (panelHeight - pad.t - pad.b);
-  const label: CSSProperties = {
-    fontFamily: "var(--font-sans)",
-    fontSize: 14,
-    fontWeight: 600,
-    letterSpacing: "0.06em",
-    fill: "var(--muted-foreground)",
-    paintOrder: "stroke",
-    stroke: "var(--background)",
-    strokeWidth: 2.5,
-    strokeLinejoin: "round",
+  const code: CSSProperties = {
+    fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600, fill: "var(--ink-2)",
+    paintOrder: "stroke", stroke: "var(--background)", strokeWidth: 2.5, strokeLinejoin: "round",
   };
-  const tick: CSSProperties = { ...AXIS_TICK, fontSize: 14 };
 
   return (
     <div ref={ref} className={cn("w-full min-w-0", className)} role="group" aria-label={ariaLabel ?? t("scatter")}>
       {pw > 0 && (
-        <div className="grid gap-x-5 gap-y-6" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+        <div className="grid gap-x-5 gap-y-7" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
           {regions.map((region) => {
-            const mine = pts.filter((p) => p.region === region);
-            const others = pts.filter((p) => p.region !== region);
-            const top3 = [...mine].sort((a, b) => b.gap - a.gap).slice(0, 3);
+            const mine = rows.filter((p) => p.region === region);
+            const others = rows.filter((p) => p.region !== region);
+            const byGap = [...mine].sort((a, b) => b.gap - a.gap || a.name.localeCompare(b.name, num.locale));
+            const third = byGap[Math.min(2, byGap.length - 1)]?.gap ?? 0;
+            const named = byGap.filter((p) => p.gap >= third);
+            const coded = pw >= 200;
             const labels = placeLabels(
-              top3.map((p) => ({ x: sx(p.readiness), y: sy(p.gap), text: p.iso3 })),
+              (coded ? named : []).map((p) => ({ x: sx(p.readiness), y: sy(p.gap), text: p.iso3 })),
               mine.map((p) => ({ x: sx(p.readiness), y: sy(p.gap) })),
-              { x0: pad.l, y0: 0, x1: pw, y1: sy(0) },
+              { x0: pad.l, y0: pad.t - 6, x1: pw, y1: sy(0) },
             );
             const h = hover && hover.region === region ? mine[hover.i] : undefined;
             return (
-              <figure key={region} className="relative min-w-0">
-                <figcaption className="flex items-baseline justify-between gap-2 border-t border-rule pb-1 pt-1.5">
-                  <span className="truncate text-xs font-semibold uppercase tracking-[0.09em]">{regionLabel(region)}</span>
-                  <span className="text-sm tabular-nums text-muted-foreground">{num.n(mine.length)}</span>
+              <figure key={region} className="min-w-0 border-t border-rule pt-2">
+                <figcaption className="text-md leading-[1.3]">
+                  <b className="font-semibold">{regionLabel(region)}</b>
+                  <span className="block text-sm text-muted-foreground">{m("nCountries", { n: mine.length })}</span>
                 </figcaption>
-                <svg
-                  width={pw}
-                  height={panelHeight}
-                  className="block"
-                  role="img"
-                  aria-label={`${regionLabel(region)}: ${mine.map((p) => `${p.name} ${num.n(p.readiness)} / ${num.n(p.gap)}`).join("; ")}`}
-                >
-                  {[0, 50, 100].map((v) => (
-                    <g key={`y${v}`}>
-                      {v > 0 && <line x1={pad.l} x2={pw - pad.r} y1={sy(v)} y2={sy(v)} stroke="var(--border)" />}
-                      <text x={pad.l - 6} y={sy(v)} dy="0.35em" textAnchor="end" style={tick}>{num.n(v)}</text>
-                    </g>
-                  ))}
-                  {[0, 5, 10].map((v) => (
-                    <g key={`x${v}`}>
-                      {v > 0 && <line x1={sx(v)} x2={sx(v)} y1={pad.t} y2={sy(0)} stroke="var(--border)" />}
-                      <text x={sx(v)} y={sy(0) + 14} textAnchor={v === 0 ? "start" : v === 10 ? "end" : "middle"} style={tick}>{num.n(v)}</text>
-                    </g>
-                  ))}
-                  <line x1={pad.l} x2={pw - pad.r} y1={sy(0) + 0.5} y2={sy(0) + 0.5} stroke="var(--rule)" />
-                  {others.map((p) => (
-                    <circle key={`o${p.iso3}`} cx={sx(p.readiness)} cy={sy(p.gap)} r={3} fill="var(--border)" />
-                  ))}
-                  {labels.map((l) => (
-                    <text key={`l${l.text}`} x={l.x} y={l.y} dy={l.dy} textAnchor={l.anchor} style={label} pointerEvents="none">
-                      {l.text}
-                    </text>
-                  ))}
-                  {mine.map((p, i) => (
-                    <circle
-                      key={`m${p.iso3}`}
-                      cx={sx(p.readiness)}
-                      cy={sy(p.gap)}
-                      r={4}
-                      fill="var(--mark-ink)"
-                      stroke="var(--background)"
-                      strokeWidth={2}
-                      style={{ paintOrder: "stroke" }}
-                      onMouseEnter={() => setHover({ region, i })}
-                      onMouseLeave={() => setHover(null)}
-                    />
-                  ))}
-                  {h && <circle cx={sx(h.readiness)} cy={sy(h.gap)} r={6} fill="none" stroke="var(--foreground)" strokeWidth={1.5} pointerEvents="none" />}
-                </svg>
-                {h && (
-                  <div
-                    className="pointer-events-none absolute z-10 w-max max-w-[220px]"
-                    style={{
-                      ...TOOLTIP_STYLE,
-                      top: sy(h.gap) + 44,
-                      ...(sx(h.readiness) > pw / 2 ? { right: pw - sx(h.readiness) + 10 } : { left: sx(h.readiness) + 10 }),
-                    }}
+                <div className="relative mt-1.5">
+                  <svg
+                    width={pw}
+                    height={panelHeight}
+                    className="block"
+                    role="img"
+                    aria-label={`${regionLabel(region)}. ${xLabel} / ${yLabel}: ${mine.map((p) => `${p.name} ${num.n(p.readiness)} / ${num.n(p.gap)}`).join("; ")}`}
                   >
-                    <p style={TIP_HEAD}>{ISO3_POOL[h.iso3] ? `${h.iso3} · ${ISO3_POOL[h.iso3]}` : h.iso3}</p>
-                    <p className="font-semibold">{h.name}</p>
-                    <p className="tabular-nums">{xLabel} {num.n(h.readiness)} · {yLabel} {num.n(h.gap)}</p>
-                    <p className="tabular-nums text-muted-foreground">{t("nStudies", { n: h.studies })}</p>
-                  </div>
-                )}
+                    <text x={0} y={12} style={AXIS_TITLE}>{yLabel}</text>
+                    {[0, 50, 100].map((v) => (
+                      <g key={`y${v}`}>
+                        {v > 0 && <line x1={pad.l} x2={pw - pad.r} y1={sy(v)} y2={sy(v)} stroke="var(--border)" />}
+                        <text x={pad.l - 6} y={sy(v)} dy="0.35em" textAnchor="end" style={AXIS_TICK}>{num.n(v)}</text>
+                      </g>
+                    ))}
+                    {[0, 5, 10].map((v) => (
+                      <g key={`x${v}`}>
+                        {v > 0 && <line x1={sx(v)} x2={sx(v)} y1={pad.t} y2={sy(0)} stroke="var(--border)" />}
+                        <text x={sx(v)} y={sy(0) + 17} textAnchor={v === 0 ? "start" : v === 10 ? "end" : "middle"} style={AXIS_TICK}>{num.n(v)}</text>
+                      </g>
+                    ))}
+                    <text x={(pad.l + pw - pad.r) / 2} y={sy(0) + 35} textAnchor="middle" style={AXIS_TITLE}>{xLabel}</text>
+                    <line x1={pad.l} x2={pw - pad.r} y1={sy(0) + 0.5} y2={sy(0) + 0.5} stroke="var(--rule)" />
+                    {others.map((p) => (
+                      <circle key={`o${p.iso3}`} cx={sx(p.readiness)} cy={sy(p.gap)} r={3} fill="var(--border)" />
+                    ))}
+                    {labels.map((l) => (
+                      <text key={`l${l.text}`} x={l.x} y={l.y} dy={l.dy} textAnchor={l.anchor} style={code} pointerEvents="none">
+                        {l.text}
+                      </text>
+                    ))}
+                    {mine.map((p, i) => (
+                      <circle
+                        key={`m${p.iso3}`}
+                        cx={sx(p.readiness)}
+                        cy={sy(p.gap)}
+                        r={4}
+                        fill="var(--mark-ink)"
+                        stroke="var(--background)"
+                        strokeWidth={2}
+                        style={{ paintOrder: "stroke" }}
+                        onMouseEnter={() => setHover({ region, i })}
+                        onMouseLeave={() => setHover(null)}
+                      />
+                    ))}
+                    {h && <circle cx={sx(h.readiness)} cy={sy(h.gap)} r={6} fill="none" stroke="var(--foreground)" strokeWidth={1.5} pointerEvents="none" />}
+                  </svg>
+                  {h && (
+                    <div
+                      className="pointer-events-none absolute z-10 w-max max-w-[220px]"
+                      style={{
+                        ...TOOLTIP_STYLE,
+                        top: sy(h.gap) + 12,
+                        ...(sx(h.readiness) > pw / 2 ? { right: pw - sx(h.readiness) + 10 } : { left: sx(h.readiness) + 10 }),
+                      }}
+                    >
+                      <p className="font-semibold">{h.name}</p>
+                      <p className="tabular-nums">{xLabel} {num.n(h.readiness)} · {yLabel} {num.n(h.gap)}</p>
+                      <p className="tabular-nums text-muted-foreground">{t("nStudies", { n: h.studies })}</p>
+                    </div>
+                  )}
+                </div>
+                <p className="mt-1.5 text-sm leading-[1.45] text-muted-foreground">
+                  <span className="block font-semibold text-ink-2">{t("highestGaps")}</span>
+                  {named.map((p, i) => (
+                    <span key={p.iso3}>{i > 0 && ", "}{coded && <><b className="font-semibold text-ink-2">{p.iso3}</b>&nbsp;</>}{p.name}</span>
+                  ))}
+                </p>
               </figure>
             );
           })}
         </div>
       )}
-      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-        <span>{t("axes", { x: xLabel, y: yLabel })}</span>
-        <span className="inline-flex items-center gap-1.5"><span aria-hidden className="size-1.5 rounded-full bg-border" />{t("otherRegions")}</span>
-      </p>
     </div>
   );
 }

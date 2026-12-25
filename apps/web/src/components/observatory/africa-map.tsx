@@ -19,7 +19,7 @@ import {
   type MapMetric,
   type RampKey,
 } from "@/components/observatory/map-classes";
-import { LegendKey, MapLegend, StepLegend } from "@/components/observatory/map-legend";
+import { LegendKey, LegendKeys, MapLegend, StepLegend } from "@/components/observatory/map-legend";
 import { placeCallout, type Box, type CalloutPlacement, type LandRaster } from "@/components/observatory/map-callout";
 import { InkTip, useMapTip, useTextScale } from "@/components/observatory/map-tip";
 
@@ -308,7 +308,9 @@ export function AfricaMap({
           data-key={iso3}
           href={d.href}
           prefetch={false}
-          aria-label={ariaOf(iso3)}
+          aria-label={listed ? undefined : ariaOf(iso3)}
+          aria-hidden={listed || undefined}
+          tabIndex={listed ? -1 : undefined}
           className="cursor-pointer outline-none"
           onClick={onSelect ? (e: MouseEvent) => { e.preventDefault(); onSelect(iso3); } : undefined}
           {...h}
@@ -421,7 +423,7 @@ export function AfricaMap({
                 return (
                   <text
                     key={i.iso3}
-                    x={east ? i.x + 9 : west ? i.x - 9 : i.pos === "e" ? i.x + 7 : i.pos === "w" ? i.x - 7 : i.x}
+                    x={east ? i.x + 9 : west ? X0 + 2 : i.pos === "e" ? i.x + 7 : i.pos === "w" ? i.x - 7 : i.x}
                     y={i.pos === "n" ? i.y - 6.5 : i.pos === "s" ? i.y + 6.5 : i.y}
                     dy={i.pos === "s" ? "0.8em" : i.pos === "n" ? undefined : "0.35em"}
                     textAnchor={east ? "end" : west ? "start" : i.pos === "e" ? "start" : i.pos === "w" ? "end" : "middle"}
@@ -501,9 +503,11 @@ export function AfricaMap({
         <MapLegend>
           <StepLegend title={legendTitle} colors={ramp} labels={labels} counts={counts} />
           {/* Western Sahara is always hatched, so the key always shows */}
-          <LegendKey kind="nodata" label={hasNull ? emptyText : t("noData")} />
-          {hasZero && <LegendKey kind="zero" label={zeroText} />}
-          <LegendKey kind="island" label={t("islands")} color={ramp[0]} />
+          <LegendKeys>
+            <LegendKey kind="nodata" label={hasNull ? emptyText : t("noData")} />
+            {hasZero && <LegendKey kind="zero" label={zeroText} />}
+            <LegendKey kind="island" label={t("islands")} color={ramp[0]} />
+          </LegendKeys>
         </MapLegend>
       )}
       {(caption !== undefined || fig !== undefined) && <Caption fig={fig}>{caption}</Caption>}

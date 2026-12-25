@@ -36,10 +36,11 @@ export function PageBanner({ crumbs, eyebrow, title, lede, children, inset = fal
         {crumbs && crumbs.length > 0 && (
           <nav aria-label={t("breadcrumb")} className="mb-4">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-md text-muted-foreground">
-              <li><Link href="/" className="underline-offset-3 hover:text-foreground hover:underline">{t("crumbHome")}</Link></li>
+              {/* a phone has room for the page and its parent: the logo above already leads home */}
+              <li className={cn(crumbs.length > 1 && "max-sm:hidden")}><Link href="/" className="underline-offset-3 hover:text-foreground hover:underline">{t("crumbHome")}</Link></li>
               {crumbs.map((c, i) => (
                 <li key={i} className="flex items-center gap-2">
-                  <span aria-hidden="true" className="text-input">/</span>
+                  <span aria-hidden="true" className={cn("text-input", i === 0 && crumbs.length > 1 && "max-sm:hidden")}>/</span>
                   {c.href ? (
                     <Link href={c.href} className="underline-offset-3 hover:text-foreground hover:underline">{c.label}</Link>
                   ) : (

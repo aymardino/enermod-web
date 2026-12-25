@@ -122,78 +122,25 @@ export function YearRange({ min, max, value, onChange, label, className }: { min
   );
 }
 
-const tabClass =
-  "inline-flex shrink-0 items-baseline whitespace-nowrap border-b-2 border-transparent px-0 py-2 text-md font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-foreground aria-pressed:text-foreground aria-checked:border-foreground aria-checked:text-foreground";
-
-/** Scope switch shared by the analytical pages: underline tabs All / Whole energy-system /
- *  Focused with counts; it scrolls on phones. The help sentence, if any, sits under the tabs. */
-export function LevelFilter({ value, onChange, counts, labels, className, hideHelp = false }: {
-  value: "full" | "light" | "all"; onChange: (v: "full" | "light" | "all") => void; counts: { full: number; light: number };
-  labels: { title: string; full: string; light: string; all: string; help?: string }; className?: string; hideHelp?: boolean;
+/** One choice among a few, as radio buttons side by side; they wrap on a phone, where nothing is left
+ *  to find by scrolling sideways. `n` is the number of studies or countries behind the choice. */
+export function Choice<T extends string>({ label, options, value, onChange, className }: {
+  label: string; options: { value: T; label: string; n?: number }[]; value: T; onChange: (v: T) => void; className?: string;
 }) {
   const format = useFormatter();
-  const opts: { v: "full" | "light" | "all"; l: string; n: number }[] = [
-    { v: "all", l: labels.all, n: counts.full + counts.light }, { v: "full", l: labels.full, n: counts.full }, { v: "light", l: labels.light, n: counts.light },
-  ];
+  const name = React.useId();
   return (
-    <div className={cn("min-w-0", className)}>
-      <div role="group" aria-label={labels.title} className="tabrow">
-        {opts.map((o) => (
-          <button key={o.v} type="button" onClick={() => onChange(o.v)} aria-pressed={value === o.v} className={tabClass}>
-            {o.l}<span className="ml-1.5 font-normal tabular-nums text-muted-foreground">{format.number(o.n)}</span>
-          </button>
+    <fieldset className={cn("min-w-0", className)}>
+      <legend className="field-label mb-1.5">{label}</legend>
+      <div className="flex flex-wrap gap-x-7 max-sm:flex-col">
+        {options.map((o) => (
+          <label key={o.value} className="flex min-h-10 cursor-pointer items-center gap-2.5 text-base leading-[1.3]">
+            <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="size-[18px] shrink-0 accent-primary" />
+            <span>{o.label}{o.n !== undefined && <span className="ml-2 text-md tabular-nums text-muted-foreground">{format.number(o.n)}</span>}</span>
+          </label>
         ))}
       </div>
-      {labels.help && !hideHelp && <p className="mt-3 max-w-[38em] text-sm leading-[1.45] text-muted-foreground">{labels.help}</p>}
-    </div>
-  );
-}
-
-/** Single choice drawn as underline tabs with radio semantics, e.g. the map's "Colour by":
- *  role="radiogroup", arrow keys move the choice. `wrap` lets the options wrap in a narrow column. */
-export function RadioTabs({ label, options, value, onChange, className, hideLabel = false, wrap = false }: {
-  label: string; options: Option[]; value: string; onChange: (v: string) => void; className?: string; hideLabel?: boolean; wrap?: boolean;
-}) {
-  const format = useFormatter();
-  const id = React.useId();
-  const refs = React.useRef<(HTMLButtonElement | null)[]>([]);
-  const move = (from: number, step: number) => {
-    const i = (from + step + options.length) % options.length;
-    onChange(options[i].value);
-    refs.current[i]?.focus();
-  };
-  return (
-    <div className={cn("min-w-0", className)}>
-      <p id={`${id}-l`} className={cn("field-label mb-1", hideLabel && "sr-only")}>{label}</p>
-      <div
-        role="radiogroup"
-        aria-labelledby={`${id}-l`}
-        className={cn(wrap ? "flex flex-wrap gap-x-5" : "tabrow")}
-      >
-        {options.map((o, i) => {
-          const on = o.value === value;
-          return (
-            <button
-              key={o.value}
-              ref={(el) => { refs.current[i] = el; }}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              tabIndex={on ? 0 : -1}
-              onClick={() => onChange(o.value)}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); move(i, 1); }
-                if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); move(i, -1); }
-              }}
-              className={tabClass}
-            >
-              {o.label}
-              {o.n !== undefined && <span className="ml-1.5 font-normal tabular-nums text-muted-foreground">{format.number(o.n)}</span>}
-            </button>
-          );
-        })}
-      </div>
-    </div>
+    </fieldset>
   );
 }
 

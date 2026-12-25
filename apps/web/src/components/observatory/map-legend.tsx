@@ -69,6 +69,11 @@ export function LegendKey({ kind, label, color }: { kind: LegendKeyKind; label: 
   );
 }
 
+/** The symbol keys of a legend, kept together: beside the steps where there is room, else under them. */
+export function LegendKeys({ children }: { children: ReactNode }) {
+  return <div className="flex flex-wrap gap-x-[26px] gap-y-2.5">{children}</div>;
+}
+
 /** The legend row under a map plate: steps first, then the symbol keys, opened by a hairline. */
 export function MapLegend({ children, className }: { children: ReactNode; className?: string }) {
   return (

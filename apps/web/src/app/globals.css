@@ -216,6 +216,7 @@
      --kpi-cols / --kpi-cols-md / --kpi-cols-sm (set by <KpiStrip>); hairlines sit in the gaps. */
   .kpis { position: relative; display: grid; grid-template-columns: repeat(var(--kpi-cols, 5), minmax(0, 1fr));
           column-gap: 40px; overflow: clip; border-top: 2px solid var(--foreground); border-bottom: 1px solid var(--border); }
+  .kpis[data-inset] { border-top: 1px solid var(--border); }
   .kpi { display: flex; flex-direction: column; min-width: 0; border-top: 1px solid var(--rule); padding: 12px 0 8px; }
   .kpis > .kpi { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start;
                  border-top: 0; padding: 15px 0 17px; }
@@ -251,10 +252,15 @@
   .booktabs thead th[aria-sort="ascending"]::after { content: "\00a0\25B4"; color: var(--rubric); }
   @media (max-width: 767.98px) {
     .booktabs thead th { white-space: normal; padding-left: 9px; padding-right: 9px; }
+    .booktabs thead th[aria-sort]::after { content: none; } /* one figure column on a phone: the list above says the order */
     .booktabs td { padding-left: 9px; padding-right: 9px; }
     .booktabs tr > :first-child { padding-left: 0; }
     .booktabs tr > :last-child { padding-right: 0; }
-    .booktabs[data-sticky-first] tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--background); }
+  }
+  /* the column heads of a long table stay under the observatory tabs (49px); collapsed borders do
+     not travel with a sticky cell, so the rule under the heads is a shadow */
+  @media (min-width: 1024px) {
+    .booktabs[data-sticky-head] thead th { position: sticky; top: 49px; z-index: 2; background: var(--background); box-shadow: inset 0 -1px 0 var(--rule); }
   }
 
   /* Underline tab row (§7.8, sub-nav): scrolls sideways on phones without a scrollbar. 4px of inner

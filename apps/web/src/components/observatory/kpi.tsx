@@ -17,8 +17,9 @@ function splitSuffix(value: React.ReactNode): [React.ReactNode, string | null] {
 /** KPI strip: one ruled strip, 2px ink rule on top, 1px under, hairlines between cells,
  *  values aligned through subgrid when labels wrap. Columns follow the number of cells (max 6),
  *  3 at tablet width (2 when there are 4), 2 on phones (an odd last cell spans the row).
- *  `size="sm"` sets 20px values for secondary facts (governance, data, NDC…). */
-export function KpiStrip({ children, className, size = "default", cols }: { children: React.ReactNode; className?: string; size?: "default" | "sm"; cols?: number }) {
+ *  `size="sm"` sets 20px values for secondary facts (governance, data, NDC…); `inset` opens the strip
+ *  with a hairline, for figures inside a block that already has its 2px rule. */
+export function KpiStrip({ children, className, size = "default", cols, inset = false }: { children: React.ReactNode; className?: string; size?: "default" | "sm"; cols?: number; inset?: boolean }) {
   const n = cols ?? Math.max(1, React.Children.toArray(children).length);
   const lg = Math.min(n, 6);
   const md = n === 4 ? 2 : Math.min(n, 3);
@@ -27,6 +28,7 @@ export function KpiStrip({ children, className, size = "default", cols }: { chil
     <div
       className={cn("kpis", className)}
       data-size={size === "sm" ? "sm" : undefined}
+      data-inset={inset || undefined}
       style={{ "--kpi-cols": lg, "--kpi-cols-md": md, "--kpi-cols-sm": sm } as React.CSSProperties}
     >
       {children}

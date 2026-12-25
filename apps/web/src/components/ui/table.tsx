@@ -2,12 +2,14 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /** Booktabs table: 2px rule above the header, 1px below, 2px closing rule, hairlines
- *  between rows, no wrapper box. The wrapper only scrolls; on phones it reaches the screen edge.
- *  `stickyFirst` pins the first column on phones (country tables). */
-export function Table({ className, wrapperClassName, stickyFirst = false, ...props }: React.HTMLAttributes<HTMLTableElement> & { wrapperClassName?: string; stickyFirst?: boolean }) {
+ *  between rows, no wrapper box. The wrapper only scrolls; on phones it reaches the screen edge, and
+ *  the tables of the site put their secondary columns under the first one so that they fit.
+ *  `stickyHead`: from 1024px the column heads stay under the tabs while a long table scrolls (the
+ *  table must then fit its place, since the wrapper no longer scrolls sideways). */
+export function Table({ className, wrapperClassName, stickyHead = false, ...props }: React.HTMLAttributes<HTMLTableElement> & { wrapperClassName?: string; stickyHead?: boolean }) {
   return (
-    <div className={cn("relative min-w-0 overflow-x-auto max-md:-mr-4 max-md:pr-4", wrapperClassName)}>
-      <table className={cn("booktabs w-full border-collapse caption-bottom text-md", className)} data-sticky-first={stickyFirst || undefined} {...props} />
+    <div className={cn("relative min-w-0 overflow-x-auto max-md:-mr-4 max-md:pr-4", stickyHead && "lg:overflow-x-visible", wrapperClassName)}>
+      <table className={cn("booktabs w-full border-collapse caption-bottom text-md", className)} data-sticky-head={stickyHead || undefined} {...props} />
     </div>
   );
 }
@@ -67,15 +69,16 @@ export function IsoCode({ className, ...props }: React.HTMLAttributes<HTMLSpanEl
 /** Class for the country name link in a table cell: ink, 600, lapis underline on hover, 24px target. */
 export const countryLinkClass = "inline-block py-1 font-semibold no-underline decoration-link underline-offset-3 hover:underline";
 
-/** Score meter: the number, then a 56×8 sand track with an ink fill. `value` null renders
- *  `empty` (e.g. "not ranked") in italic serif with an empty track. Meters collapse to numbers on phones. */
-export function Meter({ value, max, label, empty, className }: { value: number | null; max: number; label?: React.ReactNode; empty?: React.ReactNode; className?: string }) {
+/** Score meter: the number, then a 56×8 track filled in the colour the score has on the maps (green;
+ *  `tone="gap"` plum). `value` null shows `empty` ("not ranked") and an empty track. A phone shows
+ *  the number alone. */
+export function Meter({ value, max, label, empty, tone = "ink", className }: { value: number | null; max: number; label?: React.ReactNode; empty?: React.ReactNode; tone?: "ink" | "gap"; className?: string }) {
   const pct = value === null ? 0 : Math.max(0, Math.min(100, (value / max) * 100));
   return (
     <span className={cn("inline-flex items-center justify-end gap-2 tabular-nums", className)}>
       {value === null ? <span className="not-assessed text-sm">{empty}</span> : <span>{label ?? value}</span>}
       <i aria-hidden="true" className="relative inline-block h-2 w-14 shrink-0 bg-sand-200 max-md:hidden">
-        <b className="absolute inset-y-0 left-0 bg-mark-ink" style={{ width: `${pct}%` }} />
+        <b className={cn("absolute inset-y-0 left-0", tone === "gap" ? "bg-seq-gap-4" : "bg-mark-ink")} style={{ width: `${pct}%` }} />
       </i>
     </span>
   );

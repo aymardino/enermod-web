@@ -102,10 +102,10 @@ export default function ToolsView() {
       </div>
 
       {data && (
-        <p className="mt-5 text-md text-muted-foreground" aria-live="polite">
-          {t("showing", { n: rows.length })}
-          {filtered && <button type="button" onClick={() => setAddress({ q: null, licence: null, type: null })} className="link ml-4 py-1">{t("clear")}</button>}
-        </p>
+        <div className="mt-5 flex flex-wrap items-baseline gap-x-4 text-md text-muted-foreground">
+          <p aria-live="polite">{t("showing", { n: rows.length })}</p>
+          {filtered && <button type="button" onClick={() => setAddress({ q: null, licence: null, type: null })} className="link py-1">{t("clear")}</button>}
+        </div>
       )}
       <div className="mt-3">
         {!data ? (

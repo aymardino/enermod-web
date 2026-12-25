@@ -68,8 +68,8 @@ export function PageHead({ section, kicker, title, lede, aside, children, crumbs
   );
 }
 
-/** Ruled block: a 2px ink rule, the block title, a short description, actions top right.
- *  No box, no radius, no shadow. */
+/** Ruled block: a 2px ink rule, the block title with its actions at the right (under it when there is
+ *  no room), a short description. No box, no radius, no shadow. */
 export function Block({ title, description, actions, children, className, contentClassName, id, as = "section", titleAs = "h2" }: {
   title?: React.ReactNode;
   description?: React.ReactNode;
@@ -84,14 +84,12 @@ export function Block({ title, description, actions, children, className, conten
   const Comp = as;
   const Title = titleAs;
   return (
-    <Comp id={id} className={cn("min-w-0 border-t-2 border-foreground pt-4", className)}>
+    <Comp id={id} className={cn("min-w-0 border-t-2 border-foreground pt-4", id && "scroll-mt-16", className)}>
       {(title || description || actions) && (
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            {title && <Title className="text-xl font-bold leading-[1.25]">{title}</Title>}
-            {description && <p className="mt-1 max-w-[46em] text-md leading-[1.5] text-muted-foreground">{description}</p>}
-          </div>
-          {actions && <div className="-mt-0.5 flex shrink-0 items-center gap-1">{actions}</div>}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+          {title && <Title className="min-w-0 text-xl font-bold leading-[1.25]">{title}</Title>}
+          {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
+          {description && <p className="mt-1 w-full max-w-[46em] text-md leading-[1.5] text-muted-foreground">{description}</p>}
         </div>
       )}
       {children !== undefined && <div className={cn("mt-4 min-w-0", contentClassName)}>{children}</div>}

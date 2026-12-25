@@ -130,10 +130,7 @@
         "text": "The modelling tools on record and how often each one is used."
       }
     },
-    "ledeFigures": "An open observatory of {studies, number} energy modelling studies on {countries, number} African countries, and of the {tools, number} tools on record.",
     "answer": {
-      "sentence": "{all} of the studies are African-led, but only {full} when the model covers the whole energy system.",
-      "sentenceAll": "{all} of the studies are African-led.",
       "loading": "Loading who leads the studies",
       "all": "All studies",
       "full": "Whole system"

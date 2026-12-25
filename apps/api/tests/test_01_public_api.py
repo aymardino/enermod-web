@@ -59,6 +59,9 @@ def test_country_detail(client):
     d = client.get("/countries/KE").json()
     assert d["country_name"] == "Kenya" and d["readiness_score"] == 8.5
     assert d["tools"][0]["tool"] == "OSeMOSYS"
+    # the latest studies only, those the studies list opens on for this country
+    first = client.get("/studies", params={"country": "KE", "page_size": 10}).json()
+    assert d["n_studies"] == first["total"] and [x["study_id"] for x in d["studies"]] == [x["study_id"] for x in first["items"]]
     assert client.get("/countries/XX").status_code == 404
     assert len(client.get("/countries").json()) == 54
 
@@ -132,11 +135,13 @@ def test_rankings_are_not_cut_through_ties(client):
     assert [t["studies"] for t in top] == used[:len(top)]
 
 
-def test_country_page_lists_are_complete(client):
-    """The country page receives every tool and every study of the country, and the countries of
-    their authors."""
+def test_country_page_lists(client):
+    """The country page receives every tool of the country, its ten latest studies (all of them when
+    it has fewer) and the countries of their authors."""
     d = client.get("/countries/KE").json()
-    assert len(d["tools"]) == d["n_tools"] and len(d["studies"]) == d["n_studies"]
+    assert len(d["tools"]) == d["n_tools"] and len(d["studies"]) == 10 < d["n_studies"]
+    few = min((c for c in client.get("/countries").json() if c["n_studies"]), key=lambda c: c["n_studies"])
+    assert few["n_studies"] <= 10 and len(client.get(f"/countries/{few['iso_code']}").json()["studies"]) == few["n_studies"]
     counts = [t["studies"] for t in d["tools"]]
     assert counts == sorted(counts, reverse=True)
     assert {r["group"] for r in d["origin_map"]} == {"africa", "outside"}

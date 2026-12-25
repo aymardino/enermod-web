@@ -76,6 +76,14 @@ export function useMapTip(anchor?: (key: string) => [number, number] | undefined
         place();
       },
       onMouseLeave: () => setActive((a) => (a && !a.focus ? null : a)),
+      /** a finger does not leave a shape: what it touched stays named until the next tap, and a tap on
+       *  something without a `data-key` closes the name */
+      onTap: (e: MouseEvent<Element>) => {
+        if (!window.matchMedia("(hover: none)").matches) return;
+        const key = keyOf(e);
+        fromPointer(e);
+        setActive(key ? { key, ...pos.current, focus: true } : null);
+      },
       /** keyboard focus: hang the tooltip from the country's centroid */
       onFocus: (e: FocusEvent<Element>) => {
         const key = keyOf(e);

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // EnerMod Africa: build-time geometry for the country pages (one small map per country).
 //
-//   pnpm geo:countries   → writes public/geo/countries/<ISO2>.json (committed) and SOURCES.md
+//   pnpm geo:countries   → writes public/geo/countries/<ISO2>.json (committed), SOURCES.md and
+//                          src/data/country-maps.json (number of divisions, source and licence)
 //
 // Each file holds, already projected to a 640 × 560 frame (Lambert azimuthal equal-area centred
 // on the country): the first-level administrative divisions, the neighbouring countries with a
@@ -277,7 +278,8 @@ const rows = [];
 for (const iso3 of Object.keys(COUNTRIES).sort()) {
   const d = await build(iso3);
   const size = fs.statSync(path.join(OUT, `${COUNTRIES[iso3]}.json`)).size;
-  rows.push({ iso3, iso2: COUNTRIES[iso3], source: d.source, license: d.license });
+  const over = d.neighbours.filter((n) => n.over).map((n) => n.iso3);
+  rows.push({ iso3, iso2: COUNTRIES[iso3], source: d.source, license: d.license, n: d.regions.length, ...(over.length ? { over } : {}) });
   console.log(
     `${iso3} ${String(d.regions.length).padStart(3)} divisions · ${String(d.neighbours.length).padStart(2)} neighbours (${d.neighbours.filter((n) => n.at).length} named) · ` +
       `${d.lakes.length} lakes · ${d.cities.map((c) => c.en).join(", ")} · ${(size / 1024).toFixed(0)} KB`,
@@ -302,5 +304,10 @@ fs.writeFileSync(
     ...rows.map((r) => `| ${r.iso3} | ${r.iso2}.json | ${r.source.replace(/\|/g, "/")} | ${r.license.replace(/\|/g, "/")} |`),
     "",
   ].join("\n"),
+);
+// what the page writes under a map before the map itself has arrived
+fs.writeFileSync(
+  path.join(APP, "src/data/country-maps.json"),
+  `{\n${rows.map(({ iso2, n, source, license, over }) => `  "${iso2}": ${JSON.stringify({ n, source, license, over })}`).join(",\n")}\n}\n`,
 );
 console.log(`wrote ${rows.length} files to ${path.relative(APP, OUT)}`);

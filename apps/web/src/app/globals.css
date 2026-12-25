@@ -186,7 +186,6 @@
   .link:hover { text-decoration-color: var(--link); }
   .kicker { display: flex; align-items: center; gap: 8px; color: var(--rubric); }
   .neatline { height: 0; border-top: 1px solid var(--border); }
-  .fill-mixed { background: var(--mixed); }
   /* The home hero on its pale green ground: the map reads the ground as its sea, and the land
      around Africa is drawn a step darker so it still stands apart. Text keeps the page's inks. */
   .on-hero { --background: var(--hero); --card: var(--hero); --sea: var(--hero); --land: #dfe5e0; }

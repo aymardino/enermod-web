@@ -212,7 +212,8 @@ def country_detail(corpus: Corpus, iso: str) -> dict | None:
         "features": [{"key": f, **coverage(cs, f)} for f in FEATURE_FIELDS],
         "national_studies": sum(1 for d in cs if s(d.get("scale")) in ("national", "subnational")),
         "pool": pool,
-        "studies": [study_card(d) for d in sorted(cs, key=lambda d: (-(d["year"] or 0), d["study_id"]))],
+        # the latest ones only: `n_studies` is the count, and the studies list filters on the country
+        "studies": latest_cards(cs),
     }
 
 
@@ -224,8 +225,12 @@ def study_card(d: dict) -> dict:
             "source": d["source"], "grey_literature": d["grey_literature"]}
 
 
-# Studies listed on a tool page; the full list is /studies?tool=<name>.
-TOOL_PAGE_STUDIES = 10
+# Studies listed on a tool or country page; the full list is /studies?tool=<name> or ?country=<iso>.
+PAGE_STUDIES = 10
+
+
+def latest_cards(studies: list[dict]) -> list[dict]:
+    return [study_card(d) for d in sorted(studies, key=lambda d: (-(d["year"] or 0), d["study_id"]))[:PAGE_STUDIES]]
 
 
 def tool_detail(corpus: Corpus, name: str) -> dict | None:
@@ -245,7 +250,7 @@ def tool_detail(corpus: Corpus, name: str) -> dict | None:
         "origin": origin_shares(ts),
         "co_used": [{"tool": x, "studies": n} for x, n in co_used.most_common(8)],
         # the latest ones only: `n_studies` is the count, and the studies list filters on the tool
-        "studies": [study_card(d) for d in sorted(ts, key=lambda d: (-(d["year"] or 0), d["study_id"]))[:TOOL_PAGE_STUDIES]],
+        "studies": latest_cards(ts),
     }
 
 

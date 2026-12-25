@@ -38,13 +38,15 @@ export function SectionKicker({ section, className }: { section: ObservatorySect
 /** Page head: breadcrumb, title and lede on white (no banner, no photo), then `aside` (scope
  *  tabs, actions) at the top of the content. `section` builds the breadcrumb (Observatory › page);
  *  `crumbs` overrides it. Sits inside the page container. */
-export function PageHead({ section, kicker, title, lede, aside, children, crumbs, long, className }: {
+export function PageHead({ section, kicker, title, lede, side, aside, children, crumbs, long, className }: {
   section?: ObservatorySectionKey;
   kicker?: React.ReactNode;
   /** accepted for older call sites */
   beta?: boolean | string;
   title: React.ReactNode;
   lede?: React.ReactNode;
+  /** a control at the right of the title: see PageBanner */
+  side?: React.ReactNode;
   aside?: React.ReactNode;
   children?: React.ReactNode;
   crumbs?: Crumb[];
@@ -59,7 +61,7 @@ export function PageHead({ section, kicker, title, lede, aside, children, crumbs
   const trail: Crumb[] | undefined = crumbs ?? (s ? [{ label: nav("observatory"), href: "/observatory" }, { label: nav(`obs.${s.key}`) }] : undefined);
   return (
     <>
-      <PageBanner inset long={long} crumbs={trail} eyebrow={kicker} title={title} lede={lede} className={className}>
+      <PageBanner inset long={long} crumbs={trail} eyebrow={kicker} title={title} lede={lede} side={side} className={className}>
         {children}
       </PageBanner>
       {aside ? <div className="mt-7 min-w-0">{aside}</div> : null}
@@ -85,13 +87,13 @@ export function Block({ title, description, actions, children, className, conten
   const Title = titleAs;
   return (
     <Comp id={id} className={cn("min-w-0 border-t-2 border-foreground pt-4", id && "scroll-mt-16", className)}>
-      {(title || description || actions) && (
+      {(title || actions) && (
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           {title && <Title className="min-w-0 text-xl font-bold leading-[1.25]">{title}</Title>}
           {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
-          {description && <p className="mt-1 w-full max-w-[46em] text-md leading-[1.5] text-muted-foreground">{description}</p>}
         </div>
       )}
+      {description && <p className="mt-1 max-w-[46em] text-md leading-[1.5] text-muted-foreground">{description}</p>}
       {children !== undefined && <div className={cn("mt-4 min-w-0", contentClassName)}>{children}</div>}
     </Comp>
   );

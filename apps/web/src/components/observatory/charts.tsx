@@ -863,7 +863,7 @@ const SHARE_CLASS: Record<ShareKind, string> = {
   full: "bg-full",
   light: "bg-light",
   africa: "bg-africa",
-  mixed: "fill-mixed",
+  mixed: "bg-mixed",
   outside: "bg-outside",
   ink: "bg-mark-ink",
 };

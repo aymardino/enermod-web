@@ -1028,9 +1028,9 @@
       "correction": "Suggest a correction",
       "tool": "Describe a tool"
     },
-    "studyIntro": "Minimum: the title, the tools used and the countries modelled. Everything else helps the curator and can be completed later from the publication.",
-    "correctionIntro": "Tell us what is wrong and what it should be. Refer to a study number or a tool name when you can.",
-    "toolIntro": "A tool that is missing from the inventory, or a profile to update. Repository and website links let the tracker follow it.",
+    "studyIntro": "The title, the tools used and the countries modelled are enough. The rest can be filled in from the publication.",
+    "correctionIntro": "Tell us what is wrong and what it should say, on a study or on a tool.",
+    "toolIntro": "A tool missing from the inventory, or a profile to update.",
     "f": {
       "title": "Title of the study",
       "doi": "DOI or URL",
@@ -1041,7 +1041,6 @@
       "tools": "Modelling tools used",
       "toolsHint": "Comma-separated, canonical names (HOMER, OSeMOSYS, OnSSET…).",
       "countries": "Countries modelled",
-      "countriesHint": "Hold Ctrl or Cmd to select several.",
       "level": "Model scope",
       "scale": "Scale",
       "licence": "Tool licence",
@@ -1065,15 +1064,15 @@
       "weaknesses": "Weaknesses",
       "name": "Your name",
       "email": "Your e-mail",
-      "org": "Organisation"
+      "org": "Organisation",
+      "studyIdHint": "At the end of the study’s address."
     },
     "you": "About you",
-    "youHint": "Optional, but an e-mail lets the curator come back to you. Sign in to follow your contributions.",
+    "youHint": "Optional. With an e-mail address, the curator can write back to you. Sign in to follow your contributions.",
     "signedAs": "Signed in as {email}.",
     "consent": "By submitting you agree that the proposal (not your contact details) may be published in the inventory under CC BY 4.0 once verified.",
     "submit": "Submit the proposal",
-    "thanksTitle": "Thank you!",
-    "thanksText": "Your proposal is in the curation queue. It will appear in the observatory once a curator has verified it.",
+    "thanksText": "Thank you. A curator will check your proposal; it appears in the observatory once approved.",
     "duplicate": "It looks similar to an existing record, which the curator will check:",
     "another": "Submit another",
     "how": {
@@ -1100,9 +1099,32 @@
       "correction": "The correction",
       "tool": "The tool"
     },
-    "requiredNote": "Fields marked * are required.",
     "received": "Proposal received",
-    "reference": "Reference"
+    "reference": "Reference:",
+    "required": "required",
+    "unknown": "Not specified",
+    "more": "Add details if you have them (optional)",
+    "countries": {
+      "search": "Search a country",
+      "none": "No African country by that name.",
+      "chosen": "Chosen: {list}.",
+      "empty": "No country chosen yet.",
+      "clear": "Clear"
+    },
+    "errors": {
+      "title": "Give the title of the study.",
+      "tools": "Name at least one modelling tool.",
+      "countries": "Choose at least one country.",
+      "year": "Give a four-digit year, 1990 or later.",
+      "correction": "Describe what should be corrected.",
+      "toolName": "Give the name of the tool.",
+      "email": "This e-mail address is not complete."
+    },
+    "fix": "{n, plural, one {One answer needs} other {# answers need}} a correction above.",
+    "failed": "Your proposal was not sent. What you typed is still here: try again in a moment.",
+    "noStudy": "No study has this number.",
+    "studyNumber": "study {id}",
+    "refused": "Your proposal was refused ({reason}). What you typed is still here."
   },
   "contact": {
     "title": "Contact",

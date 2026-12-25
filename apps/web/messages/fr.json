@@ -1028,9 +1028,9 @@
       "correction": "Suggérer une correction",
       "tool": "Décrire un outil"
     },
-    "studyIntro": "Minimum : le titre, les outils utilisés et les pays modélisés. Le reste aide le curateur et peut être complété ensuite depuis la publication.",
-    "correctionIntro": "Dites-nous ce qui est erroné et ce qu’il faudrait. Indiquez un numéro d’étude ou un nom d’outil quand vous le pouvez.",
-    "toolIntro": "Un outil absent de l’inventaire, ou un profil à mettre à jour. Les liens vers le dépôt et le site permettent au tracker de le suivre.",
+    "studyIntro": "Le titre, les outils utilisés et les pays modélisés suffisent. Le reste peut être complété depuis la publication.",
+    "correctionIntro": "Dites-nous ce qui est erroné et ce qu’il faudrait, sur une étude ou sur un outil.",
+    "toolIntro": "Un outil absent de l’inventaire, ou une fiche à mettre à jour.",
     "f": {
       "title": "Titre de l’étude",
       "doi": "DOI ou URL",
@@ -1041,7 +1041,6 @@
       "tools": "Outils de modélisation utilisés",
       "toolsHint": "Séparés par des virgules, noms canoniques (HOMER, OSeMOSYS, OnSSET…).",
       "countries": "Pays modélisés",
-      "countriesHint": "Maintenez Ctrl ou Cmd pour en sélectionner plusieurs.",
       "level": "Périmètre du modèle",
       "scale": "Échelle",
       "licence": "Licence de l’outil",
@@ -1065,15 +1064,15 @@
       "weaknesses": "Faiblesses",
       "name": "Votre nom",
       "email": "Votre e-mail",
-      "org": "Organisation"
+      "org": "Organisation",
+      "studyIdHint": "À la fin de l’adresse de l’étude."
     },
     "you": "À propos de vous",
-    "youHint": "Optionnel, mais un e-mail permet au curateur de revenir vers vous. Connectez-vous pour suivre vos contributions.",
+    "youHint": "Facultatif. Avec une adresse e-mail, le curateur peut vous répondre. Connectez-vous pour suivre vos contributions.",
     "signedAs": "Connecté en tant que {email}.",
     "consent": "En soumettant, vous acceptez que la proposition (pas vos coordonnées) soit publiée dans l’inventaire sous CC BY 4.0 après vérification.",
     "submit": "Soumettre la proposition",
-    "thanksTitle": "Merci !",
-    "thanksText": "Votre proposition est dans la file de curation. Elle apparaîtra dans l’observatoire une fois vérifiée par un curateur.",
+    "thanksText": "Merci. Un curateur va vérifier votre proposition ; elle apparaîtra dans l’observatoire une fois approuvée.",
     "duplicate": "Elle ressemble à une fiche existante, que le curateur vérifiera :",
     "another": "Soumettre une autre",
     "how": {
@@ -1100,9 +1099,32 @@
       "correction": "La correction",
       "tool": "L’outil"
     },
-    "requiredNote": "Les champs marqués * sont obligatoires.",
     "received": "Proposition reçue",
-    "reference": "Référence"
+    "reference": "Référence :",
+    "required": "obligatoire",
+    "unknown": "Non précisé",
+    "more": "Ajouter des précisions si vous les avez (facultatif)",
+    "countries": {
+      "search": "Chercher un pays",
+      "none": "Aucun pays africain de ce nom.",
+      "chosen": "Choisis : {list}.",
+      "empty": "Aucun pays choisi pour l’instant.",
+      "clear": "Effacer"
+    },
+    "errors": {
+      "title": "Indiquez le titre de l’étude.",
+      "tools": "Indiquez au moins un outil de modélisation.",
+      "countries": "Choisissez au moins un pays.",
+      "year": "Indiquez une année à quatre chiffres, à partir de 1990.",
+      "correction": "Décrivez ce qu’il faut corriger.",
+      "toolName": "Indiquez le nom de l’outil.",
+      "email": "Cette adresse e-mail est incomplète."
+    },
+    "fix": "{n, plural, one {Une réponse est à corriger} other {# réponses sont à corriger}} plus haut.",
+    "failed": "Votre proposition n’est pas partie. Ce que vous avez saisi est toujours là : réessayez dans un instant.",
+    "noStudy": "Aucune étude ne porte ce numéro.",
+    "studyNumber": "étude {id}",
+    "refused": "Votre proposition a été refusée ({reason}). Ce que vous avez saisi est toujours là."
   },
   "contact": {
     "title": "Contact",

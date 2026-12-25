@@ -5,12 +5,12 @@ import { ContributionForm } from "@/components/contribute/contribution-form";
 import { Link } from "@/i18n/navigation";
 import { KRINEA_URL } from "@/lib/site";
 import { PageHead } from "@/components/observatory/page-head";
-import { SldStep, SldSteps } from "@/components/marketing/single-line-diagram";
+import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages" });
-  return { title: t("contribute.title"), description: t("contribute.description") };
+  return pageMetadata({ locale, path: "/contribute", title: t("contribute.title"), description: t("contribute.description") });
 }
 
 export default async function ContributePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ kind?: string; study?: string; tool?: string }> }) {
@@ -22,11 +22,11 @@ export default async function ContributePage({ params, searchParams }: { params:
 }
 
 /** A ruled note in the side column: 2px ink rule, title. */
-function SideBlock({ title, children }: { title: string; children: React.ReactNode }) {
+function SideNote({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="min-w-0 border-t-2 border-rule pt-3.5">
-      <h2 className="font-display text-xl font-semibold leading-[1.25] tracking-[-0.005em]">{title}</h2>
-      <div className="mt-4">{children}</div>
+    <section className="min-w-0 border-t-2 border-foreground pt-3.5 text-md text-ink-2">
+      <h2 className="text-lg font-bold text-foreground">{title}</h2>
+      <div className="mt-3">{children}</div>
     </section>
   );
 }
@@ -35,43 +35,23 @@ function Contribute({ kind, study, tool }: { kind: "study" | "correction" | "too
   const t = useTranslations("contribute");
   const nav = useTranslations("nav");
   return (
-    <div className="mx-auto w-full max-w-[1800px] px-6 lg:px-12 pb-[72px] max-md:px-4 max-md:pb-14">
-      <PageHead
-        kicker={nav("contribute")}
-        photo="noor-iii-tower"
-        title={t("title")}
-        lede={t("lede")}
-      />
-      <div className="mt-11 grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-16 lg:grid-cols-[minmax(0,680px)_minmax(0,1fr)] max-md:mt-9">
+    <div className="mx-auto w-full max-w-[1800px] px-6 pb-[72px] lg:px-12 max-md:px-4 max-md:pb-14">
+      <PageHead crumbs={[{ label: nav("contribute") }]} title={t("title")} lede={t("lede")} />
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,760px)_minmax(0,1fr)]">
         <div className="min-w-0">
-          <ContributionForm initialKind={kind} targetStudyId={study} targetToolName={tool} />
+          <ContributionForm key={`${kind}-${study ?? ""}-${tool ?? ""}`} initialKind={kind} targetStudyId={study} targetToolName={tool} />
         </div>
-        <aside className="min-w-0 space-y-12 lg:max-w-[380px] lg:justify-self-end">
-          <SideBlock title={t("how.title")}>
-            <SldSteps ariaLabel={t("how.title")}>
-              {(["s1", "s2", "s3"] as const).map((s) => (
-                <SldStep key={s}>
-                  <p className="-mt-0.5 text-md leading-[1.5] text-ink-2">{t(`how.${s}`)}</p>
-                </SldStep>
-              ))}
-            </SldSteps>
-          </SideBlock>
-          <SideBlock title={t("criteria.title")}>
-            <ul className="space-y-2.5 text-md leading-[1.5] text-ink-2">
-              {(["c1", "c2", "c3", "c4"] as const).map((k) => (
-                <li key={k} className="relative pl-[18px] before:absolute before:left-0 before:top-[0.55em] before:size-[6px] before:bg-rubric">{t(`criteria.${k}`)}</li>
-              ))}
-            </ul>
-            <p className="mt-4 text-md">
-              <Link href="/methodology" className="link inline-flex min-h-6 items-center font-medium">{t("criteria.more")}</Link>
-            </p>
-          </SideBlock>
-          <SideBlock title={t("bulk.title")}>
-            <p className="text-md leading-[1.5] text-ink-2">
-              {t("bulk.text")}{" "}
-              <a href={KRINEA_URL} target="_blank" rel="noreferrer" className="link font-medium">Krinea</a>.
-            </p>
-          </SideBlock>
+        <aside className="min-w-0 space-y-10 lg:max-w-[400px] lg:justify-self-end">
+          <SideNote title={t("how.title")}>
+            <ol className="list-decimal space-y-2.5 pl-[1.3em]">{(["s1", "s2", "s3"] as const).map((k) => <li key={k} className="pl-1">{t(`how.${k}`)}</li>)}</ol>
+          </SideNote>
+          <SideNote title={t("criteria.title")}>
+            <ul className="list-disc space-y-2.5 pl-[1.3em]">{(["c1", "c2", "c3", "c4"] as const).map((k) => <li key={k} className="pl-1">{t(`criteria.${k}`)}</li>)}</ul>
+            <p className="mt-3"><Link href="/methodology" className="link py-1">{t("criteria.more")}</Link></p>
+          </SideNote>
+          <SideNote title={t("bulk.title")}>
+            <p>{t("bulk.text")} <a href={KRINEA_URL} target="_blank" rel="noreferrer" className="link">Krinea</a>.</p>
+          </SideNote>
         </aside>
       </div>
     </div>

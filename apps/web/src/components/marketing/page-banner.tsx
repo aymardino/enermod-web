@@ -13,7 +13,7 @@ const WRAP = "mx-auto w-full max-w-[1800px] px-6 lg:px-12 max-md:px-4";
 /** Page head on white: breadcrumb, small label, large title, lede, optional extra content. The rule
  *  under it is the one that opens the page's content. `inset` is for a head that already sits inside
  *  a page container (it takes the container's width); otherwise it brings its own container. */
-export function PageBanner({ crumbs, eyebrow, title, lede, children, inset = false, className }: {
+export function PageBanner({ crumbs, eyebrow, title, lede, children, inset = false, long = false, className }: {
   crumbs?: Crumb[];
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
@@ -25,6 +25,8 @@ export function PageBanner({ crumbs, eyebrow, title, lede, children, inset = fal
   bleed?: boolean;
   wide?: boolean;
   inset?: boolean;
+  /** for titles of a whole sentence (a publication): one size down, on a wider line */
+  long?: boolean;
   className?: string;
 }) {
   const t = useTranslations("nav");
@@ -49,7 +51,7 @@ export function PageBanner({ crumbs, eyebrow, title, lede, children, inset = fal
           </nav>
         )}
         {eyebrow && <p className="mb-2 text-md font-medium text-muted-foreground">{eyebrow}</p>}
-        <h1 className="max-w-[22em] text-balance text-3xl font-bold leading-[1.1] md:text-4xl">{title}</h1>
+        <h1 className={cn("text-balance font-bold", long ? "max-w-[34em] text-2xl leading-[1.18] md:text-3xl" : "max-w-[22em] text-3xl leading-[1.1] md:text-4xl")}>{title}</h1>
         {lede && <div className="mt-4 max-w-[46em] text-lg leading-[1.55] text-ink-2 [&_a]:text-link [&_a]:underline">{lede}</div>}
         {children}
       </div>

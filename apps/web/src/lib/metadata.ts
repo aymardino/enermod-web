@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { localePath } from "@/lib/site";
 
@@ -19,4 +20,11 @@ export function pageMetadata({ locale, path, title, description }: { locale: str
       images: [{ url: "/brand/aisesa_logo.png", width: 800, height: 400, alt: "EnerMod Africa" }],
     },
   };
+}
+
+/** Title of an address that leads nowhere (an unknown page, study, tool or country), without the
+ *  canonical address it would inherit from the home page. */
+export async function notFoundMetadata(locale: string): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: "notFound" });
+  return { title: t("title").replace(/\.$/, ""), description: t("lede"), alternates: { canonical: null, languages: {} } };
 }

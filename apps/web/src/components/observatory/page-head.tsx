@@ -38,7 +38,7 @@ export function SectionKicker({ section, className }: { section: ObservatorySect
 /** Page head: breadcrumb, title and lede on white (no banner, no photo), then `aside` (scope
  *  tabs, actions) at the top of the content. `section` builds the breadcrumb (Observatory › page);
  *  `crumbs` overrides it. Sits inside the page container. */
-export function PageHead({ section, kicker, title, lede, aside, children, crumbs, className }: {
+export function PageHead({ section, kicker, title, lede, aside, children, crumbs, long, className }: {
   section?: ObservatorySectionKey;
   kicker?: React.ReactNode;
   /** accepted for older call sites */
@@ -48,6 +48,8 @@ export function PageHead({ section, kicker, title, lede, aside, children, crumbs
   aside?: React.ReactNode;
   children?: React.ReactNode;
   crumbs?: Crumb[];
+  /** the title is a whole sentence: see PageBanner */
+  long?: boolean;
   /** accepted for older call sites: page heads no longer carry a photo */
   photo?: unknown;
   className?: string;
@@ -57,7 +59,7 @@ export function PageHead({ section, kicker, title, lede, aside, children, crumbs
   const trail: Crumb[] | undefined = crumbs ?? (s ? [{ label: nav("observatory"), href: "/observatory" }, { label: nav(`obs.${s.key}`) }] : undefined);
   return (
     <>
-      <PageBanner inset crumbs={trail} eyebrow={kicker} title={title} lede={lede} className={className}>
+      <PageBanner inset long={long} crumbs={trail} eyebrow={kicker} title={title} lede={lede} className={className}>
         {children}
       </PageBanner>
       {aside ? <div className="mt-7 min-w-0">{aside}</div> : null}

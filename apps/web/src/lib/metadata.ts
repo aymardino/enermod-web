@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { routing } from "@/i18n/routing";
+import { localePath } from "@/lib/site";
+
+/** Title, description and addresses of one page. `path` is the address without the language
+ *  prefix ("/observatory/studies"). Without it a page would inherit the home page's canonical
+ *  address and title. */
+export function pageMetadata({ locale, path, title, description }: { locale: string; path: string; title: string; description?: string }): Metadata {
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: localePath(locale, path),
+      languages: Object.fromEntries(routing.locales.map((l) => [l, localePath(l, path)])),
+    },
+    openGraph: {
+      type: "website", siteName: "EnerMod Africa", locale: locale === "fr" ? "fr_FR" : "en_GB",
+      title, description, url: localePath(locale, path),
+      images: [{ url: "/brand/aisesa_logo.png", width: 800, height: 400, alt: "EnerMod Africa" }],
+    },
+  };
+}

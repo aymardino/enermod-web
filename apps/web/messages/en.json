@@ -176,7 +176,7 @@
       },
       "discovery": {
         "title": "A review that keeps running",
-        "text": "The hub re-runs the review's search strategy on OpenAlex, matches results against the corpus and hands new candidates to curators, and to Krinea for screening and extraction.",
+        "text": "The hub re-runs the review’s search strategy on OpenAlex, matches results against the corpus and hands new candidates to curators, and to Krinea for screening and extraction.",
         "cta": "How the inventory stays alive"
       },
       "data": {
@@ -684,7 +684,7 @@
       "scopeHint": "{full, number} whole energy-system · {light, number} focused",
       "ndc": "NDC",
       "unfccc": "UNFCCC",
-      "toolsLede": "Number of this country's studies that apply each tool, most used first.",
+      "toolsLede": "Number of this country’s studies that apply each tool, most used first.",
       "byYearLede": "Whole energy-system studies at the base, focused studies above.",
       "whoLede": "Based on author affiliations: African-led when the first author, or all authors, are at African institutions.",
       "showTable": "Table",
@@ -770,37 +770,53 @@
     },
     "recommender": {
       "title": "Choosing a modelling tool",
-      "lede": "Answer six questions on your objective, scale, budget, team, time horizon and data, and add other requirements if needed. The recommender then ranks the publicly available tools in the inventory.",
-      "run": "Get recommendations",
-      "weightsHint": "A transparent heuristic to shortlist candidates, not a verdict.",
-      "methodLink": "Scoring weights",
+      "lede": "Answer the first two questions, then as many of the others as you can. The ranking of the publicly available tools appears below and follows your answers, with the points behind each rank.",
+      "run": "See the recommended tools",
+      "methodLink": "How points are given",
       "resultsTitle": "Recommended tools",
       "openOnly": "Only the {n} open-source tools are ranked, as requested.",
-      "internalNote": "{n} in-house models that are not publicly available are listed in the inventory but never ranked.",
-      "best": "Best match",
-      "comparison": "Full comparison",
-      "tool": "Tool",
-      "score": "Score",
-      "licence": "Licence",
-      "programming": "Programming",
-      "learning": "Learning curve",
-      "horizon": "Time horizon",
-      "scale": "Scale",
-      "data": "Data intensity",
-      "africaStudies": "Africa studies",
-      "why": "Why",
-      "freeLic": "free for LMICs",
-      "requires": "requires",
-      "bestFor": "Best for",
+      "freeLic": "free licence for low- and middle-income countries",
+      "requires": "requires {x}",
       "prosCons": "Strengths and weaknesses",
       "strengths": "Strengths",
       "weaknesses": "Weaknesses",
-      "sources": "Sources",
-      "checked": "checked",
-      "disclaimer": "The score adds transparent points per criterion; it does not replace expert judgement, a pilot or a conversation with the tool's community. Use the assistant below to ask why a tool ranked where it did.",
-      "allToolsTitle": "Not sure yet?",
-      "allToolsLede": "Browse the full inventory with its licences, learning curves and track records.",
-      "browseTools": "Browse all tools"
+      "disclaimer": "The score adds points per question. It helps to shortlist tools; it does not replace expert judgement, a pilot or a talk with people who use the tool.",
+      "browseTools": "Browse all the tools",
+      "needed": "required",
+      "optional": "optional",
+      "missing": {
+        "objective": "Choose an objective to get a ranking.",
+        "scale": "Choose a scale to get a ranking."
+      },
+      "clear": "Clear my answers",
+      "answers": "Your answers: {list}.",
+      "ranked": "{n} publicly available tools are ranked. The {internal} in-house models of the inventory are left out.",
+      "outOf": "points out of {max} possible",
+      "scoreShort": "{score} / {max}",
+      "others": "Other tools to consider",
+      "othersNote": "Open a line to see its points.",
+      "openTool": "Open the profile of {tool}",
+      "reasonsFor": "Points of {tool}, question by question",
+      "criterion": "Question",
+      "offer": "What the tool offers",
+      "points": "Points",
+      "programmingIs": "Programming: {v}",
+      "training": "training available",
+      "helpdesk": "helpdesk",
+      "community": "active community",
+      "dataNeed": "Data needs: {v}",
+      "req": {
+        "cooking": "Clean cooking: {v}",
+        "financing": "Financing: {v}",
+        "os": "Systems: {v}",
+        "helpdesk": "Helpdesk: {v}"
+      },
+      "nStudies": "{n, plural, =0 {No study of the inventory uses it} one {# study on African countries} other {# studies on African countries}}",
+      "askWhy": "Ask the assistant why a tool is ranked where it is",
+      "browse": "Prefer to look for yourself?",
+      "pair": "{k}: {v}",
+      "sep": "; ",
+      "offTarget": "Not described as suited to your objective."
     },
     "atlas": {
       "title": "Where Africa is modelled",
@@ -878,8 +894,7 @@
       "capacity": "Team technical capacity",
       "horizon": "Time horizon of analysis",
       "data": "Data availability in your context",
-      "extras": "Additional requirements (optional)",
-      "allowedHint": "The scales and horizons offered follow the objective chosen in question 1."
+      "extras": "Other requirements (optional)"
     },
     "objective": {
       "national_planning": "National energy planning (supply mix, capacity expansion)",
@@ -954,7 +969,7 @@
     "rateLimited": "You have asked many questions in a short time; please try again in a while.",
     "failed": "The assistant could not answer this time. Please try again later.",
     "limit": "Session limit reached. Reload the page to start a new conversation.",
-    "disclaimer": "An AI assistant grounded in this observatory's data. It does not browse the web and can be wrong: check the cited records.",
+    "disclaimer": "An AI assistant grounded in this observatory’s data. It does not browse the web and can be wrong: check the cited records.",
     "examples": "Try a question",
     "you": "You",
     "answer": "Answer",
@@ -1256,7 +1271,7 @@
     },
     "discovery": {
       "title": "Discovery",
-      "lede": "Re-run the review's OpenAlex search strategy, screen the candidates, and hand the relevant ones to Krinea (RIS) or straight to the contribution queue.",
+      "lede": "Re-run the review’s OpenAlex search strategy, screen the candidates, and hand the relevant ones to Krinea (RIS) or straight to the contribution queue.",
       "since": "From date",
       "runSince": "Run since last run",
       "runFull": "Full sweep (since 2000)",
@@ -1289,13 +1304,13 @@
       "w1": "Run the pipeline; works already in the corpus are set aside automatically.",
       "w2": "Screen the new candidates, best score first: relevant or irrelevant. Set the weak ones aside in one go.",
       "w3": "Export the relevant ones as RIS and import them into a Krinea review for full-text screening and 51-field extraction.",
-      "w4": "Import Krinea's extraction export on the Imports page; each row becomes a pending contribution.",
+      "w4": "Import Krinea’s extraction export on the Imports page; each row becomes a pending contribution.",
       "runTitle": "Run the pipeline",
       "noDate": "n.d.",
       "pager": "Page {page} of {pages}",
       "noKey": "No OpenAlex API key is configured, so every run will fail: OpenAlex now requires one. Get a free key at openalex.org/settings/api-key and set OPENALEX_API_KEY on the API and the worker.",
       "relevance": "Screening score",
-      "relevanceHint": "From the review's own screening word lists: named tools and modelling vocabulary count for, off-topic vocabulary counts against. A help for the eye, never a decision.",
+      "relevanceHint": "From the review’s own screening word lists: named tools and modelling vocabulary count for, off-topic vocabulary counts against. A help for the eye, never a decision.",
       "bucket": {
         "strong": "Likely in scope",
         "possible": "Possible",
@@ -1459,7 +1474,9 @@
     "yesno": {
       "yes": "Yes",
       "no": "No",
-      "partial": "Partial"
+      "partial": "Partial",
+      "not_applicable": "Not applicable",
+      "varies": "Varies"
     },
     "category": {
       "long_term_planning": "Long-term planning",
@@ -1488,7 +1505,8 @@
       "mixed_integer_programming": "Mixed-integer programming",
       "dynamic_programming": "Dynamic programming",
       "stochastic": "Stochastic",
-      "other": "Other"
+      "other": "Other",
+      "not_stated": "Not stated in the publication"
     },
     "feature": {
       "informal_economy": "Informal economy",
@@ -1564,7 +1582,9 @@
     "quality": {
       "low": "Low",
       "medium": "Medium",
-      "high": "High"
+      "high": "High",
+      "not_applicable": "Not applicable",
+      "varies": "Varies"
     },
     "financing": {
       "no": "No",
@@ -1578,7 +1598,9 @@
       "mac": "macOS",
       "web": "Web",
       "any": "Any",
-      "cross_platform": "Cross-platform"
+      "cross_platform": "Cross-platform",
+      "all": "Any system",
+      "not_applicable": "Not applicable"
     },
     "bestfor": {
       "national_planning": "national planning",
@@ -1594,7 +1616,9 @@
       "demand_forecasting": "demand forecasting",
       "emissions_air_quality": "emissions and air quality",
       "buildings_thermal": "buildings and thermal",
-      "what_if_scenarios": "what-if scenarios"
+      "what_if_scenarios": "what-if scenarios",
+      "hydrogen": "hydrogen",
+      "clean_cooking": "clean cooking"
     },
     "sector": {
       "electricity": "Electricity",

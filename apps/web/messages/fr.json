@@ -1,6 +1,6 @@
 {
   "seo": {
-    "title": "EnerMod Africa : l'observatoire africain de la modélisation énergétique",
+    "title": "EnerMod Africa : l’observatoire africain de la modélisation énergétique",
     "description": "Un observatoire ouvert des études et des outils de modélisation énergétique appliqués aux pays africains, tenu à jour grâce aux contributions et à des recherches bibliographiques régulières. Chaque ajout est vérifié par un curateur."
   },
   "common": {
@@ -36,7 +36,7 @@
     "country": "Pays",
     "full": "Système énergétique complet",
     "light": "Ciblé",
-    "beta": "Bêta : les données et les fonctions évoluent",
+    "beta": "Bêta : les données et les fonctions évoluent",
     "admin": "Curation",
     "contribute": "Contribuer",
     "contact": "Contact",
@@ -100,11 +100,11 @@
     "breadcrumb": "Fil d’Ariane",
     "crumbHome": "Accueil",
     "beta": "Bêta",
-    "betaTitle": "La plateforme est en version bêta : les données et les fonctionnalités évoluent encore.",
+    "betaTitle": "La plateforme est en version bêta : les données et les fonctionnalités évoluent encore.",
     "password": "Changer de mot de passe"
   },
   "home": {
-    "title": "Qui modélise l’avenir énergétique de l’Afrique ?",
+    "title": "Qui modélise l’avenir énergétique de l’Afrique ?",
     "lede": "Un observatoire ouvert des études de modélisation énergétique sur les pays africains et des outils qu’elles utilisent.",
     "ctaPrimary": "Explorer l’observatoire",
     "ctaSecondary": "Trouver le bon outil",
@@ -121,7 +121,7 @@
       "open": "Licence ouverte ou mixte",
       "byYear": "Études par année de publication"
     },
-    "kpiNote": "Les chiffres sont calculés en direct depuis la base et changent à chaque ajout d'étude.",
+    "kpiNote": "Les chiffres sont calculés en direct depuis la base et changent à chaque ajout d’étude.",
     "questionsTitle": "Conçu pour répondre à des questions comme",
     "questions": {
       "q1": "Quels pays sont abondamment modélisés, et lesquels à peine étudiés ?",
@@ -131,20 +131,20 @@
       "q5": "Quels pays ont les institutions et les données pour mettre les modèles au travail ?"
     },
     "originTitle": "Où sont basés les auteurs",
-    "originLede": "Institutions des auteurs par pays, comptées une fois par étude. Les chercheurs africains mènent désormais la majorité du corpus, mais ce leadership s'amenuise là où l'enjeu est le plus grand : la planification du système énergétique complet.",
-    "originCaption": "Deux dégradés : institutions africaines en vert, institutions hors d'Afrique en brun. Survolez un pays pour son nombre d'études.",
+    "originLede": "Institutions des auteurs par pays, comptées une fois par étude. Les chercheurs africains mènent désormais la majorité du corpus, mais ce leadership s’amenuise là où l’enjeu est le plus grand : la planification du système énergétique complet.",
+    "originCaption": "Deux dégradés : institutions africaines en vert, institutions hors d’Afrique en brun. Survolez un pays pour son nombre d’études.",
     "mapAfrica": "Institutions africaines",
-    "mapOutside": "Hors d'Afrique",
-    "scopeTitle": "Ce que contient l'inventaire",
+    "mapOutside": "Hors d’Afrique",
+    "scopeTitle": "Ce que contient l’inventaire",
     "scopeText": "Les études sont regroupées selon le périmètre du modèle ; mélanger les deux peut tromper, aussi chaque page analytique filtre par périmètre.",
     "fullTitle": "études système énergétique complet",
-    "fullText": "Modèles de planification long terme : MESSAGE, OSeMOSYS, TIMES, LEAP, PLEXOS, Balmorel. Les 51 champs extraits.",
+    "fullText": "Modèles de planification long terme : MESSAGE, OSeMOSYS, TIMES, LEAP, PLEXOS, Balmorel. Les 51 champs extraits.",
     "lightTitle": "études ciblées",
-    "lightText": "Technico-économique, SIG, mini-réseaux, électrification et calculateurs : HOMER, OnSSET, RETScreen. Champs de base uniquement.",
+    "lightText": "Technico-économique, SIG, mini-réseaux, électrification et calculateurs : HOMER, OnSSET, RETScreen. Champs de base uniquement.",
     "topToolsTitle": "Outils les plus utilisés",
     "allTools": "Tous les outils et leurs tendances",
     "latestTitle": "Derniers ajouts",
-    "latestText": "Les études entrées le plus récemment dans l'inventaire, par la revue, les contributions ou la découverte.",
+    "latestText": "Les études entrées le plus récemment dans l’inventaire, par la revue, les contributions ou la découverte.",
     "storyTitle": "Suivre le fil",
     "storyLede": "Six pages, une question : commencez par la carte, terminez par la méthodologie qui rend chaque chiffre vérifiable.",
     "story": {
@@ -171,13 +171,13 @@
     "hub": {
       "contribute": {
         "title": "Un inventaire vivant",
-        "text": "Proposez une étude manquante, une correction ou un profil d'outil. Les curateurs vérifient chaque proposition avant son entrée dans l'inventaire.",
+        "text": "Proposez une étude manquante, une correction ou un profil d’outil. Les curateurs vérifient chaque proposition avant son entrée dans l’inventaire.",
         "cta": "Contribuer"
       },
       "discovery": {
         "title": "Une revue qui continue de tourner",
-        "text": "Le hub relance la stratégie de recherche de la revue sur OpenAlex, confronte les résultats au corpus et transmet les nouveaux candidats aux curateurs, et à Krinea pour le tri et l'extraction.",
-        "cta": "Comment l'inventaire reste vivant"
+        "text": "Le hub relance la stratégie de recherche de la revue sur OpenAlex, confronte les résultats au corpus et transmet les nouveaux candidats aux curateurs, et à Krinea pour le tri et l’extraction.",
+        "cta": "Comment l’inventaire reste vivant"
       },
       "data": {
         "title": "Données ouvertes et API",
@@ -186,8 +186,8 @@
       }
     },
     "partnersTitle": "Le Cluster 1 d’AISESA",
-    "partnersText": "EnerMod Africa réalise l’Activité 1 du Cluster 1 d’AISESA (trajectoires d’énergie propre pour le développement durable) : cartographier les outils de modélisation énergétique et les capacités d’analyse qui existent déjà sur le continent. La revue initiale et la première version de la plateforme ont été réalisées à MINES Paris-PSL (The Transition Institute 1.5).",
-    "krineaText": "L'outil d'extraction construit pour la revue est devenu un atelier open source de revue systématique,",
+    "partnersText": "EnerMod Africa réalise l’Activité 1 du Cluster 1 d’AISESA (trajectoires d’énergie propre pour le développement durable) : cartographier les outils de modélisation énergétique et les capacités d’analyse qui existent déjà sur le continent. La revue initiale et la première version de la plateforme ont été réalisées à MINES Paris-PSL (The Transition Institute 1.5).",
+    "krineaText": "L’outil d’extraction construit pour la revue est devenu un atelier open source de revue systématique,",
     "ctaText": "ou trouver le bon outil pour votre étude",
     "live": "calculé en direct",
     "figs": {
@@ -259,7 +259,7 @@
     "exploreTitle": "Explorer l’observatoire",
     "cards": {
       "map": "Où l’Afrique est modélisée, pays par pays, par périmètre et par période.",
-      "gaps": "Ce que les modèles négligent : économie informelle, biomasse, coupures.",
+      "gaps": "Ce que les modèles négligent : économie informelle, biomasse, coupures.",
       "readiness": "Quels pays ont les institutions et les données pour utiliser les modèles.",
       "studies": "Cherchez dans l’inventaire et ouvrez chaque étude avec sa source.",
       "tools": "Les outils dominants, ouverts ou sous licence, et leurs usages.",
@@ -352,7 +352,7 @@
       "legendLight": "Études ciblées par pays",
       "tableTitle": "Tous les pays",
       "tableDesc": "Triés par nombre d’études. Score d’écart 0–100 : plus il est haut, moins le pays est couvert. Préparation 0–10.",
-      "tableNote": "« non classé » signifie que le score ne peut pas être calculé ; il n’est jamais nul.",
+      "tableNote": "«  non classé » signifie que le score ne peut pas être calculé ; il n’est jamais nul.",
       "notRanked": "non classé",
       "gapScore": "Score d’écart",
       "readiness": "Préparation",
@@ -376,9 +376,9 @@
         "gap": "Score d’écart",
         "readiness": "Score de préparation"
       },
-      "filtersHint": "Les filtres d'études s'appliquent au seul comptage des études.",
+      "filtersHint": "Les filtres d’études s’appliquent au seul comptage des études.",
       "scope": "Périmètre du modèle",
-      "scale": "Échelle de l'étude",
+      "scale": "Échelle de l’étude",
       "years": "Années de publication",
       "partial": "Le comptage filtré utilise les {n} premières des {total} études correspondantes ; resserrez les filtres pour des chiffres exacts.",
       "toolsShort": "outils",
@@ -405,7 +405,7 @@
     },
     "gaps": {
       "title": "Ce que les modèles laissent de côté",
-      "lede": "Les systèmes énergétiques africains ont des traits que beaucoup de modèles globaux n’ont pas été conçus pour saisir : économie informelle, charbon de bois et biomasse, alimentation peu fiable, urbanisation rapide. Cette page montre à quelle fréquence les études en tiennent compte.",
+      "lede": "Les systèmes énergétiques africains ont des traits que beaucoup de modèles globaux n’ont pas été conçus pour saisir : économie informelle, charbon de bois et biomasse, alimentation peu fiable, urbanisation rapide. Cette page montre à quelle fréquence les études en tiennent compte.",
       "scope": "Périmètre du modèle",
       "scopeHelp": "Les modèles ciblés laissent vides les champs méthodologiques parce que ceux-ci ne s’appliquent pas, non par moindre effort d’extraction.",
       "scopeAllHelp": "Les statistiques agrègent modèles système complet et modèles ciblés, ce qui peut tromper.",
@@ -456,7 +456,7 @@
     },
     "readiness": {
       "title": "Préparation des pays à l’utilisation des modèles",
-      "lede": "La préparation combine capacité institutionnelle, disponibilité des données, engagements climatiques et électrification : les conditions dont un pays a besoin pour faire tourner, entretenir et utiliser des modèles au service des politiques publiques.",
+      "lede": "La préparation combine capacité institutionnelle, disponibilité des données, engagements climatiques et électrification : les conditions dont un pays a besoin pour faire tourner, entretenir et utiliser des modèles au service des politiques publiques.",
       "headline": "{n} pays obtiennent moins de 4/10. Les écarts de préparation tiennent moins à l’électrification qu’aux cadres de gouvernance et à la transparence des données.",
       "average": "Préparation moyenne",
       "averageHint": "sur {n} pays classés",
@@ -502,8 +502,8 @@
       "year": "Année de publication",
       "scope": "Périmètre du modèle",
       "scale": "Échelle",
-      "category": "Catégorie d'étude",
-      "licence": "Licence de l'outil",
+      "category": "Catégorie d’étude",
+      "licence": "Licence de l’outil",
       "approach": "Approche",
       "method": "Méthode",
       "tools": "Outils",
@@ -514,28 +514,28 @@
       "sdg7": "Aligné ODD 7",
       "sdg13": "Aligné ODD 13",
       "ndc": "Mentionne une CDN",
-      "local": "Pilotée par l'Afrique",
+      "local": "Pilotée par l’Afrique",
       "grey": "Littérature grise seulement",
       "more": "Afficher {n} de plus",
       "less": "Afficher moins",
       "searchPlaceholder": "Rechercher titres, auteurs, modèles, outils, pays…",
       "sort": {
-        "yearDesc": "Plus récentes d'abord",
-        "yearAsc": "Plus anciennes d'abord",
+        "yearDesc": "Plus récentes d’abord",
+        "yearAsc": "Plus anciennes d’abord",
         "title": "Titre A-Z",
         "recent": "Ajoutées récemment",
-        "id": "Numéro d'étude"
+        "id": "Numéro d’étude"
       },
       "showing": "{n} études correspondent à vos filtres",
       "empty": "Aucune étude ne correspond aux filtres",
-      "emptyHint": "Essayez d'assouplir certaines contraintes.",
+      "emptyHint": "Essayez d’assouplir certaines contraintes.",
       "source": "Source",
       "nCountries": "{n} pays",
       "sortLabel": "Trier les études"
     },
     "study": {
       "back": "Toutes les études",
-      "notFound": "Cette étude n'existe pas",
+      "notFound": "Cette étude n’existe pas",
       "notExtracted": "non extrait",
       "noneRecorded": "aucun enregistré",
       "openSource": "Ouvrir la publication",
@@ -545,7 +545,7 @@
       "strengths": "Forces",
       "weaknesses": "Faiblesses",
       "record": "La fiche extraite",
-      "category": "Catégorie d'étude",
+      "category": "Catégorie d’étude",
       "sector": "Secteur",
       "approach": "Approche",
       "method": "Méthode",
@@ -565,21 +565,21 @@
       "noTool": "Aucun outil nommé",
       "countries": "Pays",
       "pools": "Pools énergétiques",
-      "provenance": "Chaque fiche est vérifiée à la main au regard de la publication d’origine avant sa mise en ligne. Un champ vide signifie « non évalué », jamais « non ».",
+      "provenance": "Chaque fiche est vérifiée à la main au regard de la publication d’origine avant sa mise en ligne. Un champ vide signifie «  non évalué », jamais «  non ».",
       "methodLink": "Comment les fiches sont extraites"
     },
     "tools": {
       "title": "Les outils derrière les études",
       "lede": "Chaque outil de modélisation de l’inventaire est décrit par sa licence, son coût, sa courbe d’apprentissage, sa documentation, sa communauté et ses usages types. La fiche indique aussi combien d’études sur des pays africains l’utilisent et, pour les outils ouverts, l’activité de son dépôt de code.",
       "download": "Télécharger en CSV",
-      "inventory": "Outils dans l'inventaire",
+      "inventory": "Outils dans l’inventaire",
       "inventoryHint": "{n} utilisés dans au moins une étude",
       "openTools": "Outils open source",
       "openToolsHint": "un code que les utilisateurs peuvent inspecter et modifier",
       "tracked": "Dépôts suivis",
       "trackedHint": "étoiles, forks, tickets, contributeurs, dernier commit",
       "popular": "Les plus consultés ici (30 jours)",
-      "popularEmpty": "Aucune visite enregistrée pour l'instant.",
+      "popularEmpty": "Aucune visite enregistrée pour l’instant.",
       "trackerNote": "Les métriques des dépôts sont actualisées chaque mois pour les outils ouverts dont le dépôt est connu.",
       "licence": "Licence",
       "type": "Type",
@@ -597,11 +597,11 @@
         "stars": "Les plus étoilés",
         "name": "Nom A-Z"
       },
-      "caption": "Études Afrique : nombre d'études de l'inventaire utilisant l'outil. La courbe montre les études par an sur les douze dernières années."
+      "caption": "Études Afrique : nombre d’études de l’inventaire utilisant l’outil. La courbe montre les études par an sur les douze dernières années."
     },
     "tool": {
       "back": "Tous les outils",
-      "notFound": "Cet outil n'est pas dans l'inventaire",
+      "notFound": "Cet outil n’est pas dans l’inventaire",
       "notRecorded": "non renseigné",
       "website": "Site web",
       "repository": "Dépôt",
@@ -610,7 +610,7 @@
       "africaStudies": "Études Afrique",
       "africaStudiesHint": "dans {n} pays",
       "programming": "Programmation",
-      "learning": "Courbe d'apprentissage",
+      "learning": "Courbe d’apprentissage",
       "horizon": "Horizon temporel",
       "scale": "Échelle",
       "data": "Intensité en données",
@@ -630,12 +630,12 @@
       "financing": "Modélisation du financement",
       "origin": "Origine",
       "usageTitle": "Usage dans la littérature africaine",
-      "usageLede": "Études de l'inventaire qui utilisent cet outil, par année, pays et pilotage.",
+      "usageLede": "Études de l’inventaire qui utilisent cet outil, par année, pays et pilotage.",
       "byYear": "Études par année et périmètre",
       "whereUsed": "Pays modélisés",
-      "whoUses": "Qui l'utilise",
+      "whoUses": "Qui l’utilise",
       "coUsed": "Souvent combiné avec",
-      "noCoUsed": "Aucune combinaison enregistrée dans l'inventaire.",
+      "noCoUsed": "Aucune combinaison enregistrée dans l’inventaire.",
       "oftenLinked": "Liens relevés",
       "studiesTitle": "{n} études",
       "allStudies": "Voir les {n} études avec filtres",
@@ -648,9 +648,9 @@
       "archived": "archivé",
       "fetched": "Relevé",
       "noMetricsYet": "Dépôt connu, métriques pas encore relevées.",
-      "noRepo": "Aucun dépôt public enregistré. Vous en connaissez un ? Suggérez une correction.",
+      "noRepo": "Aucun dépôt public enregistré. Vous en connaissez un ? Suggérez une correction.",
       "sources": "Sources de ce profil",
-      "sourcesInventory": "Caractéristiques déduites des {n} études de l'inventaire.",
+      "sourcesInventory": "Caractéristiques déduites des {n} études de l’inventaire.",
       "checked": "Information vérifiée"
     },
     "country": {
@@ -709,11 +709,11 @@
         "elec": "Taux d’électrification"
       },
       "outOf10": "sur 10",
-      "mapAria": "Carte : {name}, ses divisions administratives de premier niveau et les pays voisins",
-      "mapCaption": "{name} et {n, plural, one {sa # division administrative de premier niveau} other {ses # divisions administratives de premier niveau}} ; survolez une division pour lire son nom. Sous chaque pays voisin, le nombre d’études qui le modélisent.",
+      "mapAria": "Carte : {name}, ses divisions administratives de premier niveau et les pays voisins",
+      "mapCaption": "{name} et {n, plural, one {sa # division administrative de premier niveau} other {ses # divisions administratives de premier niveau}} ; survolez une division pour lire son nom. Sous chaque pays voisin, le nombre d’études qui le modélisent.",
       "mapMissing": "La carte de ce pays n’a pas pu être chargée.",
       "leadership": "Qui pilote ses études",
-      "roundNote": "Parts arrondies : leur somme peut différer de 100 %.",
+      "roundNote": "Parts arrondies : leur somme peut différer de 100 %.",
       "scaleFilter": "Échelle",
       "allScales": "Toutes les échelles",
       "col": {
@@ -757,7 +757,7 @@
         "na": "Non disponible"
       },
       "features2": "Spécificités africaines couvertes par ses études",
-      "mapSource": "Divisions : {source}, via geoBoundaries ({license}). Pays voisins, lacs et villes : Natural Earth. Les tracés sont indicatifs.",
+      "mapSource": "Divisions : {source}, via geoBoundaries ({license}). Pays voisins, lacs et villes : Natural Earth. Les tracés sont indicatifs.",
       "mapDivisions": "{n, plural, one {Nom de sa division} other {Noms de ses # divisions}}",
       "ctxTitle": "Indicateurs du pays",
       "outOf5": "{value} sur 5",
@@ -770,37 +770,53 @@
     },
     "recommender": {
       "title": "Choisir un outil de modélisation",
-      "lede": "Répondez à six questions sur votre objectif, l’échelle d’analyse, votre budget, votre équipe, l’horizon temporel et vos données, et ajoutez d’autres exigences si besoin. Le recommandeur classe ensuite les outils de l’inventaire qui sont publiquement disponibles.",
-      "run": "Obtenir des recommandations",
-      "weightsHint": "Une heuristique transparente pour présélectionner, pas un verdict.",
-      "methodLink": "Poids de la notation",
+      "lede": "Répondez aux deux premières questions, puis aux autres si vous le pouvez. Le classement des outils publiquement disponibles s’affiche en dessous et suit vos réponses, avec les points de chacun.",
+      "run": "Voir les outils recommandés",
+      "methodLink": "Comment les points sont attribués",
       "resultsTitle": "Outils recommandés",
       "openOnly": "Seuls les {n} outils open source sont classés, comme demandé.",
-      "internalNote": "{n} modèles internes non disponibles publiquement figurent dans l'inventaire mais ne sont jamais classés.",
-      "best": "Meilleure correspondance",
-      "comparison": "Comparaison complète",
-      "tool": "Outil",
-      "score": "Score",
-      "licence": "Licence",
-      "programming": "Programmation",
-      "learning": "Courbe d'apprentissage",
-      "horizon": "Horizon temporel",
-      "scale": "Échelle",
-      "data": "Intensité en données",
-      "africaStudies": "Études Afrique",
-      "why": "Pourquoi",
-      "freeLic": "gratuit pour les PRFI",
-      "requires": "nécessite",
-      "bestFor": "Indiqué pour",
+      "freeLic": "licence gratuite pour les pays à revenu faible et intermédiaire",
+      "requires": "nécessite {x}",
       "prosCons": "Forces et faiblesses",
       "strengths": "Forces",
       "weaknesses": "Faiblesses",
-      "sources": "Sources",
-      "checked": "vérifié",
-      "disclaimer": "Le score additionne des points transparents par critère ; il ne remplace ni le jugement d'expert, ni un pilote, ni un échange avec la communauté de l'outil. Utilisez l'assistant ci-dessous pour demander pourquoi un outil est classé là où il est.",
-      "allToolsTitle": "Pas encore décidé ?",
-      "allToolsLede": "Parcourez l'inventaire complet avec ses licences, courbes d'apprentissage et expériences.",
-      "browseTools": "Parcourir tous les outils"
+      "disclaimer": "Le score additionne des points par question. Il aide à présélectionner des outils ; il ne remplace ni le jugement d’un expert, ni un essai, ni un échange avec des utilisateurs de l’outil.",
+      "browseTools": "Parcourir tous les outils",
+      "needed": "obligatoire",
+      "optional": "facultatif",
+      "missing": {
+        "objective": "Choisissez un objectif pour obtenir un classement.",
+        "scale": "Choisissez une échelle pour obtenir un classement."
+      },
+      "clear": "Effacer mes réponses",
+      "answers": "Vos réponses : {list}.",
+      "ranked": "{n} outils publiquement disponibles sont classés. Les {internal} modèles internes de l’inventaire ne le sont pas.",
+      "outOf": "points sur {max} possibles",
+      "scoreShort": "{score} / {max}",
+      "others": "Autres outils à considérer",
+      "othersNote": "Ouvrez une ligne pour voir ses points.",
+      "openTool": "Ouvrir la fiche de {tool}",
+      "reasonsFor": "Points de {tool}, question par question",
+      "criterion": "Question",
+      "offer": "Ce que l’outil propose",
+      "points": "Points",
+      "programmingIs": "Programmation : {v}",
+      "training": "formation disponible",
+      "helpdesk": "assistance",
+      "community": "communauté active",
+      "dataNeed": "Besoin en données : {v}",
+      "req": {
+        "cooking": "Cuisson propre : {v}",
+        "financing": "Financement : {v}",
+        "os": "Systèmes : {v}",
+        "helpdesk": "Assistance : {v}"
+      },
+      "nStudies": "{n, plural, =0 {Aucune étude de l’inventaire ne l’utilise} one {# étude sur des pays africains} other {# études sur des pays africains}}",
+      "askWhy": "Demander à l’assistant pourquoi un outil est classé à cette place",
+      "browse": "Vous préférez chercher vous-même ?",
+      "pair": "{k} : {v}",
+      "sep": " ; ",
+      "offTarget": "N’est pas décrit comme adapté à votre objectif."
     },
     "atlas": {
       "title": "Où l’Afrique est modélisée",
@@ -814,7 +830,7 @@
       "legend": {
         "studies": "Études par pays",
         "readiness": "Score de préparation, de 0 à 10",
-        "electrification": "Population ayant accès à l’électricité, en %"
+        "electrification": "Population ayant accès à l’électricité, en %"
       },
       "note": {
         "studies": "Une étude compte une fois pour chaque pays qu’elle modélise.",
@@ -845,7 +861,7 @@
       "topToolsDesc": "Nombre d’études qui emploient chaque outil.",
       "allTools": "Tous les outils",
       "csv": "Tableau des pays (CSV)",
-      "mapAria": "Carte de l’Afrique : {indicator}"
+      "mapAria": "Carte de l’Afrique : {indicator}"
     },
     "authors": {
       "title": "Où travaillent les auteurs",
@@ -864,8 +880,8 @@
       "pick": "Cliquez sur un pays, sur la carte ou dans la liste, pour voir son décompte.",
       "noAuthor": "Aucune étude de l’inventaire n’a d’auteur affilié dans ce pays.",
       "leads": "Qui pilote les études",
-      "leadsDesc": "D’après les affiliations des auteurs : pilotée par l’Afrique quand le premier auteur, ou tous les auteurs, sont dans des institutions africaines.",
-      "roundNote": "Parts arrondies : leur somme peut différer de 100 %.",
+      "leadsDesc": "D’après les affiliations des auteurs : pilotée par l’Afrique quand le premier auteur, ou tous les auteurs, sont dans des institutions africaines.",
+      "roundNote": "Parts arrondies : leur somme peut différer de 100 %.",
       "assessed": "{n, number} études dont les affiliations sont connues.",
       "mapAria": "Carte du monde des pays où travaillent les auteurs"
     }
@@ -873,24 +889,23 @@
   "recommender": {
     "q": {
       "objective": "Objectif principal",
-      "scale": "Échelle d'analyse",
+      "scale": "Échelle d’analyse",
       "budget": "Budget pour les licences logicielles",
-      "capacity": "Capacité technique de l'équipe",
-      "horizon": "Horizon temporel de l'analyse",
+      "capacity": "Capacité technique de l’équipe",
+      "horizon": "Horizon temporel de l’analyse",
       "data": "Disponibilité des données dans votre contexte",
-      "extras": "Exigences supplémentaires (optionnel)",
-      "allowedHint": "Les échelles et horizons proposés suivent l'objectif choisi à la question 1."
+      "extras": "Autres exigences (facultatif)"
     },
     "objective": {
-      "national_planning": "Planification énergétique nationale (mix d'approvisionnement, expansion de capacité)",
-      "electrification": "Planification de l'électrification et de l'accès à l'énergie (extension du réseau, hors réseau, moindre coût géospatial)",
-      "prefeasibility": "Préfaisabilité d'un projet ou d'un site (mini-réseau, système hybride, conception de centrale)",
-      "regional_trade": "Échanges régionaux d'électricité (interconnexions, pools énergétiques)",
+      "national_planning": "Planification énergétique nationale (mix d’approvisionnement, expansion de capacité)",
+      "electrification": "Planification de l’électrification et de l’accès à l’énergie (extension du réseau, hors réseau, moindre coût géospatial)",
+      "prefeasibility": "Préfaisabilité d’un projet ou d’un site (mini-réseau, système hybride, conception de centrale)",
+      "regional_trade": "Échanges régionaux d’électricité (interconnexions, pools énergétiques)",
       "operation": "Exploitation du système électrique, dispatch et fiabilité",
       "resource": "Évaluation des ressources (potentiel solaire, éolien, hydraulique)",
       "nexus": "Nexus climat-énergie-eau-terres",
       "demand": "Prévision de la demande",
-      "emissions": "Émissions, qualité de l'air et impact climatique",
+      "emissions": "Émissions, qualité de l’air et impact climatique",
       "buildings": "Bâtiments et énergie thermique"
     },
     "scale": {
@@ -923,8 +938,8 @@
     "extras": {
       "open_source": "Code open source requis",
       "clean_cooking": "La cuisson propre doit être représentée",
-      "financing": "Analyse d'investissement et de financement",
-      "non_windows": "L'équipe travaille sous macOS ou Linux",
+      "financing": "Analyse d’investissement et de financement",
+      "non_windows": "L’équipe travaille sous macOS ou Linux",
       "helpdesk": "Une assistance formelle est requise"
     },
     "breakdown": {
@@ -942,7 +957,7 @@
     "title": "Interroger l’observatoire",
     "caption": "Les réponses viennent du seul inventaire, avec les fiches citées.",
     "close": "Fermer",
-    "intro": "Posez une question sur un outil, un pays, une licence, ou sur le classement d'un outil.",
+    "intro": "Posez une question sur un outil, un pays, une licence, ou sur le classement d’un outil.",
     "ex1": "Quels outils ont été appliqués au Kenya, et sont-ils open source ?",
     "ex2": "Comparez OSeMOSYS et LEAP pour une planification nationale avec une petite équipe.",
     "ex3": "Quels pays ont le plus grand écart de modélisation et pourquoi ?",
@@ -1070,7 +1085,7 @@
   "pages": {
     "about": {
       "title": "À propos d’EnerMod Africa",
-      "description": "EnerMod Africa est une activité du Cluster 1 d’AISESA. L’observatoire est parti d’une revue systématique menée à MINES Paris-PSL ; il est désormais tenu à jour par des curateurs et des contributeurs."
+      "description": "EnerMod Africa est une activité du Cluster 1 d’AISESA. L’observatoire est parti d’une revue systématique menée à MINES Paris-PSL ; il est désormais tenu à jour par des curateurs et des contributeurs."
     },
     "methodology": {
       "title": "Méthodologie et scores",
@@ -1115,7 +1130,7 @@
     "noAccount": "Pas encore de compte ?",
     "haveAccount": "Déjà un compte ?",
     "backToSignIn": "Demander un nouveau lien",
-    "forgot": "Mot de passe oublié ?",
+    "forgot": "Mot de passe oublié ?",
     "forgotTitle": "Réinitialiser votre mot de passe",
     "forgotText": "Indiquez l’adresse e-mail de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.",
     "forgotButton": "M’envoyer le lien",
@@ -1205,7 +1220,7 @@
       "openStudy": "Ouvrir l’étude",
       "payload": "Fiche proposée",
       "editJson": "Modifier la fiche (JSON)",
-      "badJson": "La fiche n'est pas un JSON valide",
+      "badJson": "La fiche n’est pas un JSON valide",
       "notePlaceholder": "Note de relecture (visible des curateurs seulement)",
       "approve": "Approuver et publier",
       "reject": "Refuser",
@@ -1231,9 +1246,9 @@
       "decision": "Décision",
       "noteLabel": "Note de relecture",
       "missing": "À renseigner avant l’approbation",
-      "missingText": "Une étude n’est publiée qu’avec ses outils, ses pays et son périmètre : sans eux, elle est invisible sur la carte, les pages des outils et les filtres de périmètre.",
-      "completeness": "{filled, number} champs renseignés sur {total, number} ; les champs vides sont publiés comme « non évalués ».",
-      "discoveryHint": "Cette fiche vient de la découverte : titre, auteurs, DOI et résumé seulement. Renseignez l’essentiel ci-dessous pour un ajout rapide, ou passez par Krinea pour l’extraction complète (page Découverte : exporter les candidats pertinents en RIS, extraire dans Krinea, importer l’export sur la page Imports).",
+      "missingText": "Une étude n’est publiée qu’avec ses outils, ses pays et son périmètre : sans eux, elle est invisible sur la carte, les pages des outils et les filtres de périmètre.",
+      "completeness": "{filled, number} champs renseignés sur {total, number} ; les champs vides sont publiés comme « non évalués ».",
+      "discoveryHint": "Cette fiche vient de la découverte : titre, auteurs, DOI et résumé seulement. Renseignez l’essentiel ci-dessous pour un ajout rapide, ou passez par Krinea pour l’extraction complète (page Découverte : exporter les candidats pertinents en RIS, extraire dans Krinea, importer l’export sur la page Imports).",
       "essentials": "Compléter l’essentiel",
       "f": {
         "tools": "Outils (séparés par des virgules)",
@@ -1287,15 +1302,15 @@
       "fetched": "{f, number} récupérés, {n, number} nouveaux, {k, number} connus",
       "workflowTitle": "Flux de travail suggéré",
       "w1": "Lancez le pipeline ; les travaux déjà dans le corpus sont écartés automatiquement.",
-      "w2": "Triez les nouveaux candidats, meilleur score en premier : pertinent ou non. Écartez les faibles en une fois.",
+      "w2": "Triez les nouveaux candidats, meilleur score en premier : pertinent ou non. Écartez les faibles en une fois.",
       "w3": "Exportez les pertinents en RIS et importez-les dans une revue Krinea pour le tri sur texte intégral et l’extraction en 51 champs.",
       "w4": "Importez l’export d’extraction de Krinea sur la page Imports ; chaque ligne devient une contribution en attente.",
       "runTitle": "Lancer le pipeline",
       "noDate": "s. d.",
       "pager": "Page {page} sur {pages}",
-      "noKey": "Aucune clé API OpenAlex n’est configurée : chaque exécution échouera, OpenAlex l’exige désormais. Obtenez une clé gratuite sur openalex.org/settings/api-key et renseignez OPENALEX_API_KEY sur l’API et le worker.",
+      "noKey": "Aucune clé API OpenAlex n’est configurée : chaque exécution échouera, OpenAlex l’exige désormais. Obtenez une clé gratuite sur openalex.org/settings/api-key et renseignez OPENALEX_API_KEY sur l’API et le worker.",
       "relevance": "Score de tri",
-      "relevanceHint": "Issu des listes de mots-clés du tri de la revue : les outils nommés et le vocabulaire de la modélisation comptent pour, le vocabulaire hors sujet compte contre. Une aide pour l’œil, jamais une décision.",
+      "relevanceHint": "Issu des listes de mots-clés du tri de la revue : les outils nommés et le vocabulaire de la modélisation comptent pour, le vocabulaire hors sujet compte contre. Une aide pour l’œil, jamais une décision.",
       "bucket": {
         "strong": "Probablement dans le champ",
         "possible": "Possible",
@@ -1306,7 +1321,7 @@
       "showStrong": "Probables seulement",
       "weakHidden": "{n, plural, one {# candidat faible masqué} other {# candidats faibles masqués}}",
       "dismissWeak": "Écarter les faibles",
-      "dismissWeakConfirm": "Marquer comme non pertinents {n, plural, one {# candidat} other {# candidats}} sous la ligne « possible » ? Ils restent dans la liste Non pertinents et peuvent être repris un par un.",
+      "dismissWeakConfirm": "Marquer comme non pertinents {n, plural, one {# candidat} other {# candidats}} sous la ligne « possible » ? Ils restent dans la liste Non pertinents et peuvent être repris un par un.",
       "dismissed": "{n, plural, one {# candidat écarté} other {# candidats écartés}}.",
       "sortRelevance": "Par score",
       "sortRecent": "Plus récents",
@@ -1319,10 +1334,10 @@
       "lede": "Sources en volume de propositions, et rafraîchissement des métriques de dépôt.",
       "krinea": {
         "title": "Export d’extraction Krinea",
-        "text": "Le modèle d'extraction modélisation énergétique (51 champs) est livré avec",
+        "text": "Le modèle d’extraction modélisation énergétique (51 champs) est livré avec",
         "s1": "Dans Krinea, vérifiez les extractions des études incluses.",
         "s2": "Exportez les extractions (CSV ou Excel, feuille des valeurs).",
-        "s3": "Déposez le fichier ici : chaque ligne devient une contribution en attente ; les études marquées « none » (pas d’outil) sont ignorées."
+        "s3": "Déposez le fichier ici : chaque ligne devient une contribution en attente ; les études marquées «  none » (pas d’outil) sont ignorées."
       },
       "survey": {
         "title": "Sondage de validation",
@@ -1459,7 +1474,9 @@
     "yesno": {
       "yes": "Oui",
       "no": "Non",
-      "partial": "Partiel"
+      "partial": "Partiel",
+      "not_applicable": "Sans objet",
+      "varies": "Variable"
     },
     "category": {
       "long_term_planning": "Planification long terme",
@@ -1488,7 +1505,8 @@
       "mixed_integer_programming": "Programmation en nombres entiers mixtes",
       "dynamic_programming": "Programmation dynamique",
       "stochastic": "Stochastique",
-      "other": "Autre"
+      "other": "Autre",
+      "not_stated": "Non indiqué dans la publication"
     },
     "feature": {
       "informal_economy": "Économie informelle",
@@ -1564,7 +1582,9 @@
     "quality": {
       "low": "Faible",
       "medium": "Moyenne",
-      "high": "Élevée"
+      "high": "Élevée",
+      "not_applicable": "Sans objet",
+      "varies": "Variable"
     },
     "financing": {
       "no": "Non",
@@ -1578,7 +1598,9 @@
       "mac": "macOS",
       "web": "Web",
       "any": "Tous",
-      "cross_platform": "Multiplateforme"
+      "cross_platform": "Multiplateforme",
+      "all": "Tous les systèmes",
+      "not_applicable": "Sans objet"
     },
     "bestfor": {
       "national_planning": "planification nationale",
@@ -1594,7 +1616,9 @@
       "demand_forecasting": "prévision de la demande",
       "emissions_air_quality": "émissions et qualité de l’air",
       "buildings_thermal": "bâtiments et thermique",
-      "what_if_scenarios": "scénarios exploratoires"
+      "what_if_scenarios": "scénarios exploratoires",
+      "hydrogen": "hydrogène",
+      "clean_cooking": "cuisson propre"
     },
     "sector": {
       "electricity": "Électricité",
@@ -1723,7 +1747,7 @@
       }
     },
     "photo": {
-      "credit": "Photo : AISESA, 3e Congrès AISESA, Kampala, septembre 2026",
+      "credit": "Photo : AISESA, 3e Congrès AISESA, Kampala, septembre 2026",
       "talkAlt": "Présentation de la cartographie des outils de modélisation énergétique au 3e Congrès AISESA à Kampala",
       "groupAlt": "Participants du 3e Congrès AISESA à Kampala"
     },

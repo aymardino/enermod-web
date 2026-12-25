@@ -117,8 +117,12 @@ export type ToolDetail = ToolRow & Record<string, unknown> & {
   origin: Origin; co_used: { tool: string; studies: number }[]; studies: StudyCard[]; metrics_history: { fetched_at: string; stars: number | null; forks: number | null }[];
 };
 export type RecommendOptions = { objectives: string[]; scales: string[]; horizons: string[]; budgets: string[]; capacities: string[]; data: string[]; extras: string[]; allowed: Record<string, [string[], string[]]>; weights: string };
-export type Recommendation = ToolRow & { score: number; breakdown: Record<string, number>; strengths: string; weaknesses: string; info_source: string; info_date: string; proprietary_dependency: string };
-export type RecommendResult = { results: Recommendation[]; n_ranked: number; n_internal: number; open_only: boolean; weights: string };
+export type Recommendation = ToolRow & {
+  score: number; breakdown: Record<string, number>; strengths: string; weaknesses: string; proprietary_dependency: string; os: string;
+  training_available: string; helpdesk: string; community: string; clean_cooking_capable: string; financing_modelling: string;
+};
+/** `max_breakdown`: the most a tool can earn on each answered criterion; `max_score`: their sum. */
+export type RecommendResult = { results: Recommendation[]; n_ranked: number; n_internal: number; open_only: boolean; weights: string; max_score: number; max_breakdown: Record<string, number> };
 export type Citation = { type: "study" | "tool" | "country"; id: string; label: string; href: string };
 export type ChatAnswer = { answer: string; citations: Citation[]; ok: boolean; provider: string; model: string };
 export type Contribution = {

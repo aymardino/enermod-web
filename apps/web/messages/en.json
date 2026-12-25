@@ -94,7 +94,7 @@
   },
   "home": {
     "title": "Who models Africa’s energy future?",
-    "lede": "An open observatory of energy modelling studies on African countries and of the tools they use.",
+    "lede": "An open observatory of energy modelling studies on African countries, the tools they use and the institutions that lead them. It started with a systematic review and is kept up to date by curators and contributors.",
     "ctaPrimary": "Explore the observatory",
     "kpiTitle": "The inventory today",
     "kpis": {
@@ -138,6 +138,11 @@
     "photo": {
       "alt": "A speaker at a lectern points to a slide titled “Mapping energy modelling tools and analytical capacities across African countries”, before a seated audience.",
       "caption": "Presentation of this mapping at the 3rd AISESA Congress, Kampala, September 2026. Photo: AISESA."
+    },
+    "figures": {
+      "studies": "studies",
+      "countries": "countries",
+      "tools": "tools"
     }
   },
   "observatory": {
@@ -615,7 +620,9 @@
         "tools": "Distinct tools",
         "readiness": "Readiness",
         "electrification": "Electrification",
-        "electrificationIn": "Electrification ({year})"
+        "electrificationIn": "Electrification ({year})",
+        "studiesKept": "Studies kept",
+        "keptOf": "{n, number} of {all, number}"
       },
       "byYear": "Studies per publication year",
       "byYearDesc": "Whole energy-system studies at the base of each bar, focused studies above.",
@@ -625,7 +632,25 @@
       "csv": "Country table (CSV)",
       "mapAria": "Map of Africa: {indicator}",
       "description": "Map of Africa: energy modelling studies, readiness score and electrification rate of every country.",
-      "rankShort": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} of {n, number}"
+      "rankShort": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} of {n, number}",
+      "filter": {
+        "title": "Filter the studies",
+        "level": "Scope",
+        "scale": "Scale",
+        "all": {
+          "level": "All scopes",
+          "scale": "All scales"
+        },
+        "count": "{n, plural, =0 {No study} one {# study} other {# studies}} out of {all, number}.",
+        "see": "See the list",
+        "clear": "Clear the filters",
+        "charts": "Studies kept by the filters.",
+        "is": {
+          "full": "Whole system",
+          "light": "Focused studies"
+        }
+      },
+      "noStudy": "No study"
     },
     "authors": {
       "title": "Where the authors work",

@@ -94,7 +94,7 @@
   },
   "home": {
     "title": "Qui modélise l’avenir énergétique de l’Afrique ?",
-    "lede": "Un observatoire ouvert des études de modélisation énergétique sur les pays africains et des outils qu’elles utilisent.",
+    "lede": "Un observatoire ouvert des études de modélisation énergétique sur les pays africains, des outils qu’elles utilisent et des institutions qui les mènent. Il a démarré par une revue systématique et il est tenu à jour par des curateurs et des contributeurs.",
     "ctaPrimary": "Explorer l’observatoire",
     "kpiTitle": "L’inventaire aujourd’hui",
     "kpis": {
@@ -138,6 +138,11 @@
     "photo": {
       "alt": "Un intervenant au pupitre montre une diapositive intitulée « Mapping energy modelling tools and analytical capacities across African countries », devant un public assis.",
       "caption": "Présentation de cette cartographie au 3e Congrès AISESA, Kampala, septembre 2026. Photo : AISESA."
+    },
+    "figures": {
+      "studies": "études",
+      "countries": "pays",
+      "tools": "outils"
     }
   },
   "observatory": {
@@ -615,7 +620,9 @@
         "tools": "Outils distincts",
         "readiness": "Préparation",
         "electrification": "Électrification",
-        "electrificationIn": "Électrification ({year})"
+        "electrificationIn": "Électrification ({year})",
+        "studiesKept": "Études retenues",
+        "keptOf": "{n, number} sur {all, number}"
       },
       "byYear": "Études par année de publication",
       "byYearDesc": "Études du système énergétique complet à la base de chaque barre, études ciblées au-dessus.",
@@ -625,7 +632,25 @@
       "csv": "Tableau des pays (CSV)",
       "mapAria": "Carte de l’Afrique : {indicator}",
       "description": "Carte de l’Afrique : études de modélisation énergétique, score de préparation et taux d’électrification de chaque pays.",
-      "rankShort": "{rank, selectordinal, one {#er} other {#e}} sur {n, number}"
+      "rankShort": "{rank, selectordinal, one {#er} other {#e}} sur {n, number}",
+      "filter": {
+        "title": "Filtrer les études",
+        "level": "Périmètre",
+        "scale": "Échelle",
+        "all": {
+          "level": "Tous les périmètres",
+          "scale": "Toutes les échelles"
+        },
+        "count": "{n, plural, =0 {Aucune étude} one {# étude} other {# études}} sur {all, number}.",
+        "see": "Voir la liste",
+        "clear": "Effacer les filtres",
+        "charts": "Études retenues par les filtres.",
+        "is": {
+          "full": "Système complet",
+          "light": "Études ciblées"
+        }
+      },
+      "noStudy": "Aucune étude"
     },
     "authors": {
       "title": "Où travaillent les auteurs",

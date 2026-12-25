@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function MapPage({ params }: Props) {
   setRequestLocale((await params).locale);
   return (
-    <WithData queries={[{ key: ["overview"], path: "/stats/overview" }, { key: ["countries"], path: "/countries" }]}>
+    <WithData queries={[{ key: ["overview"], path: "/stats/overview" }, { key: ["countries"], path: "/countries" }, { key: ["facets", ""], path: "/studies/facets" }]}>
       <MapView />
     </WithData>
   );

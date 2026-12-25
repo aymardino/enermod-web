@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { PartnerLogos } from "@/components/brand/logo";
-import { HomeMap } from "@/components/observatory/home-live";
+import { HomeFigures, HomeMap } from "@/components/observatory/home-live";
 import { WithData } from "@/lib/server-data";
 import { AISESA_URL, DOI, REPO_URL, SITE_URL, TTI_URL, localePath } from "@/lib/site";
 
@@ -39,7 +39,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <WithData queries={[{ key: ["countries"], path: "/countries" }]}>
+      <WithData queries={[{ key: ["overview"], path: "/stats/overview" }, { key: ["countries"], path: "/countries" }]}>
         <Home />
       </WithData>
     </>
@@ -70,13 +70,14 @@ function Home() {
   const t = useTranslations("home");
   return (
     <>
-      {/* Hero: the question, what the observatory is, the way in, and the map; no result here */}
+      {/* Hero: the question, the size of the inventory, the way in, and the map; no analysis here */}
       <section className="on-hero bg-hero text-foreground">
-        <div className={cn(WRAP, "grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center gap-x-16 gap-y-10 pb-14 pt-9 max-lg:grid-cols-1 max-md:pb-12 max-md:pt-7")}>
+        <div className={cn(WRAP, "grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center gap-x-16 gap-y-10 pb-16 pt-12 max-lg:grid-cols-1 max-md:pb-12 max-md:pt-8")}>
           <div className="min-w-0">
             <h1 className="max-w-[15em] text-balance text-3xl font-bold tracking-[-0.02em] md:text-5xl">{t("title")}</h1>
             <p className="mt-6 max-w-[34em] text-lg text-ink-2">{t("lede")}</p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <HomeFigures className="mt-10" />
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link
                 href="/observatory"
                 className="inline-flex h-[52px] items-center gap-2.5 rounded-sm bg-primary px-6 text-lg font-semibold text-primary-foreground no-underline hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

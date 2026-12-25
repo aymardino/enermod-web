@@ -5,15 +5,16 @@ import io
 import json
 import zipfile
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session as DBSession
 
 from enermod_api.db import get_db
 from enermod_api.services import analytics, metrics, stats
 from enermod_api.services.biblio import write_csv
-from enermod_api.services.data import FEATURE_FIELDS, TECH_FIELDS, get_corpus, s
+from enermod_api.services.data import FEATURE_FIELDS, TECH_FIELDS, get_corpus
 from enermod_api.services.recommender import options as recommender_options
+from enermod_api.services.search import StudyFilters
 
 router = APIRouter(tags=["observatory"])
 
@@ -62,69 +63,14 @@ def country(iso: str, db: DBSession = Depends(get_db)):
 
 
 @router.get("/studies/facets")
-def facets(db: DBSession = Depends(get_db)):
-    return stats.facets(get_corpus(db))
+def facets(filters: StudyFilters = Depends(), db: DBSession = Depends(get_db)):
+    return stats.facets(get_corpus(db), filters if filters.active else None)
 
 
 @router.get("/studies")
-def studies(request: Request, db: DBSession = Depends(get_db),
-            q: str = "", year_min: int | None = None, year_max: int | None = None,
-            scale: list[str] = Query(default=[]), approach: list[str] = Query(default=[]),
-            method: list[str] = Query(default=[]), open_source: list[str] = Query(default=[]),
-            level: list[str] = Query(default=[]), category: list[str] = Query(default=[]),
-            country: list[str] = Query(default=[]), tool: list[str] = Query(default=[]),
-            pool: list[str] = Query(default=[]), feature: list[str] = Query(default=[]),
-            tech: list[str] = Query(default=[]), sdg7: bool = False, sdg13: bool = False, ndc: bool = False,
-            local: bool = False, grey: bool | None = None, source: str = "",
+def studies(filters: StudyFilters = Depends(), db: DBSession = Depends(get_db),
             sort: str = "year_desc", page: int = Query(1, ge=1), page_size: int = Query(25, ge=1, le=200)):
-    corpus = get_corpus(db)
-    rows = corpus.studies
-    ql = q.strip().lower()
-    if ql:
-        rows = [d for d in rows if ql in " ".join([d["full_title"], d["model_name"], d["authors"], " ".join(d["tools"]),
-                                                  " ".join(d["country_names"]), s(d.get("study_objective"))]).lower()]
-    if year_min is not None:
-        rows = [d for d in rows if d["year"] and d["year"] >= year_min]
-    if year_max is not None:
-        rows = [d for d in rows if d["year"] and d["year"] <= year_max]
-    if scale:
-        rows = [d for d in rows if s(d.get("scale")) in scale]
-    if approach:
-        rows = [d for d in rows if s(d.get("approach")) in approach]
-    if method:
-        rows = [d for d in rows if any(m in s(d.get("method")) for m in method)]
-    if open_source:
-        rows = [d for d in rows if s(d.get("open_source")) in open_source]
-    if level:
-        rows = [d for d in rows if d["level"] in level]
-    if category:
-        rows = [d for d in rows if any(c in s(d.get("study_category")) for c in category)]
-    if country:
-        wanted = {c.upper() for c in country}
-        rows = [d for d in rows if set(d["countries"]) & wanted]
-    if tool:
-        wanted_t = {t.lower() for t in tool}
-        rows = [d for d in rows if {x.lower() for x in d["tools"]} & wanted_t]
-    if pool:
-        rows = [d for d in rows if set(d["pools"]) & set(pool)]
-    for f in feature:
-        if f in FEATURE_FIELDS or f == "clean_cooking":
-            rows = [d for d in rows if s(d.get(f)).lower() == "yes"]
-    for t in tech:
-        if t in TECH_FIELDS:
-            rows = [d for d in rows if s(d.get(t)).lower() == "yes"]
-    if sdg7:
-        rows = [d for d in rows if s(d.get("sdg_7")).lower() == "yes"]
-    if sdg13:
-        rows = [d for d in rows if s(d.get("sdg_13")).lower() == "yes"]
-    if ndc:
-        rows = [d for d in rows if s(d.get("ndc_mention")).lower() == "yes"]
-    if local:
-        rows = [d for d in rows if s(d.get("local_ownership")).lower() == "yes"]
-    if grey is not None:
-        rows = [d for d in rows if (s(d.get("grey_literature")).lower() == "yes") == grey]
-    if source:
-        rows = [d for d in rows if d["source"] == source]
+    rows = filters.rows(get_corpus(db))
     key = {"year_desc": (lambda d: -(d["year"] or 0), True), "year_asc": (lambda d: d["year"] or 0, False),
            "id": (lambda d: d["study_id"], False), "title": (lambda d: (d["full_title"] or "").lower(), False),
            "recent": (lambda d: d.get("created_at") or "", True)}.get(sort, (lambda d: -(d["year"] or 0), True))
@@ -191,12 +137,12 @@ def _csv_response(text: str, filename: str) -> Response:
 
 
 @router.get("/export/studies.csv")
-def export_studies_csv(db: DBSession = Depends(get_db)):
-    corpus = get_corpus(db)
+def export_studies_csv(filters: StudyFilters = Depends(), db: DBSession = Depends(get_db)):
+    """The whole inventory, or the studies that pass the filters of /studies."""
     rows = [{**_public_study(d), "countries": ";".join(d["countries"]), "tools": ";".join(d["tools"]),
-             "pools": ";".join(d["pools"])} for d in corpus.studies]
+             "pools": ";".join(d["pools"])} for d in filters.rows(get_corpus(db))]
     cols = [c for c in STUDY_PUBLIC_FIELDS if c not in ("country_names",)]
-    return _csv_response(write_csv(rows, cols), "enermod_studies.csv")
+    return _csv_response(write_csv(rows, cols), "enermod_studies_selection.csv" if filters.active else "enermod_studies.csv")
 
 
 @router.get("/export/studies.json")

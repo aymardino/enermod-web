@@ -5,6 +5,7 @@ from collections import Counter
 
 from enermod_api.services.data import AFRICAN_ISO2, FEATURE_FIELDS, ISO2_TO_ISO3, TECH_FIELDS, Corpus, s, tokens
 from enermod_api.services.scores import coverage
+from enermod_api.services.search import FLAGS, StudyFilters, is_yes
 
 import pycountry
 
@@ -269,25 +270,39 @@ def tool_rows(corpus: Corpus) -> list[dict]:
     return rows
 
 
-def facets(corpus: Corpus) -> dict:
-    studies = corpus.studies
-    def count(field, split=False):
-        c: Counter = Counter()
-        for d in studies:
-            vals = tokens(d.get(field)) if split else [s(d.get(field))]
-            for v in vals:
-                if v:
-                    c[v] += 1
-        return [{"value": k, "n": n} for k, n in c.most_common()]
-    years = [d["year"] for d in studies if d["year"]]
+def facets(corpus: Corpus, filters: StudyFilters | None = None) -> dict:
+    """Every value the study list can be filtered by, the most frequent first, with the number of
+    studies it would give beside the other filters in force. The values and their order never
+    change with the filters."""
+    everything = corpus.studies
+    kept = filters.rows(corpus) if filters else everything
+
+    def within(group):
+        return filters.rows(corpus, skip=group) if filters and group in filters.tests else kept
+
+    def count(group, values_of):
+        now = Counter(v for d in within(group) for v in values_of(d) if v)
+        return [{"value": k, "n": now[k]} for k, _ in Counter(v for d in everything for v in values_of(d) if v).most_common()]
+
+    def yes(fields):
+        """These add up (a study must have them all), so the count is taken among the studies already kept."""
+        return {name: sum(1 for d in kept if is_yes(d, f)) for name, f in fields.items()}
+
+    years = [d["year"] for d in everything if d["year"]]
+    tools_now = Counter(t for d in within("tool") for t in d["tools"])
+    countries_now = Counter(c for d in within("country") for c in d["countries"])
     return {
+        "inventory": len(everything), "total": len(kept),
         "year_min": min(years) if years else 2000, "year_max": max(years) if years else 2026,
-        "scale": count("scale"), "approach": count("approach"), "method": count("method", split=True),
-        "open_source": count("open_source"), "level": [{"value": k, "n": n} for k, n in Counter(d["level"] for d in studies).items()],
-        "study_category": count("study_category", split=True), "sector": count("sector", split=True),
-        "aisesa_theme": count("aisesa_theme", split=True),
-        "tools": [{"value": t["tool"], "n": t["studies"]} for t in top_tools(studies, 200)],
-        "countries": [{"value": c["iso_code"], "name": c["country_name"], "n": c["n_studies"]} for c in corpus.countries],
+        "scale": count("scale", lambda d: [s(d.get("scale"))]), "approach": count("approach", lambda d: [s(d.get("approach"))]),
+        "method": count("method", lambda d: tokens(d.get("method"))),
+        "open_source": count("open_source", lambda d: [s(d.get("open_source"))]), "level": count("level", lambda d: [d["level"]]),
+        "study_category": count("category", lambda d: tokens(d.get("study_category"))),
+        "sector": count("sector", lambda d: tokens(d.get("sector"))),
+        "aisesa_theme": count("aisesa_theme", lambda d: tokens(d.get("aisesa_theme"))),
+        "tools": [{"value": t["tool"], "n": tools_now[t["tool"]]} for t in top_tools(everything, 200)],
+        "countries": [{"value": c["iso_code"], "name": c["country_name"], "n": countries_now[c["iso_code"]]} for c in corpus.countries],
         "pools": [{"value": p["pool_code"], "name": p["pool_name"]} for p in corpus.pools],
         "tech": TECH_FIELDS, "features": FEATURE_FIELDS,
+        "yes": yes({**{f: f for f in (*FEATURE_FIELDS, "clean_cooking", *TECH_FIELDS)}, **FLAGS}),
     }

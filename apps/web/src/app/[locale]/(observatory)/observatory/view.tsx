@@ -19,6 +19,7 @@ import { LegendKey, StepLegend } from "@/components/observatory/map-legend";
 import { RowBars, YearBars } from "@/components/observatory/charts";
 import { Block } from "@/components/observatory/page-head";
 import { RankList, rankRows, revealPicked, SideField } from "@/components/observatory/rank-list";
+import { ScopeHelp } from "@/components/observatory/scope-help";
 import { AFRICA_COUNTRIES, countryInfo } from "@/data/africa-countries";
 
 type Indicator = "studies" | "readiness" | "electrification";
@@ -170,6 +171,7 @@ export default function MapView() {
                   </div>
                 ))}
               </div>
+              <ScopeHelp className="mt-3" />
               {kept && facets && (
                 <p className="mt-3 text-md text-ink-2" aria-live="polite">
                   {t("filter.count", { n: facets.total ?? 0, all: facets.inventory ?? 0 })}{" "}

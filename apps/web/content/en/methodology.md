@@ -47,8 +47,8 @@ The observatory's discovery pipeline re-runs the same four blocks on OpenAlex (s
 
 Studies are grouped by the **scope of the model** they use. This is a property of the study, not of how it was processed.
 
-- **Whole energy-system**: models that represent a complete energy system and its internal trade-offs (MESSAGE, OSeMOSYS, TIMES, LEAP, PLEXOS, Balmorel). All 51 fields are extracted.
-- **Focused**: models that address a delimited question, such as site sizing, electricity access, spatial analysis or scenario accounting (HOMER, OnSSET, RETScreen, GIS analyses, calculators). About 34 core fields apply; fields specific to system-wide optimisation stay empty.
+- **Whole energy-system**: models that represent a complete energy system, or an entire sector such as electricity, and its internal trade-offs, most often for long-term planning (MESSAGE, OSeMOSYS, TIMES, LEAP, PLEXOS, Balmorel). All 51 fields are extracted.
+- **Focused**: models that address a delimited question, such as sizing a site or a mini-grid, electricity access, spatial analysis or scenario accounting (HOMER, OnSSET, RETScreen, GIS analyses, calculators). About 34 core fields apply; fields specific to system-wide optimisation stay empty.
 
 Mixing scopes in statistics can mislead: a ranking of tools across both groups dilutes MESSAGE or OSeMOSYS with HOMER. The analytical pages let you filter by scope.
 

@@ -1288,10 +1288,14 @@
       },
       "awaited": {
         "row": "{n, plural, one {# PDF to drop} other {# PDFs to drop}}",
-        "rowHint": "No open copy found",
+        "rowHint": "I could not get them myself",
         "title": "Articles I cannot open",
         "hint": "Download them yourself, then drop them all together on this page.",
         "missing": "No open copy found",
+        "refused": "Open access, but I could not download it",
+        "trying": "Trying again…",
+        "again": "Try again to download them",
+        "open": "Open the free version",
         "costly": "Too long: the estimate is over the limit per study",
         "giveUp": "Do without"
       },

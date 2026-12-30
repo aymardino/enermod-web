@@ -55,7 +55,7 @@ export default function AssistantPage() {
   const [picked, setPicked] = useState<Shown | null>(null);
   const { data, isLoading } = useQuery<Reader>({
     queryKey: ["admin-reader"], queryFn: () => api.get("/admin/reader"),
-    refetchInterval: (q) => (q.state.data?.readings.some(waiting) || running(q.state.data?.rounds[0]) ? 5000 : false),
+    refetchInterval: (q) => (q.state.data?.readings.some(waiting) || running(q.state.data?.rounds[0]) || q.state.data?.awaited.some((c) => c.pdf_state === "trying") ? 5000 : false),
   });
   const open = (next: Shown) => {
     setPicked(next);

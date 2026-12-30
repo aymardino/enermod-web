@@ -23,6 +23,7 @@ import httpx
 from enermod_api.services.biblio import clean_doi
 
 log = logging.getLogger("enermod.openalex")
+logging.getLogger("httpx").setLevel(logging.WARNING)     # at INFO it writes whole addresses, and that of a PDF holds the key
 API = "https://api.openalex.org/works"
 KEY_PAGE = "https://openalex.org/settings/api-key"
 RETRY_BURST_SECONDS = 10         # a Retry-After this short is the per-second limit: wait and try again
@@ -44,7 +45,8 @@ TOOL_TERMS = ["tool", "software", "LEAP", "OSeMOSYS", "TIMES", "MARKAL", "TIAM",
               "MESSAGE", "FlexTool", "Dispa-SET", "GIS", "MCDM", "OnSSET", "system dynamics", "Vensim", "clicSAND",
               "SWITCH", "QGIS", "ArcGIS", "HOMER", "NECAL2050", "CERC", "Temoa", "EnergyPLAN", "RETScreen", "PLEXOS", "NEMO"]
 SELECT = ("id,doi,title,display_name,publication_year,publication_date,authorships,primary_location,open_access,"
-          "abstract_inverted_index,cited_by_count,type,language,best_oa_location,locations")
+          "abstract_inverted_index,cited_by_count,type,language,best_oa_location,locations,has_content")
+CONTENT = "https://content.openalex.org/works/"        # OpenAlex's own copy of a PDF: $0.01 of the key's daily dollar
 
 
 class OpenAlexError(Exception):
@@ -77,9 +79,12 @@ def reconstruct_abstract(inv: dict | None) -> str:
 
 
 def pdf_urls(w: dict) -> list[str]:
-    """The open-access PDFs OpenAlex knows, best copy first. Only copies it marks as open."""
+    """The open-access PDFs OpenAlex knows, best copy first. Only copies it marks as open. Its own copy
+    comes last, for the publishers of open articles whose site refuses automatic downloads."""
     places = [w.get("best_oa_location") or {}, *(x for x in (w.get("locations") or []) if x and x.get("is_oa"))]
-    return list(dict.fromkeys(x["pdf_url"] for x in places if x.get("pdf_url")))[:6]
+    held = (w.get("has_content") or {}).get("pdf") and (w.get("open_access") or {}).get("is_oa")
+    return [*list(dict.fromkeys(x["pdf_url"] for x in places if x.get("pdf_url")))[:6],
+            *([f"{CONTENT}{w['id'].rsplit('/', 1)[-1]}.pdf"] if held else [])]
 
 
 def normalize_work(w: dict) -> dict:

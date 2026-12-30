@@ -360,7 +360,9 @@ independent look that several agents would bring is obtained where it matters, b
 
 **How.**
 - *Search.* Publication dates from two months before the last search, because OpenAlex indexes many
-  articles late. Known studies and records already seen are recognised. Datasets, software and
+  articles late. Studies of the inventory and records already screened are recognised; a record that
+  Discovery held without anyone looking at it is screened (corrected the same evening: the first
+  round had skipped 267 of them). Datasets, software and
   other records that are not publications are set aside by their OpenAlex type. Checked on the
   inventory: of its 958 DOIs, OpenAlex holds 941, and none of them has such a type.
 - *Screening.* Two opinions that do not see each other, on the inclusion and exclusion criteria of
@@ -369,7 +371,10 @@ independent look that several agents would bring is obtained where it matters, b
 - *PDFs.* Only the copies OpenAlex marks as open, on the public web, and only if the title or the
   DOI stands in the first pages. No login, no institutional access, no robot on a publisher's
   subscription pages: the articles without an open copy are listed, the curator downloads them and
-  drops them together, and each is recognised.
+  drops them together, and each is recognised. When the publisher of an open article refuses the
+  download, the copy OpenAlex keeps of it is taken (`content.openalex.org`, $0.01 of the key's free
+  daily dollar). The key goes in that address, as OpenAlex asks, and nowhere else: httpx no longer
+  logs its requests.
 - *Reading.* As in D-22, preceded by the eligibility on the full text, with the sentence that shows
   it. An article judged out of scope is proposed for exclusion, never dropped silently.
 - *Diagram.* Counted from the records each time it is drawn, with Krinea's module. It completes

@@ -299,7 +299,7 @@ class Candidate(Base):
     reviews: Mapped[list | None] = mapped_column(JSON, nullable=True)              # [{"by": first|second|curator, "decision", "reason", "rationale"}]
     reason: Mapped[str] = mapped_column(String(40), default="")                    # why it is excluded, one of rounds.REASONS
     pdf_urls: Mapped[list | None] = mapped_column(JSON, nullable=True)             # open-access copies, from OpenAlex
-    pdf_state: Mapped[str] = mapped_column(String(20), default="")                 # found | missing | costly | given_up
+    pdf_state: Mapped[str] = mapped_column(String(20), default="")                 # found | missing | trying | costly | given_up
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=now)
     updated_at: Mapped[dt.datetime] = mapped_column(DateTime, default=now, onupdate=now)
 

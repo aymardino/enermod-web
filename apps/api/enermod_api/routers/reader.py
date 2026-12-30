@@ -10,7 +10,7 @@ from enermod_api import models, schemas
 from enermod_api.config import get_settings
 from enermod_api.db import get_db
 from enermod_api.deps import RequireRole
-from enermod_api.services import discovery, reader, rounds
+from enermod_api.services import discovery, openalex, reader, rounds
 from enermod_api.services.data import get_corpus
 
 curator = RequireRole("curator")
@@ -60,8 +60,9 @@ def _get(db: DBSession, rid: str) -> models.Reading:
 
 
 def _record(c: models.Candidate) -> dict:
+    pdf = next((u for u in [*(c.pdf_urls or []), c.oa_url] if u and not u.startswith(openalex.CONTENT)), "")
     return {"id": c.id, "title": c.title, "authors": c.authors, "year": c.year, "venue": c.venue, "type": c.work_type,
-            "url": c.doi or c.url or c.oa_url, "abstract": c.abstract[:3000], "verdict": c.verdict, "reason": c.reason,
+            "url": f"https://doi.org/{c.doi}" if c.doi else c.url or c.oa_url, "pdf_url": pdf, "abstract": c.abstract[:3000], "verdict": c.verdict, "reason": c.reason,
             "reviews": c.reviews or [], "pdf_state": c.pdf_state}
 
 
@@ -145,6 +146,13 @@ def set_weekly(body: schemas.WeeklyIn, db: DBSession = Depends(get_db)):
 @router.post("/records/exclusions")
 def confirm_exclusions(db: DBSession = Depends(get_db)):
     return {"confirmed": rounds.confirm_exclusions(db)}
+
+
+@router.post("/records/retry")
+def retry_downloads(db: DBSession = Depends(get_db)):
+    if not reader.available():
+        raise HTTPException(503, "no_key")
+    return {"trying": rounds.retry(db)}
 
 
 @router.post("/records/{cid}")

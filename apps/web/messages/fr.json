@@ -1288,10 +1288,14 @@
       },
       "awaited": {
         "row": "{n, plural, one {# PDF à déposer} other {# PDF à déposer}}",
-        "rowHint": "Pas de copie en libre accès",
+        "rowHint": "Je n’ai pas pu les récupérer",
         "title": "Les articles que je ne peux pas ouvrir",
         "hint": "Téléchargez-les vous-même, puis déposez-les tous ensemble sur cette page.",
         "missing": "Pas de copie en libre accès",
+        "refused": "En libre accès, mais je n’ai pas pu le télécharger",
+        "trying": "Nouvel essai en cours…",
+        "again": "Réessayer de les télécharger",
+        "open": "Ouvrir la version en libre accès",
         "costly": "Trop long : l’estimation dépasse le plafond par étude",
         "giveUp": "Y renoncer"
       },

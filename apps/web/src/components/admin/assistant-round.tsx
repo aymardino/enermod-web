@@ -246,17 +246,21 @@ export function Awaited({ reader }: { reader: Reader }) {
   const refresh = useRefresh();
   const onError = useFailure();
   const act = useMutation({ mutationFn: ({ id, decision }: { id: number; decision: "give_up" | "exclude" }) => api.post(`/admin/reader/records/${id}`, { decision }), onSuccess: refresh, onError });
+  const again = useMutation({ mutationFn: () => api.post("/admin/reader/records/retry"), onSuccess: refresh, onError });
+  const say = (c: ScreenedRecord) => (c.pdf_state === "costly" ? "costly" : c.pdf_state === "trying" ? "trying" : c.pdf_url ? "refused" : "missing");
   return (
     <article className="border-t-2 border-foreground pt-4" aria-labelledby="reading-title">
       <Head id="reading-title" title={t("awaited.title")} hint={t("awaited.hint")} />
+      {reader.awaited.some((c) => c.pdf_state === "missing") && <Button className="mt-4" variant="outline" disabled={!reader.available || again.isPending} onClick={() => again.mutate()}>{t("awaited.again")}</Button>}
       <ul className="mt-5 border-y-2 border-rule">
         {reader.awaited.map((c) => (
           <li key={c.id} className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-border py-4 last:border-b-0">
             <div className="min-w-0 flex-1 basis-[22rem]">
               <Title c={c} />
-              <p className="mt-1.5 text-sm font-semibold text-destructive">{t(`awaited.${c.pdf_state === "costly" ? "costly" : "missing"}`)}</p>
+              <p className={cn("mt-1.5 text-sm font-semibold", c.pdf_state === "trying" ? "text-muted-foreground" : "text-destructive")} role="status">{t(`awaited.${say(c)}`)}</p>
+              {c.pdf_url && c.pdf_state !== "trying" && <p className="mt-1 text-md"><a className="link inline-flex items-center gap-1.5" href={c.pdf_url} target="_blank" rel="noreferrer">{t("awaited.open")}<ExternalLink aria-hidden="true" className="size-4" /></a></p>}
             </div>
-            <div className="flex gap-3">
+            <div className={cn("flex gap-3", c.pdf_state === "trying" && "invisible")}>
               <Button size="sm" variant="outline" disabled={act.isPending} onClick={() => act.mutate({ id: c.id, decision: "give_up" })}>{t("awaited.giveUp")}</Button>
               <Button size="sm" variant="ghost" disabled={act.isPending} onClick={() => act.mutate({ id: c.id, decision: "exclude" })}>{t("triage.drop")}</Button>
             </div>

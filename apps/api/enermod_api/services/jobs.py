@@ -92,6 +92,15 @@ def _run_fetch(db: Session, job: models.Job) -> dict:
         found = c is not None and rounds.fetch(db, c)
     except reader.OverBudget:                       # the next round comes back to it, or it waits for its PDF as "costly"
         found = None
+        if c.pdf_state == "trying":
+            c.pdf_state = ""
+            db.commit()
+    except Exception:
+        db.rollback()
+        if c.pdf_state == "trying":
+            c.pdf_state = "missing"
+            db.commit()
+        raise
     return {"found": bool(found), "state": c.pdf_state if c else ""}
 
 

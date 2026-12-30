@@ -181,7 +181,7 @@ export type Round = {
 };
 export type ScreenedRecord = {
   id: number; title: string; authors: string; year: number | null; venue: string; type: string; url: string; abstract: string;
-  verdict: "include" | "maybe" | "exclude" | "conflict"; reason: string; pdf_state: string;
+  verdict: "include" | "maybe" | "exclude" | "conflict"; reason: string; pdf_state: string; pdf_url: string;
   reviews: { by: "first" | "second" | "curator"; decision: "include" | "maybe" | "exclude"; reason: string; rationale: string }[];
 };
 export type Reader = {

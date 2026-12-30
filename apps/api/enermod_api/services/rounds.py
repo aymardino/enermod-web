@@ -34,7 +34,7 @@ from sqlalchemy.orm import Session
 
 from enermod_api import models
 from enermod_api.config import get_settings
-from enermod_api.services import discovery, reader
+from enermod_api.services import discovery, openalex, reader
 from enermod_api.services.biblio import clean_doi
 
 log = logging.getLogger("enermod.rounds")
@@ -188,15 +188,16 @@ def _search(db: Session, r: models.Round) -> None:
     if found.status != "done":
         raise RoundFailed("search", found.error)
     r.discovery_run_id, r.n_found = found.id, found.n_fetched
-    # Records nobody has looked at: those of this search, those found since the first round by a search
-    # launched from Discovery or cut short, and the older ones when the curator asks for them.
+    # Records nobody has looked at: all that this search returned, also when Discovery already held them,
+    # those found since the first round by a search launched from Discovery or cut short, and the older
+    # ones when the curator asks for them.
     first = db.scalar(select(func.min(models.Round.created_at)))
     waiting = select(models.Candidate).where(models.Candidate.status == "new", models.Candidate.round_id.is_(None))
-    mine = list(db.scalars(waiting.where(or_(models.Candidate.run_id == found.id, models.Candidate.created_at >= first))).all())
+    mine = list(db.scalars(waiting.where(or_(models.Candidate.openalex_id.in_(found.seen), models.Candidate.created_at >= first))).all())
     if r.backlog:
         mine += db.scalars(waiting.where(models.Candidate.id.not_in([c.id for c in mine]))
                            .order_by(models.Candidate.relevance.desc().nulls_last(), models.Candidate.id).limit(BACKLOG_MAX)).all()
-    r.n_backlog = sum(c.run_id != found.id for c in mine)
+    r.n_backlog = sum(c.openalex_id not in found.seen for c in mine)
     seen = {reader._letters(t) for t in db.scalars(select(models.Candidate.title).where(models.Candidate.round_id.is_not(None))).all()}
     for c in sorted(mine, key=lambda c: (c.work_type == "preprint", c.id)):      # the article is kept rather than its preprint
         c.round_id, title = r.id, reader._letters(c.title)
@@ -313,11 +314,13 @@ def _get(client: httpx.Client, url: str) -> tuple[bytes, str]:
     for _ in range(6):
         if not _public(url):
             break
-        with client.stream("GET", url, headers={"User-Agent": AGENT, "Accept": "application/pdf,text/html;q=0.5"}) as res:
+        key = {"params": {"api_key": get_settings().openalex_api_key}} if url.startswith(openalex.CONTENT) else {}
+        with client.stream("GET", url, headers={"User-Agent": AGENT, "Accept": "application/pdf,text/html;q=0.5"}, **key) as res:
             if res.is_redirect:
                 url = urljoin(url, res.headers.get("location", ""))
                 continue
             if res.status_code != 200:
+                log.info("open copy refused at %s: %s", urlsplit(url).hostname, res.status_code)
                 break
             body = bytearray()
             for chunk in res.iter_bytes():
@@ -356,11 +359,11 @@ def is_article(c: models.Candidate, pages: list[str]) -> bool:
 def fetch(db: Session, c: models.Candidate, r: models.Round | None = None) -> models.Reading | None:
     """Finds the open PDF of a record and has it read. `r` is the round that pays, if one does."""
     urls = list(c.pdf_urls or [])
-    if c.pdf_urls is None:                               # found by Discovery before the addresses were kept
-        from enermod_api.services.openalex import OpenAlexClient
+    if not any(u.startswith(openalex.CONTENT) for u in urls):   # copies appear with time; asking about one record is free
         st = get_settings()
-        work = OpenAlexClient(mailto=st.openalex_mailto, api_key=st.openalex_api_key).by_id(c.openalex_id) or {}
-        urls = c.pdf_urls = work.get("pdf_urls") or []
+        work = openalex.OpenAlexClient(mailto=st.openalex_mailto, api_key=st.openalex_api_key).by_id(c.openalex_id)
+        if work:
+            urls = c.pdf_urls = work["pdf_urls"]
     urls = [*urls, *([c.oa_url] if c.oa_url and c.oa_url not in urls else [])]
     db.commit()
     body = download(urls) if urls else None
@@ -435,6 +438,17 @@ def judge(db: Session, c: models.Candidate, decision: str, reason: str = "") -> 
         jobs.enqueue(db, "fetch", {"candidate_id": c.id})
 
 
+def retry(db: Session) -> int:
+    """Looks again for the PDFs that were not reached."""
+    from enermod_api.services import jobs
+    ids = [c.id for c in awaited(db) if c.pdf_state == "missing"]
+    db.execute(update(models.Candidate).where(models.Candidate.id.in_(ids)).values(pdf_state="trying"))
+    db.commit()
+    for cid in ids:
+        jobs.enqueue(db, "fetch", {"candidate_id": cid})
+    return len(ids)
+
+
 def give_up(db: Session, c: models.Candidate) -> None:
     """The article is kept in Discovery, without its PDF: PRISMA counts it as not retrieved."""
     if c.verdict != "include" or c.pdf_state not in ("missing", "costly"):
@@ -452,7 +466,7 @@ def confirm_exclusions(db: Session) -> int:
 
 def awaited(db: Session) -> list[models.Candidate]:
     """Articles kept whose PDF the curator has to provide."""
-    return list(db.scalars(select(models.Candidate).where(models.Candidate.verdict == "include", models.Candidate.pdf_state.in_(("missing", "costly")),
+    return list(db.scalars(select(models.Candidate).where(models.Candidate.verdict == "include", models.Candidate.pdf_state.in_(("missing", "costly", "trying")),
                                                           models.Candidate.status.in_(("new", "relevant")))
                            .order_by(models.Candidate.relevance.desc().nulls_last(), models.Candidate.id)).all())
 
@@ -504,7 +518,7 @@ def flow(db: Session, r: models.Round) -> dict:
             "unscreened": len(records) - n_auto - n_dup - len(screened), "screened": len(screened),
             "excluded": sum(c.verdict == "exclude" for c in screened), "unsettled": sum(c.verdict in ("maybe", "conflict") for c in screened),
             "sought": len(kept), "missing": sum(c.pdf_state in ("missing", "costly", "given_up") for c in kept),
-            "unsought": sum(c.pdf_state == "" for c in kept), "reading": sum(x.status in ("queued", "running", "failed") for x in latest.values()),
+            "unsought": sum(c.pdf_state in ("", "trying") for c in kept), "reading": sum(x.status in ("queued", "running", "failed") for x in latest.values()),
             "assessed": len(done), "rejected": sum(reasons.values()), "reasons": reasons, "to_approve": n_wait, "included": n_in}
 
 

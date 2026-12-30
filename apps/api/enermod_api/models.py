@@ -10,7 +10,7 @@ from __future__ import annotations
 import datetime as dt
 import uuid
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Index, Integer, LargeBinary, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from enermod_api.db import Base
@@ -165,7 +165,7 @@ class Study(Base):
     other_references: Mapped[str] = mapped_column(Text, default="")
     # Hub additions
     doi: Mapped[str] = mapped_column(String(300), default="", index=True)          # bare, lower-case, for matching
-    source: Mapped[str] = mapped_column(String(20), default="review")               # review | contribution | krinea | survey
+    source: Mapped[str] = mapped_column(String(20), default="review")               # review | contribution | krinea | survey | assistant
     status: Mapped[str] = mapped_column(String(20), default="published", index=True)
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=now)
     updated_at: Mapped[dt.datetime] = mapped_column(DateTime, default=now, onupdate=now)
@@ -236,7 +236,7 @@ class Contribution(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     kind: Mapped[str] = mapped_column(String(20), index=True)                      # study | correction | tool
     status: Mapped[str] = mapped_column(String(20), default="pending", index=True)  # pending | approved | rejected
-    source: Mapped[str] = mapped_column(String(20), default="form")                 # form | krinea | survey | discovery
+    source: Mapped[str] = mapped_column(String(20), default="form")                 # form | krinea | survey | discovery | assistant
     payload: Mapped[dict] = mapped_column(JSON, default=dict)                       # study fields, tool fields or correction
     message: Mapped[str] = mapped_column(Text, default="")
     submitter_name: Mapped[str] = mapped_column(String(200), default="")
@@ -295,6 +295,39 @@ class Candidate(Base):
     note: Mapped[str] = mapped_column(Text, default="")
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=now)
     updated_at: Mapped[dt.datetime] = mapped_column(DateTime, default=now, onupdate=now)
+
+
+class Reading(Base):
+    """One PDF read by the curation assistant (services/reader.py): two independent readings, the
+    sentence behind every value, and what the curator decided. The file goes away once the study is
+    decided; the values, the sentences and the decisions stay."""
+    __tablename__ = "readings"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    status: Mapped[str] = mapped_column(String(20), default="queued", index=True)   # queued | running | ready | failed | approved | rejected | compared
+    step: Mapped[str] = mapped_column(String(20), default="")                       # first | second, while running
+    error: Mapped[str] = mapped_column(String(20), default="")                      # key | model | quota | credit | output | refused | interrupted | other
+    error_detail: Mapped[str] = mapped_column(Text, default="")
+    filename: Mapped[str] = mapped_column(String(300), default="")
+    pdf: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
+    pages: Mapped[int] = mapped_column(Integer, default=0)
+    title: Mapped[str] = mapped_column(Text, default="")
+    study_id: Mapped[int | None] = mapped_column(Integer, nullable=True)            # already in the inventory: the reading is a test
+    first: Mapped[dict] = mapped_column(JSON, default=dict)                         # {"values": {...}, "quotes": {...}}
+    second: Mapped[dict] = mapped_column(JSON, default=dict)
+    checks: Mapped[dict] = mapped_column(JSON, default=dict)                        # field -> {"status", "page", "quote", "note"}
+    decisions: Mapped[dict] = mapped_column(JSON, default=dict)                     # field -> {"value", "at"}: what the curator settled
+    model: Mapped[str] = mapped_column(String(80), default="")
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    cost_usd: Mapped[float] = mapped_column(Float, default=0.0)
+    contribution_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    created_study_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    decided_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    decided_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=now, index=True)
+    started_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    finished_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
 
 
 class ToolMetric(Base):

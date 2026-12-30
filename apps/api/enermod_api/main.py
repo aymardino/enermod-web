@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from enermod_api import __version__
 from enermod_api.config import get_settings
 from enermod_api.db import create_all
-from enermod_api.routers import admin, auth, chat, contributions, events, public, recommend
+from enermod_api.routers import admin, auth, chat, contributions, events, public, reader, recommend
 from enermod_api.seed import fix_origin_codes, seed_if_empty, tidy_studies
 from enermod_api.services import screening
 from enermod_api.services.corrections import apply_corrections, apply_pool_fixes, sync_corrected_dois
@@ -54,7 +54,8 @@ def create_app() -> FastAPI:
                   docs_url="/docs" if s.debug else None, redoc_url=None, openapi_url="/openapi.json" if s.debug else None)
     app.add_middleware(CORSMiddleware, allow_origins=s.cors_origins, allow_credentials=True, allow_methods=["*"],
                        allow_headers=["*"])
-    for r in (public.router, recommend.router, chat.router, contributions.router, events.router, auth.router, admin.router):
+    for r in (public.router, recommend.router, chat.router, contributions.router, events.router, auth.router, admin.router,
+              reader.router):
         app.include_router(r)
 
     @app.get("/health")

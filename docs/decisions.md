@@ -321,6 +321,31 @@ moving the page, and promises (follow a contribution, contact) that no page kept
 **Consequences.** After signing in, contributors land on `/account`. Undo by reverting the pull
 request; the database is not changed.
 
+## D-22 · 2026-12-30 · decided · A curation assistant reads articles with Krinea's engine
+
+**Decision.** An assistant inside the curation space fills in a study's record from its PDF. It uses
+Krinea's extraction code as a library and calls the Claude API directly from the hub's own API; the
+steps are fixed by the program, not chosen by the model. It cannot publish: a curator settles each
+doubt and approves. First step only: reading and checking a PDF that a curator provides, compared
+with the inventory when the study is already in it. Screening the discovery candidates comes next,
+once this step has been tested on known studies.
+
+**Why.** Extraction is the longest part of adding a study, and an extraction nobody can check is worth
+nothing. Hence a sentence and a page behind each value, found by the program rather than vouched for
+by the model, and two readings that must agree. Calling krinea.org was set aside: it offers no
+permanent key for programs.
+
+**Consequences.**
+- New table `readings` (created at start-up; nothing else changes in the database) and new study
+  source `assistant`, shown on the study's page.
+- PDFs are kept in the database until the decision, 30 days at most, and are sent to Anthropic for
+  the reading. They are never public. Whoever drops a PDF must have the right to use it this way.
+- Spending is capped before each call: 3 dollars per article, 20 per month (`READER_*`).
+- `krinea-core` brings PyMuPDF (AGPL-3.0, compatible with this repository's GPL-3.0) but the hub
+  reads PDFs with pypdfium2 and never imports PyMuPDF outside its tests.
+- An empty *grey literature* blocks the publication: the study's page would read "peer-reviewed".
+- Undo by reverting the pull request; the table can then be dropped.
+
 ## Proposed (waiting for the owner)
 
 - **P-01** Scopus re-query through an institutional API key, as a second discovery arm.

@@ -25,6 +25,11 @@ dependencies = [
   "python-multipart>=0.0.9",
   # ISO codes of every country: author institutions outside Africa on the "where the authors are based" map
   "pycountry>=24.6",
+  # Curation assistant: Krinea's extraction engine (MIT), so that a PDF read here follows the same
+  # form and rules as one read on krinea.org. Pinned to a commit; move it forward on purpose.
+  "krinea-core @ https://github.com/aymardino/krinea/archive/fd484697716b437d2f708939ed3c65be022e9987.zip#subdirectory=packages/core",
+  "pymupdf>=1.24.3,<2",      # needed by krinea-core, not used here; version 2 adds 150 MB of layout models
+  "pypdfium2>=4.30",         # text of a PDF, page by page
 ]
 
 [project.optional-dependencies]

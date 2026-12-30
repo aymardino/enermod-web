@@ -1,4 +1,4 @@
-"""Database-backed job queue: discovery runs, metrics refreshes, survey syncs. Jobs run in
+"""Database-backed job queue: discovery runs, metrics refreshes, survey syncs, PDF readings. Jobs run in
 the worker process, or in a thread of the API with EMBEDDED_WORKER=1; in development and tests
 they run inline."""
 from __future__ import annotations
@@ -71,7 +71,13 @@ def _run_survey(db: Session, job: models.Job) -> dict:
     return {"rows": len(payloads), "created": created, "skipped": skipped, "mapping": mapping}
 
 
-RUNNERS = {"discovery": _run_discovery, "metrics": _run_metrics, "survey_sync": _run_survey}
+def _run_reading(db: Session, job: models.Job) -> dict:
+    from enermod_api.services import reader
+    r = reader.run(db, (job.payload or {})["reading_id"])
+    return {"reading_id": r.id, "status": r.status, "cost_usd": r.cost_usd}
+
+
+RUNNERS = {"discovery": _run_discovery, "metrics": _run_metrics, "survey_sync": _run_survey, "reading": _run_reading}
 
 
 def run_job(job_id: str) -> None:
@@ -112,6 +118,8 @@ def schedule_periodic(db: Session) -> None:
     if s.survey_csv_url and _due(db, "survey_sync", s.discovery_interval_days):
         db.add(models.Job(kind="survey_sync"))
     db.commit()
+    from enermod_api.services import reader
+    reader.forget_old_pdfs(db)
 
 
 def claim_next(db: Session) -> str | None:

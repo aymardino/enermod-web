@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 
 const ITEMS = [
   { key: "overview", href: "/admin" },
+  { key: "reader", href: "/admin/assistant" },
   { key: "contributions", href: "/admin/contributions" },
   { key: "discovery", href: "/admin/discovery" },
   { key: "imports", href: "/admin/imports" },

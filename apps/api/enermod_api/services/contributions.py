@@ -188,7 +188,7 @@ def approve_study(db: Session, c: models.Contribution, reviewer: models.User, no
     if not s(payload.get("model_name")):
         payload["model_name"] = ", ".join(payload["tools"])        # the inventory's own name field for the tools
     next_id = (db.scalar(select(func.max(models.Study.study_id))) or 0) + 1
-    study = models.Study(study_id=next_id, source=c.source if c.source in ("form", "krinea", "survey", "discovery") else "contribution")
+    study = models.Study(study_id=next_id, source=c.source if c.source in ("form", "krinea", "survey", "discovery", "assistant") else "contribution")
     if study.source == "form":
         study.source = "contribution"
     for k in STUDY_FIELDS:

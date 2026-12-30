@@ -87,6 +87,13 @@ class Settings:
         }
         self.chat_per_hour = int(os.environ.get("CHAT_PER_HOUR", "40"))              # per visitor
         self.chat_max_output_tokens = int(os.environ.get("CHAT_MAX_OUTPUT_TOKENS", "4000"))
+        # Curation assistant (services/reader.py): reads PDFs with Claude, on the same key as the
+        # public assistant but with its own model, so that neither changes the cost of the other.
+        self.reader_model = os.environ.get("READER_MODEL", "claude-opus-5-6")
+        self.reader_effort = os.environ.get("READER_EFFORT", "medium")               # low | medium | high
+        self.reader_max_usd = float(os.environ.get("READER_MAX_USD", "3"))           # per study, on the estimate made before reading
+        self.reader_monthly_usd = float(os.environ.get("READER_MONTHLY_USD", "20"))  # nothing new is read past it
+        self.reader_max_mb = int(os.environ.get("READER_MAX_MB", "15"))
         # Discovery (OpenAlex). The API key is required: without one OpenAlex refuses paging
         # and the free budget is shared by every site behind the host's address. Keys are free.
         self.openalex_api_key = os.environ.get("OPENALEX_API_KEY", "").strip()

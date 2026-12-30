@@ -148,6 +148,10 @@ class DiscoveryRunIn(BaseModel):
     since: str | None = None                              # YYYY-MM-DD
 
 
+class ReadingEdit(BaseModel):
+    values: dict[str, str] = Field(min_length=1)           # field -> value settled by the curator
+
+
 class ToolEdit(BaseModel):
     fields: dict[str, Any]
 

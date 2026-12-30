@@ -49,6 +49,22 @@ profiles for tools not yet in the inventory, and recomputes the counters. The st
 immediately with its source marked *Krinea extraction*; the corpus snapshot and every statistic
 refresh.
 
+## One article at a time: the curation assistant
+
+**Curation → Assistant** reads an article dropped as a PDF, without leaving the hub. It runs
+Krinea's own extraction code (`krinea_core`, MIT, pinned to a commit in `apps/api/pyproject.toml`):
+the 51-field energy template, minus the number of countries, which the hub derives; Krinea's prompt
+and its value checks. The hub adds the inventory's coding rules and what `services/reader.py` does:
+
+1. two independent readings of the PDF, the second with the fields in reverse order;
+2. every quoted sentence searched in the text of the PDF, letter for letter, which also gives its page;
+3. a doubt on each value whose sentence is not in the article, whose figure is not in its sentence,
+   on which the two readings differ, or which is not in the list of allowed values.
+
+A curator settles every doubt before the record can be published, with `source = assistant`. For a
+study already in the inventory (same DOI, title or near-identical title), nothing is written: the
+page shows the reading beside the record and adds it to a test report, field by field.
+
 ## Survey responses
 
 `SURVEY_CSV_URL` (a published Google Sheet CSV works) with `SURVEY_FIELD_MAP` (payload field →

@@ -147,3 +147,24 @@ export type Analytics = {
   daily: { day: string; n: number }[]; tools: { ref: string; n: number }[]; studies: { ref: string; n: number }[]; countries: { ref: string; n: number }[];
   downloads: { ref: string; n: number }[]; chat: { n: number; failed: number; recent: { question: string; ok: boolean; provider: string; locale: string; at: string; n_citations: number }[] };
 };
+
+/** One article read by the curation assistant (apps/api services/reader.py). */
+export type Reading = {
+  id: string; status: "queued" | "running" | "ready" | "failed" | "approved" | "rejected" | "compared"; step: "" | "first" | "second";
+  error: string; error_detail: string; filename: string; title: string; pages: number; study_id: number | null; created_study_id: number | null;
+  doubts: number; model: string; cost_usd: number; estimate_usd: number; created_at: string; finished_at: string | null; decided_at: string | null;
+};
+export type ReadingRow = {
+  name: string; kind: string; options: string[]; applies: boolean; value: string; read: string; other: string; quote: string; page: number | null;
+  /** the sentence of the second reading, when the two readings differ */
+  other_quote: string; other_page: number | null;
+  status: "ok" | "agree" | "prose" | "quote" | "differ" | "invalid" | "digits" | "missing" | "empty" | "off"; doubt: boolean; decided: boolean;
+  /** only for a study already in the inventory */
+  inventory?: string; result?: "same" | "differ" | "missed" | "added" | "prose" | "off";
+};
+export type ReadingDetail = Reading & { has_pdf: boolean; rows: ReadingRow[]; blockers: { doubts: string[]; missing: string[]; errors: string[] } | null };
+export type ReaderTest = {
+  studies: number; compared: number; same: number; differ: number; missed: number; caught: number; cost_usd: number;
+  fields: { field: string; same: number; total: number; studies: { reading_id: string; study_id: number; ours: string; inventory: string; caught: boolean }[] }[];
+};
+export type Reader = { available: boolean; model: string; max_mb: number; spent_usd: number; monthly_usd: number; study_usd: number; readings: Reading[]; test: ReaderTest | null };

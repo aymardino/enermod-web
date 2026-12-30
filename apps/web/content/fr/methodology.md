@@ -140,6 +140,8 @@ L'exigence open source agit comme un filtre et non comme une pénalité : qui a 
 
 L'assistant répond à partir d'un contexte assemblé à la volée depuis l'inventaire (statistiques de synthèse, profils d'outils, fiches pays et études correspondantes) et reçoit l'instruction de dire quand l'inventaire ne couvre pas une question. Chaque affirmation tirée d'un enregistrement est citée et liée, pour pouvoir être vérifiée. Il ne consulte pas le web et peut se tromper.
 
+Un second assistant, réservé aux curateurs, aide à ajouter des études. Il lit l'article deux fois, remplit la fiche et cite la phrase qui appuie chaque valeur ; le programme cherche ensuite cette phrase dans l'article. Un curateur tranche chaque doute et approuve la fiche avant sa publication. La page de chaque étude ajoutée ainsi indique qu'un assistant IA l'a lue.
+
 ## Limites
 
 - Les poids ci-dessus traduisent un jugement éditorial ; ils sont délibérés mais non calibrés empiriquement et peuvent être révisés.

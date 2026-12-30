@@ -30,6 +30,10 @@ domain is needed to start.
    providers" below). Without an e-mail provider the sign-in link and the password recovery
    are unavailable; the password sign-in still works. `GOOGLE_CLIENT_ID` and
    `GOOGLE_CLIENT_SECRET` turn on "Continue with Google".
+   The curation assistant (Curation → Assistant) uses `ANTHROPIC_API_KEY` and its own settings:
+   `READER_MODEL`, `READER_EFFORT`, `READER_MAX_USD` (3 per article), `READER_MONTHLY_USD`
+   (20 per calendar month) and `READER_MAX_MB` (15). An article whose estimate is over a cap is
+   refused before any call. All have defaults; none has to be set.
 4. The blueprint turns on the weekly discovery run and the monthly metrics refresh, run by the
    API's job queue with the keys set in step 3 (`OPENALEX_API_KEY`, `GITHUB_TOKEN`).
 5. First start: the API creates the tables and loads `data/enermod.db` (bundled in the image

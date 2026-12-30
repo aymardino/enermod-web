@@ -140,6 +140,8 @@ The open-source requirement acts as a filter rather than a penalty: a user who n
 
 The assistant answers from a context assembled on the fly from the inventory (headline statistics, matching tool profiles, country records and studies) and is instructed to say when the inventory does not cover a question. Every claim it draws from a record is cited and linked, so it can be checked. It does not browse the web and it can be wrong.
 
+A second assistant, reserved for curators, helps to add studies. It reads the article twice, fills in the record and quotes the sentence behind each value; the program then looks for that sentence in the article. A curator settles every doubt and approves the record before it is published. The page of each such study says that an AI assistant read it.
+
 ## Limitations
 
 - The weights above encode editorial judgement; they are deliberate but not empirically calibrated and can be revised.

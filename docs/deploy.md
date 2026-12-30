@@ -33,7 +33,8 @@ domain is needed to start.
    The curation assistant (Curation → Assistant) uses `ANTHROPIC_API_KEY` and its own settings:
    `READER_MODEL`, `READER_EFFORT`, `READER_MAX_USD` (3 per article), `READER_MONTHLY_USD`
    (20 per calendar month) and `READER_MAX_MB` (15). An article whose estimate is over a cap is
-   refused before any call. `SCREENER_MODEL` names another model for the screening of titles and
+   refused before any call. `SIFTER_MODEL` (`claude-haiku-5-5`) is the light
+   model that sorts lists of more than 200 records first. `SCREENER_MODEL` names another model for the screening of titles and
    abstracts. All have defaults; none has to be set. Its rounds also need `OPENALEX_API_KEY`.
    The weekly round is turned on from the page itself, and then replaces the weekly discovery run.
 4. The blueprint turns on the weekly discovery run and the monthly metrics refresh, run by the

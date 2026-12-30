@@ -133,6 +133,7 @@ def run_discovery(db: Session, mode: str = "since", since: str | None = None,
     run.n_fetched, run.n_new, run.n_known = n_fetched, n_new, n_known
     run.finished_at = models.now()
     db.commit()
+    run.seen = seen                               # for the round that asked: not a column
     return run
 
 

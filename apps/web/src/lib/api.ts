@@ -173,10 +173,10 @@ export type ReaderTest = {
 };
 /** One pass of the assistant (apps/api services/rounds.py). `flow` holds the counts of its PRISMA diagram. */
 export type Round = {
-  id: string; status: "queued" | "running" | "reading" | "done" | "stopped" | "failed"; step: "" | "search" | "screen" | "fetch"; weekly: boolean; since: string;
-  max_studies: number; budget_usd: number; limited: "" | "budget" | "month" | "studies"; stop: boolean; error: string; error_detail: string;
-  screening_usd: number; cost_usd: number; created_at: string; finished_at: string | null;
-  flow: Record<"found" | "backlog" | "duplicates" | "auto" | "unscreened" | "screened" | "excluded" | "unsettled" | "sought" | "missing" | "unsought"
+  id: string; status: "queued" | "running" | "reading" | "done" | "stopped" | "failed"; step: "" | "search" | "sift" | "screen" | "fetch"; weekly: boolean; since: string;
+  max_studies: number; budget_usd: number; limited: "" | "budget" | "month" | "studies" | "control"; stop: boolean; error: string; error_detail: string;
+  screening_usd: number; cost_usd: number; control: { asked: number; kept: number; missed: number[] } | null; created_at: string; finished_at: string | null;
+  flow: Record<"found" | "backlog" | "duplicates" | "auto" | "sifted" | "unscreened" | "screened" | "excluded" | "unsettled" | "sought" | "missing" | "unsought"
     | "reading" | "assessed" | "rejected" | "to_approve" | "included", number> & { reasons: Record<string, number> };
 };
 export type ScreenedRecord = {
@@ -187,6 +187,6 @@ export type ScreenedRecord = {
 export type Reader = {
   available: boolean; search_ready: boolean; model: string; max_mb: number; spent_usd: number; monthly_usd: number; study_usd: number;
   readings: Reading[]; test: ReaderTest | null; reasons: string[];
-  since: string; backlog: number; weekly: { on: boolean; max_studies: number; budget_usd: number }; next_weekly: string | null;
+  since: string; backlog: number; backlog_usd: number; weekly: { on: boolean; max_studies: number; budget_usd: number }; next_weekly: string | null;
   rounds: Round[]; unsettled: ScreenedRecord[]; excluded: ScreenedRecord[]; awaited: ScreenedRecord[];
 };

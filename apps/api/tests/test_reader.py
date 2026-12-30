@@ -241,3 +241,9 @@ def test_interrupted_readings_and_old_files(client):
         assert (a.status, a.error, a.pdf) == ("failed", "interrupted", None)
         db.delete(a)
         db.commit()
+
+
+def test_the_light_model_costs_more_on_long_prompts():
+    short = reader.Answer("", "claude-haiku-5-5", input_tokens=100_000, output_tokens=1000)
+    long = reader.Answer("", "claude-haiku-5-5", input_tokens=200_000, output_tokens=1000)
+    assert reader.cost(short) == pytest.approx(0.0105) and reader.cost(long) == pytest.approx(0.1025)

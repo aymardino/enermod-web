@@ -295,7 +295,7 @@ class Candidate(Base):
     note: Mapped[str] = mapped_column(Text, default="")
     # the curation assistant (services/rounds.py)
     round_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)   # the round that took it in
-    verdict: Mapped[str] = mapped_column(String(20), default="")                   # include | maybe | exclude | conflict | auto (not a publication) | duplicate
+    verdict: Mapped[str] = mapped_column(String(20), default="")                   # include | maybe | exclude | conflict | auto (not a publication) | duplicate | to_sift | sifted (set aside by the light sorting)
     reviews: Mapped[list | None] = mapped_column(JSON, nullable=True)              # [{"by": first|second|curator, "decision", "reason", "rationale"}]
     reason: Mapped[str] = mapped_column(String(40), default="")                    # why it is excluded, one of rounds.REASONS
     pdf_urls: Mapped[list | None] = mapped_column(JSON, nullable=True)             # open-access copies, from OpenAlex
@@ -311,17 +311,18 @@ class Round(Base):
     __tablename__ = "rounds"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     status: Mapped[str] = mapped_column(String(20), default="queued", index=True)   # queued | running | reading | done | stopped | failed
-    step: Mapped[str] = mapped_column(String(20), default="")                      # search | screen | fetch, while running
+    step: Mapped[str] = mapped_column(String(20), default="")                      # search | sift | screen | fetch, while running
     weekly: Mapped[bool] = mapped_column(Boolean, default=False)
     since: Mapped[str] = mapped_column(String(10), default="")                     # publication date the search starts from
     max_studies: Mapped[int] = mapped_column(Integer, default=10)                  # articles read at most
     budget_usd: Mapped[float] = mapped_column(Float, default=5.0)
     backlog: Mapped[bool] = mapped_column(Boolean, default=False)                  # also takes candidates that were waiting in Discovery
     stop: Mapped[bool] = mapped_column(Boolean, default=False)
-    limited: Mapped[str] = mapped_column(String(20), default="")                   # what cut it short: budget | month | studies
+    limited: Mapped[str] = mapped_column(String(20), default="")                   # what cut it short: budget | month | studies | control
     discovery_run_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
     n_found: Mapped[int] = mapped_column(Integer, default=0)                       # records OpenAlex returned
     n_backlog: Mapped[int] = mapped_column(Integer, default=0)
+    control: Mapped[dict | None] = mapped_column(JSON, nullable=True)              # light sorting: {"asked", "kept", "missed"}, studies of the inventory hidden in it
     cost_usd: Mapped[float] = mapped_column(Float, default=0.0)                    # screening only: each reading holds its own cost
     error: Mapped[str] = mapped_column(String(20), default="")
     error_detail: Mapped[str] = mapped_column(Text, default="")

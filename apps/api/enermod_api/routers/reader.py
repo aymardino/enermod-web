@@ -71,7 +71,7 @@ def _round(db: DBSession, r: models.Round) -> dict:
             "budget_usd": r.budget_usd, "limited": r.limited, "stop": r.stop, "error": r.error, "error_detail": r.error_detail,
             "screening_usd": r.cost_usd, "cost_usd": round(r.cost_usd + float(db.scalar(select(func.sum(models.Reading.cost_usd))
                                                                                       .where(models.Reading.round_id == r.id)) or 0), 2),
-            "created_at": r.created_at, "finished_at": r.finished_at, "flow": rounds.flow(db, r)}
+            "control": r.control, "created_at": r.created_at, "finished_at": r.finished_at, "flow": rounds.flow(db, r)}
 
 
 @router.get("/waiting")
@@ -91,7 +91,7 @@ def overview(db: DBSession = Depends(get_db)):
     return {"available": reader.available(), "model": st.reader_model, "max_mb": st.reader_max_mb,
             "spent_usd": round(reader.spent_this_month(db), 2), "monthly_usd": st.reader_monthly_usd, "study_usd": st.reader_max_usd,
             "readings": [_summary(r) for r in rows], "test": reader.test_report(db, get_corpus(db)),
-            "search_ready": bool(st.openalex_api_key), "since": rounds.default_since(db), "backlog": old or 0, "reasons": list(reader.REASONS),
+            "search_ready": bool(st.openalex_api_key), "since": rounds.default_since(db), "backlog": old or 0, "backlog_usd": round(rounds.sift_estimate(old or 0), 1), "reasons": list(reader.REASONS),
             "weekly": rounds.weekly(db), "next_weekly": rounds.next_weekly(db),
             "rounds": [_round(db, r) for r in db.scalars(select(models.Round).order_by(models.Round.created_at.desc()).limit(8)).all()],
             "unsettled": [_record(c) for c in open_records if c.verdict != "exclude"],

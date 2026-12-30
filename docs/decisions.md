@@ -389,6 +389,36 @@ independent look that several agents would bring is obtained where it matters, b
 - While the weekly round is on, `DISCOVERY_AUTO` does nothing: the round does the search.
 - Undo by reverting the pull request; the table and the columns can then be dropped.
 
+## D-24 · 2026-12-30 · decided · A light model sorts long lists first, and is checked on known studies
+
+**Decision.** When a round takes in more than 200 records, a light model (`SIFTER_MODEL`, Claude
+Haiku 5.5) first sets aside those that are clearly out of the criteria. What it leaves goes through
+the two opinions of D-23. The box *Also take the articles waiting in Discovery* now takes them all,
+instead of 200 at a time.
+
+**Why.** The owner wants to know what the review of 5 May 2026 may have missed. The full query was
+run again on 30 December 2026: 10,952 records since 2000, 949 of them studies of the inventory, and
+9,527 left once the records that are not publications and the repeated titles are removed, 8,403 of
+them published before the review. Before 5 May 2026 the query now returns 9,642 records; the
+review had identified 6,559 on OpenAlex. Two opinions on each of them would cost about $0.02 a
+record on the first real round, far more than most of them deserve. The word-list score of D-16 is free
+but not enough: at 5 and above it keeps 86 % of the inventory's studies and 27 % of the records.
+
+**How.**
+- Nine records in a question, with one study of the inventory hidden among them. Each question is
+  asked twice, in two wordings; a record is set aside only when both answers name it as certainly out.
+- The hidden studies measure the loss under the real conditions. The page shows how many were kept
+  and names the lost ones. Under 90 % kept, counted from the 60th, the sorting is undone.
+- A record set aside this way is not shown for confirmation: it stays in Discovery under
+  *irrelevant*, with the reason and the model's name, and the diagram counts it under "automation
+  tools", as PRISMA 2020 provides.
+- An answer that cannot be read sets nothing aside.
+
+**Consequences.** One new column, `rounds.control`. The light sorting counts in the budget of the
+round and of the month. The studies hidden are those Discovery recognised in OpenAlex: they passed
+the review, so the figure says nothing about good records the review itself would have refused.
+Not yet run with the real model when this was written.
+
 ## Proposed (waiting for the owner)
 
 - **P-01** Scopus re-query through an institutional API key, as a second discovery arm.

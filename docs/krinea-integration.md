@@ -71,7 +71,8 @@ page shows the reading beside the record and adds it to a test report, field by 
 without leaving the hub (`services/rounds.py`, decision D-23):
 
 1. the OpenAlex search of section 1, from two months before the last one;
-2. two independent opinions on each title and abstract, with Krinea's screening prompt, the criteria
+2. for a list of more than 200 records, a first sorting by a light model, checked on hidden studies of
+   the inventory (decision D-24); then two independent opinions on each title and abstract, with Krinea's screening prompt, the criteria
    of the methodology page (`INCLUSION` and `EXCLUSION` in `services/reader.py`) and Krinea's
    consensus rule. Exclusions wait for a curator's confirmation, disagreements for a decision;
 3. the open-access PDF of each article kept, from its publisher or else from the copy OpenAlex keeps.
@@ -82,7 +83,7 @@ without leaving the hub (`services/rounds.py`, decision D-23):
 
 A round stops at its budget or at the monthly one, and the next takes up what is left. A round
 screens every record its search returns that nobody has screened yet, and those a search launched from
-Discovery has found since the first round; older ones only on request.
+Discovery has found since the first round; older ones (all of Discovery's waiting list) only on request.
 
 ## Survey responses
 

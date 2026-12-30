@@ -5,6 +5,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Check, ExternalLink, X } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { api, ApiError, type Reader, type Round, type ScreenedRecord } from "@/lib/api";
 import { cn, formatDate } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -75,6 +76,7 @@ export function Launch({ reader }: { reader: Reader }) {
             : t("launch.weeklyOff")}
         </p>
         {reader.backlog > 0 && <Toggle label={t("launch.backlog", { n: reader.backlog })} checked={backlog} onChange={setBacklog} />}
+        {backlog && <p className="text-sm leading-[1.45] text-muted-foreground">{t("launch.backlogHint", { cost: money(reader.backlog_usd) })}</p>}
       </div>
     </div>
   );
@@ -92,11 +94,11 @@ export function RoundPanel({ round: r }: { round: Round }) {
   const f = r.flow;
   const fetched = f.sought - f.missing - f.unsought;
   const open = f.unsettled + f.excluded + f.to_approve + f.missing + f.assessed;
-  const at = r.status === "running" ? Math.max(0, STEPS.indexOf((r.step || "search") as (typeof STEPS)[number])) : r.status === "queued" ? -1 : r.status === "reading" ? 3 : 5;
+  const at = r.status === "running" ? Math.max(0, STEPS.indexOf((r.step === "sift" ? "screen" : r.step || "search") as (typeof STEPS)[number])) : r.status === "queued" ? -1 : r.status === "reading" ? 3 : 5;
   const say = r.status === "running" ? r.step || "search" : r.status === "done" && open === 0 ? "nothing" : r.status;
   const numbers: Record<(typeof STEPS)[number], [string, string]> = {
     search: [String(f.found + f.backlog), t("round.hint.search", { known: f.duplicates, auto: f.auto })],
-    screen: [`${f.sought} / ${f.screened}`, t("round.hint.screen", { out: f.excluded, ask: f.unsettled }) + (f.unscreened ? `. ${t("round.hint.left", { n: f.unscreened })}` : "")],
+    screen: [`${f.sought} / ${f.screened}`, t("round.hint.screen", { out: f.excluded, ask: f.unsettled }) + (f.sifted ? `. ${t("round.hint.sifted", { n: f.sifted })}` : "") + (f.unscreened ? `. ${t("round.hint.left", { n: f.unscreened })}` : "")],
     fetch: [`${fetched} / ${f.sought}`, t("round.hint.fetch", { n: f.missing }) + (f.unsought ? `. ${t("round.hint.unsought", { n: f.unsought })}` : "")],
     read: [`${f.assessed} / ${fetched}`, t("round.hint.read")],
     check: [String(f.to_approve), t("round.hint.check", { n: f.to_approve, out: f.rejected })],
@@ -116,6 +118,13 @@ export function RoundPanel({ round: r }: { round: Round }) {
       </div>
       {r.stop && running(r) && <p className="mt-1 text-md text-muted-foreground">{t("round.stopping")}</p>}
       {r.limited && !running(r) && <p className="mt-1 text-md text-ink-2">{t(`round.limited.${r.limited}`)}</p>}
+      {!!r.control?.asked && (
+        <p className="mt-1 max-w-[62em] text-md text-ink-2">
+          {t("round.control", { asked: r.control.asked, kept: r.control.kept })}
+          {r.control.missed.length > 0 && ` ${t("round.lostList", { n: r.control.missed.length })} `}
+          {r.control.missed.slice(0, 12).map((id, i) => <span key={id}>{i > 0 && ", "}<Link className="link" href={`/observatory/studies/${id}`}>{t("round.lost", { id: String(id) })}</Link></span>)}
+        </p>
+      )}
       {r.status === "failed" && (
         <div className="mt-3 border-l-2 border-destructive pl-4">
           <p className="text-ink-2">{r.error === "search" ? t("round.searchFailed") : t.has(`failed.${r.error}`) ? t(`failed.${r.error}`) : t("failed.other")}</p>

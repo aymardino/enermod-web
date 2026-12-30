@@ -198,7 +198,8 @@ class PageText:
 # Dollars per million tokens: input, cache read, output (platform.claude.com, 30 December 2026).
 # Writing the cache costs 1.25 times the input. Used for the caps and the figures shown.
 PRICES = {"claude-opus-5-6": (4, 0.20, 20), "claude-opus-5-5": (4, 0.20, 20), "claude-sonnet-5-6": (2, 0.10, 10),
-          "claude-sonnet-5-5": (2, 0.10, 10), "claude-haiku-5-5": (0.5, 0.05, 2.5)}
+          "claude-sonnet-5-5": (2, 0.10, 10), "claude-haiku-5-5": (0.1, 0.01, 0.5)}
+LONG_PROMPT, LONG_FACTOR = 100_000, {"claude-haiku-5-5": 5}      # past this many tokens, this model costs that much more
 UNKNOWN_PRICE = (10, 1, 50)                              # a model missing from the list is counted dear
 PAGE_TOKENS = 4568                                       # the most a page costs: 3,000 of text and 1,568 of image
 ANSWER_TOKENS = 15000                                    # one reading, thinking included
@@ -216,6 +217,14 @@ class Answer:
     output_tokens: int = 0
 
 
+def answer(msg) -> Answer:
+    """What the model said and what it was billed for."""
+    u = msg.usage
+    return Answer(text="".join(b.text for b in msg.content if b.type == "text"), model=msg.model, stop_reason=msg.stop_reason or "",
+                  input_tokens=u.input_tokens or 0, cache_write_tokens=u.cache_creation_input_tokens or 0,
+                  cache_read_tokens=u.cache_read_input_tokens or 0, output_tokens=u.output_tokens or 0)
+
+
 class ReadingFailed(RuntimeError):
     def __init__(self, kind: str, detail: str = ""):
         super().__init__(detail or kind)
@@ -228,6 +237,8 @@ def _price(model: str) -> tuple[float, float, float]:
 
 def cost(a: Answer) -> float:
     inp, read, out = _price(a.model)
+    if a.input_tokens + a.cache_write_tokens + a.cache_read_tokens > LONG_PROMPT:
+        inp, read, out = (x * next((f for k, f in LONG_FACTOR.items() if a.model.startswith(k)), 1) for x in (inp, read, out))
     return (a.input_tokens * inp + a.cache_write_tokens * inp * 1.25 + a.cache_read_tokens * read + a.output_tokens * out) / 1e6
 
 
@@ -254,11 +265,7 @@ def call_model(pdf: bytes, prompt: str) -> Answer:
         betas=["server-side-fallback-2026-07-01"], fallbacks="default",      # another model answers if this one declines
         messages=[{"role": "user", "content": [document, {"type": "text", "text": prompt}]}],
     ) as stream:
-        msg = stream.get_final_message()
-    u = msg.usage
-    return Answer(text="".join(b.text for b in msg.content if b.type == "text"), model=msg.model, stop_reason=msg.stop_reason or "",
-                  input_tokens=u.input_tokens or 0, cache_write_tokens=u.cache_creation_input_tokens or 0,
-                  cache_read_tokens=u.cache_read_input_tokens or 0, output_tokens=u.output_tokens or 0)
+        return answer(stream.get_final_message())
 
 
 def _read_once(db: Session, r: models.Reading, pdf: bytes, prompt: str) -> dict:

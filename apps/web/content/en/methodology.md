@@ -142,7 +142,7 @@ The assistant answers from a context assembled on the fly from the inventory (he
 
 A second assistant, reserved for curators, helps to add studies. It reads the article twice, fills in the record and quotes the sentence behind each value; the program then looks for that sentence in the article. A curator settles every doubt and approves the record before it is published. The page of each such study says that an AI assistant read it.
 
-It also prepares the update of the inventory. It searches OpenAlex with the same query, gives two independent opinions on each title and abstract according to the criteria above, retrieves the articles in open access and reads them. A curator confirms each exclusion, settles the disagreements and provides the articles that are not in open access. Each update has its own PRISMA diagram.
+It also prepares the update of the inventory. It searches OpenAlex with the same query, gives two independent opinions on each title and abstract according to the criteria above, after a first sorting of the longest lists that sets aside only what is clearly out and is checked on studies of the inventory hidden among the records, retrieves the articles in open access and reads them. A curator confirms each exclusion, settles the disagreements and provides the articles that are not in open access. Each update has its own PRISMA diagram.
 
 ## Limitations
 

@@ -1200,6 +1200,7 @@
         "go": "Launch Akili",
         "going": "Launching…",
         "backlog": "{n, plural, one {Also take the # article waiting in Discovery} other {Also take the # articles waiting in Discovery}}",
+        "backlogHint": "A light model first sets aside what is clearly out, for {cost} at most. I then read what is left, within the budget. It can take more than an hour.",
         "weekly": "Every week, on my own",
         "weeklyOn": "Next round: {date}, {max, plural, one {# article} other {# articles}} and {budget} at most.",
         "weeklyOff": "I would then start seven days after the last round, with the same limits.",
@@ -1213,6 +1214,7 @@
         "say": {
           "queued": "I am about to start.",
           "search": "I am looking for new studies.",
+          "sift": "I am sorting the long list quickly.",
           "screen": "I am screening titles and abstracts.",
           "fetch": "I am looking for the PDFs.",
           "reading": "{n, plural, one {I am reading: # article left.} other {I am reading: # articles left.}}",
@@ -1224,8 +1226,12 @@
         "limited": {
           "budget": "I reached the budget of the round. The rest waits for the next one.",
           "month": "I reached the budget of the month. The rest waits.",
-          "studies": "I reached the number of articles you allowed. The rest waits for the next round."
+          "studies": "I reached the number of articles you allowed. The rest waits for the next round.",
+          "control": "The quick sorting lost too many good studies: I undid it, and nothing is set aside."
         },
+        "control": "To check the quick sorting, I hid {asked, plural, one {# study} other {# studies}} of the inventory in the list: {kept, plural, one {# was} other {# were}} kept.",
+        "lostList": "Wrongly set aside:",
+        "lost": "study {id}",
         "searchFailed": "The search on OpenAlex failed.",
         "steps": {
           "search": "1. Search",
@@ -1238,6 +1244,7 @@
         "hint": {
           "search": "found, of which {known, plural, =0 {none known} other {# known or duplicate}}{auto, plural, =0 {} one { and # not an article} other { and # not articles}}",
           "screen": "to keep. {out, number} outside the criteria, {ask, number} to discuss",
+          "sifted": "{n, plural, one {# more set aside} other {# more set aside}} by the quick sorting",
           "left": "{n, plural, one {# still to screen} other {# still to screen}}",
           "fetch": "retrieved. {n, number} for you to drop",
           "unsought": "{n, plural, one {# still to look for} other {# still to look for}}",

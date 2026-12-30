@@ -142,6 +142,8 @@ L'assistant répond à partir d'un contexte assemblé à la volée depuis l'inve
 
 Un second assistant, réservé aux curateurs, aide à ajouter des études. Il lit l'article deux fois, remplit la fiche et cite la phrase qui appuie chaque valeur ; le programme cherche ensuite cette phrase dans l'article. Un curateur tranche chaque doute et approuve la fiche avant sa publication. La page de chaque étude ajoutée ainsi indique qu'un assistant IA l'a lue.
 
+Il prépare aussi la mise à jour de l'inventaire. Il cherche sur OpenAlex avec la même requête, donne deux avis indépendants sur chaque titre et résumé selon les critères ci-dessus, récupère les articles en libre accès et les lit. Un curateur confirme chaque exclusion, tranche les désaccords et fournit les articles qui ne sont pas en libre accès. Chaque mise à jour a son propre diagramme PRISMA.
+
 ## Limites
 
 - Les poids ci-dessus traduisent un jugement éditorial ; ils sont délibérés mais non calibrés empiriquement et peuvent être révisés.

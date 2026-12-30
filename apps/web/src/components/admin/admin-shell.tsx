@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
+import { useQuery } from "@tanstack/react-query";
 import { KeyRound, LogOut } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { EnermodMark, EnermodWordmark } from "@/components/brand/logo";
@@ -9,6 +10,7 @@ import { LanguageSwitch } from "@/components/marketing/language-switch";
 import { Button } from "@/components/ui/button";
 import { StatusTag, Tag } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/misc";
+import { api } from "@/lib/api";
 import { isCurator, useMe, useSignOut } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
@@ -48,6 +50,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const c = useTranslations("common");
   const nav = useTranslations("nav");
   const signOut = useSignOut();
+  const { data: waiting } = useQuery<{ n: number }>({ queryKey: ["admin-reader-waiting"], queryFn: () => api.get("/admin/reader/waiting"), enabled: !!me && isCurator(me), staleTime: 60_000 });
   useEffect(() => {
     if (!isLoading && me === null) router.replace({ pathname: "/sign-in", query: { next: pathname } });
   }, [isLoading, me, router, pathname]);
@@ -145,6 +148,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                     )}
                   >
                     {t(`nav.${i.key}`)}
+                    {i.key === "reader" && !!waiting?.n && (
+                      <span className="ml-1.5 rounded-sm bg-accent px-1.5 text-sm font-semibold tabular-nums text-foreground">
+                        <span aria-hidden="true">{waiting.n}</span>
+                        <span className="sr-only">{t("nav.waiting", { n: waiting.n })}</span>
+                      </span>
+                    )}
                   </Link>
                 );
               })}

@@ -346,6 +346,44 @@ permanent key for programs.
 - An empty *grey literature* blocks the publication: the study's page would read "peer-reviewed".
 - Undo by reverting the pull request; the table can then be dropped.
 
+## D-23 · 2026-12-30 · decided · The assistant runs the whole update, every week
+
+**Decision.** The curation assistant of D-22 now does a full round: it searches OpenAlex with the
+review's query, screens titles and abstracts, downloads the open-access PDFs, reads them, and draws
+the PRISMA 2020 diagram of the round. A curator launches a round, or turns on the weekly one
+(off by default). It still publishes nothing.
+
+**Why.** The owner asked for the update of the inventory to be done as a systematic review, every
+week, with their agreement at the end. One program with fixed steps was preferred to several
+autonomous agents: each step can be checked, stopped, resumed and paid for separately, and the
+independent look that several agents would bring is obtained where it matters, by asking twice.
+
+**How.**
+- *Search.* Publication dates from two months before the last search, because OpenAlex indexes many
+  articles late. Known studies and records already seen are recognised. Datasets, software and
+  other records that are not publications are set aside by their OpenAlex type. Checked on the
+  inventory: of its 958 DOIs, OpenAlex holds 941, and none of them has such a type.
+- *Screening.* Two opinions that do not see each other, on the inclusion and exclusion criteria of
+  the methodology page. Both include: the article goes on. Both exclude: it is proposed for
+  exclusion, with a reason, and a curator confirms. Anything else: the curator settles it.
+- *PDFs.* Only the copies OpenAlex marks as open, on the public web, and only if the title or the
+  DOI stands in the first pages. No login, no institutional access, no robot on a publisher's
+  subscription pages: the articles without an open copy are listed, the curator downloads them and
+  drops them together, and each is recognised.
+- *Reading.* As in D-22, preceded by the eligibility on the full text, with the sentence that shows
+  it. An article judged out of scope is proposed for exclusion, never dropped silently.
+- *Diagram.* Counted from the records each time it is drawn, with Krinea's module. It completes
+  itself as the curator decides.
+
+**Consequences.**
+- New table `rounds`; new columns on `candidates` and `readings`. All added at start-up.
+- A round stops at its own budget (5 dollars by default, half of it at most for the screening) and
+  at the monthly one, which now covers screening too. What is left waits for the next round.
+- `OPENALEX_API_KEY` is required. `SCREENER_MODEL` can name a cheaper model for the screening;
+  empty, it is the reader's.
+- While the weekly round is on, `DISCOVERY_AUTO` does nothing: the round does the search.
+- Undo by reverting the pull request; the table and the columns can then be dropped.
+
 ## Proposed (waiting for the owner)
 
 - **P-01** Scopus re-query through an institutional API key, as a second discovery arm.

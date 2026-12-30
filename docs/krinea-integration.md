@@ -65,6 +65,23 @@ A curator settles every doubt before the record can be published, with `source =
 study already in the inventory (same DOI, title or near-identical title), nothing is written: the
 page shows the reading beside the record and adds it to a test report, field by field.
 
+## A whole round: search, screen, fetch, read
+
+**Curation → Assistant → Launch** (or the weekly switch beside it) chains the steps of this page
+without leaving the hub (`services/rounds.py`, decision D-23):
+
+1. the OpenAlex search of section 1, from two months before the last one;
+2. two independent opinions on each title and abstract, with Krinea's screening prompt, the criteria
+   of the methodology page (`INCLUSION` and `EXCLUSION` in `services/reader.py`) and Krinea's
+   consensus rule. Exclusions wait for a curator's confirmation, disagreements for a decision;
+3. the open-access PDF of each article kept. The others are listed: download them and drop them all
+   together on the page, each is recognised by its title or DOI;
+4. the reading described above, which starts with the eligibility on the full text;
+5. the PRISMA 2020 diagram of the round, drawn by Krinea from the records.
+
+A round stops at its budget or at the monthly one, and the next takes up what is left. Records found
+by a search launched from Discovery since the first round are taken too; older ones only on request.
+
 ## Survey responses
 
 `SURVEY_CSV_URL` (a published Google Sheet CSV works) with `SURVEY_FIELD_MAP` (payload field →

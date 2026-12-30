@@ -110,7 +110,7 @@ def run_discovery(db: Session, mode: str = "since", since: str | None = None,
                         n_known += 1
                     else:
                         n_new += 1
-                for k in ("doi", "title", "abstract", "authors", "year", "venue", "url", "oa_url", "cited_by", "language"):
+                for k in ("doi", "title", "abstract", "authors", "year", "venue", "url", "oa_url", "pdf_urls", "cited_by", "language"):
                     setattr(cand, k, work.get(k) if work.get(k) is not None else getattr(cand, k))
                 cand.work_type = work.get("type") or cand.work_type
                 screening.apply(cand)

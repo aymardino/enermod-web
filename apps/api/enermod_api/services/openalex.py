@@ -44,7 +44,7 @@ TOOL_TERMS = ["tool", "software", "LEAP", "OSeMOSYS", "TIMES", "MARKAL", "TIAM",
               "MESSAGE", "FlexTool", "Dispa-SET", "GIS", "MCDM", "OnSSET", "system dynamics", "Vensim", "clicSAND",
               "SWITCH", "QGIS", "ArcGIS", "HOMER", "NECAL2050", "CERC", "Temoa", "EnergyPLAN", "RETScreen", "PLEXOS", "NEMO"]
 SELECT = ("id,doi,title,display_name,publication_year,publication_date,authorships,primary_location,open_access,"
-          "abstract_inverted_index,cited_by_count,type,language")
+          "abstract_inverted_index,cited_by_count,type,language,best_oa_location,locations")
 
 
 class OpenAlexError(Exception):
@@ -76,6 +76,12 @@ def reconstruct_abstract(inv: dict | None) -> str:
     return " ".join(w for _, w in positions)[:6000]
 
 
+def pdf_urls(w: dict) -> list[str]:
+    """The open-access PDFs OpenAlex knows, best copy first. Only copies it marks as open."""
+    places = [w.get("best_oa_location") or {}, *(x for x in (w.get("locations") or []) if x and x.get("is_oa"))]
+    return list(dict.fromkeys(x["pdf_url"] for x in places if x.get("pdf_url")))[:6]
+
+
 def normalize_work(w: dict) -> dict:
     authors = "; ".join(a.get("author", {}).get("display_name", "") for a in (w.get("authorships") or [])
                         if a.get("author", {}).get("display_name"))
@@ -92,6 +98,7 @@ def normalize_work(w: dict) -> dict:
         "venue": source,
         "url": loc.get("landing_page_url") or (w.get("doi") or ""),
         "oa_url": oa.get("oa_url") or "",
+        "pdf_urls": pdf_urls(w),
         "cited_by": int(w.get("cited_by_count") or 0),
         "type": w.get("type") or "",
         "language": w.get("language") or "",
@@ -175,6 +182,12 @@ class OpenAlexClient:
             cursor = (data.get("meta") or {}).get("next_cursor")
             if not cursor or not data.get("results"):
                 break
+
+    def by_id(self, openalex_id: str) -> dict | None:
+        try:
+            return normalize_work(self._get(f"{API}/{openalex_id}", {"select": SELECT}).json())
+        except (OpenAlexError, httpx.HTTPError):
+            return None
 
     def by_doi(self, doi: str) -> dict | None:
         doi = clean_doi(doi)

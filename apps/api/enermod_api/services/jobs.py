@@ -1,4 +1,5 @@
-"""Database-backed job queue: discovery runs, metrics refreshes, survey syncs, PDF readings. Jobs run in
+"""Database-backed job queue: discovery runs, metrics refreshes, survey syncs, PDF readings, rounds of the
+curation assistant. Jobs run in
 the worker process, or in a thread of the API with EMBEDDED_WORKER=1; in development and tests
 they run inline."""
 from __future__ import annotations
@@ -77,7 +78,25 @@ def _run_reading(db: Session, job: models.Job) -> dict:
     return {"reading_id": r.id, "status": r.status, "cost_usd": r.cost_usd}
 
 
-RUNNERS = {"discovery": _run_discovery, "metrics": _run_metrics, "survey_sync": _run_survey, "reading": _run_reading}
+def _run_round(db: Session, job: models.Job) -> dict:
+    from enermod_api.services import rounds
+    r = rounds.run(db, (job.payload or {})["round_id"])
+    return {"round_id": r.id, "status": r.status, "cost_usd": r.cost_usd}
+
+
+def _run_fetch(db: Session, job: models.Job) -> dict:
+    """One article a curator kept: its PDF is looked for, then read."""
+    from enermod_api.services import reader, rounds
+    c = db.get(models.Candidate, (job.payload or {})["candidate_id"])
+    try:
+        found = c is not None and rounds.fetch(db, c)
+    except reader.OverBudget:                       # the next round comes back to it, or it waits for its PDF as "costly"
+        found = None
+    return {"found": bool(found), "state": c.pdf_state if c else ""}
+
+
+RUNNERS = {"discovery": _run_discovery, "metrics": _run_metrics, "survey_sync": _run_survey, "reading": _run_reading,
+           "round": _run_round, "fetch": _run_fetch}
 
 
 def run_job(job_id: str) -> None:
@@ -111,14 +130,15 @@ def _due(db: Session, kind: str, interval_days: int) -> bool:
 def schedule_periodic(db: Session) -> None:
     """Enqueue the periodic jobs the deployment opted into (DISCOVERY_AUTO, METRICS_AUTO)."""
     s = get_settings()
-    if s.discovery_auto and _due(db, "discovery", s.discovery_interval_days):
+    from enermod_api.services import reader, rounds
+    if s.discovery_auto and not rounds.weekly(db)["on"] and _due(db, "discovery", s.discovery_interval_days):
         db.add(models.Job(kind="discovery", payload={"mode": "since"}))
     if s.metrics_auto and _due(db, "metrics", s.metrics_interval_days):
         db.add(models.Job(kind="metrics"))
     if s.survey_csv_url and _due(db, "survey_sync", s.discovery_interval_days):
         db.add(models.Job(kind="survey_sync"))
     db.commit()
-    from enermod_api.services import reader
+    rounds.schedule(db)
     reader.forget_old_pdfs(db)
 
 

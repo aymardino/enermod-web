@@ -41,7 +41,7 @@ def record(**changes) -> dict:
         "key_result": ("Imports fall after 2035.", "Imports from the pool fall after 2035"),
         "cost_of_capital": ("8%", "with a discount rate of 8%"), "sector": ("electricity", "the whole power sector"),
         "author_origin": ("TG", "University of Lome, Togo"), "local_ownership": ("yes", "University of Lome, Togo"),
-        "link_doi": ("https://doi.org/10.9999/togo.2026", ""), "grey_literature": ("no", ""),
+        "link_doi": ("https://doi.org/10.9999/togo.2026", ""), "grey_literature": ("no", ""), "eligible": ("yes", ""),
     }
     base.update(changes)
     return {k: {"value": v, "quote": q} for k, (v, q) in base.items()}
@@ -95,8 +95,8 @@ def test_the_form_is_krinea_s_and_carries_the_rules_of_the_inventory(client):
         first = reader.build_prompt(reader.get_corpus(db))
         second = reader.build_prompt(reader.get_corpus(db), second=True)
     names = [f["name"] for f in reader.form()]
-    assert len(names) == 50 and "nb_countries_covered" not in names
-    assert set(names) - {"tools_used", "tool_categories", "countries", "year"} <= set(models.STUDY_TEXT_FIELDS)
+    assert len(names) == 52 and "nb_countries_covered" not in names
+    assert set(names) - {"tools_used", "tool_categories", "countries", "year", "eligible", "exclusion_reason"} <= set(models.STUDY_TEXT_FIELDS)
     assert set(reader.FULL_ONLY) | set(reader.PROSE) | set(reader.QUOTE_NEEDED) <= set(names)
     asked = [re.findall(r"^- (\w+): ", p.split("FIELDS:")[1], re.M) for p in (first, second)]
     assert asked[0] == names and asked[1] == names[::-1]

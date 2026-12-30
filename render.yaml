@@ -87,7 +87,7 @@ services:
         sync: false
       - key: READER_MAX_USD         # curation assistant: most one article may cost, in dollars
         value: "3"
-      - key: READER_MONTHLY_USD     # and all articles of a calendar month
+      - key: READER_MONTHLY_USD     # and all it does in a calendar month, screening included
         value: "20"
       - key: GEMINI_API_KEY
         sync: false

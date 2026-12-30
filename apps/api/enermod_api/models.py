@@ -293,8 +293,42 @@ class Candidate(Base):
     relevance: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
     signals: Mapped[str] = mapped_column(Text, default="")
     note: Mapped[str] = mapped_column(Text, default="")
+    # the curation assistant (services/rounds.py)
+    round_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)   # the round that took it in
+    verdict: Mapped[str] = mapped_column(String(20), default="")                   # include | maybe | exclude | conflict | auto (not a publication) | duplicate
+    reviews: Mapped[list | None] = mapped_column(JSON, nullable=True)              # [{"by": first|second|curator, "decision", "reason", "rationale"}]
+    reason: Mapped[str] = mapped_column(String(40), default="")                    # why it is excluded, one of rounds.REASONS
+    pdf_urls: Mapped[list | None] = mapped_column(JSON, nullable=True)             # open-access copies, from OpenAlex
+    pdf_state: Mapped[str] = mapped_column(String(20), default="")                 # found | missing | costly | given_up
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=now)
     updated_at: Mapped[dt.datetime] = mapped_column(DateTime, default=now, onupdate=now)
+
+
+class Round(Base):
+    """One pass of the curation assistant (services/rounds.py): search, screening on title and
+    abstract, retrieval of the open PDFs, reading. A candidate stays attached to the round that
+    took it in, so the flow diagram of a round fills in as its articles are decided."""
+    __tablename__ = "rounds"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    status: Mapped[str] = mapped_column(String(20), default="queued", index=True)   # queued | running | reading | done | stopped | failed
+    step: Mapped[str] = mapped_column(String(20), default="")                      # search | screen | fetch, while running
+    weekly: Mapped[bool] = mapped_column(Boolean, default=False)
+    since: Mapped[str] = mapped_column(String(10), default="")                     # publication date the search starts from
+    max_studies: Mapped[int] = mapped_column(Integer, default=10)                  # articles read at most
+    budget_usd: Mapped[float] = mapped_column(Float, default=5.0)
+    backlog: Mapped[bool] = mapped_column(Boolean, default=False)                  # also takes candidates that were waiting in Discovery
+    stop: Mapped[bool] = mapped_column(Boolean, default=False)
+    limited: Mapped[str] = mapped_column(String(20), default="")                   # what cut it short: budget | month | studies
+    discovery_run_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    n_found: Mapped[int] = mapped_column(Integer, default=0)                       # records OpenAlex returned
+    n_backlog: Mapped[int] = mapped_column(Integer, default=0)
+    cost_usd: Mapped[float] = mapped_column(Float, default=0.0)                    # screening only: each reading holds its own cost
+    error: Mapped[str] = mapped_column(String(20), default="")
+    error_detail: Mapped[str] = mapped_column(Text, default="")
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=now, index=True)
+    beat_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)   # last sign of life, to resume after a restart
+    finished_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
 
 
 class Reading(Base):
@@ -322,6 +356,8 @@ class Reading(Base):
     cost_usd: Mapped[float] = mapped_column(Float, default=0.0)
     contribution_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
     created_study_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    candidate_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)   # found by a round, not dropped by hand
+    round_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)     # the round that pays for it
     user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     decided_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     decided_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)

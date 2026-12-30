@@ -996,11 +996,12 @@
       "discovery": "Discovery",
       "imports": "Imports and tracker",
       "analytics": "Usage",
-      "users": "People"
+      "users": "People",
+      "waiting": "{n, number} to review"
     },
     "reader": {
       "name": "Akili",
-      "tagline": "I read an article, fill in its record and check every sentence. The decision is yours.",
+      "tagline": "I search, screen, read and check. The decision is yours.",
       "budget": "{spent} spent of {cap} this month",
       "modelLine": "Model: {model}",
       "noKey": "The Claude key (ANTHROPIC_API_KEY) is missing on the server: I cannot read anything.",
@@ -1017,10 +1018,10 @@
         "over_study": "The article is too long: its estimated cost is above the cap per study.",
         "over_month": "What is left of this month’s budget is not enough for this article."
       },
-      "queue": "Articles",
-      "empty": "No article yet.",
-      "emptyHint": "To test me, drop articles that are already in the inventory: I compare my reading with your records, field by field, and change nothing.",
-      "pick": "Choose an article in the list.",
+      "queue": "To review",
+      "empty": "Nothing waits for you.",
+      "emptyHint": "Launch me, or drop articles. To test me, drop articles that are already in the inventory: I compare my reading with your records, field by field, and change nothing.",
+      "pick": "Choose a line in the list.",
       "state": {
         "queued": "Waiting",
         "running": "Reading",
@@ -1183,9 +1184,126 @@
         "financing_modelling": "Financing modelled",
         "financing_mechanism": "Financing mechanism",
         "link_doi": "DOI or link",
-        "contact": "Contact"
+        "contact": "Contact",
+        "eligible": "Within the criteria",
+        "exclusion_reason": "Reason for exclusion"
       },
-      "codes": "Two-letter ISO codes, separated by commas."
+      "codes": "Two-letter ISO codes, separated by commas.",
+      "noSearch": "The OpenAlex key (OPENALEX_API_KEY) is missing on the server: I cannot search.",
+      "decidedList": "Already decided ({n})",
+      "dropTitle": "Drop PDFs",
+      "dropHint": "Several at once if you like: I recognise the articles I was waiting for.",
+      "launch": {
+        "since": "Since",
+        "max": "Articles at most",
+        "budget": "Budget at most ($)",
+        "go": "Launch Akili",
+        "going": "Launching…",
+        "backlog": "{n, plural, one {Also take the # article waiting in Discovery} other {Also take the # articles waiting in Discovery}}",
+        "weekly": "Every week, on my own",
+        "weeklyOn": "Next round: {date}, {max, plural, one {# article} other {# articles}} and {budget} at most.",
+        "weeklyOff": "I would then start seven days after the last round, with the same limits.",
+        "busy": "A round is already under way."
+      },
+      "round": {
+        "title": "Round of {date}",
+        "spent": "{spent} spent of {cap}",
+        "stop": "Stop",
+        "stopping": "I finish the step under way.",
+        "say": {
+          "queued": "I am about to start.",
+          "search": "I am looking for new studies.",
+          "screen": "I am screening titles and abstracts.",
+          "fetch": "I am looking for the PDFs.",
+          "reading": "{n, plural, one {I am reading: # article left.} other {I am reading: # articles left.}}",
+          "done": "I am done. Over to you.",
+          "nothing": "I am done. Nothing new this time.",
+          "stopped": "I stopped, as you asked.",
+          "failed": "I had to stop."
+        },
+        "limited": {
+          "budget": "I reached the budget of the round. The rest waits for the next one.",
+          "month": "I reached the budget of the month. The rest waits.",
+          "studies": "I reached the number of articles you allowed. The rest waits for the next round."
+        },
+        "searchFailed": "The search on OpenAlex failed.",
+        "steps": {
+          "search": "1. Search",
+          "screen": "2. Screening",
+          "fetch": "3. PDF",
+          "read": "4. Reading",
+          "check": "5. Check",
+          "agree": "6. Your approval"
+        },
+        "hint": {
+          "search": "found, of which {known, plural, =0 {none known} other {# known or duplicate}}{auto, plural, =0 {} one { and # not an article} other { and # not articles}}",
+          "screen": "to keep. {out, number} outside the criteria, {ask, number} to discuss",
+          "left": "{n, plural, one {# still to screen} other {# still to screen}}",
+          "fetch": "retrieved. {n, number} for you to drop",
+          "unsought": "{n, plural, one {# still to look for} other {# still to look for}}",
+          "read": "read twice, one reading not seeing the other",
+          "check": "{n, plural, one {record} other {records}} ready. {out, plural, =0 {None} other {#}} outside the criteria",
+          "agree": "published. Nothing goes out without you"
+        },
+        "past": "Earlier rounds",
+        "pastLine": "{found, number} found, {kept, number} kept, {published, number} published, {cost}"
+      },
+      "prisma": {
+        "title": "PRISMA diagram",
+        "hint": "Counted from the records of the round, and completed by your decisions.",
+        "open": "See the 2020 diagram",
+        "file": "Open the file (SVG)",
+        "pending": "Still open: {list}.",
+        "unscreened": "{n, number} to screen",
+        "unsettled": "{n, number} to discuss",
+        "unsought": "{n, number} PDF to look for",
+        "reading": "{n, number} being read",
+        "approve": "{n, number} to approve",
+        "alt": "PRISMA 2020 flow diagram of the round of {date}: {found, number} records identified, {screened, number} screened, {included, number} studies included"
+      },
+      "triage": {
+        "row": "{n, plural, one {Screening: # article to set aside or discuss} other {Screening: # articles to set aside or discuss}}",
+        "rowHint": "One reason per article",
+        "title": "Screening on title and abstract",
+        "ask": "To discuss ({n})",
+        "askHint": "My two opinions differ, or the abstract is not enough.",
+        "out": "To set aside ({n})",
+        "outHint": "My two opinions agree. Nothing is set aside before you confirm.",
+        "confirm": "{n, plural, one {Set this article aside} other {Set these # articles aside}}",
+        "confirmed": "{n, plural, one {# article set aside} other {# articles set aside}}",
+        "keep": "Keep",
+        "drop": "Set aside",
+        "reason": "Reason",
+        "abstract": "Abstract",
+        "noAbstract": "OpenAlex has no abstract.",
+        "by": {
+          "first": "First opinion",
+          "second": "Second opinion"
+        },
+        "verdict": {
+          "include": "keep",
+          "maybe": "not sure",
+          "exclude": "set aside"
+        }
+      },
+      "awaited": {
+        "row": "{n, plural, one {# PDF to drop} other {# PDFs to drop}}",
+        "rowHint": "No open copy found",
+        "title": "Articles I cannot open",
+        "hint": "Download them yourself, then drop them all together on this page.",
+        "missing": "No open copy found",
+        "costly": "Too long: the estimate is over the limit per study",
+        "giveUp": "Do without"
+      },
+      "scope": {
+        "tag": "Outside the criteria",
+        "title": "I propose to set it aside",
+        "drop": "Set aside",
+        "keep": "It belongs in the inventory",
+        "record": "See the record anyway",
+        "known": "By the criteria, I would have set it aside: {reason}.",
+        "reason": "Reason if you refuse"
+      }
     },
     "overview": {
       "title": "Curation overview",
@@ -1214,7 +1332,9 @@
         "discovery": "Discovery",
         "metrics": "Tool metrics",
         "survey_sync": "Survey sync",
-        "reading": "Reading of an article"
+        "reading": "Reading of an article",
+        "round": "Round of the assistant",
+        "fetch": "Search for a PDF"
       },
       "empty": "No job yet."
     },

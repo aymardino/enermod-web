@@ -996,11 +996,12 @@
       "discovery": "Découverte",
       "imports": "Imports et tracker",
       "analytics": "Usage",
-      "users": "Personnes"
+      "users": "Personnes",
+      "waiting": "{n, number} à valider"
     },
     "reader": {
       "name": "Akili",
-      "tagline": "Je lis un article, je remplis sa fiche et je vérifie chaque phrase. C’est vous qui décidez.",
+      "tagline": "Je cherche, je trie, je lis et je vérifie. C’est vous qui décidez.",
       "budget": "{spent} dépensés sur {cap} ce mois-ci",
       "modelLine": "Modèle : {model}",
       "noKey": "Il manque la clé Claude (ANTHROPIC_API_KEY) sur le serveur : je ne peux rien lire.",
@@ -1017,10 +1018,10 @@
         "over_study": "L’article est trop long : son coût estimé dépasse le plafond par étude.",
         "over_month": "Le budget du mois ne suffit plus pour cet article."
       },
-      "queue": "Articles",
-      "empty": "Aucun article pour l’instant.",
-      "emptyHint": "Pour me tester, déposez des articles déjà dans l’inventaire : je compare ma lecture à vos fiches, champ par champ, sans rien changer.",
-      "pick": "Choisissez un article dans la liste.",
+      "queue": "À valider",
+      "empty": "Rien ne vous attend.",
+      "emptyHint": "Lancez-moi, ou déposez des articles. Pour me tester, déposez des articles déjà dans l’inventaire : je compare ma lecture à vos fiches, champ par champ, sans rien changer.",
+      "pick": "Choisissez une ligne dans la liste.",
       "state": {
         "queued": "En attente",
         "running": "Lecture",
@@ -1183,9 +1184,126 @@
         "financing_modelling": "Financement modélisé",
         "financing_mechanism": "Mécanisme de financement",
         "link_doi": "DOI ou lien",
-        "contact": "Contact"
+        "contact": "Contact",
+        "eligible": "Dans les critères",
+        "exclusion_reason": "Raison d’exclusion"
       },
-      "codes": "Codes ISO à deux lettres, séparés par des virgules."
+      "codes": "Codes ISO à deux lettres, séparés par des virgules.",
+      "noSearch": "Il manque la clé OpenAlex (OPENALEX_API_KEY) sur le serveur : je ne peux pas chercher.",
+      "decidedList": "Déjà décidés ({n})",
+      "dropTitle": "Déposer des PDF",
+      "dropHint": "Plusieurs à la fois si vous voulez : je reconnais les articles que j’attendais.",
+      "launch": {
+        "since": "Depuis le",
+        "max": "Articles au plus",
+        "budget": "Budget au plus ($)",
+        "go": "Lancer Akili",
+        "going": "Je démarre…",
+        "backlog": "{n, plural, one {Reprendre aussi # article qui attend dans Découverte} other {Reprendre aussi les # articles qui attendent dans Découverte}}",
+        "weekly": "Chaque semaine, sans qu’on me lance",
+        "weeklyOn": "Prochain passage : {date}, {max, plural, one {# article} other {# articles}} et {budget} au plus.",
+        "weeklyOff": "Je partirais alors sept jours après le dernier passage, avec les mêmes limites.",
+        "busy": "Un passage est déjà en cours."
+      },
+      "round": {
+        "title": "Passage du {date}",
+        "spent": "{spent} dépensés sur {cap}",
+        "stop": "Arrêter",
+        "stopping": "Je finis l’étape en cours.",
+        "say": {
+          "queued": "Je vais commencer.",
+          "search": "Je cherche de nouvelles études.",
+          "screen": "Je trie les titres et les résumés.",
+          "fetch": "Je vais chercher les PDF.",
+          "reading": "{n, plural, one {Je lis : il reste # article.} other {Je lis : il reste # articles.}}",
+          "done": "J’ai fini. À vous de décider.",
+          "nothing": "J’ai fini. Rien de nouveau cette fois.",
+          "stopped": "Je me suis arrêté, comme vous l’avez demandé.",
+          "failed": "J’ai dû m’arrêter."
+        },
+        "limited": {
+          "budget": "J’ai atteint le budget du passage. Le reste attend le prochain.",
+          "month": "J’ai atteint le budget du mois. Le reste attend.",
+          "studies": "J’ai atteint le nombre d’articles permis. Le reste attend le prochain passage."
+        },
+        "searchFailed": "La recherche sur OpenAlex a échoué.",
+        "steps": {
+          "search": "1. Recherche",
+          "screen": "2. Tri",
+          "fetch": "3. PDF",
+          "read": "4. Lecture",
+          "check": "5. Vérification",
+          "agree": "6. Votre accord"
+        },
+        "hint": {
+          "search": "trouvés, dont {known, plural, =0 {aucun déjà connu} one {# déjà connu ou en double} other {# déjà connus ou en double}}{auto, plural, =0 {} one { et # qui n’est pas un article} other { et # qui ne sont pas des articles}}",
+          "screen": "à garder. {out, number} hors critères, {ask, number} à voir avec vous",
+          "left": "{n, plural, one {# reste à trier} other {# restent à trier}}",
+          "fetch": "récupérés. {n, number} à déposer par vous",
+          "unsought": "{n, plural, one {# reste à chercher} other {# restent à chercher}}",
+          "read": "lus deux fois, une lecture sans voir l’autre",
+          "check": "{n, plural, one {fiche prête} other {fiches prêtes}}. {out, plural, =0 {Aucun article} one {# article} other {# articles}} hors critères",
+          "agree": "{n, plural, one {publiée} other {publiées}}. Rien ne part sans vous"
+        },
+        "past": "Passages précédents",
+        "pastLine": "{found, number} trouvés, {kept, number} gardés, {published, number} publiés, {cost}"
+      },
+      "prisma": {
+        "title": "Diagramme PRISMA",
+        "hint": "Compté sur les notices du passage, et complété par vos décisions.",
+        "open": "Voir le diagramme 2020",
+        "file": "Ouvrir le fichier (SVG)",
+        "pending": "Encore en suspens : {list}.",
+        "unscreened": "{n, number} à trier",
+        "unsettled": "{n, number} à discuter",
+        "unsought": "{n, number} PDF à chercher",
+        "reading": "{n, number} en lecture",
+        "approve": "{n, number} à approuver",
+        "alt": "Diagramme de flux PRISMA 2020 du passage du {date} : {found, number} notices identifiées, {screened, number} triées, {included, number} études incluses"
+      },
+      "triage": {
+        "row": "{n, plural, one {Tri : # article à écarter ou à discuter} other {Tri : # articles à écarter ou à discuter}}",
+        "rowHint": "Une raison par article",
+        "title": "Tri sur le titre et le résumé",
+        "ask": "À discuter ({n})",
+        "askHint": "Mes deux avis diffèrent, ou le résumé ne suffit pas.",
+        "out": "À écarter ({n})",
+        "outHint": "Mes deux avis concordent. Rien n’est écarté avant votre accord.",
+        "confirm": "{n, plural, one {Écarter cet article} other {Écarter ces # articles}}",
+        "confirmed": "{n, plural, one {# article écarté} other {# articles écartés}}",
+        "keep": "Garder",
+        "drop": "Écarter",
+        "reason": "Raison",
+        "abstract": "Résumé",
+        "noAbstract": "OpenAlex n’a pas de résumé.",
+        "by": {
+          "first": "Premier avis",
+          "second": "Second avis"
+        },
+        "verdict": {
+          "include": "garder",
+          "maybe": "pas sûr",
+          "exclude": "écarter"
+        }
+      },
+      "awaited": {
+        "row": "{n, plural, one {# PDF à déposer} other {# PDF à déposer}}",
+        "rowHint": "Pas de copie en libre accès",
+        "title": "Les articles que je ne peux pas ouvrir",
+        "hint": "Téléchargez-les vous-même, puis déposez-les tous ensemble sur cette page.",
+        "missing": "Pas de copie en libre accès",
+        "costly": "Trop long : l’estimation dépasse le plafond par étude",
+        "giveUp": "Y renoncer"
+      },
+      "scope": {
+        "tag": "Hors critères",
+        "title": "Je propose de l’écarter",
+        "drop": "Écarter",
+        "keep": "Elle a sa place dans l’inventaire",
+        "record": "Voir la fiche quand même",
+        "known": "D’après les critères, je l’aurais écartée : {reason}.",
+        "reason": "Raison si vous refusez"
+      }
     },
     "overview": {
       "title": "Vue d’ensemble de la curation",
@@ -1214,7 +1332,9 @@
         "discovery": "Découverte",
         "metrics": "Métriques des outils",
         "survey_sync": "Synchronisation du sondage",
-        "reading": "Lecture d’un article"
+        "reading": "Lecture d’un article",
+        "round": "Passage de l’assistant",
+        "fetch": "Recherche d’un PDF"
       },
       "empty": "Aucune tâche pour l’instant."
     },

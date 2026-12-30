@@ -152,6 +152,10 @@ export type Analytics = {
 export type Reading = {
   id: string; status: "queued" | "running" | "ready" | "failed" | "approved" | "rejected" | "compared"; step: "" | "first" | "second";
   error: string; error_detail: string; filename: string; title: string; pages: number; study_id: number | null; created_study_id: number | null;
+  /** judged on the full text; "" while unread */
+  eligible: "" | "yes" | "no"; exclusion_reason: string;
+  /** found by a round, rather than dropped by hand */
+  found: boolean;
   doubts: number; model: string; cost_usd: number; estimate_usd: number; created_at: string; finished_at: string | null; decided_at: string | null;
 };
 export type ReadingRow = {
@@ -167,4 +171,22 @@ export type ReaderTest = {
   studies: number; compared: number; same: number; differ: number; missed: number; caught: number; cost_usd: number;
   fields: { field: string; same: number; total: number; studies: { reading_id: string; study_id: number; ours: string; inventory: string; caught: boolean }[] }[];
 };
-export type Reader = { available: boolean; model: string; max_mb: number; spent_usd: number; monthly_usd: number; study_usd: number; readings: Reading[]; test: ReaderTest | null };
+/** One pass of the assistant (apps/api services/rounds.py). `flow` holds the counts of its PRISMA diagram. */
+export type Round = {
+  id: string; status: "queued" | "running" | "reading" | "done" | "stopped" | "failed"; step: "" | "search" | "screen" | "fetch"; weekly: boolean; since: string;
+  max_studies: number; budget_usd: number; limited: "" | "budget" | "month" | "studies"; stop: boolean; error: string; error_detail: string;
+  screening_usd: number; cost_usd: number; created_at: string; finished_at: string | null;
+  flow: Record<"found" | "backlog" | "duplicates" | "auto" | "unscreened" | "screened" | "excluded" | "unsettled" | "sought" | "missing" | "unsought"
+    | "reading" | "assessed" | "rejected" | "to_approve" | "included", number> & { reasons: Record<string, number> };
+};
+export type ScreenedRecord = {
+  id: number; title: string; authors: string; year: number | null; venue: string; type: string; url: string; abstract: string;
+  verdict: "include" | "maybe" | "exclude" | "conflict"; reason: string; pdf_state: string;
+  reviews: { by: "first" | "second" | "curator"; decision: "include" | "maybe" | "exclude"; reason: string; rationale: string }[];
+};
+export type Reader = {
+  available: boolean; search_ready: boolean; model: string; max_mb: number; spent_usd: number; monthly_usd: number; study_usd: number;
+  readings: Reading[]; test: ReaderTest | null; reasons: string[];
+  since: string; backlog: number; weekly: { on: boolean; max_studies: number; budget_usd: number }; next_weekly: string | null;
+  rounds: Round[]; unsettled: ScreenedRecord[]; excluded: ScreenedRecord[]; awaited: ScreenedRecord[];
+};

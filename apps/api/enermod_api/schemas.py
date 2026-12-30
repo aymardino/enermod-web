@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
@@ -150,6 +150,28 @@ class DiscoveryRunIn(BaseModel):
 
 class ReadingEdit(BaseModel):
     values: dict[str, str] = Field(min_length=1)           # field -> value settled by the curator
+
+
+class CloseIn(BaseModel):
+    reason: str = Field(default="", max_length=40)         # one of reader.REASONS
+
+
+class RoundIn(BaseModel):
+    since: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    max_studies: int = Field(default=10, ge=1, le=50)
+    budget_usd: float = Field(default=5, ge=0.5, le=100)
+    backlog: bool = False
+
+
+class WeeklyIn(BaseModel):
+    on: bool
+    max_studies: int = Field(default=10, ge=1, le=50)
+    budget_usd: float = Field(default=5, ge=0.5, le=100)
+
+
+class RecordDecision(BaseModel):
+    decision: Literal["include", "exclude", "give_up"]
+    reason: str = Field(default="", max_length=40)
 
 
 class ToolEdit(BaseModel):

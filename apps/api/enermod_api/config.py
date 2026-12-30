@@ -93,6 +93,7 @@ class Settings:
         self.reader_effort = os.environ.get("READER_EFFORT", "medium")               # low | medium | high
         self.reader_max_usd = float(os.environ.get("READER_MAX_USD", "3"))           # per study, on the estimate made before reading
         self.reader_monthly_usd = float(os.environ.get("READER_MONTHLY_USD", "20"))  # nothing new is read past it
+        self.screener_model = os.environ.get("SCREENER_MODEL", "") or self.reader_model   # titles and abstracts
         self.reader_max_mb = int(os.environ.get("READER_MAX_MB", "15"))
         # Discovery (OpenAlex). The API key is required: without one OpenAlex refuses paging
         # and the free budget is shared by every site behind the host's address. Keys are free.

@@ -1226,9 +1226,9 @@
         "limited": {
           "budget": "I reached the budget of the round. The rest waits for the next one.",
           "month": "I reached the budget of the month. The rest waits.",
-          "studies": "I reached the number of articles you allowed. The rest waits for the next round.",
-          "control": "The quick sorting lost too many good studies: I undid it, and nothing is set aside."
+          "studies": "I reached the number of articles you allowed. The rest waits for the next round."
         },
+        "undone": "The quick sorting kept fewer than 90% of the hidden studies, so I undid it. What it had set aside waits for the next round.",
         "control": "To check the quick sorting, I hid {asked, plural, one {# study} other {# studies}} of the inventory in the list: {kept, plural, one {# was} other {# were}} kept.",
         "lostList": "Wrongly set aside:",
         "lost": "study {id}",

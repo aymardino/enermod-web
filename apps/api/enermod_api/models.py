@@ -318,7 +318,7 @@ class Round(Base):
     budget_usd: Mapped[float] = mapped_column(Float, default=5.0)
     backlog: Mapped[bool] = mapped_column(Boolean, default=False)                  # also takes candidates that were waiting in Discovery
     stop: Mapped[bool] = mapped_column(Boolean, default=False)
-    limited: Mapped[str] = mapped_column(String(20), default="")                   # what cut it short: budget | month | studies | control
+    limited: Mapped[str] = mapped_column(String(20), default="")                   # what cut it short: budget | month | studies
     discovery_run_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
     n_found: Mapped[int] = mapped_column(Integer, default=0)                       # records OpenAlex returned
     n_backlog: Mapped[int] = mapped_column(Integer, default=0)

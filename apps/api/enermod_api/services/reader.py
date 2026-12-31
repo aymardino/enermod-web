@@ -51,12 +51,12 @@ REASONS = ("scope", "private", "custom", "telecom", "etap", "not_africa", "platf
            "sd_one_market")
 ELIGIBILITY = ("eligible", "exclusion_reason")
 INCLUSION = """- The study applies a technology-explicit energy modelling tool (a named software framework such as LEAP, OSeMOSYS, TIMES, MESSAGE, PyPSA, OnSSET or HOMER), or an ad hoc GIS-based spatial analysis, or a system dynamics model whose software is named.
-- It applies it to a community or territorial energy system: a village, a mini-grid, a city, a region, a country, a power pool, the continent.
+- It applies it to a community or territorial energy system: a village, a mini-grid, a campus, a school, a hospital, a city, a region, a country, a power pool, the continent.
 - Every country modelled is African.
 - It is written in English or French."""
 EXCLUSION = {
     "scope": "not about modelling an energy system: no modelling tool applied (reviews, surveys, policy or econometric papers), another subject, or a purely top-down macroeconomic model without technologies",
-    "private": "sizing of the supply of a single private facility (one house, farm, factory, hotel, campus or company)",
+    "private": "sizing of the supply of a single private facility (one house, farm, factory, mill, mine, hotel or company); a campus, a school, a hospital or a clinic serves a community and is not one",
     "custom": "an algorithm written for the study (Python, MATLAB, MILP, metaheuristics) and no named energy modelling tool",
     "telecom": "HOMER applied to telecom towers or commercial sites",
     "etap": "a technical reliability, load-flow or protection study of a network, such as those made with ETAP",

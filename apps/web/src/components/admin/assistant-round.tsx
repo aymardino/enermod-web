@@ -117,7 +117,8 @@ export function RoundPanel({ round: r }: { round: Round }) {
         </p>
       </div>
       {r.stop && running(r) && <p className="mt-1 text-md text-muted-foreground">{t("round.stopping")}</p>}
-      {r.limited && !running(r) && <p className="mt-1 text-md text-ink-2">{t(`round.limited.${r.limited}`)}</p>}
+      {r.limited && t.has(`round.limited.${r.limited}`) && !running(r) && <p className="mt-1 text-md text-ink-2">{t(`round.limited.${r.limited}`)}</p>}
+      {r.control?.undone && <p className="mt-1 max-w-[62em] text-md font-semibold text-ink-2">{t("round.undone")}</p>}
       {!!r.control?.asked && (
         <p className="mt-1 max-w-[62em] text-md text-ink-2">
           {t("round.control", { asked: r.control.asked, kept: r.control.kept })}

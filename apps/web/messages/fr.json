@@ -1226,9 +1226,9 @@
         "limited": {
           "budget": "J’ai atteint le budget du passage. Le reste attend le prochain.",
           "month": "J’ai atteint le budget du mois. Le reste attend.",
-          "studies": "J’ai atteint le nombre d’articles permis. Le reste attend le prochain passage.",
-          "control": "Le tri rapide perdait trop de bonnes études : je l’ai annulé, rien n’est écarté."
+          "studies": "J’ai atteint le nombre d’articles permis. Le reste attend le prochain passage."
         },
+        "undone": "Le tri rapide a gardé moins de 90 % des études cachées, je l’ai donc annulé. Ce qu’il avait écarté attend le prochain passage.",
         "control": "Pour vérifier le tri rapide, j’ai caché {asked, plural, one {# étude} other {# études}} de l’inventaire dans la liste : {kept, plural, =0 {aucune n’a été gardée} one {# a été gardée} other {# ont été gardées}}.",
         "lostList": "{n, plural, one {Écartée à tort :} other {Écartées à tort :}}",
         "lost": "étude {id}",

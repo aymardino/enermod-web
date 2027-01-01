@@ -417,7 +417,28 @@ but not enough: at 5 and above it keeps 86 % of the inventory's studies and 27 %
 **Consequences.** One new column, `rounds.control`. The light sorting counts in the budget of the
 round and of the month. The studies hidden are those Discovery recognised in OpenAlex: they passed
 the review, so the figure says nothing about good records the review itself would have refused.
-Not yet run with the real model when this was written.
+First real use, on 31 December 2026: 57 of 64 hidden studies kept (89 %), so the sorting was undone;
+D-25 says why.
+
+## D-25 · 2026-12-31 · proposed · A campus, a school or a hospital is not a "single private facility"
+
+**Context.** Of the seven hidden studies the light sorting lost on its first real use, four were about a
+campus or a school (121, 553, 991, 1035), one about a rice mill (428), one about a farm (828), and one
+describes itself as a review of the literature (830). The published rule leaves out "single private
+facilities modelling their own supply"; the wording given to the assistant had added "campus" to it.
+Searching the titles and objectives of the focused studies for these words finds about 65 studies on a
+campus, a school, a hospital or a clinic in the inventory.
+
+**How.**
+- The wording given to the models now says that a campus, a school, a hospital or a clinic serves a
+  community, and is not a private facility. Farms, mills, mines, hotels, companies and private houses
+  stay out. The published methodology does not change.
+- Each opinion notes the version of the reason it used. A record that still waits for the curator and was
+  judged on an older wording is read again by the next round; what the curator decided is not touched.
+- The page says when the light sorting was undone, during the round too.
+
+**Open.** The inventory holds about twenty studies on a farm, a mill, a mine or a house, which the rule
+seems to leave out. They are to be reviewed one by one; nothing was withdrawn.
 
 ## Proposed (waiting for the owner)
 

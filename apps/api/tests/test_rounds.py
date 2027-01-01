@@ -336,7 +336,7 @@ def test_a_long_list_is_sorted_by_a_light_model_first(admin, long_list):
     launch(admin, backlog=True)
     r = view(admin)["rounds"][0]
     assert (r["flow"]["backlog"], r["flow"]["sifted"], r["flow"]["screened"], r["flow"]["unscreened"]) == (8, 7, 1, 0)
-    assert r["control"] == {"asked": 3, "kept": 3, "missed": []} and len(long_list.questions) == 6           # three packs, asked twice
+    assert r["control"] == {"asked": 3, "kept": 3, "missed": [], "undone": False} and len(long_list.questions) == 6           # three packs, asked twice
     assert all(q.count("Known study") == 1 for q in long_list.questions)
     assert len(long_list.prompts) == 2 and all("Mauritania" in p for p in long_list.prompts)                 # only what is left is read with care
     assert r["screening_usd"] == pytest.approx(6 * 0.0005 + 2 * (1300 * 4 + 300 * 20) / 1e6)
@@ -352,8 +352,25 @@ def test_a_light_model_that_loses_studies_is_undone(admin, long_list, monkeypatc
     long_list.out = ["Rice yields", "Known study"]
     launch(admin, backlog=True)
     r = view(admin)["rounds"][0]
-    assert r["limited"] == "control" and r["control"]["kept"] == 0 and len(r["control"]["missed"]) == r["control"]["asked"] >= 2
+    assert r["control"]["undone"] and r["control"]["kept"] == 0 and len(r["control"]["missed"]) == r["control"]["asked"] >= 2
     assert r["flow"]["sifted"] == 0 and r["flow"]["unscreened"] + r["flow"]["screened"] == 8
+
+
+def test_what_was_judged_on_an_older_wording_is_read_again(admin, world):
+    launch(admin)
+    with session_factory()() as db:
+        out = db.scalar(select(models.Candidate).where(models.Candidate.verdict == "exclude", models.Candidate.status == "new"))
+        out.reason, out.reviews = "private", [{**x, "reason": "private", "wording": 1} for x in out.reviews]
+        cid = out.id
+        db.commit()
+    assert "campus" in reader.EXCLUSION["private"] and rounds.REWORDED["private"] == 2
+    before = len(world.prompts)
+    launch(admin)
+    assert len(world.prompts) == before + 2                                       # that record alone, by both reviewers
+    launch(admin)
+    assert len(world.prompts) == before + 2                                       # and only once
+    with session_factory()() as db:
+        assert db.get(models.Candidate, cid).verdict == "exclude"
 
 
 def test_an_answer_nobody_can_read_sets_nothing_aside(admin, long_list, monkeypatch):

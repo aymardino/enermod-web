@@ -71,7 +71,7 @@ def _round(db: DBSession, r: models.Round) -> dict:
             "budget_usd": r.budget_usd, "limited": r.limited, "stop": r.stop, "error": r.error, "error_detail": r.error_detail,
             "screening_usd": r.cost_usd, "cost_usd": round(r.cost_usd + float(db.scalar(select(func.sum(models.Reading.cost_usd))
                                                                                       .where(models.Reading.round_id == r.id)) or 0), 2),
-            "control": r.control, "created_at": r.created_at, "finished_at": r.finished_at, "flow": rounds.flow(db, r)}
+            "control": r.control and {**r.control, "undone": rounds.undone(r.control)}, "created_at": r.created_at, "finished_at": r.finished_at, "flow": rounds.flow(db, r)}
 
 
 @router.get("/waiting")

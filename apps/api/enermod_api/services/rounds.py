@@ -56,6 +56,7 @@ ACTIVE = ("queued", "running", "reading")
 QUESTION = "Which energy system modelling tools have been applied to African countries, by whom, at what scale and for what purpose?"
 SECOND = "You are the second reviewer. Go through the exclusion criteria one by one before you conclude."
 SCREEN_TOKENS = (2600, 700)                              # one opinion at most: read, written
+REWORDED = {"private": 2}                                # reasons whose wording changed, with its version (D-25)
 # The light sorting of a long list.
 SIFT_ABOVE = 200                                         # records taken in by a round, past which it is used
 SIFT_PACK = 9                                            # records in one question, besides one study of the inventory
@@ -231,7 +232,7 @@ def opinion(text: str) -> dict:
         out["reason"] = ""
     elif out["reason"] not in reader.REASONS:
         out["reason"] = "scope"
-    return {k: out[k] for k in ("decision", "reason", "rationale")}
+    return {**{k: out[k] for k in ("decision", "reason", "rationale")}, "wording": REWORDED.get(out["reason"], 1)}
 
 
 def ask(prompt: str) -> reader.Answer:
@@ -313,6 +314,11 @@ def sift_estimate(records: int) -> float:
     return packs * 2 * reader.cost(reader.Answer("", get_settings().sifter_model, input_tokens=read, output_tokens=written))
 
 
+def undone(tally: dict | None) -> bool:
+    """Whether the light sorting lost too many of the hidden studies for its work to stand."""
+    return bool(tally) and tally["asked"] >= CONTROL_FROM and tally["kept"] < CONTROL_MIN * tally["asked"]
+
+
 def _sift(db: Session, r: models.Round) -> None:
     """Sets aside the records that two answers of a light model both find clearly out. One study of the
     inventory is hidden in each pack: how many of them it keeps tells how many good records it loses."""
@@ -366,16 +372,21 @@ def _sift(db: Session, r: models.Round) -> None:
                 raise RoundFailed(krinea_llm.error_kind(failure), f"{type(failure).__name__}: {failure}") from failure
             if answers.count(None) == len(answers):
                 raise RoundFailed("other", f"no readable answer from {model}")
-            if tally["asked"] >= CONTROL_FROM and tally["kept"] < CONTROL_MIN * tally["asked"]:
+            if undone(tally):
                 db.execute(update(models.Candidate).where(models.Candidate.id.in_(todo), models.Candidate.verdict == "sifted")
                            .values(verdict="to_sift", status="new", reason="", note=""))
-                r.limited = "control"
                 db.commit()
                 return
 
 
 def _screen(db: Session, r: models.Round) -> None:
-    """Also takes up the records an earlier round left unread, for lack of budget or because it was stopped."""
+    """Also takes up the records an earlier round left unread, for lack of budget or because it was stopped,
+    and those still waiting for the curator that were judged on a reason worded otherwise since."""
+    for c in db.scalars(select(models.Candidate).where(models.Candidate.round_id.is_not(None), models.Candidate.status == "new",
+                                                       models.Candidate.verdict.in_(("exclude", "maybe", "conflict")))).all():
+        if any(x.get("wording", 1) < REWORDED.get(x["reason"], 1) for x in c.reviews or []):
+            c.verdict, c.reason, c.reviews = "", "", []
+    db.commit()
     todo = db.scalars(select(models.Candidate.id).where(models.Candidate.round_id.is_not(None), models.Candidate.verdict == "",
                                                         models.Candidate.status == "new")
                       .order_by(models.Candidate.relevance.desc().nulls_last(), models.Candidate.id)).all()
